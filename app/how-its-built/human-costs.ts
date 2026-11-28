@@ -15,10 +15,10 @@ export const humanCosts = {
   },
   "scope": "V1 of every product: Platform Core (with the cost work itself; Nikhil on PR #159), the platform services, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
   "soFar": {
-    "stories": 43,
-    "personDays": 229,
-    "cost": 229000,
-    "tokenCost": 187.67,
+    "stories": 44,
+    "personDays": 244,
+    "cost": 244000,
+    "tokenCost": 205.93,
     "tbd": []
   },
   "projected": {
@@ -56,10 +56,10 @@ export const humanCosts = {
         "tbd": []
       },
       "soFar": {
-        "stories": 3,
-        "personDays": 19,
-        "cost": 19000,
-        "tokenCost": 57.2,
+        "stories": 4,
+        "personDays": 34,
+        "cost": 34000,
+        "tokenCost": 75.46,
         "tbd": []
       }
     },
@@ -795,9 +795,9 @@ export const humanCosts = {
       "size": "L",
       "personDays": 15,
       "cost": 15000,
-      "done": false,
-      "issue": null,
-      "closed": null,
+      "done": true,
+      "issue": 133,
+      "closed": "2026-11-28",
       "tokenCost": 18.26,
       "tokenCostShared": false,
       "tokenCostPending": true

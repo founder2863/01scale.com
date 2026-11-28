@@ -16,11 +16,11 @@ export const totalCost = {
   "soFar": {
     "tokensSpent": 468.32,
     "tokensPending": 23,
-    "stories": 43,
-    "productDays": 35.25,
-    "devDays": 217.0,
-    "humanCost": 252250,
-    "storyTokenCost": 187.67,
+    "stories": 44,
+    "productDays": 50.25,
+    "devDays": 220.75,
+    "humanCost": 271000,
+    "storyTokenCost": 205.93,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -395,6 +395,17 @@ export const totalCost = {
         "cost": 8750,
         "tokenCost": 20.38,
         "basis": "engineering, size plus sprint product work"
+      },
+      {
+        "id": "CORE-V1-E0-44",
+        "title": "Product names and versions in folders, documents and story IDs",
+        "size": "L",
+        "issue": 133,
+        "productDays": 15.0,
+        "devDays": 3.75,
+        "cost": 18750,
+        "tokenCost": 18.26,
+        "basis": "roadmap v6"
       },
       {
         "id": "CORE-V1-E8-09",
