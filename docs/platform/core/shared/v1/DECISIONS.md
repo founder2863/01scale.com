@@ -86,3 +86,15 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Epic-level product work | Each epic gets a product-only story for its PRD and epic. |
 | Re-estimating | Claude Code proposes both sizes for every story in a CSV; Nikhil reviews; they go into a new roadmap version, v7. |
 | PR #257 | Merged as it is; the numbers move to the phase model in CORE-V1-E8-18. |
+
+### 2026-11-28 · Full effort per story, design stories, and the issue fields (CORE-V1-E8-18)
+
+**Decided by:** Nikhil, on PR #281.
+
+| Question | Decision |
+|---|---|
+| What a story's sizes mean | Its full effort in each phase, taken or projected, not only what is left. Estimates are at story level only; an epic is a simple sum of its stories. |
+| Designed services and DocFlow, not built | The design gets its own stories, one per document (API spec, data model, schema, user journeys, UI components, Read Me) per product: 42 stories, backfilled and done, product only. Each build story keeps a product XS for its refinement and acceptance. |
+| Ledger rows for all services (DESIGN-ALL, ARCH-REVIEW) | Two backfilled Core stories of their own, `CORE-V1-E0-58` and `CORE-V1-E0-59`. |
+| Product Actual and Eng Actual | From the ledger's request timestamps: the gaps between requests in a session, each capped at 30 minutes, by story and phase, ÷ 8 hours; transcripts where they still exist. |
+| P&E Proj Token Cost on done stories | Kept (the projection from the story's sizes), so estimate and actual can be compared. |
