@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { costs } from "./costs";
+import { humanCosts } from "./human-costs";
 
 // Expensive Mistakes (01SCALE-V1-E0-46): one short article per mistake, each no longer than one A4 page.
 // Every figure comes from costs.mistakes, which `npm run costs` works out from the token ledger.
@@ -7,6 +8,10 @@ import { costs } from "./costs";
 const REPO = "https://github.com/founder2863/01scale.com";
 const m = costs.mistakes;
 const n = m.namedByPhase;
+// What a human team would have spent on the rename (CORE-V1-E0-44), from `npm run human-costs`.
+const renameHuman = humanCosts.stories.find((story) => story.id === "CORE-V1-E0-44");
+const millions = (tokens: number) => `${(tokens / 1e6).toFixed(1)}M`;
+const dollars = (value: number | null | undefined) => (value == null ? "not estimated" : `$${value.toLocaleString("en-US")}`);
 const usd = (value: number | null) => (value === null ? "pending" : `$${value.toFixed(2)}`);
 
 export type Mistake = {
@@ -239,7 +244,7 @@ export const mistakes: Mistake[] = [
     slug: "named-by-phase",
     title: "Named by phase, not by product",
     oneLine: "Every story was numbered by its release phase; once the products were clear, 229 IDs, 92 documents and 180 issues had to be renamed.",
-    cost: `${usd(n.total)} to decide and rename`,
+    cost: `${usd(n.total)} in tokens; about ${dollars(renameHuman?.cost)} for a human team`,
     sections: [
       {
         heading: "What happened",
@@ -262,7 +267,9 @@ export const mistakes: Mistake[] = [
             Deciding the new names cost {usd(n.decide)}, and {usd(n.decideAfterBreak)} of that came from
             two requests sent after a long break (see <em>The cold-cache tax</em>). Doing it cost{" "}
             {usd(n.build)}, by script and with four agents updating GitHub side by side: {usd(n.total)} in
-            all. Waiting cost too: between the decision and the build, the issues grew from 85 to 180
+            all, for {millions(n.tokens)} tokens, most of them conversation re-read from the cache. A
+            human team would have needed about {renameHuman?.personDays} person-days for the same change:
+            about {dollars(renameHuman?.cost)}, at an assumed {dollars(humanCosts.rate.usdPerPersonDay)} per person-day. Waiting cost too: between the decision and the build, the issues grew from 85 to 180
             and the references from 2,359 to 3,010, and the estimate rose from $12–25 to $25–45. And it
             leaves a seam: about 5,300 old IDs stay in frozen roadmap versions and merged pull requests,
             linked to the new ones by a map file.
@@ -273,10 +280,12 @@ export const mistakes: Mistake[] = [
         heading: "Why it happened",
         body: (
           <p>
-            I named the work after the plan&apos;s timeline before deciding what the products were.
-            Phases were the first structure I had; the layers (Core, then services, then apps) and the
-            site as a product of its own came later. An ID is repeated by every document, issue, script
-            and page that mentions the work, so changing it later means changing all of them.
+            My product thinking evolved. As a platform product manager, I changed the naming strategy
+            as the product strategy changed: first a release plan in phases, then a platform with layers
+            (Core, then services, then apps), with the site as a product of its own. I could have
+            thought about naming conventions at the beginning, and avoided this expensive rework. An ID
+            is repeated by every document, issue, script and page that mentions the work, so changing
+            it later means changing all of them.
           </p>
         ),
       },

@@ -714,19 +714,19 @@ export const costs = {
     {
       "key": "01SCALE-V1-E0-56",
       "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-      "requests": 1,
-      "buildTokens": 5029045,
-      "reworkTokens": 0,
+      "requests": 2,
+      "buildTokens": 8910399,
+      "reworkTokens": 3504676,
       "buildCost": 0,
       "reworkCost": 0,
       "totalCost": 0,
-      "yield": 100,
+      "yield": 72,
       "pending": true
     }
   ],
   "storyTotals": {
-    "requests": 190,
-    "tokens": 889611256,
+    "requests": 191,
+    "tokens": 896997286,
     "buildCost": 241.84,
     "reworkCost": 149.01,
     "cost": 390.85,
@@ -777,17 +777,17 @@ export const costs = {
     "cost": 104.37
   },
   "totals": {
-    "requests": 304,
-    "tokens": 1116106698,
+    "requests": 305,
+    "tokens": 1123492728,
     "cost": 495.22,
     "buildCost": 241.84,
     "reworkCost": 149.01,
     "scaffoldingCost": 104.37,
     "storyYield": 64,
     "overallYield": 51,
-    "pendingRequests": 22,
-    "pendingEstimate": 12.59,
-    "pendingEstimated": 15
+    "pendingRequests": 23,
+    "pendingEstimate": 15.77,
+    "pendingEstimated": 17
   },
   "byKind": {
     "input": 0.2,
@@ -1297,7 +1297,7 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 68553299,
+            "tokens": 75939329,
             "build": 13.81,
             "rework": 7.58,
             "total": 21.4
@@ -1423,7 +1423,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 640592858,
+          "tokens": 647978888,
           "build": 133.12,
           "rework": 83.52,
           "total": 281.51

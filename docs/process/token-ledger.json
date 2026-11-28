@@ -4527,9 +4527,25 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 5029045,
-      "output_tokens": 9874,
-      "cost_usd": null
+      "tokens": 8910399,
+      "output_tokens": 14312,
+      "cost_usd": null,
+      "estimated_usd": 2.3134
+    },
+    {
+      "session": "3837e261",
+      "n": 6,
+      "ts": "2026-11-28T16:23:27.929Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "rework",
+      "summary": "Nikhil's review on PR #275: his reason in Why it happened; add the human-team cost and tokens to the article",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3504676,
+      "output_tokens": 5312,
+      "cost_usd": null,
+      "estimated_usd": 0.8577
     }
   ]
 }
