@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-11-28. 310 requests across 11 session(s). Total **$510.10** for 1,158.3 million tokens.
+Updated 2026-11-28. 311 requests across 11 session(s). Total **$510.10** for 1,161.7 million tokens.
 
 ## Per story
 
@@ -67,9 +67,9 @@ Updated 2026-11-28. 310 requests across 11 session(s). Total **$510.10** for 1,1
 | CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected | 3 | 35.44M | $3.41 | $5.49 | $8.90 | 37% |
 | CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected | 4 | 17.61M | $4.34 | $2.26 | $6.60 | 62% |
 | CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 5 | 6.72M | $1.93 | $0.00 | $1.93 | 100% |
-| 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 4 | 24.33M | $1.85 | $2.54 | $4.39 (part pending) | 37% |
+| 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 4 | 26.03M | $1.85 | $2.54 | $4.39 (part pending) | 34% |
 | CORE-V1-E0-57 · One product folder per service and core component | 3 | 22.85M | $9.02 | $0.00 | $9.02 | 100% |
-| **Total** | **196** | **931.76M** | **$254.18** | **$151.55** | **$405.73** (part pending) | **64%** |
+| **Total** | **196** | **933.46M** | **$254.18** | **$151.55** | **$405.73** (part pending) | **64%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -79,9 +79,9 @@ Updated 2026-11-28. 310 requests across 11 session(s). Total **$510.10** for 1,1
 | Planning documents | 2 | 1.35M | $0.72 |
 | Questions and explanations | 25 | 19.06M | $21.58 |
 | Product discovery | 17 | 7.28M | $15.87 |
-| Process | 63 | 190.94M | $60.54 |
+| Process | 64 | 192.66M | $60.54 |
 | Tool overhead (background calls) | 0 | 0.00M | $3.76 |
-| **Total** | **114** | **226.50M** | **$104.37** |
+| **Total** | **115** | **228.21M** | **$104.37** |
 
 ## By epic: Product and Engineering
 
@@ -113,18 +113,18 @@ Each ledger row counts toward Product, Engineering or both (`docs/process/token-
 | DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success | — | — | — | — | $41.94 | — | — | — | — | — | — | $41.94 | $41.94 |
 | DOCFLOW-V1-E15 · Chief Security Officer function: security requirements | — | — | — | — | $29.80 | — | — | — | — | — | — | $29.80 | $29.80 |
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $8.83 | — | — | — | — | — | — | $8.83 | $8.83 |
-| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 87.8M | $15.66 | $10.12 | $25.78 | $41.94 | 159.9M | $30.12 | $35.80 | $65.92 | $122.51 | $91.70 | $164.45 | $256.15 |
+| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 89.6M | $15.66 | $10.12 | $25.78 | $41.94 | 159.9M | $30.12 | $35.80 | $65.92 | $122.51 | $91.70 | $164.45 | $256.15 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 19.1M | $3.68 | $0.00 | $3.68 | — | — | — | — | — | — | $3.68 | — | $3.68 |
 | AutoRep V1 | 7.6M | $1.60 | $0.92 | $2.52 | — | 8.6M | $1.75 | $0.00 | $1.75 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 130.4M | — | — | $64.86 | — | 96.1M | — | — | $39.51 | — | $104.37 | — | $104.37 |
-| **Total** | 671.3M | $140.21 | $86.06 | $291.15 | $408.37 | 486.9M | $113.96 | $65.50 | $218.95 | $1,314.47 | $510.10 | $1,722.84 | $2,232.94 |
+| Pre-requisites | 131.2M | — | — | $64.86 | — | 97.0M | — | — | $39.51 | — | $104.37 | — | $104.37 |
+| **Total** | 673.9M | $140.21 | $86.06 | $291.15 | $408.37 | 487.8M | $113.96 | $65.50 | $218.95 | $1,314.47 | $510.10 | $1,722.84 | $2,232.94 |
 
 ## Totals
 
 - Build $254.18, rework $151.55, scaffolding $104.37.
 - Token yield across stories (build ÷ build + rework): 64%.
-- 16 pending request(s) were never priced by the tool; estimated at about $13.23 from their measured tokens at list prices (an upper bound), not included in the totals above.
+- 17 pending request(s) were never priced by the tool; estimated at about $14.03 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 52%.
 
 ## Definitions

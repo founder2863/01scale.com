@@ -4612,10 +4612,25 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 2829879,
-      "output_tokens": 1955,
+      "tokens": 4537241,
+      "output_tokens": 3018,
       "cost_usd": null,
-      "estimated_usd": 0.6381
+      "estimated_usd": 1.0188
+    },
+    {
+      "session": "3837e261",
+      "n": 12,
+      "ts": "2026-11-28T18:09:31.585Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Update STATUS.md for the handoff of session 3837e261 and record its last costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1716098,
+      "output_tokens": 2473,
+      "cost_usd": null,
+      "estimated_usd": 0.418
     }
   ]
 }
