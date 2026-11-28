@@ -702,14 +702,14 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 10,
-      "buildTokens": 11832631,
+      "requests": 11,
+      "buildTokens": 13351494,
       "reworkTokens": 3739528,
-      "buildCost": 4.16,
-      "reworkCost": 0.12,
-      "totalCost": 4.28,
-      "yield": 76,
-      "pending": true
+      "buildCost": 4.84,
+      "reworkCost": 1.47,
+      "totalCost": 6.31,
+      "yield": 78,
+      "pending": false
     },
     {
       "key": "01SCALE-V1-E0-56",
@@ -737,11 +737,11 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 201,
-    "tokens": 942319669,
-    "buildCost": 256.42,
-    "reworkCost": 151.67,
-    "cost": 408.09,
+    "requests": 202,
+    "tokens": 943838532,
+    "buildCost": 257.09,
+    "reworkCost": 153.02,
+    "cost": 410.11,
     "yield": 64,
     "pending": true
   },
@@ -762,7 +762,7 @@ export const costs = {
       "name": "Questions and explanations",
       "requests": 28,
       "tokens": 19566688,
-      "cost": 21.66
+      "cost": 21.69
     },
     {
       "name": "Product discovery",
@@ -786,20 +786,20 @@ export const costs = {
   "scaffoldingTotals": {
     "requests": 118,
     "tokens": 228713860,
-    "cost": 104.45
+    "cost": 104.48
   },
   "totals": {
-    "requests": 319,
-    "tokens": 1171033529,
-    "cost": 512.54,
-    "buildCost": 256.42,
-    "reworkCost": 151.67,
-    "scaffoldingCost": 104.45,
+    "requests": 320,
+    "tokens": 1172552392,
+    "cost": 514.59,
+    "buildCost": 257.09,
+    "reworkCost": 153.02,
+    "scaffoldingCost": 104.48,
     "storyYield": 64,
     "overallYield": 52,
-    "pendingRequests": 26,
-    "pendingEstimate": 15.86,
-    "pendingEstimated": 20
+    "pendingRequests": 23,
+    "pendingEstimate": 14.03,
+    "pendingEstimated": 17
   },
   "byKind": {
     "input": 0.2,
@@ -825,10 +825,10 @@ export const costs = {
     "reloads": {
       "requests": 14,
       "cost": 105.4,
-      "share": 21,
+      "share": 20,
       "median": 8.2,
-      "typical": 0.67,
-      "extra": 96.09
+      "typical": 0.66,
+      "extra": 96.17
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -878,10 +878,10 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 178603608,
-            "build": 48.21,
-            "rework": 18.65,
-            "total": 66.85
+            "tokens": 180122471,
+            "build": 48.88,
+            "rework": 20.0,
+            "total": 68.88
           },
           "projected": 76.16
         },
@@ -890,9 +890,9 @@ export const costs = {
           "projected": null
         },
         "grand": {
-          "actual": 66.85,
+          "actual": 68.88,
           "projected": 76.16,
-          "total": 143.01
+          "total": 145.04
         }
       },
       {
@@ -1456,7 +1456,7 @@ export const costs = {
           "tokens": 131713423,
           "build": null,
           "rework": null,
-          "total": 64.95
+          "total": 64.99
         },
         "projected": null
       },
@@ -1465,14 +1465,14 @@ export const costs = {
           "tokens": 97000437,
           "build": null,
           "rework": null,
-          "total": 39.5
+          "total": 39.49
         },
         "projected": null
       },
       "grand": {
-        "actual": 104.45,
+        "actual": 104.48,
         "projected": null,
-        "total": 104.45
+        "total": 104.48
       }
     },
     "total": {
@@ -1480,10 +1480,10 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 683237078,
-          "build": 142.44,
-          "rework": 86.18,
-          "total": 293.6
+          "tokens": 684755941,
+          "build": 143.12,
+          "rework": 87.53,
+          "total": 295.66
         },
         "projected": 408.37
       },
@@ -1492,14 +1492,14 @@ export const costs = {
           "tokens": 487796451,
           "build": 113.96,
           "rework": 65.5,
-          "total": 218.94
+          "total": 218.93
         },
         "projected": 1314.47
       },
       "grand": {
-        "actual": 512.54,
+        "actual": 514.59,
         "projected": 1722.84,
-        "total": 2235.38
+        "total": 2237.43
       }
     },
     "roadmap": {

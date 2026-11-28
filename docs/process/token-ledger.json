@@ -4657,7 +4657,7 @@
       ],
       "tokens": 3653742,
       "output_tokens": 24139,
-      "cost_usd": 2.2358
+      "cost_usd": 1.9704
     },
     {
       "session": "310b4d6f",
@@ -4671,7 +4671,7 @@
       ],
       "tokens": 167207,
       "output_tokens": 243,
-      "cost_usd": 0.03
+      "cost_usd": 0.0384
     },
     {
       "session": "310b4d6f",
@@ -4685,7 +4685,7 @@
       ],
       "tokens": 167531,
       "output_tokens": 308,
-      "cost_usd": 0.0318
+      "cost_usd": 0.0397
     },
     {
       "session": "310b4d6f",
@@ -4699,7 +4699,7 @@
       ],
       "tokens": 167582,
       "output_tokens": 43,
-      "cost_usd": 0.0244
+      "cost_usd": 0.0344
     },
     {
       "session": "310b4d6f",
@@ -4713,7 +4713,7 @@
       ],
       "tokens": 338752,
       "output_tokens": 2249,
-      "cost_usd": 0.1227
+      "cost_usd": 0.1222
     },
     {
       "session": "310b4d6f",
@@ -4727,8 +4727,7 @@
       ],
       "tokens": 3400776,
       "output_tokens": 20519,
-      "cost_usd": null,
-      "estimated_usd": 1.3498
+      "cost_usd": 1.3498
     },
     {
       "session": "310b4d6f",
@@ -4742,8 +4741,7 @@
       ],
       "tokens": 617317,
       "output_tokens": 2002,
-      "cost_usd": null,
-      "estimated_usd": 0.1856
+      "cost_usd": 0.1856
     },
     {
       "session": "310b4d6f",
@@ -4755,10 +4753,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 844934,
-      "output_tokens": 4303,
-      "cost_usd": null,
-      "estimated_usd": 0.29
+      "tokens": 1707313,
+      "output_tokens": 8343,
+      "cost_usd": 0.5768
+    },
+    {
+      "session": "310b4d6f",
+      "n": 9,
+      "ts": "2026-11-28T19:53:56.383Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Put the design-mcp skill inside CORE-V1-E0-60 in the proposal, README and decisions",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 656484,
+      "output_tokens": 1635,
+      "cost_usd": 0.1771
     }
   ]
 }
