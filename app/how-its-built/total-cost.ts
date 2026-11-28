@@ -2351,13 +2351,6 @@ export const totalCost = {
         "issue": null
       },
       {
-        "id": "01SCALE-V1-E0-56",
-        "title": "Expensive mistake: named by phase, not by product",
-        "size": "S",
-        "personDays": 3,
-        "issue": null
-      },
-      {
         "id": "AUTOREP-V1-E1-01",
         "title": "Python app on AWS Lambda behind the gateway",
         "size": "M",
@@ -2498,6 +2491,6 @@ export const totalCost = {
         "issue": null
       }
     ],
-    "notPlannedDays": 139
+    "notPlannedDays": 136
   }
 } as const;

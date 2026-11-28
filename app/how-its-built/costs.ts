@@ -821,14 +821,6 @@ export const costs = {
     "mergedTooSoon": {
       "requests": 1,
       "cost": 0.46
-    },
-    "namedByPhase": {
-      "decide": 17.97,
-      "decideAfterBreak": 16.61,
-      "build": 23.43,
-      "total": 41.39,
-      "tokens": 63729965,
-      "pending": false
     }
   },
   "split": {

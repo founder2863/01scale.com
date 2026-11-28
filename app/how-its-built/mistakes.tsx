@@ -1,17 +1,11 @@
 import type { ReactNode } from "react";
 import { costs } from "./costs";
-import { humanCosts } from "./human-costs";
 
 // Expensive Mistakes (01SCALE-V1-E0-46): one short article per mistake, each no longer than one A4 page.
 // Every figure comes from costs.mistakes, which `npm run costs` works out from the token ledger.
 
 const REPO = "https://github.com/founder2863/01scale.com";
 const m = costs.mistakes;
-const n = m.namedByPhase;
-// What a human team would have spent on the rename (CORE-V1-E0-44), from `npm run human-costs`.
-const renameHuman = humanCosts.stories.find((story) => story.id === "CORE-V1-E0-44");
-const millions = (tokens: number) => `${(tokens / 1e6).toFixed(1)}M`;
-const dollars = (value: number | null | undefined) => (value == null ? "not estimated" : `$${value.toLocaleString("en-US")}`);
 const usd = (value: number | null) => (value === null ? "pending" : `$${value.toFixed(2)}`);
 
 export type Mistake = {
@@ -238,73 +232,6 @@ export const mistakes: Mistake[] = [
     links: [
       { label: "Pull request #119", href: `${REPO}/pull/119` },
       { label: "Pull request #121", href: `${REPO}/pull/121` },
-    ],
-  },
-  {
-    slug: "named-by-phase",
-    title: "Named by phase, not by product",
-    oneLine: "Every story was numbered by its release phase; once the products were clear, 229 IDs, 92 documents and 180 issues had to be renamed.",
-    cost: `${usd(n.total)} in tokens; about ${dollars(renameHuman?.cost)} for a human team`,
-    sections: [
-      {
-        heading: "What happened",
-        body: (
-          <p>
-            From the first day, stories were named after the release they belonged to: MVP1-E3-02,
-            MVP2-E8-01. But 01scale is built as products: Platform Core, the platform services, DocFlow,
-            AutoRep and the site itself, each with its own versions. A phase ID says when, not what. On
-            22 November I decided to put the product and version in every ID and folder, and wrote it up
-            as a story. When I built it on 28 November, it touched 229 stories, 32 epics, 92 documents
-            moved, 206 files rewritten and all 180 GitHub issues, which became two levels: an issue per
-            epic, with its stories as sub-issues.
-          </p>
-        ),
-      },
-      {
-        heading: "What it cost",
-        body: (
-          <p>
-            Deciding the new names cost {usd(n.decide)}, and {usd(n.decideAfterBreak)} of that came from
-            two requests sent after a long break (see <em>The cold-cache tax</em>). Doing it cost{" "}
-            {usd(n.build)}, by script and with four agents updating GitHub side by side: {usd(n.total)} in
-            all, for {millions(n.tokens)} tokens, most of them conversation re-read from the cache. A
-            human team would have needed about {renameHuman?.personDays} person-days for the same change:
-            about {dollars(renameHuman?.cost)}, at an assumed {dollars(humanCosts.rate.usdPerPersonDay)} per person-day. Waiting cost too: between the decision and the build, the issues grew from 85 to 180
-            and the references from 2,359 to 3,010, and the estimate rose from $12–25 to $25–45. And it
-            leaves a seam: about 5,300 old IDs stay in frozen roadmap versions and merged pull requests,
-            linked to the new ones by a map file.
-          </p>
-        ),
-      },
-      {
-        heading: "Why it happened",
-        body: (
-          <p>
-            My product thinking evolved. As a platform product manager, I changed the naming strategy
-            as the product strategy changed: first a release plan in phases, then a platform with layers
-            (Core, then services, then apps), with the site as a product of its own. I could have
-            thought about naming conventions at the beginning, and avoided this expensive rework. An ID
-            is repeated by every document, issue, script and page that mentions the work, so changing
-            it later means changing all of them.
-          </p>
-        ),
-      },
-      {
-        heading: "What I do now",
-        body: (
-          <ul className="plain-list">
-            <li>Decide the products and their layers first, then name the work after them: an ID says which product and version, never when it ships.</li>
-            <li>Write the naming rules down as a requirement, once, in the lowest layer, so every product follows the same rules.</li>
-            <li>Once a rename is decided, do it straight away: every day of new work adds references to change.</li>
-            <li>Rename by script, with a map from old to new, and leave history as it was written.</li>
-          </ul>
-        ),
-      },
-    ],
-    links: [
-      { label: "Naming conventions (Platform Core PRD §4)", href: `${REPO}/blob/main/docs/platform/core/v1/PRD.md` },
-      { label: "Pull request #273", href: `${REPO}/pull/273` },
-      { label: "Old to new IDs", href: `${REPO}/blob/main/docs/process/id-map.json` },
     ],
   },
 ];

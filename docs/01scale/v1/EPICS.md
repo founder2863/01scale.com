@@ -451,19 +451,6 @@ As a hiring manager, I want to see what is left to build and in what order, with
 
 **Status: built (#188). `npm run roadmap` (`scripts/site/roadmap.py`, now `roadmap:v1` and `scripts/site/roadmap_v1.py`) reads ROADMAP.md (now `docs/process/roadmap/v1/`), the epics files and the done list in `docs/process/cost-model.json` into `app/how-its-built/roadmap.ts`, and stops if a day count typed in ROADMAP.md does not match the sizes. Issue numbers come from GitHub when online and are kept from the last run when offline.**
 
-### 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product — S
-As a hiring manager, I want to read what renaming every story, document and issue cost and why it was needed, so I can judge how Nikhil learns from a structural mistake (Nikhil's request, 28 Nov 2026).
-- **AC1:** The Expensive Mistakes tab has a fifth article in **In this project**, *Named by phase, not by product*, at `/how-its-built/expensive-mistakes/named-by-phase`, with the same four parts as the others (What happened, What it cost, Why it happened, What I do now) and links to the evidence, no longer than one A4 page (`01SCALE-V1-E0-46`).
-- **AC2:** It is about the rename of `CORE-V1-E0-44` (PR #273): story IDs named by release phase (`MVP1-E3-02`) instead of product and version, renamed once the products were clear, and the cost of deciding it on 22 Nov 2026 and building it on 28 Nov.
-- **AC3:** Every figure in it comes from generated data, never typed into the page: the token cost and tokens from `app/how-its-built/costs.ts` (`mistakes.namedByPhase`, worked out by `npm run costs` from the ledger rows of `CORE-V1-E0-44`), and what a human team would have spent on `CORE-V1-E0-44` from `app/how-its-built/human-costs.ts` (`npm run human-costs`, with its assumed rate). Counts of stories, files and issues come from the story and its PR.
-- **AC4:** The article works from 320 to 1920 pixels wide, in light and dark mode.
-- **AC5:** "Why it happened" gives Nikhil's reason (PR #275): as a platform product manager his product thinking evolved, and he changed the naming strategy with the product strategy; thinking about naming conventions at the beginning would have avoided the expensive rework.
-- **Service:** Site (`apps/web`) and repository tooling (`scripts/costs/build_costs.py`)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: built (#274), 28 Nov 2026.**
-
 ---
 
 ## E8 · Total Cost pages on How It's Built

@@ -22,9 +22,9 @@ export const humanCosts = {
     "tbd": []
   },
   "projected": {
-    "stories": 187,
-    "personDays": 1122,
-    "cost": 1122000,
+    "stories": 186,
+    "personDays": 1119,
+    "cost": 1119000,
     "tokenCost": 267.73,
     "tbd": [
       "SVC-V1-E9-01"
@@ -465,9 +465,9 @@ export const humanCosts = {
       "epic": "01SCALE-V1-E0",
       "inScope": true,
       "projected": {
-        "stories": 40,
-        "personDays": 217,
-        "cost": 217000,
+        "stories": 39,
+        "personDays": 214,
+        "cost": 214000,
         "tokenCost": 82.09,
         "tbd": []
       },
@@ -3053,21 +3053,6 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "01SCALE-V1-E0-56",
-      "title": "Expensive mistake: named by phase, not by product",
-      "product": "01SCALE",
-      "epic": "01SCALE-V1-E0",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": true
-    },
-    {
       "id": "01SCALE-V1-E8-01",
       "title": "Rename Costs to Total Projected Cost, and split out Constraints",
       "product": "01SCALE",
@@ -3509,6 +3494,12 @@ export const humanCosts = {
       "key": "CORE-V1-E8",
       "name": "CORE-V1-E8 · Total projected cost (tab and stories)",
       "cost": 19.34,
+      "pending": true
+    },
+    {
+      "key": "01SCALE-V1-E0-56",
+      "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
+      "cost": null,
       "pending": true
     }
   ]
