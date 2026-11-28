@@ -1,12 +1,12 @@
 # Payment service — user journeys
 
-> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`.
+> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`.
 
 What a person sees and what the system does when paying, in version 1 (Stripe test mode).
 
 ## Pay for a document
 
-**Who:** Someone whose results are ready · **Starts when:** Taps 'Pay $5.00'. · **Stories:** `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`
+**Who:** Someone whose results are ready · **Starts when:** Taps 'Pay $5.00'. · **Stories:** `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -19,7 +19,7 @@ What a person sees and what the system does when paying, in version 1 (Stripe te
 
 ## Change your mind
 
-**Who:** Someone on Stripe's page · **Starts when:** Taps back or Cancel on Stripe's page. · **Stories:** `SVC-V1-E6-03`
+**Who:** Someone on Stripe's page · **Starts when:** Taps back or Cancel on Stripe's page. · **Stories:** `PAYMENT-V1-E6-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -31,7 +31,7 @@ What a person sees and what the system does when paying, in version 1 (Stripe te
 
 ## Come back after the page expired
 
-**Who:** Someone who left for more than an hour · **Starts when:** Taps Pay again. · **Stories:** `SVC-V1-E6-01`, `SVC-V1-E6-02`
+**Who:** Someone who left for more than an hour · **Starts when:** Taps Pay again. · **Stories:** `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`
 
 | Step | The person | The system |
 |---|---|---|
@@ -42,7 +42,7 @@ What a person sees and what the system does when paying, in version 1 (Stripe te
 
 ## Card is declined
 
-**Who:** Someone whose card fails · **Starts when:** Enters a declined test card on Stripe's page. · **Stories:** `SVC-V1-E6-02`
+**Who:** Someone whose card fails · **Starts when:** Enters a declined test card on Stripe's page. · **Stories:** `PAYMENT-V1-E6-02`
 
 | Step | The person | The system |
 |---|---|---|

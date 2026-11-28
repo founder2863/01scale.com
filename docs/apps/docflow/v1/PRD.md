@@ -4,10 +4,11 @@
 |---|---|
 | Owner | Nikhil Shrivastava |
 | Status | Draft |
-| Epics | `docs/apps/docflow/v1/EPICS.md` (DocFlow's own stories); the services' in `docs/services/v1/EPICS.md`, Platform Core's in `docs/platform/core/v1/EPICS.md` |
-| Architecture | `docs/architecture/ARCHITECTURE.md` |
-| Evals | `docs/evals/EVALS.md` (MVP1 section) |
-| Built on | Platform services V1 (`docs/services/v1/PRD.md`) and Platform Core V1 (`docs/platform/core/v1/PRD.md`) |
+| Epics | [`EPICS.md`](EPICS.md) (DocFlow's own stories); each service's in its own folder: [Identity](../../../services/identity/v1/EPICS.md), [Upload](../../../services/upload/v1/EPICS.md), [LLM Extraction](../../../services/extraction/v1/EPICS.md), [Human Review](../../../services/review/v1/EPICS.md), [Payment](../../../services/payment/v1/EPICS.md), [Delivery](../../../services/delivery/v1/EPICS.md) |
+| Decisions | [`DECISIONS.md`](DECISIONS.md) |
+| Architecture | [`ARCHITECTURE.md`](../../../platform/architecture/ARCHITECTURE.md) |
+| Evals | [`EVALS.md`](EVALS.md): the evals DocFlow relies on, owned by LLM Extraction |
+| Built on | Platform services V1 ([shared PRD](../../../services/shared/v1/PRD.md) and each service's PRD) and Platform Core V1 ([shared PRD](../../../platform/core/shared/v1/PRD.md)) |
 
 ## 1. Summary
 A signed-in user uploads an invoice, Claude extracts structured data with a confidence score per field, the user reviews the fields the system is unsure about, previews the final JSON and CSV, pays, and gets the files by download and email.
@@ -82,7 +83,7 @@ Every field returns: `value`, `confidence` (0–1), `source_page`, `source_quote
 - The model's own confidence is known to be poorly calibrated, which is why rule checks cap it. MVP2 adds an LLM judge.
 
 ## 11. Data model (initial)
-Summary only. Each service owns its tables in its own schema; another service's record is referenced by ID. The full design, table by table, is in each story's **Database design** and indexed in `docs/architecture/DATABASE-DESIGN.md`. The APIs are indexed in `docs/architecture/API-DESIGN.md`.
+Summary only. Each service owns its tables in its own schema; another service's record is referenced by ID. The full design, table by table, is in each story's **Database design** and indexed in `docs/platform/architecture/DATABASE-DESIGN.md`. The APIs are indexed in `docs/platform/architecture/API-DESIGN.md`.
 
 | Service | Main tables |
 |---|---|

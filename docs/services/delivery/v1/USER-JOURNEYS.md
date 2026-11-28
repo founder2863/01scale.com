@@ -1,12 +1,12 @@
 # Delivery service — user journeys
 
-> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `SVC-V1-E7-03`.
+> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `DELIVERY-V1-E7-03`.
 
 What a person sees and what the system does when results are delivered, in version 1.
 
 ## Get the receipt email
 
-**Who:** Someone who has just paid · **Starts when:** Stripe confirms the payment. · **Stories:** `SVC-V1-E7-03`
+**Who:** Someone who has just paid · **Starts when:** Stripe confirms the payment. · **Stories:** `DELIVERY-V1-E7-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -18,7 +18,7 @@ What a person sees and what the system does when results are delivered, in versi
 
 ## Confirmation is slow
 
-**Who:** Someone on the success page · **Starts when:** Stripe's confirmation takes longer than 30 seconds. · **Stories:** `DOCFLOW-V1-E7-01`, `SVC-V1-E7-03`
+**Who:** Someone on the success page · **Starts when:** Stripe's confirmation takes longer than 30 seconds. · **Stories:** `DOCFLOW-V1-E7-01`, `DELIVERY-V1-E7-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -29,7 +29,7 @@ What a person sees and what the system does when results are delivered, in versi
 
 ## The email cannot be sent
 
-**Who:** Someone whose mailbox rejects the email · **Starts when:** Resend reports a failure. · **Stories:** `SVC-V1-E7-03`
+**Who:** Someone whose mailbox rejects the email · **Starts when:** Resend reports a failure. · **Stories:** `DELIVERY-V1-E7-03`
 
 | Step | The person | The system |
 |---|---|---|

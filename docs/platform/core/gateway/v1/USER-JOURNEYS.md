@@ -1,12 +1,12 @@
 # Gateway service — user journeys
 
-> **Version 1 · `apps/web` at 01scale.com/api.** Status: designed, not built. Stories: `CORE-V1-E0-08`, `CORE-V1-E1-06`.
+> **Version 1 · `apps/web` at 01scale.com/api.** Status: designed, not built. Stories: `GATEWAY-V1-E0-08`, `GATEWAY-V1-E1-06`.
 
 The gateway has no screens; these are the paths requests take through it.
 
 ## A browser calls the platform
 
-**Who:** A signed-in person · **Starts when:** A page calls an API. · **Stories:** `CORE-V1-E0-08`, `CORE-V1-E1-06`
+**Who:** A signed-in person · **Starts when:** A page calls an API. · **Stories:** `GATEWAY-V1-E0-08`, `GATEWAY-V1-E1-06`
 
 | Step | The person | The system |
 |---|---|---|
@@ -17,7 +17,7 @@ The gateway has no screens; these are the paths requests take through it.
 
 ## A service calls another service
 
-**Who:** DocFlow, acting for a user after an extraction · **Starts when:** Needs to create a Review task. · **Stories:** `CORE-V1-E0-08`, `SVC-V1-E1-03`
+**Who:** DocFlow, acting for a user after an extraction · **Starts when:** Needs to create a Review task. · **Stories:** `GATEWAY-V1-E0-08`, `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -28,7 +28,7 @@ The gateway has no screens; these are the paths requests take through it.
 
 ## An agent connects
 
-**Who:** An AI agent with an API key · **Starts when:** Is set up with the platform's MCP address. · **Stories:** `CORE-V1-E0-08`, `CORE-V1-E0-06`
+**Who:** An AI agent with an API key · **Starts when:** Is set up with the platform's MCP address. · **Stories:** `GATEWAY-V1-E0-08`, `CORE-V1-E0-06`
 
 | Step | The person | The system |
 |---|---|---|
@@ -39,7 +39,7 @@ The gateway has no screens; these are the paths requests take through it.
 
 ## Open a protected page while signed out
 
-**Who:** Anyone with a link · **Starts when:** Opens `/documents`. · **Stories:** `CORE-V1-E1-06`
+**Who:** Anyone with a link · **Starts when:** Opens `/documents`. · **Stories:** `GATEWAY-V1-E1-06`
 
 | Step | The person | The system |
 |---|---|---|

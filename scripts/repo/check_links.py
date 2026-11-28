@@ -15,8 +15,8 @@ import re
 import subprocess
 import sys
 
-FROZEN = re.compile(r"^(docs/architecture/reviews/|docs/process/roadmap/v[1-6]/|app/how-its-built/roadmap-v[1-6](-view)?\.tsx?$|"
-                    r"scripts/site/roadmap_v[1-6]\.py$|scripts/repo/restructure_e0_44\.py$|docs/process/id-map\.json$|"
+FROZEN = re.compile(r"^(docs/platform/architecture/reviews/|docs/process/roadmap/v[1-6]/|app/how-its-built/roadmap-v[1-6](-view)?\.tsx?$|"
+                    r"scripts/site/roadmap_v[1-6]\.py$|scripts/repo/restructure_e0_(44|57)\.py$|docs/process/id-map\.json$|"
                     r"docs/process/token-ledger\.json$|package-lock\.json$)")
 MD_LINK = re.compile(r"\]\(((?!https?:|mailto:|#|/)[^)\s]+)\)")
 GITHUB = re.compile(r"github\.com/founder2863/01scale\.com/(?:blob|tree)/main/([^\s\"'`)\]#?]+)")

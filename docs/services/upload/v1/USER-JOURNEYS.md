@@ -1,12 +1,12 @@
 # Upload service — user journeys
 
-> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `SVC-V1-E2-01`, `SVC-V1-E2-02`, `SVC-V1-E2-03`, `SVC-V1-E2-04`, `DOCFLOW-V1-E2-05`.
+> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `UPLOAD-V1-E2-01`, `UPLOAD-V1-E2-02`, `UPLOAD-V1-E2-03`, `UPLOAD-V1-E2-04`, `DOCFLOW-V1-E2-05`.
 
 What a person sees and what the system does, for uploading a file in version 1.
 
 ## Upload a document on a computer
 
-**Who:** Someone with a document on their computer · **Starts when:** Drags a file onto the upload area, or chooses Upload a file. · **Stories:** `SVC-V1-E2-02`, `SVC-V1-E2-03`, `SVC-V1-E2-04`
+**Who:** Someone with a document on their computer · **Starts when:** Drags a file onto the upload area, or chooses Upload a file. · **Stories:** `UPLOAD-V1-E2-02`, `UPLOAD-V1-E2-03`, `UPLOAD-V1-E2-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -20,7 +20,7 @@ What a person sees and what the system does, for uploading a file in version 1.
 
 ## Upload from a phone
 
-**Who:** Someone with a paper invoice or a file on their phone · **Starts when:** Taps Choose file or Take photo. · **Stories:** `SVC-V1-E2-04`
+**Who:** Someone with a paper invoice or a file on their phone · **Starts when:** Taps Choose file or Take photo. · **Stories:** `UPLOAD-V1-E2-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -32,7 +32,7 @@ What a person sees and what the system does, for uploading a file in version 1.
 
 ## Upload a file that is not what it says
 
-**Who:** Someone who picked the wrong file, for example a renamed spreadsheet · **Starts when:** The browser reports a PDF, but the content is something else. · **Stories:** `SVC-V1-E2-03`
+**Who:** Someone who picked the wrong file, for example a renamed spreadsheet · **Starts when:** The browser reports a PDF, but the content is something else. · **Stories:** `UPLOAD-V1-E2-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -44,7 +44,7 @@ What a person sees and what the system does, for uploading a file in version 1.
 
 ## Lose the connection during an upload
 
-**Who:** Someone on a weak mobile connection · **Starts when:** The connection drops while the bar is moving. · **Stories:** `SVC-V1-E2-04`
+**Who:** Someone on a weak mobile connection · **Starts when:** The connection drops while the bar is moving. · **Stories:** `UPLOAD-V1-E2-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -56,7 +56,7 @@ What a person sees and what the system does, for uploading a file in version 1.
 
 ## Open a stored file
 
-**Who:** The file's owner, for example checking the original next to extracted data · **Starts when:** Taps the file's name or View original. · **Stories:** `SVC-V1-E2-03`
+**Who:** The file's owner, for example checking the original next to extracted data · **Starts when:** Taps the file's name or View original. · **Stories:** `UPLOAD-V1-E2-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -68,7 +68,7 @@ What a person sees and what the system does, for uploading a file in version 1.
 
 ## Delete a file
 
-**Who:** The file's owner · **Starts when:** Chooses Delete on a file and confirms. · **Stories:** `SVC-V1-E2-02`
+**Who:** The file's owner · **Starts when:** Chooses Delete on a file and confirms. · **Stories:** `UPLOAD-V1-E2-02`
 
 | Step | The person | The system |
 |---|---|---|

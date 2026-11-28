@@ -4,11 +4,11 @@
 |---|---|
 | Owner | Nikhil Shrivastava |
 | Status | Draft: designed in stories, nothing built |
-| Epics | `docs/apps/autorep/v1/EPICS.md` (E1–E6) |
-| Decisions | `docs/apps/autorep/v1/DECISIONS.md` |
-| Architecture | `docs/architecture/ARCHITECTURE.md` (§13) |
-| Evals | `docs/evals/EVALS.md` (AutoRep section, written in `AUTOREP-V1-E5-01`) |
-| Built on | Platform services V1 (`docs/services/v1/PRD.md`) and Platform Core V1 (`docs/platform/core/v1/PRD.md`) |
+| Epics | [`EPICS.md`](EPICS.md) (E1–E6) |
+| Decisions | [`DECISIONS.md`](DECISIONS.md) |
+| Architecture | [`ARCHITECTURE.md`](../../../platform/architecture/ARCHITECTURE.md) (§13) |
+| Evals | `EVALS.md` in this folder, written in `AUTOREP-V1-E5-01` |
+| Built on | Platform services V1 ([shared PRD](../../../services/shared/v1/PRD.md) and each service's PRD) and Platform Core V1 ([shared PRD](../../../platform/core/shared/v1/PRD.md)) |
 
 ## 1. Summary
 A business owner signs in and connects their Google Business Profile, or uses demo mode. For each new review, a team of AI agents analyses it, researches the facts a reply needs, drafts a reply, critiques and revises it, and decides how risky it is. Low-risk replies on reviews of 4★ or more are published. Anything below 4★, or flagged as risky, waits for the owner's approval first.

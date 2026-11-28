@@ -1,8 +1,8 @@
 # LLM Extraction service — data model
 
-> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-03`, `SVC-V1-E3-04`, `SVC-V1-E3-05`, `SVC-V1-E3-08`, `SVC-V1-E3-09`.
+> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-03`, `EXTRACTION-V1-E3-04`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-08`, `EXTRACTION-V1-E3-09`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 
@@ -36,19 +36,19 @@ One row per attempt to read one file. A retry is a new job, so the history of at
 | `status` | `text` | No | 'queued' | One of `queued`, `processing`, `extracted`, `failed` | Where the job is. |
 | `step` | `text` | Yes |  | One of `fetching_file`, `reading_text`, `reading_document`, `checking_rules`, `saving` | The step running now, or the step that failed. Empty while queued and after success. |
 | `attempt` | `smallint` | No | 1 | 1 to 3 | Which try this is within the job: the first, or one of the 2 retries after a temporary failure. |
-| `model` | `text` | No |  | 1 to 100 characters | The Claude model used, from configuration at the time (`SVC-V1-E3-02` AC3). |
+| `model` | `text` | No |  | 1 to 100 characters | The Claude model used, from configuration at the time (`EXTRACTION-V1-E3-02` AC3). |
 | `prompt_version` | `text` | No |  | Like `extract-invoice/v1` | The versioned prompt used, so a result can always be traced to its prompt. |
 | `pages` | `smallint` | Yes |  | 1 to 10 | Pages sent to the model, from Upload. |
 | `fields_total` | `smallint` | Yes |  | 0 or more; set when extracted | How many fields were saved. |
 | `fields_flagged` | `smallint` | Yes |  | 0 to `fields_total` | How many need a person's check. |
-| `tokens_in` | `integer` | Yes |  | 0 or more | Tokens sent to the model, across the attempt and any repair (`SVC-V1-E3-05`). |
+| `tokens_in` | `integer` | Yes |  | 0 or more | Tokens sent to the model, across the attempt and any repair (`EXTRACTION-V1-E3-05`). |
 | `tokens_out` | `integer` | Yes |  | 0 or more | Tokens the model returned. |
 | `cost_usd` | `numeric(10,6)` | Yes |  | 0 or more | Estimated model cost of this job, from the tokens and the model's price per token in configuration. Six decimals because one job costs fractions of a cent. |
 | `duration_ms` | `integer` | Yes |  | 0 or more | Time from start of processing to the end, in milliseconds. |
 | `error_code` | `text` | Yes |  | One of `file_unavailable`, `document_unreadable`, `no_text_found`, `model_unavailable`, `output_invalid`, `timed_out`; set exactly when failed | Why the job failed, as a stable code. |
 | `error_message` | `text` | Yes |  | Set exactly when failed | The plain-language message a person sees. |
-| `started_by` | `text` | No | 'person' | `person`, or like `service:docflow`: the delegated token's `act` claim | Who started the job: the person themselves, which counts toward their free daily quota (`SVC-V1-E3-09`), or an app acting for them. |
-| `held_by` | `text` | Yes |  | Like `service:docflow`; set only at creation, from the delegated token's `act` claim | The app holding the results until it releases them (`SVC-V1-E3-08`). Empty: not held. |
+| `started_by` | `text` | No | 'person' | `person`, or like `service:docflow`: the delegated token's `act` claim | Who started the job: the person themselves, which counts toward their free daily quota (`EXTRACTION-V1-E3-09`), or an app acting for them. |
+| `held_by` | `text` | Yes |  | Like `service:docflow`; set only at creation, from the delegated token's `act` claim | The app holding the results until it releases them (`EXTRACTION-V1-E3-08`). Empty: not held. |
 | `released_at` | `timestamptz` | Yes |  | Set only when `held_by` is set | When the holder released the results. Empty while held. |
 | `created_at` | `timestamptz` | No | now() |  | When the job was asked for. |
 | `started_at` | `timestamptz` | Yes |  | Not before `created_at` | When processing began. |
@@ -110,8 +110,8 @@ The service template also gives Extraction `audit_events`, `idempotency_keys` an
 - Amounts are kept as decimal strings, never floating-point numbers.
 - Deleting a user's account deletes their fields, which hold document content. Their jobs are kept with IDs, counts, tokens and cost only, for the cost records.
 - Each job records the model and prompt version it used, so any result can be traced and re-run.
-- A person may start 3 jobs a day themselves, free (`SVC-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.
-- A held job shows its owner only the flagged fields until the holding app releases it (`SVC-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold.
+- A person may start 3 jobs a day themselves, free (`EXTRACTION-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.
+- A held job shows its owner only the flagged fields until the holding app releases it (`EXTRACTION-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold.
 
 ## What is deliberately not stored
 

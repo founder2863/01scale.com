@@ -1,6 +1,6 @@
 # Human Review service — developer guide
 
-> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `SVC-V1-E4-01`, `SVC-V1-E4-02`, `SVC-V1-E4-03`, `SVC-V1-E4-04`, `SVC-V1-E4-06`.
+> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `REVIEW-V1-E4-01`, `REVIEW-V1-E4-02`, `REVIEW-V1-E4-03`, `REVIEW-V1-E4-04`, `REVIEW-V1-E4-06`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/human-review/readme`.
 
@@ -34,9 +34,9 @@ Every correction is also kept as a candidate model mistake, which the owner can 
 
 **Not in this version**
 
-- Fixing values by describing the change in a chat: `SVC-V2-E11-03`
+- Fixing values by describing the change in a chat: `REVIEW-V2-E11-03`
 - Reviewing many documents at once in tabs: `DOCFLOW-V2-E12-01`
-- Comparing a judge model's verdicts with people's decisions: `SVC-V2-E10-03`
+- Comparing a judge model's verdicts with people's decisions: `REVIEW-V2-E10-03`
 - Assigning reviews to other people: not planned
 - Re-checking values against document rules: the LLM Extraction service does that
 
@@ -131,4 +131,4 @@ Environment variables on the service's own deployment. Secrets are never committ
 ## Open questions
 
 - Decided by Nikhil on 17 Nov 2026: values can be corrected after completion and after payment, and the latest values are final (#45, #40); corrections are never exported, only counted, and are deleted with the account (#41).
-- Decided by Nikhil on 20 Nov 2026 (#81): the accuracy report shows every count as it is in MVP1, so it can be tested with few users; it is seen only by the admin. Rules that hide small groups are MVP2 story `SVC-V2-E10-04`.
+- Decided by Nikhil on 20 Nov 2026 (#81): the accuracy report shows every count as it is in MVP1, so it can be tested with few users; it is seen only by the admin. Rules that hide small groups are MVP2 story `REVIEW-V2-E10-04`.

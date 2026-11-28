@@ -1,6 +1,6 @@
 # Upload service — developer guide
 
-> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `SVC-V1-E2-01`, `SVC-V1-E2-02`, `SVC-V1-E2-03`, `SVC-V1-E2-04`, `DOCFLOW-V1-E2-05`.
+> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `UPLOAD-V1-E2-01`, `UPLOAD-V1-E2-02`, `UPLOAD-V1-E2-03`, `UPLOAD-V1-E2-04`, `DOCFLOW-V1-E2-05`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/document-upload/readme`.
 
@@ -135,14 +135,14 @@ Environment variables on the service's own deployment. Secrets are never committ
 | `UPLOAD_DATABASE_URL` | Neon connection string for the `upload_service` role | Yes |
 | `UPLOAD_BUCKET` | `01scale-uploads` | No |
 | `AWS_REGION` | `us-east-1` | No |
-| `UPLOAD_AWS_ACCESS_KEY_ID` | The access key of the IAM user that may only read, write, check and delete objects in this bucket (`SVC-V1-E2-01`) | Yes |
+| `UPLOAD_AWS_ACCESS_KEY_ID` | The access key of the IAM user that may only read, write, check and delete objects in this bucket (`UPLOAD-V1-E2-01`) | Yes |
 | `UPLOAD_AWS_SECRET_ACCESS_KEY` | That IAM user's secret key | Yes |
 | `IDENTITY_JWKS_URL` | `https://01scale.com/api/identity/v1/jwks`: where access tokens are verified | No |
 | `EVENTS_SIGNING_KEY` | 32 random bytes, base64: verifies the signature on platform events | Yes |
 
 ## Open questions
 
-- Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`SVC-V2-E13-06`).
+- Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`PAYMENT-V2-E13-06`).
 - Decided (#64): files are deleted after 30 days with no notice beforehand. The upload story says so, and each file's `expires_at` is returned with it.
 - Decided (#64): each uploaded file is its own file. Several photos of the pages of one invoice are several files, and several documents; joining them into one is not in this version.
 - `FilePreview` renders PDFs in the browser (for example with PDF.js) from the 5-minute inline link; the file never passes through Upload's API. Which library is chosen when the component is built.

@@ -13,7 +13,7 @@ export const humanCosts = {
     "M": 8,
     "L": 15
   },
-  "scope": "V1 of every product: Platform Core (with the cost work itself; Nikhil on PR #159), the platform services, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
+  "scope": "V1 of every product (one epics file per product, docs/<product>/v1/EPICS.md): Platform Core (with the cost work itself; Nikhil on PR #159), the gateway and service kit, every platform service and what they share, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
   "soFar": {
     "stories": 45,
     "personDays": 247,
@@ -22,9 +22,9 @@ export const humanCosts = {
     "tbd": []
   },
   "projected": {
-    "stories": 186,
-    "personDays": 1119,
-    "cost": 1119000,
+    "stories": 187,
+    "personDays": 1127,
+    "cost": 1127000,
     "tokenCost": 267.73,
     "tbd": [
       "SVC-V1-E9-01"
@@ -49,10 +49,10 @@ export const humanCosts = {
       "epic": "CORE-V1-E0",
       "inScope": true,
       "projected": {
-        "stories": 14,
-        "personDays": 101,
-        "cost": 101000,
-        "tokenCost": 109.23,
+        "stories": 9,
+        "personDays": 69,
+        "cost": 69000,
+        "tokenCost": 108.28,
         "tbd": []
       },
       "soFar": {
@@ -60,24 +60,6 @@ export const humanCosts = {
         "personDays": 37,
         "cost": 37000,
         "tokenCost": 98.59,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "CORE-V1-E1",
-      "inScope": true,
-      "projected": {
-        "stories": 1,
-        "personDays": 3,
-        "cost": 3000,
-        "tokenCost": 0,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 0,
-        "personDays": 0,
-        "cost": 0,
-        "tokenCost": 0,
         "tbd": []
       }
     },
@@ -100,12 +82,30 @@ export const humanCosts = {
       }
     },
     {
-      "epic": "SVC-V1-E0",
+      "epic": "GATEWAY-V1-E0",
       "inScope": true,
       "projected": {
         "stories": 1,
         "personDays": 8,
         "cost": 8000,
+        "tokenCost": 0.33,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 0,
+        "personDays": 0,
+        "cost": 0,
+        "tokenCost": 0,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "GATEWAY-V1-E1",
+      "inScope": true,
+      "projected": {
+        "stories": 1,
+        "personDays": 3,
+        "cost": 3000,
         "tokenCost": 0,
         "tbd": []
       },
@@ -118,103 +118,13 @@ export const humanCosts = {
       }
     },
     {
-      "epic": "SVC-V1-E1",
-      "inScope": true,
-      "projected": {
-        "stories": 9,
-        "personDays": 47,
-        "cost": 47000,
-        "tokenCost": 11.62,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 1,
-        "personDays": 3,
-        "cost": 3000,
-        "tokenCost": 1.49,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "SVC-V1-E2",
-      "inScope": true,
-      "projected": {
-        "stories": 4,
-        "personDays": 22,
-        "cost": 22000,
-        "tokenCost": 0,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 0,
-        "personDays": 0,
-        "cost": 0,
-        "tokenCost": 0,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "SVC-V1-E3",
-      "inScope": true,
-      "projected": {
-        "stories": 10,
-        "personDays": 74,
-        "cost": 74000,
-        "tokenCost": 7.93,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 1,
-        "personDays": 3,
-        "cost": 3000,
-        "tokenCost": 1.49,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "SVC-V1-E4",
-      "inScope": true,
-      "projected": {
-        "stories": 6,
-        "personDays": 28,
-        "cost": 28000,
-        "tokenCost": 3.89,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 1,
-        "personDays": 3,
-        "cost": 3000,
-        "tokenCost": 1.49,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "SVC-V1-E6",
+      "epic": "SERVICEKIT-V1-E0",
       "inScope": true,
       "projected": {
         "stories": 5,
-        "personDays": 25,
-        "cost": 25000,
-        "tokenCost": 0,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 0,
-        "personDays": 0,
-        "cost": 0,
-        "tokenCost": 0,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "SVC-V1-E7",
-      "inScope": true,
-      "projected": {
-        "stories": 1,
-        "personDays": 8,
-        "cost": 8000,
-        "tokenCost": 0,
+        "personDays": 32,
+        "cost": 32000,
+        "tokenCost": 0.62,
         "tbd": []
       },
       "soFar": {
@@ -236,6 +146,132 @@ export const humanCosts = {
         "tbd": [
           "SVC-V1-E9-01"
         ]
+      },
+      "soFar": {
+        "stories": 0,
+        "personDays": 0,
+        "cost": 0,
+        "tokenCost": 0,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "IDENTITY-V1-E1",
+      "inScope": true,
+      "projected": {
+        "stories": 9,
+        "personDays": 47,
+        "cost": 47000,
+        "tokenCost": 11.62,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 1,
+        "personDays": 3,
+        "cost": 3000,
+        "tokenCost": 1.49,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "UPLOAD-V1-E2",
+      "inScope": true,
+      "projected": {
+        "stories": 4,
+        "personDays": 22,
+        "cost": 22000,
+        "tokenCost": 0,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 0,
+        "personDays": 0,
+        "cost": 0,
+        "tokenCost": 0,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "EXTRACTION-V1-E0",
+      "inScope": true,
+      "projected": {
+        "stories": 1,
+        "personDays": 8,
+        "cost": 8000,
+        "tokenCost": 0,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 0,
+        "personDays": 0,
+        "cost": 0,
+        "tokenCost": 0,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "EXTRACTION-V1-E3",
+      "inScope": true,
+      "projected": {
+        "stories": 10,
+        "personDays": 74,
+        "cost": 74000,
+        "tokenCost": 7.93,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 1,
+        "personDays": 3,
+        "cost": 3000,
+        "tokenCost": 1.49,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "REVIEW-V1-E4",
+      "inScope": true,
+      "projected": {
+        "stories": 6,
+        "personDays": 28,
+        "cost": 28000,
+        "tokenCost": 3.89,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 1,
+        "personDays": 3,
+        "cost": 3000,
+        "tokenCost": 1.49,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "PAYMENT-V1-E6",
+      "inScope": true,
+      "projected": {
+        "stories": 5,
+        "personDays": 25,
+        "cost": 25000,
+        "tokenCost": 0,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 0,
+        "personDays": 0,
+        "cost": 0,
+        "tokenCost": 0,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "DELIVERY-V1-E7",
+      "inScope": true,
+      "projected": {
+        "stories": 1,
+        "personDays": 8,
+        "cost": 8000,
+        "tokenCost": 0,
+        "tbd": []
       },
       "soFar": {
         "stories": 0,
@@ -462,42 +498,6 @@ export const humanCosts = {
       }
     },
     {
-      "epic": "01SCALE-V1-E0",
-      "inScope": true,
-      "projected": {
-        "stories": 39,
-        "personDays": 214,
-        "cost": 214000,
-        "tokenCost": 82.09,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 28,
-        "personDays": 139,
-        "cost": 139000,
-        "tokenCost": 79.11,
-        "tbd": []
-      }
-    },
-    {
-      "epic": "01SCALE-V1-E8",
-      "inScope": true,
-      "projected": {
-        "stories": 3,
-        "personDays": 14,
-        "cost": 14000,
-        "tokenCost": 3.68,
-        "tbd": []
-      },
-      "soFar": {
-        "stories": 3,
-        "personDays": 14,
-        "cost": 14000,
-        "tokenCost": 3.68,
-        "tbd": []
-      }
-    },
-    {
       "epic": "AUTOREP-V1-E1",
       "inScope": true,
       "projected": {
@@ -604,69 +604,45 @@ export const humanCosts = {
         "tokenCost": 0,
         "tbd": []
       }
+    },
+    {
+      "epic": "01SCALE-V1-E0",
+      "inScope": true,
+      "projected": {
+        "stories": 39,
+        "personDays": 214,
+        "cost": 214000,
+        "tokenCost": 82.09,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 28,
+        "personDays": 139,
+        "cost": 139000,
+        "tokenCost": 79.11,
+        "tbd": []
+      }
+    },
+    {
+      "epic": "01SCALE-V1-E8",
+      "inScope": true,
+      "projected": {
+        "stories": 3,
+        "personDays": 14,
+        "cost": 14000,
+        "tokenCost": 3.68,
+        "tbd": []
+      },
+      "soFar": {
+        "stories": 3,
+        "personDays": 14,
+        "cost": 14000,
+        "tokenCost": 3.68,
+        "tbd": []
+      }
     }
   ],
   "stories": [
-    {
-      "id": "CORE-V1-E0-01",
-      "title": "Database and migrations",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "CORE-V1-E0-02",
-      "title": "Audit log",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "CORE-V1-E0-03",
-      "title": "CI",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "CORE-V1-E0-05",
-      "title": "API contract in every service",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
     {
       "id": "CORE-V1-E0-06",
       "title": "Agent access: API keys and MCP",
@@ -679,36 +655,6 @@ export const humanCosts = {
       "issue": null,
       "closed": null,
       "tokenCost": 9.13,
-      "tokenCostShared": true,
-      "tokenCostPending": false
-    },
-    {
-      "id": "CORE-V1-E0-07",
-      "title": "Service template",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "L",
-      "personDays": 15,
-      "cost": 15000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": 0.62,
-      "tokenCostShared": true,
-      "tokenCostPending": false
-    },
-    {
-      "id": "CORE-V1-E0-08",
-      "title": "Gateway",
-      "product": "CORE",
-      "epic": "CORE-V1-E0",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": 0.33,
       "tokenCostShared": true,
       "tokenCostPending": false
     },
@@ -818,13 +764,13 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "CORE-V1-E1-06",
-      "title": "Route protection",
+      "id": "CORE-V1-E0-57",
+      "title": "One product folder per service and core component, each with v1 and v2",
       "product": "CORE",
-      "epic": "CORE-V1-E1",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
+      "epic": "CORE-V1-E0",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
       "done": false,
       "issue": null,
       "closed": null,
@@ -1058,10 +1004,85 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E0-04",
-      "title": "Eval harness skeleton",
-      "product": "SVC",
-      "epic": "SVC-V1-E0",
+      "id": "GATEWAY-V1-E0-08",
+      "title": "Gateway",
+      "product": "GATEWAY",
+      "epic": "GATEWAY-V1-E0",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 0.33,
+      "tokenCostShared": true,
+      "tokenCostPending": false
+    },
+    {
+      "id": "GATEWAY-V1-E1-06",
+      "title": "Route protection",
+      "product": "GATEWAY",
+      "epic": "GATEWAY-V1-E1",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "SERVICEKIT-V1-E0-01",
+      "title": "Database and migrations",
+      "product": "SERVICEKIT",
+      "epic": "SERVICEKIT-V1-E0",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "SERVICEKIT-V1-E0-02",
+      "title": "Audit log",
+      "product": "SERVICEKIT",
+      "epic": "SERVICEKIT-V1-E0",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "SERVICEKIT-V1-E0-03",
+      "title": "CI",
+      "product": "SERVICEKIT",
+      "epic": "SERVICEKIT-V1-E0",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "SERVICEKIT-V1-E0-05",
+      "title": "API contract in every service",
+      "product": "SERVICEKIT",
+      "epic": "SERVICEKIT-V1-E0",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1073,10 +1094,40 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-01",
-      "title": "Cognito user pool setup",
+      "id": "SERVICEKIT-V1-E0-07",
+      "title": "Service template",
+      "product": "SERVICEKIT",
+      "epic": "SERVICEKIT-V1-E0",
+      "size": "L",
+      "personDays": 15,
+      "cost": 15000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 0.62,
+      "tokenCostShared": true,
+      "tokenCostPending": false
+    },
+    {
+      "id": "SVC-V1-E9-01",
+      "title": "Go-live and business-readiness epics for SVC and AutoRep",
       "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "epic": "SVC-V1-E9",
+      "size": "TBD",
+      "personDays": null,
+      "cost": null,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "IDENTITY-V1-E1-01",
+      "title": "Cognito user pool setup",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1088,10 +1139,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-02",
+      "id": "IDENTITY-V1-E1-02",
       "title": "Sign up with email verification",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1103,10 +1154,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-03",
+      "id": "IDENTITY-V1-E1-03",
       "title": "Sign in and sign out",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1118,10 +1169,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-04",
+      "id": "IDENTITY-V1-E1-04",
       "title": "Forgot and reset password",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1133,10 +1184,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-05",
+      "id": "IDENTITY-V1-E1-05",
       "title": "Account page",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1148,10 +1199,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-07",
+      "id": "IDENTITY-V1-E1-07",
       "title": "Branded sign-in page and address",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1163,10 +1214,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-08",
+      "id": "IDENTITY-V1-E1-08",
       "title": "Sign in with Google",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1178,10 +1229,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-09",
+      "id": "IDENTITY-V1-E1-09",
       "title": "Account screens as UI components (`ui-identity`)",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1193,10 +1244,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E1-10",
+      "id": "IDENTITY-V1-E1-10",
       "title": "API keys for agents",
-      "product": "SVC",
-      "epic": "SVC-V1-E1",
+      "product": "IDENTITY",
+      "epic": "IDENTITY-V1-E1",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1208,10 +1259,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E2-01",
+      "id": "UPLOAD-V1-E2-01",
       "title": "S3 bucket and IAM",
-      "product": "SVC",
-      "epic": "SVC-V1-E2",
+      "product": "UPLOAD",
+      "epic": "UPLOAD-V1-E2",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1223,10 +1274,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E2-02",
+      "id": "UPLOAD-V1-E2-02",
       "title": "Presigned upload URL",
-      "product": "SVC",
-      "epic": "SVC-V1-E2",
+      "product": "UPLOAD",
+      "epic": "UPLOAD-V1-E2",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1238,10 +1289,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E2-03",
+      "id": "UPLOAD-V1-E2-03",
       "title": "Upload confirmation and checks",
-      "product": "SVC",
-      "epic": "SVC-V1-E2",
+      "product": "UPLOAD",
+      "epic": "UPLOAD-V1-E2",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1253,10 +1304,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E2-04",
+      "id": "UPLOAD-V1-E2-04",
       "title": "Upload page UI",
-      "product": "SVC",
-      "epic": "SVC-V1-E2",
+      "product": "UPLOAD",
+      "epic": "UPLOAD-V1-E2",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1268,10 +1319,25 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-01",
+      "id": "EXTRACTION-V1-E0-04",
+      "title": "Eval harness skeleton",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E0",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "EXTRACTION-V1-E3-01",
       "title": "Extraction job lifecycle",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1283,10 +1349,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-02",
+      "id": "EXTRACTION-V1-E3-02",
       "title": "Claude extraction call",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "L",
       "personDays": 15,
       "cost": 15000,
@@ -1298,10 +1364,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-03",
+      "id": "EXTRACTION-V1-E3-03",
       "title": "Rule checks and final confidence",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1313,10 +1379,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-04",
+      "id": "EXTRACTION-V1-E3-04",
       "title": "Extraction page",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1328,10 +1394,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-05",
+      "id": "EXTRACTION-V1-E3-05",
       "title": "Cost and latency logging",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1343,10 +1409,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-06",
+      "id": "EXTRACTION-V1-E3-06",
       "title": "Ask questions about my documents (RAG)",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "L",
       "personDays": 15,
       "cost": 15000,
@@ -1358,10 +1424,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-07",
+      "id": "EXTRACTION-V1-E3-07",
       "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1373,10 +1439,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-08",
+      "id": "EXTRACTION-V1-E3-08",
       "title": "Hold a job's fields for the app that started it",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1388,10 +1454,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-09",
+      "id": "EXTRACTION-V1-E3-09",
       "title": "A free daily quota for jobs a person starts",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1403,10 +1469,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E3-10",
+      "id": "EXTRACTION-V1-E3-10",
       "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
-      "product": "SVC",
-      "epic": "SVC-V1-E3",
+      "product": "EXTRACTION",
+      "epic": "EXTRACTION-V1-E3",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1418,10 +1484,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-01",
+      "id": "REVIEW-V1-E4-01",
       "title": "Review queue",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1433,10 +1499,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-02",
+      "id": "REVIEW-V1-E4-02",
       "title": "Accept, edit or mark not present",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1448,10 +1514,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-03",
+      "id": "REVIEW-V1-E4-03",
       "title": "Complete review",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1463,10 +1529,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-04",
+      "id": "REVIEW-V1-E4-04",
       "title": "Corrections feed the eval set",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1478,10 +1544,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-05",
+      "id": "REVIEW-V1-E4-05",
       "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1493,10 +1559,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E4-06",
+      "id": "REVIEW-V1-E4-06",
       "title": "Hold a review task's fields for the app that started it",
-      "product": "SVC",
-      "epic": "SVC-V1-E4",
+      "product": "REVIEW",
+      "epic": "REVIEW-V1-E4",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1508,10 +1574,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E6-01",
+      "id": "PAYMENT-V1-E6-01",
       "title": "Checkout session",
-      "product": "SVC",
-      "epic": "SVC-V1-E6",
+      "product": "PAYMENT",
+      "epic": "PAYMENT-V1-E6",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1523,10 +1589,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E6-02",
+      "id": "PAYMENT-V1-E6-02",
       "title": "Webhook",
-      "product": "SVC",
-      "epic": "SVC-V1-E6",
+      "product": "PAYMENT",
+      "epic": "PAYMENT-V1-E6",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
@@ -1538,10 +1604,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E6-03",
+      "id": "PAYMENT-V1-E6-03",
       "title": "Payment page and states",
-      "product": "SVC",
-      "epic": "SVC-V1-E6",
+      "product": "PAYMENT",
+      "epic": "PAYMENT-V1-E6",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1553,10 +1619,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E6-04",
+      "id": "PAYMENT-V1-E6-04",
       "title": "Refunds",
-      "product": "SVC",
-      "epic": "SVC-V1-E6",
+      "product": "PAYMENT",
+      "epic": "PAYMENT-V1-E6",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1568,10 +1634,10 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E6-05",
+      "id": "PAYMENT-V1-E6-05",
       "title": "Spike: Stripe Billing APIs",
-      "product": "SVC",
-      "epic": "SVC-V1-E6",
+      "product": "PAYMENT",
+      "epic": "PAYMENT-V1-E6",
       "size": "S",
       "personDays": 3,
       "cost": 3000,
@@ -1583,28 +1649,13 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
-      "id": "SVC-V1-E7-03",
+      "id": "DELIVERY-V1-E7-03",
       "title": "Email delivery",
-      "product": "SVC",
-      "epic": "SVC-V1-E7",
+      "product": "DELIVERY",
+      "epic": "DELIVERY-V1-E7",
       "size": "M",
       "personDays": 8,
       "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "SVC-V1-E9-01",
-      "title": "Go-live and business-readiness epics for SVC and AutoRep",
-      "product": "SVC",
-      "epic": "SVC-V1-E9",
-      "size": "TBD",
-      "personDays": null,
-      "cost": null,
       "done": false,
       "issue": null,
       "closed": null,
@@ -2468,6 +2519,306 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
+      "id": "AUTOREP-V1-E1-01",
+      "title": "Python app on AWS Lambda behind the gateway",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E1",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E1-02",
+      "title": "AutoRep's Architecture & System Design",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E1",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E1-03",
+      "title": "Review sources: demo and Google Business Profile",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E1",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E1-04",
+      "title": "AutoRep's own module page",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E1",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E2-01",
+      "title": "Graph, runs and checkpoints",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E2",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E2-02",
+      "title": "Analyst",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E2",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E2-03",
+      "title": "Researcher: a tool loop",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E2",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E2-04",
+      "title": "Writer",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E2",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E2-05",
+      "title": "Critic and the reflection loop",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E2",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E3-01",
+      "title": "Risk router",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E3",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E3-02",
+      "title": "Human approval through Human Review",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E3",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E3-03",
+      "title": "\"A reply needs your approval\" email",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E3",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E3-04",
+      "title": "Publisher",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E3",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E4-01",
+      "title": "Untrusted input and prompt injection",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E4",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E4-02",
+      "title": "Privacy",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E4",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E5-01",
+      "title": "Labelled eval set and metrics",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E5",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E5-02",
+      "title": "Show that the critic loop improves replies",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E5",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E6-01",
+      "title": "Demo mode and the run trace on the page",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E6",
+      "size": "M",
+      "personDays": 8,
+      "cost": 8000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E6-02",
+      "title": "AutoRep's monthly budget",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E6",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "AUTOREP-V1-E6-03",
+      "title": "Overview diagram on AutoRep's page",
+      "product": "AUTOREP",
+      "epic": "AUTOREP-V1-E6",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 1.75,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
       "id": "01SCALE-V1-E0-10",
       "title": "Site navigation and product page template",
       "product": "01SCALE",
@@ -3096,306 +3447,6 @@ export const humanCosts = {
       "tokenCost": 3.68,
       "tokenCostShared": false,
       "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E1-01",
-      "title": "Python app on AWS Lambda behind the gateway",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E1",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E1-02",
-      "title": "AutoRep's Architecture & System Design",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E1",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E1-03",
-      "title": "Review sources: demo and Google Business Profile",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E1",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E1-04",
-      "title": "AutoRep's own module page",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E1",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E2-01",
-      "title": "Graph, runs and checkpoints",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E2",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E2-02",
-      "title": "Analyst",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E2",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E2-03",
-      "title": "Researcher: a tool loop",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E2",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E2-04",
-      "title": "Writer",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E2",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E2-05",
-      "title": "Critic and the reflection loop",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E2",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E3-01",
-      "title": "Risk router",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E3",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E3-02",
-      "title": "Human approval through Human Review",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E3",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E3-03",
-      "title": "\"A reply needs your approval\" email",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E3",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E3-04",
-      "title": "Publisher",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E3",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E4-01",
-      "title": "Untrusted input and prompt injection",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E4",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E4-02",
-      "title": "Privacy",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E4",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E5-01",
-      "title": "Labelled eval set and metrics",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E5",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E5-02",
-      "title": "Show that the critic loop improves replies",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E5",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E6-01",
-      "title": "Demo mode and the run trace on the page",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E6",
-      "size": "M",
-      "personDays": 8,
-      "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E6-02",
-      "title": "AutoRep's monthly budget",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E6",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": null,
-      "tokenCostShared": false,
-      "tokenCostPending": false
-    },
-    {
-      "id": "AUTOREP-V1-E6-03",
-      "title": "Overview diagram on AutoRep's page",
-      "product": "AUTOREP",
-      "epic": "AUTOREP-V1-E6",
-      "size": "S",
-      "personDays": 3,
-      "cost": 3000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": 1.75,
-      "tokenCostShared": false,
-      "tokenCostPending": false
     }
   ],
   "excluded": [],
@@ -3419,26 +3470,26 @@ export const humanCosts = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E1",
-      "name": "SVC-V1-E1 · Login design (Identity, version 1)",
+      "key": "IDENTITY-V1-E1",
+      "name": "IDENTITY-V1-E1 · Login design (Identity, version 1)",
       "cost": 18.94,
       "pending": false
     },
     {
-      "key": "SVC-V1-E2",
-      "name": "SVC-V1-E2 · Upload design",
+      "key": "UPLOAD-V1-E2",
+      "name": "UPLOAD-V1-E2 · Upload design",
       "cost": 7.24,
       "pending": false
     },
     {
-      "key": "SVC-V1-E3",
-      "name": "SVC-V1-E3 · Extraction design",
+      "key": "EXTRACTION-V1-E3",
+      "name": "EXTRACTION-V1-E3 · Extraction design",
       "cost": 4.03,
       "pending": false
     },
     {
-      "key": "SVC-V1-E4",
-      "name": "SVC-V1-E4 · Human Review design",
+      "key": "REVIEW-V1-E4",
+      "name": "REVIEW-V1-E4 · Human Review design",
       "cost": 4.25,
       "pending": false
     },
@@ -3449,14 +3500,14 @@ export const humanCosts = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E6",
-      "name": "SVC-V1-E6 · Payment design",
+      "key": "PAYMENT-V1-E6",
+      "name": "PAYMENT-V1-E6 · Payment design",
       "cost": 9.52,
       "pending": false
     },
     {
-      "key": "SVC-V1-E7",
-      "name": "SVC-V1-E7 · Delivery design",
+      "key": "DELIVERY-V1-E7",
+      "name": "DELIVERY-V1-E7 · Delivery design",
       "cost": 2.81,
       "pending": false
     },

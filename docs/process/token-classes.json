@@ -1,5 +1,5 @@
 {
-  "about": "How each ledger row counts toward Product or Engineering on the Token Costs tab (CORE-V1-E8-16). 'product' is the Product share (0 to 1); Engineering gets the rest. Rules: Nikhil, 27 Nov 2026, recorded in docs/platform/core/v1/DECISIONS.md. Every story area and every pre-requisite row must be classified: `npm run costs` stops on one that is not. A pre-requisite row uses its own entry under 'requests' (key 'session#n') if it has one, else its area's default; Process and Questions and explanations have no default. 'epics' places each ledger area that carries no epic ID on a row of the Token Costs table (an area with one, such as SVC-V1-E1-09-E4-05, goes to the first epic it names).",
+  "about": "How each ledger row counts toward Product or Engineering on the Token Costs tab (CORE-V1-E8-16). 'product' is the Product share (0 to 1); Engineering gets the rest. Rules: Nikhil, 27 Nov 2026, recorded in docs/platform/core/shared/v1/DECISIONS.md. Every story area and every pre-requisite row must be classified: `npm run costs` stops on one that is not. A pre-requisite row uses its own entry under 'requests' (key 'session#n') if it has one, else its area's default; Process and Questions and explanations have no default. 'epics' places each ledger area that carries no epic ID on a row of the Token Costs table (an area with one, such as IDENTITY-V1-E1-09-E4-05, goes to the first epic it names).",
   "stories": {
     "P0-SITE": {
       "product": 0.0,
@@ -13,11 +13,11 @@
       "product": 0.0,
       "why": "Architecture"
     },
-    "SVC-V1-E1": {
+    "IDENTITY-V1-E1": {
       "product": 0.75,
       "why": "Module design documents: API spec, data model, schema, journeys, components"
     },
-    "SVC-V1-E1-01": {
+    "IDENTITY-V1-E1-01": {
       "product": 0.0,
       "why": "Cloud set-up (AWS)"
     },
@@ -37,15 +37,15 @@
       "product": 1.0,
       "why": "Cost work"
     },
-    "SVC-V1-E2": {
+    "UPLOAD-V1-E2": {
       "product": 0.75,
       "why": "Module design documents"
     },
-    "SVC-V1-E3": {
+    "EXTRACTION-V1-E3": {
       "product": 0.75,
       "why": "Module design documents"
     },
-    "SVC-V1-E4": {
+    "REVIEW-V1-E4": {
       "product": 0.75,
       "why": "Module design documents"
     },
@@ -53,19 +53,19 @@
       "product": 0.75,
       "why": "Module design documents"
     },
-    "SVC-V1-E6": {
+    "PAYMENT-V1-E6": {
       "product": 0.75,
       "why": "Module design documents"
     },
-    "SVC-V1-E7": {
+    "DELIVERY-V1-E7": {
       "product": 0.75,
       "why": "Module design documents"
     },
-    "SVC-V1-E1-05": {
+    "IDENTITY-V1-E1-05": {
       "product": 0.75,
       "why": "Module design documents"
     },
-    "CORE-V1-E0-07": {
+    "SERVICEKIT-V1-E0-07": {
       "product": 0.75,
       "why": "Module design documents (service template and gateway)"
     },
@@ -85,7 +85,7 @@
       "product": 1.0,
       "why": "Cost work"
     },
-    "SVC-V1-E3-06": {
+    "EXTRACTION-V1-E3-06": {
       "product": 1.0,
       "why": "Story"
     },
@@ -177,7 +177,7 @@
       "product": 0.0,
       "why": "Code: design system, UI packages, prototype"
     },
-    "SVC-V1-E1-09-E4-05": {
+    "IDENTITY-V1-E1-09-E4-05": {
       "product": 0.0,
       "why": "Code: UI components"
     },
@@ -193,11 +193,11 @@
       "product": 0.0,
       "why": "Architecture diagram"
     },
-    "SVC-V1-E3-08-E5-05": {
+    "EXTRACTION-V1-E3-08-E5-05": {
       "product": 0.75,
       "why": "Stories with API and data designs"
     },
-    "SVC-V1-E3-09": {
+    "EXTRACTION-V1-E3-09": {
       "product": 0.75,
       "why": "Story with API and data designs"
     },

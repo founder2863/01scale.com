@@ -1,8 +1,8 @@
 # Account management service — data model
 
-> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `SVC-V1-E1-05`, `SVC-V1-E1-10`, `CORE-V1-E0-06`.
+> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-05`, `IDENTITY-V1-E1-10`, `CORE-V1-E0-06`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 

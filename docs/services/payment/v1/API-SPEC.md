@@ -1,8 +1,8 @@
 # Payment service — API specification
 
-> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`.
+> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`.
 
-Base address: `https://01scale.com/api/payment/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/payment/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Create an order and a checkout page.** An app's server asks for payment for something it sells, acting for the user who will pay. Payment records an order and returns the address of Stripe's checkout page. Only a delegated token is accepted (an app acting for a user, with `act`), so a browser session can never set a price.
 
-Access: **Service** · Scope: `payment:write`, on a delegated token only · Story: `SVC-V1-E6-01`
+Access: **Service** · Scope: `payment:write`, on a delegated token only · Story: `PAYMENT-V1-E6-01`
 
 **Inputs**
 
@@ -104,7 +104,7 @@ Content-Type: application/json
 
 **Receive Stripe's events.** Stripe tells Payment what happened on its checkout page. This, not the browser, is what marks an order paid.
 
-Access: **Service** · Scope: None: Stripe signature · Story: `SVC-V1-E6-02`
+Access: **Service** · Scope: None: Stripe signature · Story: `PAYMENT-V1-E6-02`
 
 **Inputs**
 
@@ -167,7 +167,7 @@ HTTP/1.1 200 OK
 
 **Get one order.** An order and its status. The success page polls it until the payment is confirmed.
 
-Access: **Signed in** · Scope: `payment:read` · Story: `SVC-V1-E6-03`
+Access: **Signed in** · Scope: `payment:read` · Story: `PAYMENT-V1-E6-03`
 
 **Inputs**
 
@@ -224,7 +224,7 @@ Authorization: Bearer <access token>
 
 **List my orders.** The caller's orders, newest first. Used on the account page and to find an order by its reference.
 
-Access: **Signed in** · Scope: `payment:read` · Story: `SVC-V1-E6-03`
+Access: **Signed in** · Scope: `payment:read` · Story: `PAYMENT-V1-E6-03`
 
 **Inputs**
 
@@ -286,7 +286,7 @@ Authorization: Bearer <access token>
 
 **Receive platform events.** Where other services' signed events arrive. In version 1 Payment acts on one: a user's account was deleted.
 
-Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
+Access: **Service** · Scope: None: HMAC signature · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -297,7 +297,7 @@ Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
 
 **Behaviour**
 
-- Keeps the user's orders as payment records (`SVC-V1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty.
+- Keeps the user's orders as payment records (`IDENTITY-V1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty.
 
 **Responses**
 
@@ -339,10 +339,10 @@ HTTP/1.1 200 OK
 | Topic | How it works |
 |---|---|
 | Events Payment announces | `payment.order.paid`, `payment.order.expired` and `payment.order.failed`, with `{order_id, app, reference, amount, currency}`, signed and delivered with retries from the outbox to the app that created the order. |
-| The checkout page (SVC-V1-E6-01) | Stripe's hosted page. 01scale never receives card details. |
+| The checkout page (PAYMENT-V1-E6-01) | Stripe's hosted page. 01scale never receives card details. |
 | DocFlow's checkout endpoint | `POST /api/docflow/v1/documents/{documentId}/checkout` belongs to the DocFlow app, which sets the $5.00 price and calls `POST /orders` from its server. Designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`). |
 | AI agents | Each read endpoint is a tool on Payment's MCP server, `POST /api/payment/mcp`. An agent can receive a checkout address to hand to the person, but can never complete a payment itself. |
-| Health and contract | `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`). |
+| Health and contract | `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`). |
 
 ## Constraints at the API level
 

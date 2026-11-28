@@ -7,7 +7,7 @@ description: Write the API specification for a 01scale service module - every en
 
 ## Read first
 
-`docs/process/DESIGN-RULES.md`, `docs/architecture/API-DESIGN.md`, the module's stories (their "API design" lines are the starting contract), and `docs/services/identity/v1/API-SPEC.md` as the example.
+`docs/process/DESIGN-RULES.md`, `docs/platform/architecture/API-DESIGN.md`, the module's stories (their "API design" lines are the starting contract), and `docs/services/identity/v1/API-SPEC.md` as the example.
 
 ## For every endpoint, write
 

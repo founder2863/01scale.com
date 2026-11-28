@@ -10,6 +10,7 @@ Run from the repo root:  npm run site:data
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "identity_design.py")).read()
@@ -31,7 +32,7 @@ def table(headers, rows):
 JOURNEYS = [
     {
         "name": "Create an account", "who": "A new visitor", "trigger": "Taps Create account on any 01scale page.",
-        "stories": ["SVC-V1-E1-02", "SVC-V1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-02", "IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Create account.", "Identity starts a login and sends the browser to the sign-up page hosted by AWS Cognito."),
             ("Enters an email and a password of 12 or more characters.", "Cognito checks the password rules and emails a 6-digit code."),
@@ -42,7 +43,7 @@ JOURNEYS = [
     },
     {
         "name": "Sign in", "who": "A returning user", "trigger": "Taps Sign in.",
-        "stories": ["SVC-V1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Sign in.", "Identity sends the browser to Cognito's sign-in page."),
             ("Enters email and password.", "Cognito checks them and sends the browser back with a one-time code."),
@@ -52,7 +53,7 @@ JOURNEYS = [
     },
     {
         "name": "Open a protected page while signed out", "who": "Anyone following a link", "trigger": "Opens a page such as `/documents` without being signed in.",
-        "stories": ["CORE-V1-E1-06"],
+        "stories": ["GATEWAY-V1-E1-06"],
         "steps": [
             ("Opens the link.", "The gateway sees there is no session and redirects to sign-in, remembering the page as `return_to`."),
             ("Signs in (or creates an account).", "As in the journeys above."),
@@ -62,7 +63,7 @@ JOURNEYS = [
     },
     {
         "name": "Forgot password", "who": "A user who cannot sign in", "trigger": "Taps Forgot your password? on the sign-in page.",
-        "stories": ["SVC-V1-E1-04"],
+        "stories": ["IDENTITY-V1-E1-04"],
         "steps": [
             ("Enters their email.", "Cognito answers the same way whether or not the account exists, and emails a reset code if it does."),
             ("Enters the code and a new password.", "Cognito changes the password."),
@@ -72,7 +73,7 @@ JOURNEYS = [
     },
     {
         "name": "Sign out", "who": "A signed-in user", "trigger": "Opens the user menu and taps Sign out.",
-        "stories": ["SVC-V1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Sign out.", "Identity revokes the session, clears the cookie and records `auth.signout`."),
             ("Is returned to the home page, signed out.", "The browser is sent through Cognito's logout address so Cognito's own session ends too."),
@@ -282,12 +283,8 @@ open("docs/services/identity/v1/SCHEMA.md", "w").write(sm)
 # Story IDs follow CORE-V1-E0-55: <PRODUCT>-V<N>-E<epic>-<NN>. Module pages still group stories by
 # version and epic number, as before the IDs carried a product (CORE-V1-E0-44), so no page changes.
 STORY_RE = re.compile(r"^### (([0-9A-Z]+)-(V\d)-E(\d+)-(\d+)) · (.+?) — ([SML])$")
-EPICS_FILES = {
-    "V1": ["docs/platform/core/v1/EPICS.md", "docs/services/v1/EPICS.md", "docs/apps/docflow/v1/EPICS.md", "docs/01scale/v1/EPICS.md"],
-    "V2": ["docs/platform/core/v2/EPICS.md", "docs/services/v2/EPICS.md", "docs/apps/docflow/v2/EPICS.md"],
-}
-FOLDER_OF = {"CORE": "docs/platform/core", "SVC": "docs/services", "DOCFLOW": "docs/apps/docflow", "01SCALE": "docs/01scale"}
-PRODUCT_OF = {v: k for k, v in FOLDER_OF.items()}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "costs"))
+import products as PRODUCTS  # noqa: E402  (prefixes and folders, CORE-V1-E0-55)
 ID_MAP = json.load(open("docs/process/id-map.json"))
 GROUP = {"MVP1": "V1", "MVP2": "V2"}
 
@@ -344,11 +341,10 @@ def parse(path):
 
 
 STORIES, EPICS = {}, {}
-for version, paths in EPICS_FILES.items():
-    for path in paths:
+for version in ("V1", "V2"):
+    for prod, path in PRODUCTS.epics_files(version, include=[p for p in PRODUCTS.PRODUCTS if p != "AUTOREP"]):
         s, e = parse(path)
         STORIES.update(s)
-        prod = PRODUCT_OF[path.rsplit("/", 2)[0]]
         for n, epic in e.items():
             # An epic split between products keeps its title from the product holding most of its stories.
             main = ID_MAP["epics"].get(f"{'MVP1' if version == 'V1' else 'MVP2'}-{n}", "")
@@ -356,17 +352,19 @@ for version, paths in EPICS_FILES.items():
                 EPICS[(version, n)] = epic
 
 
-def epics_path(story_id):
-    """The epics file a story lives in, for the Requirement EPIC section's link."""
-    prod, version = story_id.split("-")[:2]
-    return f"{FOLDER_OF[prod]}/{version.lower()}/EPICS.md"
+def epics_link(path):
+    """The Requirement EPIC section's link to a product's epics file."""
+    prod = next(p for p in PRODUCTS.PRODUCTS if path.startswith(PRODUCTS.PRODUCTS[p][0] + "/"))
+    version = path.rsplit("/", 2)[1].upper()
+    return {"path": path, "label": f"All {PRODUCTS.PRODUCTS[prod][1]} {version} epics and stories on GitHub"}
+
 
 # slug, title, group, service, description, epic, story ids
 MODULES = [
     ("login-using-aws", "Login using AWS", "MVP1", "Identity", "Sign up, sign in and password reset with AWS Cognito, integrated through standard OIDC.", "E1",
-     ["SVC-V1-E1-01", "SVC-V1-E1-02", "SVC-V1-E1-03", "SVC-V1-E1-04", "CORE-V1-E1-06", "SVC-V1-E1-07", "SVC-V1-E1-08"]),
+     ["IDENTITY-V1-E1-01", "IDENTITY-V1-E1-02", "IDENTITY-V1-E1-03", "IDENTITY-V1-E1-04", "GATEWAY-V1-E1-06", "IDENTITY-V1-E1-07", "IDENTITY-V1-E1-08"]),
     ("account-management", "Account management", "MVP1", "Identity", "An account page to view and update your details, delete your account, and create API keys for AI agents.", "E1",
-     ["SVC-V1-E1-05", "SVC-V1-E1-10", "CORE-V1-E0-06", "SVC-V1-E1-09"]),
+     ["IDENTITY-V1-E1-05", "IDENTITY-V1-E1-10", "CORE-V1-E0-06", "IDENTITY-V1-E1-09"]),
     ("document-upload", "Document upload", "MVP1", "Upload", "Upload a file from the browser straight to a private AWS S3 bucket.", "E2", None),
     ("extraction-with-claude", "Extraction with Claude", "MVP1", "LLM Extraction", "Claude turns a document into structured data, with a confidence score and evidence for every field.", "E3", None),
     ("human-review", "Human review", "MVP1", "Human Review", "Review only the fields the system is unsure about, with the evidence beside each one.", "E4", None),
@@ -427,7 +425,7 @@ for n, (slug, title, group, service, desc, epic, ids) in enumerate(MODULES, star
         "status": "Designed" if slug in DESIGNED else "In design" if slug in IN_DESIGN else "Planned",
         "detailed": slug in DESIGNED or slug in IN_DESIGN,
         "epic": EPICS[(GROUP[group], epic)],
-        "epicsPaths": sorted({epics_path(st["id"]) for st in stories}),
+        "epicsLinks": [epics_link(p) for p in sorted({PRODUCTS.epics_file(*st["id"].split("-")[:2]) for st in stories})],
         "stories": [{k: st[k] for k in ("id", "title", "size", "pending", "story", "acs", "evals", "service")} for st in stories],
         "endpoints": endpoints, "apiNotes": notes,
         "dbNotes": [{"story": st["id"], "title": st["title"], "text": st["db"]} for st in stories if st["db"]],

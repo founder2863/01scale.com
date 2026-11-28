@@ -1,6 +1,6 @@
 # LLM Extraction service — schema
 
-> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-03`, `SVC-V1-E3-04`, `SVC-V1-E3-05`, `SVC-V1-E3-08`, `SVC-V1-E3-09`.
+> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-03`, `EXTRACTION-V1-E3-04`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-08`, `EXTRACTION-V1-E3-09`.
 
 The SQL for the LLM Extraction service's tables, in the `extraction` schema. No other service can read them. What each field means is in [`DATA-MODEL.md`](DATA-MODEL.md). In the build this is produced by Drizzle migrations; the SQL below is the target.
 

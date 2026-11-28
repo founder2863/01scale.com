@@ -9,10 +9,10 @@ A design can be right inside every module and still fail between them. This skil
 
 ## Read first
 
-1. `docs/architecture/ARCHITECTURE.md` (decisions, §12 communication and consistency, the sequence diagrams), `API-DESIGN.md`, `DATABASE-DESIGN.md`.
+1. `docs/platform/architecture/ARCHITECTURE.md` (decisions, §12 communication and consistency, the sequence diagrams), `API-DESIGN.md`, `DATABASE-DESIGN.md`.
 2. `docs/process/DESIGN-RULES.md`.
 3. Every `scripts/site/*_design.py` and the documents generated from them in `docs/services/` (including `service-kit` and `gateway`).
-4. The stories in every product's `EPICS.md` for the version being reviewed: `docs/platform/core/v1/`, `docs/services/v1/`, `docs/apps/docflow/v1/` (and `docs/apps/autorep/v1/`).
+4. The stories in every product's `EPICS.md` for the version being reviewed: `docs/platform/core/shared/v1/`, `docs/services/shared/v1/`, `docs/apps/docflow/v1/` (and `docs/apps/autorep/v1/`).
 
 Run the mechanical checks first: `python3 scripts/site/review_architecture.py` lists every cross-service call that has no matching endpoint, and every service's error codes. Then read for the things a script cannot see.
 
@@ -37,4 +37,4 @@ Run the mechanical checks first: `python3 scripts/site/review_architecture.py` l
 
 ## Output
 
-`docs/architecture/reviews/<date>-<phase>.md` with: scope and method, a summary table (count by severity), findings grouped by severity (ID, title, where, why it matters, proposal, owner), what was checked and found sound, and the decisions needed. Add the report to the pull request description in brief.
+`docs/platform/architecture/reviews/<date>-<phase>.md` with: scope and method, a summary table (count by severity), findings grouped by severity (ID, title, where, why it matters, proposal, owner), what was checked and found sound, and the decisions needed. Add the report to the pull request description in brief.

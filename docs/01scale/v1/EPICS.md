@@ -1,10 +1,10 @@
 # 01scale V1 — Epics and stories
 
-Source: `docs/01scale/v1/PRD.md`. Evals: `docs/evals/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/v1/EPICS.md`). Moved here from the former `MVP1-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
+Source: `docs/01scale/v1/PRD.md`. Evals: `docs/services/extraction/v1/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/shared/v1/EPICS.md`). Moved here from the former `MVP1-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
 Each story becomes one GitHub issue: `[ID] Title`. Size, in person-days for a human team including tests, review and QA: S ≈ 3, M ≈ 8, L ≈ 15 (Nikhil's decision on PR #125; it replaced S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days).
 Acceptance criteria (AC) use Given / When / Then. A story is done when all its AC pass, tests exist for its logic, and its evals (if any) meet thresholds.
 
-**Architecture.** 01scale is a set of independent platform services (Identity, Upload, LLM Extraction, Human Review, Payment, Delivery) behind one gateway, and DocFlow is the first app assembled from them. See `docs/architecture/ARCHITECTURE.md`. Every story names the **Service** that owns it and carries an **API design** (endpoints, request, response, errors) and a **Database design** (tables in that service's own schema). They are the contract for the story: review them before code is written, and change the story first if the design needs to change. Shared rules are in `docs/architecture/API-DESIGN.md` and `docs/architecture/DATABASE-DESIGN.md`. Nothing here is built until its story is picked up.
+**Architecture.** 01scale is a set of independent platform services (Identity, Upload, LLM Extraction, Human Review, Payment, Delivery) behind one gateway, and DocFlow is the first app assembled from them. See `docs/platform/architecture/ARCHITECTURE.md`. Every story names the **Service** that owns it and carries an **API design** (endpoints, request, response, errors) and a **Database design** (tables in that service's own schema). They are the contract for the story: review them before code is written, and change the story first if the design needs to change. Shared rules are in `docs/platform/architecture/API-DESIGN.md` and `docs/platform/architecture/DATABASE-DESIGN.md`. Nothing here is built until its story is picked up.
 
 ---
 
@@ -68,7 +68,7 @@ As a developer or an AI agent, I want to see each module's MCP tools on its page
 - **AC4:** It also states the limits that apply to agents: 10 requests a minute in total with an API key, so no batch use yet (decision on PR #64).
 - **AC5:** Until a module's MCP server is built, the section shows its designed tools marked "Designed, not live". Once built, it reads the tool list from the live server's contract, so the page and the server cannot drift apart.
 - **AC6:** A module with no designed endpoints shows "Coming Soon...". The section works from 320 to 1920 pixels wide, in light and dark mode.
-- **Service:** Site (`apps/web`) and design tooling; tools come from each service's API spec (`CORE-V1-E0-05`, `CORE-V1-E0-06`)
+- **Service:** Site (`apps/web`) and design tooling; tools come from each service's API spec (`SERVICEKIT-V1-E0-05`, `CORE-V1-E0-06`)
 - **API design:** No new endpoints. Reads each service's API spec now, and its `GET /api/{service}/v1/openapi.json` once built.
 - **Database design:** No tables.
 
@@ -97,7 +97,7 @@ As a hiring manager, I want to click through a module's journey with its real sc
 - **API design:** No new endpoints. The mock answers exactly as each service's API spec says, and once live the page calls the gateway like any client.
 - **Database design:** No tables.
 
-**Status: DocFlow V1 built as a whole-journey prototype (22 Nov 2026).** It sits in DocFlow's User Journey section (`/products/docflow/user-journey#try-it`), with a Try it link on the Overview and a full-screen copy at `/products/docflow/try` (Nikhil's decision, 22 Nov 2026). It runs the journey from sign-in to download against an in-browser mock of each service's designed API, with the written journey highlighted beside it, an API-call log, Reset and three failures (an unsupported file, a failed extraction, a declined card), plus a failed check at Complete review. Its screens come from the services' UI packages (`packages/ui-identity`, `ui-upload`, `ui-extraction`, `ui-review`, `ui-payment`, `ui-delivery`, `CORE-V1-E0-07` AC6), each calling only its own API through a client the app supplies. The per-module Try it in each service's User Journey section is still to build; the mock moves to service-kit's generator (`CORE-V1-E0-07` AC10).
+**Status: DocFlow V1 built as a whole-journey prototype (22 Nov 2026).** It sits in DocFlow's User Journey section (`/products/docflow/user-journey#try-it`), with a Try it link on the Overview and a full-screen copy at `/products/docflow/try` (Nikhil's decision, 22 Nov 2026). It runs the journey from sign-in to download against an in-browser mock of each service's designed API, with the written journey highlighted beside it, an API-call log, Reset and three failures (an unsupported file, a failed extraction, a declined card), plus a failed check at Complete review. Its screens come from the services' UI packages (`packages/ui-identity`, `ui-upload`, `ui-extraction`, `ui-review`, `ui-payment`, `ui-delivery`, `SERVICEKIT-V1-E0-07` AC6), each calling only its own API through a client the app supplies. The per-module Try it in each service's User Journey section is still to build; the mock moves to service-kit's generator (`SERVICEKIT-V1-E0-07` AC10).
 
 ### 01SCALE-V1-E0-20 · Architecture & System Design section for every service and app — M
 As a hiring manager or an engineer, I want each service and app to show its own architecture and system design, so I can judge the engineering behind it, not only its API.
@@ -146,7 +146,7 @@ As a platform engineer or developer landing on any service, I want to see the sh
 
 ### 01SCALE-V1-E0-23 · Platform Architecture and Apps Architecture pages — S
 As a hiring manager or an engineer, I want the architecture split into the platform and the apps built on it, so I can start from the whole and go down to any one service.
-- **AC1:** **Platform Architecture** shows the overview from `docs/architecture/ARCHITECTURE.md`: the gateway, how services call each other, events, service identity and the key decisions. Below it, it links to the architecture of each Platform Core component and to each service's Architecture & System Design section (`/products/<service>/architecture`, `01SCALE-V1-E0-20`).
+- **AC1:** **Platform Architecture** shows the overview from `docs/platform/architecture/ARCHITECTURE.md`: the gateway, how services call each other, events, service identity and the key decisions. Below it, it links to the architecture of each Platform Core component and to each service's Architecture & System Design section (`/products/<service>/architecture`, `01SCALE-V1-E0-20`).
 - **AC2:** **Apps Architecture** lists the apps built from the services. For DocFlow it shows the order in which it calls the services, its process record and the end-to-end sequence diagrams, and links to DocFlow's own architecture section. Later apps (for example Procure-to-Pay, Order-to-Cash) show "Coming Soon...".
 - **AC3:** Diagrams are generated from text, as in `01SCALE-V1-E0-20`; nothing is drawn by hand.
 - **AC4:** It works from 320 to 1920 pixels wide, in light and dark mode, and diagrams stay readable on a phone.
@@ -167,7 +167,7 @@ As a developer, I want each service's page to show which Platform Core component
 ### 01SCALE-V1-E0-27 · Metrics section on every module page — M
 As a hiring manager, I want to see how each module's success is measured, and how it is doing, so I can judge whether I think in outcomes.
 - **AC1:** Every service and app page has a **Metrics** section in the Product group, after Requirement EPIC. It names one **north-star metric** and the few input metrics that drive it (for DocFlow, for example, the funnel: signed up → uploaded → extracted → reviewed → paid → delivered).
-- **AC2:** It also shows service health (availability, error rate, p95 latency against the targets from `CORE-V1-E0-25`), LLM quality where it applies (from the evals, `docs/evals/EVALS.md`) and cost per unit (from Monetization).
+- **AC2:** It also shows service health (availability, error rate, p95 latency against the targets from `CORE-V1-E0-25`), LLM quality where it applies (from the evals, `docs/services/extraction/v1/EVALS.md`) and cost per unit (from Monetization).
 - **AC3:** Each metric shows its target and, once the module is live, its actual value and the date. Numbers are aggregate counts only, never a user's data (Nikhil's rule; counts as decided on #81). Before launch, actual values show "Coming Soon...".
 - **AC4:** The choice of metrics and targets is Nikhil's. Claude may draft them; they are marked as a proposal until he approves.
 - **Service:** Site (`apps/web`) and design tooling
@@ -181,7 +181,7 @@ As a hiring manager, I want to see how each module would make money and what it 
 - **AC3:** It compares the price with the public pricing of the market players named in Market Outlook, each with a source link and the date it was checked.
 - **AC4:** It says plainly that the demo runs in Stripe test mode, so no real money moves.
 - **AC5:** Prices are Nikhil's decision. Claude may draft a proposal; it is marked as such until he approves. A price already decided in a story (Payment) is shown, not changed.
-- **AC6:** A platform service used directly, not through an app, charges on its own. For LLM Extraction, the free tier is the daily quota of jobs a person starts themselves (`SVC-V1-E3-09`: 3 a day); the section shows it, and the paid plan beyond it once Nikhil sets its price. Jobs an app starts are paid for through the app (DocFlow: $5.00 a document). (Added 23 Nov 2026, Nikhil.)
+- **AC6:** A platform service used directly, not through an app, charges on its own. For LLM Extraction, the free tier is the daily quota of jobs a person starts themselves (`EXTRACTION-V1-E3-09`: 3 a day); the section shows it, and the paid plan beyond it once Nikhil sets its price. Jobs an app starts are paid for through the app (DocFlow: $5.00 a document). (Added 23 Nov 2026, Nikhil.)
 - **Service:** Site (`apps/web`) and design tooling
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -199,7 +199,7 @@ As a hiring manager, I want to see how each module would reach its customers, so
 As a user or a developer of a module, I want to know how to get help and fix common problems myself.
 - **AC1:** Every service and app page has a **Support** section, the last in the Product group. It has: an FAQ; an **error guide** listing every error code in the module's API spec with what it means and how to fix it, generated from the design source so it never drifts; a link to live status (`GET /api/health`); and how to contact the owner.
 - **AC2:** It states the support level honestly: a demo, best effort, no SLA.
-- **AC3:** It states the API versioning and deprecation policy (`docs/architecture/API-DESIGN.md`) and how a user asks for their data to be deleted (account deletion, `SVC-V1-E1`).
+- **AC3:** It states the API versioning and deprecation policy (`docs/platform/architecture/API-DESIGN.md`) and how a user asks for their data to be deleted (account deletion, `IDENTITY-V1-E1`).
 - **AC4:** The contact address is **support@demystifysystems.com** (Nikhil's decision on PR #87); no personal address is shown. A support request never asks for document contents in a public channel (Nikhil's privacy rule).
 - **Service:** Site (`apps/web`) and design tooling
 - **API design:** No endpoints.
@@ -211,7 +211,7 @@ As a user or a developer of a module, I want to know how to get help and fix com
 As a hiring manager, I want to see what the platform cost to build, what it costs to run, and the limits that keep it cheap, so I can judge its cost discipline.
 - **AC1:** How It's Built has a fourth tab, **Costs**, the last in its menu (after Agents), at `/how-its-built/costs` (Nikhil's decision on PR #87).
 - **AC2:** **Development cost:** the total from the token ledger at API rates, linking to Token Costs for the detail, and what is actually paid: Nikhil's subscriptions (Claude Pro, Vercel Pro, AWS credit). It says plainly that the ledger figure is what the tokens would cost at API rates, not what was paid.
-- **AC3:** **Usage cost:** for each provider, what it bills for, what covers it and the monthly ceiling; and the cost of one extraction per model. Estimates are labelled as estimates until measured (`SVC-V1-E3-05`).
+- **AC3:** **Usage cost:** for each provider, what it bills for, what covers it and the monthly ceiling; and the cost of one extraction per model. Estimates are labelled as estimates until measured (`EXTRACTION-V1-E3-05`).
 - **AC4:** **Constraints:** every limit that keeps the demo safe and cheap (rate limits, 20 extractions a day per user, the Claude budget and its fallback to Haiku, Stripe test mode, 30-day file retention), each with its reason and the story that sets it.
 - **AC5:** The numbers live in one data file; when a decision changes in a story, the page changes in the same PR. It works from 320 to 1920 pixels wide, in light and dark mode.
 - **Service:** Site (`apps/web`)
@@ -408,7 +408,7 @@ As a visitor, I want every app's Overview to answer the same questions in the sa
 ### 01SCALE-V1-E0-51 · DocFlow high-level design diagram — S
 As a visitor opening DocFlow, I want one picture of how it works, like AutoRep's, so I understand the steps, the services behind them and what it runs on before reading the details.
 - **AC1:** DocFlow V1's Overview shows the diagram in the High-level design card (`01SCALE-V1-E0-50`, section 4), closed by default, laid out like AutoRep's (`AUTOREP-V1-E6-03`): a title and the steps (the seven steps of its flow in `app/products/flow.tsx`: Sign in → Upload → Extract → Review → Results → Pay → Deliver); **Inputs**, **DocFlow's orchestration** and **Outputs** side by side; then **Data & infrastructure**, **Platform services used** and the **End-to-end flow**.
-- **AC2:** Its content follows `docs/apps/docflow/v1/PRD.md` and `docs/architecture/ARCHITECTURE.md`: inputs are the user's invoice (PDF or image) and the test account; DocFlow holds only the order of the steps and its process record; low-confidence fields go to Human Review; payment is Stripe Checkout in test mode; outputs are JSON and CSV by download and email; it runs on Vercel with Neon Postgres (a schema per service), private S3 and the Claude API inside Extraction. Each platform service names its version and links to its page.
+- **AC2:** Its content follows `docs/apps/docflow/v1/PRD.md` and `docs/platform/architecture/ARCHITECTURE.md`: inputs are the user's invoice (PDF or image) and the test account; DocFlow holds only the order of the steps and its process record; low-confidence fields go to Human Review; payment is Stripe Checkout in test mode; outputs are JSON and CSV by download and email; it runs on Vercel with Neon Postgres (a schema per service), private S3 and the Claude API inside Extraction. Each platform service names its version and links to its page.
 - **AC3:** The orchestration shows both branches after extraction: every field confident, straight to the locked preview; some fields low-confidence, to Human Review first.
 - **AC4:** It is part of the page, not an image, and shares its building blocks with AutoRep's diagram, so the two look the same. It is readable from 320 to 1920 pixels wide, in light and dark mode; on a phone the columns stack.
 - **Service:** Site (`apps/web`)
@@ -443,7 +443,7 @@ As a hiring manager, I want to see what is left to build and in what order, with
 - **AC1:** How It's Built has a **Roadmap** tab (`/how-its-built/roadmap`), in the menu and tabs in `app/how-its-built/tabs.ts`, after Total Cost. CLAUDE.md (step 5) and the README name seven tabs in the same PR.
 - **AC2:** It shows the waves of the main path (Foundation, Identity and app shell, Upload, Extraction, Review, Outputs and payment, Delivery), then the side tracks and Later, each with its stories in order, their size, person-days, value and why it is there, as in `docs/process/ROADMAP.md`. Each story links to its GitHub issue.
 - **AC3:** The page is generated from `docs/process/ROADMAP.md` and the sizes and status in the epics files by a script, never typed by hand: a story marked built shows as done, and the totals (stories, person-days, per wave and overall) are worked out, so the page cannot drift from the docs.
-- **AC4:** It names the critical path (CORE-V1-E0-07, then the waves in order) and the biggest risks, and says the dependencies come from the stories and the build order in CLAUDE.md.
+- **AC4:** It names the critical path (SERVICEKIT-V1-E0-07, then the waves in order) and the biggest risks, and says the dependencies come from the stories and the build order in CLAUDE.md.
 - **AC5:** Works from 320 to 1920 pixels wide, in light and dark mode; on a phone the waves stack as cards; keyboard reachable.
 - **Service:** Site (`apps/web`) and `scripts/`
 - **API design:** No endpoints.

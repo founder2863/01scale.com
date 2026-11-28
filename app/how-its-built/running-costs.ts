@@ -53,7 +53,7 @@ export const providers = [
 // The Total line under the providers table: the cash ceilings added up (Claude $10 + Vercel $20).
 export const providersTotal = "$30, with AWS inside its credit";
 
-// Estimates until Extraction is built and measures them (SVC-V1-E3-05).
+// Estimates until Extraction is built and measures them (EXTRACTION-V1-E3-05).
 export const perExtraction = [
   {
     model: "Claude Opus 5.5",
@@ -75,19 +75,19 @@ export const constraints = [
     limit: "Changes per user",
     value: "10 a minute",
     why: "Demo services, not for batch or programmatic use",
-    story: "CORE-V1-E0-08",
+    story: "GATEWAY-V1-E0-08",
   },
   {
     limit: "Reads per user",
     value: "60 a minute",
     why: "Enough for pages and progress checks",
-    story: "CORE-V1-E0-08",
+    story: "GATEWAY-V1-E0-08",
   },
   {
     limit: "Calls with an API key",
     value: "10 a minute in total",
     why: "Agents can try every operation, but not in bulk",
-    story: "CORE-V1-E0-08",
+    story: "GATEWAY-V1-E0-08",
   },
   {
     limit: "Extractions per user",
@@ -99,13 +99,13 @@ export const constraints = [
     limit: "Claude budget",
     value: "$5 on Opus 5.5, then $5 on Haiku 5.5, each month",
     why: "Keeps the bill fixed; the extraction page says which model read the document",
-    story: "SVC-V1-E3-02",
+    story: "EXTRACTION-V1-E3-02",
   },
   {
     limit: "When both budgets are used",
     value: "Extraction pauses until next month",
     why: "Visitors see when it is back instead of an error",
-    story: "SVC-V1-E3-04",
+    story: "EXTRACTION-V1-E3-04",
   },
   {
     limit: "Payments",
@@ -117,7 +117,7 @@ export const constraints = [
     limit: "Original files",
     value: "Deleted after 30 days",
     why: "Less to store and less personal data kept",
-    story: "SVC-V1-E2-01",
+    story: "UPLOAD-V1-E2-01",
   },
   {
     limit: "Secrets",

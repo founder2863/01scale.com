@@ -69,19 +69,19 @@ def test_classes_cover_the_real_ledger():
 
 
 def test_epic_grid_rows_and_dashes():
-    classes = {**CLASSES, "stories": {"SVC-V1-E1-09-E4-05": {"product": 0, "why": "code"},
+    classes = {**CLASSES, "stories": {"IDENTITY-V1-E1-09-E4-05": {"product": 0, "why": "code"},
                                       "P0-SITE": {"product": 0, "why": "code"}},
                "epics": {"P0-SITE": {"epic": "CORE-V1-E0", "why": "site"}}}
-    rows = [row(1, "SVC-V1-E1-09-E4-05", "build", 100, 2.0), row(2, "P0-SITE", "rework", 50, 1.0),
+    rows = [row(1, "IDENTITY-V1-E1-09-E4-05", "build", 100, 2.0), row(2, "P0-SITE", "rework", 50, 1.0),
             row(3, "Planning", "scaffolding", 10, 0.5)]
-    proj = [{"id": "SVC-V1-E2-01", "title": "t", "size": "S", "issue": 1, "epic": "SVC-V1-E2", "owner": "product", "tokens": 5.0}]
-    sides = bc.by_side(rows, {"SVC-V1-E1-09-E4-05": "x", "P0-SITE": "y"}, classes, 0, proj)
-    grid = bc.by_epic(rows, classes, sides, proj, {"SVC-V1-E1": "Identity"})
+    proj = [{"id": "UPLOAD-V1-E2-01", "title": "t", "size": "S", "issue": 1, "epic": "UPLOAD-V1-E2", "owner": "product", "tokens": 5.0}]
+    sides = bc.by_side(rows, {"IDENTITY-V1-E1-09-E4-05": "x", "P0-SITE": "y"}, classes, 0, proj)
+    grid = bc.by_epic(rows, classes, sides, proj, {"IDENTITY-V1-E1": "Identity"})
     by_key = {r["key"]: r for r in grid["rows"]}
-    assert list(by_key) == ["CORE-V1-E0", "SVC-V1-E1", "SVC-V1-E2"]          # a two-epic area goes to the first epic
-    assert by_key["SVC-V1-E1"]["product"]["actual"] is None             # no data: "—" on the page
+    assert list(by_key) == ["CORE-V1-E0", "IDENTITY-V1-E1", "UPLOAD-V1-E2"]          # a two-epic area goes to the first epic
+    assert by_key["IDENTITY-V1-E1"]["product"]["actual"] is None             # no data: "—" on the page
     assert by_key["CORE-V1-E0"]["engineering"]["actual"]["rework"] == 1.0
-    assert by_key["SVC-V1-E2"]["product"]["projected"] == 5.0
+    assert by_key["UPLOAD-V1-E2"]["product"]["projected"] == 5.0
     assert grid["prereq"]["product"]["actual"]["build"] is None       # pre-requisites have no build/rework split
     assert grid["total"]["grand"] == {"actual": 3.5, "projected": 5.0, "total": 8.5}
 

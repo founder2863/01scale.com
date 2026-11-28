@@ -1,8 +1,8 @@
 # Human Review service — API specification
 
-> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `SVC-V1-E4-01`, `SVC-V1-E4-02`, `SVC-V1-E4-03`, `SVC-V1-E4-04`, `SVC-V1-E4-06`.
+> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `REVIEW-V1-E4-01`, `REVIEW-V1-E4-02`, `REVIEW-V1-E4-03`, `REVIEW-V1-E4-04`, `REVIEW-V1-E4-06`.
 
-Base address: `https://01scale.com/api/review/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/review/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Create a review task.** Takes a set of fields that need a person's check and keeps its own copy of them. Review never reads another service's data: whatever it needs is sent here.
 
-Access: **Signed in** · Scope: `review:write` · Story: `SVC-V1-E4-01`
+Access: **Signed in** · Scope: `review:write` · Story: `REVIEW-V1-E4-01`
 
 **Inputs**
 
@@ -40,13 +40,13 @@ Access: **Signed in** · Scope: `review:write` · Story: `SVC-V1-E4-01`
 | `fields[].confidence` | body | number | Yes | 0 to 1. | How sure the system was; orders the queue. |
 | `fields[].source_page, fields[].source_quote` | body | integer, string | No | Page 1 or more; quote 1 to 500 characters. | The evidence shown beside the value. |
 | `fields[].flagged, fields[].flag_reasons` | body | boolean, string[] | Yes | Flagged exactly when there is at least one reason. | Whether a person must decide on this field, and why. |
-| `hold` | body | boolean | No | Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false. | Hold the unflagged fields for the app until it releases them (`SVC-V1-E4-06`). The owner still sees and decides every flagged field. |
+| `hold` | body | boolean | No | Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false. | Hold the unflagged fields for the app until it releases them (`REVIEW-V1-E4-06`). The owner still sees and decides every flagged field. |
 | `Idempotency-Key` | header | string | No | 1 to 255 characters. | Makes a retried request safe. |
 
 **Behaviour**
 
 - Validates every field, stores the task as `open` with its own copy of the fields (each `pending`), and records `review.task_created`.
-- With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`SVC-V1-E4-06`). A person's own token or an API key cannot place a hold.
+- With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`REVIEW-V1-E4-06`). A person's own token or an API key cannot place a hold.
 
 **Responses**
 
@@ -127,7 +127,7 @@ Content-Type: application/json
 
 **Get the review queue.** The task and its fields: flagged fields first, lowest confidence first. Unflagged fields only when asked.
 
-Access: **Signed in** · Scope: `review:read` · Story: `SVC-V1-E4-01`
+Access: **Signed in** · Scope: `review:read` · Story: `REVIEW-V1-E4-01`
 
 **Inputs**
 
@@ -139,7 +139,7 @@ Access: **Signed in** · Scope: `review:read` · Story: `SVC-V1-E4-01`
 **Behaviour**
 
 - Read only. `resolved` counts flagged fields no longer `pending`; `can_complete` is true when none is pending.
-- While the task is held (`SVC-V1-E4-06`), the owner's own token or API key gets only the flagged fields, even with `all=true`, plus `held: true` and `fields_hidden`; the holding app, with a delegated token naming it in `act`, gets every field. `held_by` and `released_at` are on the task.
+- While the task is held (`REVIEW-V1-E4-06`), the owner's own token or API key gets only the flagged fields, even with `all=true`, plus `held: true` and `fields_hidden`; the holding app, with a delegated token naming it in `act`, gets every field. `held_by` and `released_at` are on the task.
 
 **Responses**
 
@@ -221,7 +221,7 @@ Authorization: Bearer <access token>
 
 **Accept, edit or mark a field as not on the document.** Records a person's decision on one field. Any field can be changed again until the task is completed.
 
-Access: **Signed in** · Scope: `review:write` · Story: `SVC-V1-E4-02`
+Access: **Signed in** · Scope: `review:write` · Story: `REVIEW-V1-E4-02`
 
 **Inputs**
 
@@ -235,9 +235,9 @@ Access: **Signed in** · Scope: `review:write` · Story: `SVC-V1-E4-02`
 
 - `accept` keeps the value; `edit` replaces it; `not_present` empties it.
 - Writes the old and new value, the action, who and when to the field's history, and records `review.field_updated`.
-- When the new value differs from the original, saves an eval candidate (`SVC-V1-E4-04`).
+- When the new value differs from the original, saves an eval candidate (`REVIEW-V1-E4-04`).
 - Also allowed after the task is completed, including after the app has charged for it (Nikhil's decision on #45): the change is recorded the same way, the task stays `completed`, and the latest values are the final document.
-- While the task is held (`SVC-V1-E4-06`), the owner may decide only flagged fields; an unflagged field answers `404 field_not_found`, as if it were not there.
+- While the task is held (`REVIEW-V1-E4-06`), the owner may decide only flagged fields; an unflagged field answers `404 field_not_found`, as if it were not there.
 
 **Responses**
 
@@ -301,7 +301,7 @@ Content-Type: application/json
 
 **Release held fields.** The holding app lets the owner see and correct every field, once its own condition is met (for DocFlow, the order is paid). Review never knows why.
 
-Access: **Service** · Scope: `review:write` · Story: `SVC-V1-E4-06`
+Access: **Service** · Scope: `review:write` · Story: `REVIEW-V1-E4-06`
 
 **Inputs**
 
@@ -362,7 +362,7 @@ Authorization: Bearer <delegated token, act: service:docflow>
 
 **Complete the review.** Marks the review finished and returns the values. Allowed once every flagged field is decided. Values can still be corrected afterwards, and every change is recorded. Re-checking the corrected values against the document's rules is the app's step before this, using the LLM Extraction service.
 
-Access: **Signed in** · Scope: `review:write` · Story: `SVC-V1-E4-03`
+Access: **Signed in** · Scope: `review:write` · Story: `REVIEW-V1-E4-03`
 
 **Inputs**
 
@@ -446,7 +446,7 @@ Content-Type: application/json
 
 **Corrections that could become eval cases.** Every value a person corrected, with what the model said, for the owner to approve as a real model mistake. It is shown only inside the app, to the admin; it is never exported (Nikhil's decision on #41).
 
-Access: **Admin** · Scope: `is_admin` · Story: `SVC-V1-E4-04`
+Access: **Admin** · Scope: `is_admin` · Story: `REVIEW-V1-E4-04`
 
 **Inputs**
 
@@ -504,7 +504,7 @@ Authorization: Bearer <access token>
 
 **Approve or reject a candidate.** The manual approval the story requires before any correction becomes ground truth.
 
-Access: **Admin** · Scope: `is_admin` · Story: `SVC-V1-E4-04`
+Access: **Admin** · Scope: `is_admin` · Story: `REVIEW-V1-E4-04`
 
 **Inputs**
 
@@ -558,7 +558,7 @@ Content-Type: application/json
 
 **How often people correct each field.** Replaces the export of corrections (Nikhil's decision on #41: a user's data never leaves their account). Numbers only: no values, no references, no user IDs.
 
-Access: **Admin** · Scope: `is_admin` · Story: `SVC-V1-E4-04`
+Access: **Admin** · Scope: `is_admin` · Story: `REVIEW-V1-E4-04`
 
 **Inputs**
 
@@ -570,7 +570,7 @@ Access: **Admin** · Scope: `is_admin` · Story: `SVC-V1-E4-04`
 **Behaviour**
 
 - Read only. Counts per field name over the period: fields reviewed, flagged, corrected, marked not present, and approved mistakes; with the correction rate and the share of corrections that had been flagged (how well flagging catches mistakes).
-- Every count is shown as it is, however small (Nikhil's decision on #81: hiding small counts would make the report hard to test with few users). Rules that hide small groups come in MVP2 (`SVC-V2-E10-04`).
+- Every count is shown as it is, however small (Nikhil's decision on #81: hiding small counts would make the report hard to test with few users). Rules that hide small groups come in MVP2 (`REVIEW-V2-E10-04`).
 
 **Responses**
 
@@ -633,7 +633,7 @@ Authorization: Bearer <access token>
 
 **Receive platform events.** Where other services' signed events arrive. In version 1 Review acts on one: a user's account was deleted.
 
-Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
+Access: **Service** · Scope: None: HMAC signature · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -685,12 +685,12 @@ HTTP/1.1 200 OK
 
 | Topic | How it works |
 |---|---|
-| Re-checking corrected values (SVC-V1-E4-03) | The rule checks belong to the LLM Extraction service. The app calls LLM Extraction `POST /validations` with the corrected values before completing the task here, and passes `checks_overridden` if the person confirms values that still fail. Review itself knows no document rules. |
-| Keyboard and touch (SVC-V1-E4-02 AC3) | A design rule of the components: Enter accepts, E edits, ↓ moves to the next field; on phones every action is a large button. |
+| Re-checking corrected values (REVIEW-V1-E4-03) | The rule checks belong to the LLM Extraction service. The app calls LLM Extraction `POST /validations` with the corrected values before completing the task here, and passes `checks_overridden` if the person confirms values that still fail. Review itself knows no document rules. |
+| Keyboard and touch (REVIEW-V1-E4-02 AC3) | A design rule of the components: Enter accepts, E edits, ↓ moves to the next field; on phones every action is a large button. |
 | Events Review announces | `review.task.completed` with `{task_id, reference}`, signed and delivered with retries from the outbox. |
 | DocFlow's endpoint | `POST /api/docflow/v1/documents/{documentId}/complete-review` belongs to the DocFlow app, which calls Extraction's checks and then this service. It is designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`). |
 | AI agents | Each endpoint is a tool on Review's MCP server, `POST /api/review/mcp`. An agent can propose corrections; completing a task on a user's behalf requires a user session, not an API key. |
-| Health and contract | Like every service, Review serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`). |
+| Health and contract | Like every service, Review serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`). |
 
 ## Constraints at the API level
 

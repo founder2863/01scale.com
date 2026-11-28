@@ -1,6 +1,6 @@
 # Gateway service — developer guide
 
-> **Version 1 · `apps/web` at 01scale.com/api.** Status: designed, not built. Stories: `CORE-V1-E0-08`, `CORE-V1-E1-06`.
+> **Version 1 · `apps/web` at 01scale.com/api.** Status: designed, not built. Stories: `GATEWAY-V1-E0-08`, `GATEWAY-V1-E1-06`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md).
 

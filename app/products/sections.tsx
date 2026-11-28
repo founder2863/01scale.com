@@ -6,16 +6,6 @@ import { ComponentGallery } from "./gallery/gallery";
 import { hasGallery } from "./gallery/modules";
 import { DEFAULT_TAB, tabGroups, tabHref, type Tab, type TabSlug } from "./tabs";
 
-// The product version each epics file belongs to (folders named by CORE-V1-E0-55).
-const EPICS_NAME: Record<string, string> = {
-  "docs/platform/core/v1/EPICS.md": "Platform Core V1",
-  "docs/platform/core/v2/EPICS.md": "Platform Core V2",
-  "docs/services/v1/EPICS.md": "platform services V1",
-  "docs/services/v2/EPICS.md": "platform services V2",
-  "docs/apps/docflow/v1/EPICS.md": "DocFlow V1",
-  "docs/apps/docflow/v2/EPICS.md": "DocFlow V2",
-  "docs/01scale/v1/EPICS.md": "01scale V1",
-};
 
 const REPO = "https://github.com/founder2863/01scale.com/blob/main";
 
@@ -274,8 +264,8 @@ function Requirements({ product }: { product: Product }) {
       ))}
 
       {/* One link per product version whose stories this module holds (CORE-V1-E0-44). */}
-      {product.epicsPaths.map((path) => (
-        <DocLink key={path} path={path} label={`All ${EPICS_NAME[path] ?? path} epics and stories on GitHub`} />
+      {product.epicsLinks.map((link) => (
+        <DocLink key={link.path} path={link.path} label={link.label} />
       ))}
     </>
   );

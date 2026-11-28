@@ -9,7 +9,7 @@ Turns a settled data model into SQL. If the data model is not settled, run `desi
 
 ## Read first
 
-`docs/process/DESIGN-RULES.md`, `docs/architecture/DATABASE-DESIGN.md`, the module's data model, and `docs/services/identity/v1/SCHEMA.md` as the example.
+`docs/process/DESIGN-RULES.md`, `docs/platform/architecture/DATABASE-DESIGN.md`, the module's data model, and `docs/services/identity/v1/SCHEMA.md` as the example.
 
 ## Write
 

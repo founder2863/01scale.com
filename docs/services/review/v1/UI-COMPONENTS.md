@@ -1,6 +1,6 @@
 # Human Review service — UI components
 
-> **Version 1 · A person checks flagged fields.** Status: UI components built in `@01scale/ui-review` 0.2.0, against a stand-in client; the service is designed, not built. Stories: `SVC-V1-E4-01`, `SVC-V1-E4-02`, `SVC-V1-E4-03`, `SVC-V1-E4-04`, `SVC-V1-E4-06`.
+> **Version 1 · A person checks flagged fields.** Status: UI components built in `@01scale/ui-review` 0.2.0, against a stand-in client; the service is designed, not built. Stories: `REVIEW-V1-E4-01`, `REVIEW-V1-E4-02`, `REVIEW-V1-E4-03`, `REVIEW-V1-E4-04`, `REVIEW-V1-E4-06`.
 
 What the Human Review service ships for apps to use, as the package `packages/ui-review`. Built: every component is shown live, in each of its states, on the module's UI Components page.
 

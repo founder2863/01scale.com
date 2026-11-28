@@ -1,12 +1,12 @@
 # LLM Extraction service — user journeys
 
-> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-03`, `SVC-V1-E3-04`, `SVC-V1-E3-05`, `SVC-V1-E3-08`, `SVC-V1-E3-09`.
+> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-03`, `EXTRACTION-V1-E3-04`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-08`, `EXTRACTION-V1-E3-09`.
 
 What a person sees and what the system does while a document is read, in version 1.
 
 ## Watch a document being read
 
-**Who:** Someone who has just uploaded an invoice · **Starts when:** The app starts extraction after the upload. · **Stories:** `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-04`
+**Who:** Someone who has just uploaded an invoice · **Starts when:** The app starts extraction after the upload. · **Stories:** `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -19,7 +19,7 @@ What a person sees and what the system does while a document is read, in version
 
 ## Check where a value came from
 
-**Who:** Someone looking at an extracted value · **Starts when:** Taps a field. · **Stories:** `SVC-V1-E3-04`
+**Who:** Someone looking at an extracted value · **Starts when:** Taps a field. · **Stories:** `EXTRACTION-V1-E3-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -31,7 +31,7 @@ What a person sees and what the system does while a document is read, in version
 
 ## Extraction fails, then a retry works
 
-**Who:** Someone whose extraction hit a problem · **Starts when:** The model is overloaded. · **Stories:** `SVC-V1-E3-01`
+**Who:** Someone whose extraction hit a problem · **Starts when:** The model is overloaded. · **Stories:** `EXTRACTION-V1-E3-01`
 
 | Step | The person | The system |
 |---|---|---|
@@ -44,7 +44,7 @@ What a person sees and what the system does while a document is read, in version
 
 ## Look at cost and speed
 
-**Who:** The owner (admin) · **Starts when:** Opens the jobs page. · **Stories:** `SVC-V1-E3-05`
+**Who:** The owner (admin) · **Starts when:** Opens the jobs page. · **Stories:** `EXTRACTION-V1-E3-05`
 
 | Step | The person | The system |
 |---|---|---|

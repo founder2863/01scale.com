@@ -1,6 +1,6 @@
 # Service access service — developer guide
 
-> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `SVC-V1-E1-03`, `CORE-V1-E0-07`, `DOCFLOW-V1-E0-09`.
+> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-03`, `SERVICEKIT-V1-E0-07`, `DOCFLOW-V1-E0-09`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md).
 
@@ -87,5 +87,5 @@ Environment variables on the service's own deployment. Secrets are never committ
 
 ## Open questions
 
-- Decided by Nikhil on 20 Nov 2026 (#73): in MVP1 a client secret changes only with a migration and a deployment. Rotation without downtime (two overlapping secrets per client) is MVP2 story `SVC-V2-E8-12`.
+- Decided by Nikhil on 20 Nov 2026 (#73): in MVP1 a client secret changes only with a migration and a deployment. Rotation without downtime (two overlapping secrets per client) is MVP2 story `IDENTITY-V2-E8-12`.
 - Starting scopes for each client are in the sample rows; each service's spec still has to name the scope of each endpoint (review finding M3).

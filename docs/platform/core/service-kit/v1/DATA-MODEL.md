@@ -1,8 +1,8 @@
 # Service template service — data model
 
-> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `CORE-V1-E0-01`, `CORE-V1-E0-02`, `CORE-V1-E0-03`, `CORE-V1-E0-05`, `CORE-V1-E0-07`.
+> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `SERVICEKIT-V1-E0-01`, `SERVICEKIT-V1-E0-02`, `SERVICEKIT-V1-E0-03`, `SERVICEKIT-V1-E0-05`, `SERVICEKIT-V1-E0-07`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 

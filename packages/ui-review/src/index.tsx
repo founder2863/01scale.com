@@ -348,7 +348,7 @@ export function CompleteReviewButton({
   );
 }
 
-// ---- Admin (SVC-V1-E4-05). Inside the app only; nothing here exports or copies user data.
+// ---- Admin (REVIEW-V1-E4-05). Inside the app only; nothing here exports or copies user data.
 
 const isNotFound = (e: unknown) => (e as { problem?: { status?: number } })?.problem?.status === 404;
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;

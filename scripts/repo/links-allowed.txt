@@ -1,6 +1,6 @@
 # Paths that check_links.py may find missing, each with its reason (one per line: path  # reason).
-docs/services/v2/DECISIONS.md  # written by SVC-V2-E8-08 (the Cognito migration record)
-docs/security/asvs-auth.md  # written by SVC-V2-E8-09 (the ASVS auth checklist)
+docs/services/v2/DECISIONS.md  # written by IDENTITY-V2-E8-08 (the Cognito migration record)
+docs/security/asvs-auth.md  # written by IDENTITY-V2-E8-09 (the ASVS auth checklist)
 scripts/site/autorep_design.py  # written when AutoRep's module page is designed (AUTOREP-V1-E1-04)
 docs/process/estimates.csv  # written by CORE-V1-E8-08 (token estimate for every story)
 docs/process/ROADMAP.md  # history in 01SCALE-V1-E0-54's status: now docs/process/roadmap/v<N>/

@@ -1,8 +1,8 @@
 # Payment service — data model
 
-> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`.
+> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 

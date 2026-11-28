@@ -1,12 +1,12 @@
 # Account management service — user journeys
 
-> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `SVC-V1-E1-05`, `SVC-V1-E1-10`, `CORE-V1-E0-06`.
+> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-05`, `IDENTITY-V1-E1-10`, `CORE-V1-E0-06`.
 
 What a person sees on the account page, and how they let an agent act for them.
 
 ## See my account
 
-**Who:** A signed-in user · **Starts when:** Opens Account from the user menu. · **Stories:** `SVC-V1-E1-05`
+**Who:** A signed-in user · **Starts when:** Opens Account from the user menu. · **Stories:** `IDENTITY-V1-E1-05`
 
 | Step | The person | The system |
 |---|---|---|
@@ -16,7 +16,7 @@ What a person sees on the account page, and how they let an agent act for them.
 
 ## Change my password
 
-**Who:** A signed-in user · **Starts when:** Taps Change password on the account page. · **Stories:** `SVC-V1-E1-05`
+**Who:** A signed-in user · **Starts when:** Taps Change password on the account page. · **Stories:** `IDENTITY-V1-E1-05`
 
 | Step | The person | The system |
 |---|---|---|
@@ -29,7 +29,7 @@ What a person sees on the account page, and how they let an agent act for them.
 
 ## Delete my account
 
-**Who:** A signed-in user · **Starts when:** Taps Delete account on the account page. · **Stories:** `SVC-V1-E1-05`
+**Who:** A signed-in user · **Starts when:** Taps Delete account on the account page. · **Stories:** `IDENTITY-V1-E1-05`
 
 | Step | The person | The system |
 |---|---|---|
@@ -41,7 +41,7 @@ What a person sees on the account page, and how they let an agent act for them.
 
 ## Give an agent access
 
-**Who:** A user who uses an AI agent · **Starts when:** Opens API keys on the account page. · **Stories:** `SVC-V1-E1-10`
+**Who:** A user who uses an AI agent · **Starts when:** Opens API keys on the account page. · **Stories:** `IDENTITY-V1-E1-10`
 
 | Step | The person | The system |
 |---|---|---|
@@ -54,7 +54,7 @@ What a person sees on the account page, and how they let an agent act for them.
 
 ## Revoke a key
 
-**Who:** A user · **Starts when:** Taps Revoke beside a key. · **Stories:** `SVC-V1-E1-10`
+**Who:** A user · **Starts when:** Taps Revoke beside a key. · **Stories:** `IDENTITY-V1-E1-10`
 
 | Step | The person | The system |
 |---|---|---|

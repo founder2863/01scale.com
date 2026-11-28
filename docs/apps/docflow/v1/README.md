@@ -34,8 +34,8 @@ This page covers DocFlow's own parts: the documents list, the JSON and CSV outpu
 
 **Not in this version**
 
-- Batches of documents: `SVC-V2-E9`, `DOCFLOW-V2-E12`
-- Paying with a saved card: `SVC-V2-E13`
+- Batches of documents: `EXTRACTION-V2-E9`, `DOCFLOW-V2-E12`
+- Paying with a saved card: `PAYMENT-V2-E13`
 - Anything a service does: it is designed in that service
 
 ## How DocFlow connects the services

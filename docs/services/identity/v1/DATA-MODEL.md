@@ -1,8 +1,8 @@
 # Identity service — data model
 
-> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `SVC-V1-E1-01`, `SVC-V1-E1-02`, `SVC-V1-E1-03`, `SVC-V1-E1-04`, `CORE-V1-E1-06`.
+> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `IDENTITY-V1-E1-01`, `IDENTITY-V1-E1-02`, `IDENTITY-V1-E1-03`, `IDENTITY-V1-E1-04`, `GATEWAY-V1-E1-06`.
 
-Only the tables login uses, all in the `identity` schema. No other service can read them; other services refer to a user by `id` only. Shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../architecture/DATABASE-DESIGN.md).
+Only the tables login uses, all in the `identity` schema. No other service can read them; other services refer to a user by `id` only. Shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Diagram
 

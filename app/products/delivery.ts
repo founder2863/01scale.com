@@ -56,13 +56,13 @@ export const delivery = {
     ],
     "scope_out": [
       "The success page and secure downloads: the DocFlow app (`DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`), designed with the DocFlow app shell",
-      "SMS, push and notification preferences: `SVC-V2-E14`",
+      "SMS, push and notification preferences: `DELIVERY-V2-E14`",
       "Marketing email: not planned"
     ],
     "stories": [
       "DOCFLOW-V1-E7-01",
       "DOCFLOW-V1-E7-02",
-      "SVC-V1-E7-03"
+      "DELIVERY-V1-E7-03"
     ],
     "uiStatus": "UI components built in `@01scale/ui-delivery` 0.1.1, against a stand-in client; the service is designed, not built"
   },
@@ -129,7 +129,7 @@ export const delivery = {
       "method": "POST",
       "path": "/api/delivery/v1/messages",
       "access": "Service",
-      "story": "SVC-V1-E7-03",
+      "story": "DELIVERY-V1-E7-03",
       "title": "Send a templated email to a user",
       "summary": "An app's server asks Delivery to email one of its users, acting for that user. Delivery looks up the address, fills the template, sends it through Resend and retries if needed. Only a delegated token is accepted, so a browser can never send email in 01scale's name.",
       "params": [
@@ -218,7 +218,7 @@ export const delivery = {
       "method": "GET",
       "path": "/api/delivery/v1/messages",
       "access": "Signed in",
-      "story": "SVC-V1-E7-03",
+      "story": "DELIVERY-V1-E7-03",
       "title": "My messages and their status",
       "summary": "The signed-in person's messages, newest first. The success page uses it to show 'Email couldn't be sent' when a send failed.",
       "params": [
@@ -270,7 +270,7 @@ export const delivery = {
       "method": "POST",
       "path": "/api/delivery/v1/events",
       "access": "Service",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Receive platform events",
       "summary": "Where other services' signed events arrive. In version 1 Delivery acts on one: a user's account was deleted.",
       "params": [
@@ -327,7 +327,7 @@ export const delivery = {
       "how": "`delivery.message.sent` and `delivery.message.failed`, with `{message_id, app, reference}`."
     },
     {
-      "topic": "Sending domain (SVC-V1-E7-03 AC3)",
+      "topic": "Sending domain (DELIVERY-V1-E7-03 AC3)",
       "how": "01scale.com is verified in Resend with its SPF and DKIM DNS records. Setup steps belong in `docs/infra/` when the service is built."
     },
     {
@@ -336,7 +336,7 @@ export const delivery = {
     },
     {
       "topic": "Health and contract",
-      "how": "`GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."
+      "how": "`GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."
     }
   ],
   "tables": [
@@ -613,7 +613,7 @@ export const delivery = {
     }
   ],
   "openQuestions": [
-    "Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`SVC-V1-E1-05`, PR #70). The event that triggers an email never carries the address.",
+    "Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`IDENTITY-V1-E1-05`, PR #70). The event that triggers an email never carries the address.",
     "Resend can report bounces and complaints by webhook. Version 1 records only whether Resend accepted the email; should a later bounce mark it failed?"
   ],
   "decisions": [],
@@ -623,7 +623,7 @@ export const delivery = {
       "who": "Someone who has just paid",
       "trigger": "Stripe confirms the payment.",
       "stories": [
-        "SVC-V1-E7-03"
+        "DELIVERY-V1-E7-03"
       ],
       "steps": [
         {
@@ -647,7 +647,7 @@ export const delivery = {
       "trigger": "Stripe's confirmation takes longer than 30 seconds.",
       "stories": [
         "DOCFLOW-V1-E7-01",
-        "SVC-V1-E7-03"
+        "DELIVERY-V1-E7-03"
       ],
       "steps": [
         {
@@ -666,7 +666,7 @@ export const delivery = {
       "who": "Someone whose mailbox rejects the email",
       "trigger": "Resend reports a failure.",
       "stories": [
-        "SVC-V1-E7-03"
+        "DELIVERY-V1-E7-03"
       ],
       "steps": [
         {

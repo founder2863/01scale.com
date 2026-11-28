@@ -1,6 +1,6 @@
 # Delivery service — developer guide
 
-> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `SVC-V1-E7-03`.
+> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `DELIVERY-V1-E7-03`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/download-and-email-delivery/readme`.
 
@@ -34,7 +34,7 @@ In this module the downloads themselves and the success page belong to the DocFl
 **Not in this version**
 
 - The success page and secure downloads: the DocFlow app (`DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`), designed with the DocFlow app shell
-- SMS, push and notification preferences: `SVC-V2-E14`
+- SMS, push and notification preferences: `DELIVERY-V2-E14`
 - Marketing email: not planned
 
 ## How an email is delivered
@@ -106,5 +106,5 @@ Environment variables on the service's own deployment. Secrets are never committ
 
 ## Open questions
 
-- Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`SVC-V1-E1-05`, PR #70). The event that triggers an email never carries the address.
+- Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`IDENTITY-V1-E1-05`, PR #70). The event that triggers an email never carries the address.
 - Resend can report bounces and complaints by webhook. Version 1 records only whether Resend accepted the email; should a later bounce mark it failed?

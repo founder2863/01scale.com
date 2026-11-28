@@ -31,7 +31,7 @@ Every skill in `.claude/skills/design-*` and `publish-product-page` reads this f
 2. **Scope is the current version only.** Do not describe a later version's behaviour except in one "Not in this version" list.
 3. **Never invent to fill a gap.** If something is not decided, the document says so. On the site, an undecided section shows "Coming Soon...".
 4. **One source per module.** A module's design content lives in one file, `scripts/site/<key>_design.py`, which holds data only; `scripts/site/render.py` turns it into the documents and the site data with `npm run site:data`. Never edit a generated file by hand: `docs/services/<service>/*.md`, `app/products/<key>.ts`, `app/products/data.ts`, `app/products/details.generated.ts`.
-5. **Follow the platform rules.** `docs/architecture/ARCHITECTURE.md`, `API-DESIGN.md` and `DATABASE-DESIGN.md` win over anything here. A service owns its data, publishes a contract, and never reaches into another service.
+5. **Follow the platform rules.** `docs/platform/architecture/ARCHITECTURE.md`, `API-DESIGN.md` and `DATABASE-DESIGN.md` win over anything here. A service owns its data, publishes a contract, and never reaches into another service.
 6. **Services are app-agnostic.** No DocFlow-specific wording or logic in a platform service's design.
 7. **Plain language.** A reader who is not a developer should follow the first paragraph of every section. Define a term the first time it is used.
 8. **Voice.** Decisions are Nikhil's: write "I chose", never "we". Descriptions of how the system behaves are in the present tense.

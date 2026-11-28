@@ -4,7 +4,7 @@
 // with synthetic data only. Nothing leaves the browser and nothing is kept between visits (AC4):
 // Reset throws the whole platform away. When a service is built, the prototype's components call
 // the real API through the gateway instead, and this file is replaced by service-kit's mock
-// generator (CORE-V1-E0-07 AC10).
+// generator (SERVICEKIT-V1-E0-07 AC10).
 //
 // Every call is written to a log so the visitor can watch which service answers each step.
 

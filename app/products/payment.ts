@@ -55,16 +55,16 @@ export const payment = {
       "List a person's orders; keep them, anonymized, if the account is deleted"
     ],
     "scope_out": [
-      "Saved cards and one-tap payment: `SVC-V2-E13`",
-      "Paying for a batch of documents: `SVC-V2-E13-04`",
+      "Saved cards and one-tap payment: `PAYMENT-V2-E13`",
+      "Paying for a batch of documents: `PAYMENT-V2-E13-04`",
       "Refunds: not designed",
       "Live (real-money) payments: not planned for the portfolio",
       "Currencies other than USD"
     ],
     "stories": [
-      "SVC-V1-E6-01",
-      "SVC-V1-E6-02",
-      "SVC-V1-E6-03"
+      "PAYMENT-V1-E6-01",
+      "PAYMENT-V1-E6-02",
+      "PAYMENT-V1-E6-03"
     ],
     "uiStatus": "UI components built in `@01scale/ui-payment` 0.2.1, against a stand-in client; the service is designed, not built"
   },
@@ -145,7 +145,7 @@ export const payment = {
       "method": "POST",
       "path": "/api/payment/v1/orders",
       "access": "Service",
-      "story": "SVC-V1-E6-01",
+      "story": "PAYMENT-V1-E6-01",
       "title": "Create an order and a checkout page",
       "summary": "An app's server asks for payment for something it sells, acting for the user who will pay. Payment records an order and returns the address of Stripe's checkout page. Only a delegated token is accepted (an app acting for a user, with `act`), so a browser session can never set a price.",
       "params": [
@@ -248,7 +248,7 @@ export const payment = {
       "method": "POST",
       "path": "/api/payment/v1/webhooks/stripe",
       "access": "Service",
-      "story": "SVC-V1-E6-02",
+      "story": "PAYMENT-V1-E6-02",
       "title": "Receive Stripe's events",
       "summary": "Stripe tells Payment what happened on its checkout page. This, not the browser, is what marks an order paid.",
       "params": [
@@ -300,7 +300,7 @@ export const payment = {
       "method": "GET",
       "path": "/api/payment/v1/orders/{orderId}",
       "access": "Signed in",
-      "story": "SVC-V1-E6-03",
+      "story": "PAYMENT-V1-E6-03",
       "title": "Get one order",
       "summary": "An order and its status. The success page polls it until the payment is confirmed.",
       "params": [
@@ -344,7 +344,7 @@ export const payment = {
       "method": "GET",
       "path": "/api/payment/v1/orders",
       "access": "Signed in",
-      "story": "SVC-V1-E6-03",
+      "story": "PAYMENT-V1-E6-03",
       "title": "List my orders",
       "summary": "The caller's orders, newest first. Used on the account page and to find an order by its reference.",
       "params": [
@@ -404,7 +404,7 @@ export const payment = {
       "method": "POST",
       "path": "/api/payment/v1/events",
       "access": "Service",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Receive platform events",
       "summary": "Where other services' signed events arrive. In version 1 Payment acts on one: a user's account was deleted.",
       "params": [
@@ -426,7 +426,7 @@ export const payment = {
         }
       ],
       "behaviour": [
-        "Keeps the user's orders as payment records (`SVC-V1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty."
+        "Keeps the user's orders as payment records (`IDENTITY-V1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty."
       ],
       "responses": [
         {
@@ -453,7 +453,7 @@ export const payment = {
       "how": "`payment.order.paid`, `payment.order.expired` and `payment.order.failed`, with `{order_id, app, reference, amount, currency}`, signed and delivered with retries from the outbox to the app that created the order."
     },
     {
-      "topic": "The checkout page (SVC-V1-E6-01)",
+      "topic": "The checkout page (PAYMENT-V1-E6-01)",
       "how": "Stripe's hosted page. 01scale never receives card details."
     },
     {
@@ -466,7 +466,7 @@ export const payment = {
     },
     {
       "topic": "Health and contract",
-      "how": "`GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."
+      "how": "`GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."
     }
   ],
   "tables": [
@@ -807,7 +807,7 @@ export const payment = {
   ],
   "openQuestions": [
     "Decided by Nikhil on 20 Nov 2026 (#67): a Stripe Checkout page stays open for 1 hour (Stripe allows 30 minutes to 24 hours).",
-    "Refunds are pending: story `SVC-V1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.",
+    "Refunds are pending: story `PAYMENT-V1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.",
     "Rate limits are starting values."
   ],
   "decisions": [],
@@ -817,9 +817,9 @@ export const payment = {
       "who": "Someone whose results are ready",
       "trigger": "Taps 'Pay $5.00'.",
       "stories": [
-        "SVC-V1-E6-01",
-        "SVC-V1-E6-02",
-        "SVC-V1-E6-03"
+        "PAYMENT-V1-E6-01",
+        "PAYMENT-V1-E6-02",
+        "PAYMENT-V1-E6-03"
       ],
       "steps": [
         {
@@ -846,7 +846,7 @@ export const payment = {
       "who": "Someone on Stripe's page",
       "trigger": "Taps back or Cancel on Stripe's page.",
       "stories": [
-        "SVC-V1-E6-03"
+        "PAYMENT-V1-E6-03"
       ],
       "steps": [
         {
@@ -869,8 +869,8 @@ export const payment = {
       "who": "Someone who left for more than an hour",
       "trigger": "Taps Pay again.",
       "stories": [
-        "SVC-V1-E6-01",
-        "SVC-V1-E6-02"
+        "PAYMENT-V1-E6-01",
+        "PAYMENT-V1-E6-02"
       ],
       "steps": [
         {
@@ -889,7 +889,7 @@ export const payment = {
       "who": "Someone whose card fails",
       "trigger": "Enters a declined test card on Stripe's page.",
       "stories": [
-        "SVC-V1-E6-02"
+        "PAYMENT-V1-E6-02"
       ],
       "steps": [
         {

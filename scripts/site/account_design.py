@@ -2,7 +2,7 @@
 
 Data only: scripts/site/render.py turns MODULE into docs/services/identity/v1/account/*.md
 and app/products/account.ts. Run `npm run site:data` after any change.
-Stories: SVC-V1-E1-05 (account page), SVC-V1-E1-10 (API keys for agents) and CORE-V1-E0-06 (keys at the gateway, MCP, audit).
+Stories: IDENTITY-V1-E1-05 (account page), IDENTITY-V1-E1-10 (API keys for agents) and CORE-V1-E0-06 (keys at the gateway, MCP, audit).
 Builds on Login using AWS (docs/services/identity/v1): same service, same schema.
 """
 import json
@@ -31,21 +31,21 @@ def ep(id, method, path, access, story, title, summary, params, behaviour, respo
 
 
 ENDPOINTS = [
-    ep("get-me", "GET", "/me", "Signed in", "SVC-V1-E1-05", "My account",
+    ep("get-me", "GET", "/me", "Signed in", "IDENTITY-V1-E1-05", "My account",
        "The signed-in person's email and when they joined.", [],
        ["Read only. Works with a session or an API key with any scope."],
        [response("200", "Always", "`id`, `email`, `created_at`.")], [NOT_AUTH],
        f"GET {BASE}/me HTTP/1.1\nHost: 01scale.com\nAuthorization: Bearer <access token>",
        json.dumps({"id": U1, "email": "priya@example.com", "created_at": "2026-11-12T08:01:44Z"}, indent=2)),
-    ep("start-password-change", "POST", "/me/password-change", "Signed in", "SVC-V1-E1-05", "Start a password change",
+    ep("start-password-change", "POST", "/me/password-change", "Signed in", "IDENTITY-V1-E1-05", "Start a password change",
        "Sends the person to Cognito's hosted page to set a new password, and back to the account page afterwards.", [],
        ["Session only.", "Starts a login exactly as `GET /auth/login` does (state, nonce and PKCE in the login cookie), with `return_to` = `/account?password_changed=1`.",
         "Returns the address of Cognito's hosted forgot-password page for this app. The person receives a code by email, sets a new password, then signs in.",
-        "On that sign-in, Login's callback revokes every older session (as for a reset, `SVC-V1-E1-04`) and records `auth.password_changed`."],
+        "On that sign-in, Login's callback revokes every older session (as for a reset, `IDENTITY-V1-E1-04`) and records `auth.password_changed`."],
        [response("200", "Always", "`redirect_url`, and the login cookie is set.")], [SESSION_ONLY, NOT_AUTH],
        f"POST {BASE}/me/password-change HTTP/1.1\n{H}",
        json.dumps({"redirect_url": "https://01scale-prod.auth.us-east-1.amazoncognito.com/forgotPassword?client_id=…&response_type=code&scope=openid+email&redirect_uri=https%3A%2F%2F01scale.com%2Fapi%2Fidentity%2Fv1%2Fauth%2Fcallback&state=…"}, indent=2)),
-    ep("delete-me", "DELETE", "/me", "Signed in", "SVC-V1-E1-05", "Delete my account",
+    ep("delete-me", "DELETE", "/me", "Signed in", "IDENTITY-V1-E1-05", "Delete my account",
        "Deletes the person's account; every service then deletes that person's data.",
        [param("confirm", "body", "string", "Yes", "Exactly `DELETE`.", "The person typed DELETE to confirm.")],
        ["Session only, with an `Origin` from 01scale.com.",
@@ -56,12 +56,12 @@ ENDPOINTS = [
        [error("422", "confirmation_mismatch", "`confirm` is not exactly `DELETE`."), SESSION_ONLY, error("503", "dependency_unavailable", "Cognito could not be reached. Nothing was deleted; safe to retry."), NOT_AUTH],
        f"DELETE {BASE}/me HTTP/1.1\n{H}\nContent-Type: application/json\n\n" + json.dumps({"confirm": "DELETE"}, indent=2),
        json.dumps({"logout_url": "https://01scale-prod.auth.us-east-1.amazoncognito.com/logout?client_id=…&logout_uri=https%3A%2F%2F01scale.com%2F"}, indent=2)),
-    ep("list-api-keys", "GET", "/api-keys", "Signed in", "SVC-V1-E1-10", "List my API keys",
+    ep("list-api-keys", "GET", "/api-keys", "Signed in", "IDENTITY-V1-E1-10", "List my API keys",
        "The person's keys with name, prefix, scopes and when each was last used. Never the secret.", [],
        ["Session only. Revoked keys are not listed; expired keys are listed as expired."],
        [response("200", "Always", "`data[]` of API keys.")], [SESSION_ONLY, NOT_AUTH],
        f"GET {BASE}/api-keys HTTP/1.1\n{H}", json.dumps({"data": [KEY_SAMPLE]}, indent=2)),
-    ep("create-api-key", "POST", "/api-keys", "Signed in", "SVC-V1-E1-10", "Create an API key",
+    ep("create-api-key", "POST", "/api-keys", "Signed in", "IDENTITY-V1-E1-10", "Create an API key",
        "A key an agent or script uses instead of a browser. The secret is shown once.",
        [param("name", "body", "string", "Yes", "1 to 100 characters.", "What the key is for, such as 'Claude Desktop'."),
         param("scopes", "body", "string[]", "Yes", f"1 or more of: {SCOPE_TEXT}. No duplicates.", "What the key may do."),
@@ -74,7 +74,7 @@ ENDPOINTS = [
        [error("422", "validation_failed", "A name, scope or expiry is not allowed; `errors[]` says which."), error("409", "too_many_keys", "10 keys are already active."), SESSION_ONLY, NOT_AUTH],
        f"POST {BASE}/api-keys HTTP/1.1\n{H}\nContent-Type: application/json\nIdempotency-Key: 6f1c2a9e-key-create\n\n" + json.dumps({"name": "Claude Desktop", "scopes": KEY_SAMPLE["scopes"], "expires_at": "2027-02-15T00:00:00Z"}, indent=2),
        json.dumps({"api_key": {**KEY_SAMPLE, "last_used_at": None}, "secret": "sk_01s_Hq7vT2mX…(43 characters in all after sk_01s_)"}, indent=2)),
-    ep("revoke-api-key", "DELETE", "/api-keys/{keyId}", "Signed in", "SVC-V1-E1-10", "Revoke an API key",
+    ep("revoke-api-key", "DELETE", "/api-keys/{keyId}", "Signed in", "IDENTITY-V1-E1-10", "Revoke an API key",
        "Stops a key working at once.",
        [param("keyId", "path", "uuid", "Yes", "A key of the caller's.", "The key.")],
        ["Session only.", "Sets `revoked_at`; the next exchange of that key fails. An access token already issued from it lasts at most 5 more minutes.", "Records `auth.api_key_revoked`. Revoking an already revoked key answers `204` again."],
@@ -114,7 +114,7 @@ for _e in ENDPOINTS:
         _e["scope"] = SCOPE_OVERRIDES[_e["id"]]
 
 NO_ENDPOINT = [
-    {"topic": "The account page (SVC-V1-E1-05)", "how": "Composed by the DocFlow app at `/account`: Identity's `AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager`, DocFlow's documents count (`GET /api/docflow/v1/stats`) and Payment's orders (`GET /api/payment/v1/orders`)."},
+    {"topic": "The account page (IDENTITY-V1-E1-05)", "how": "Composed by the DocFlow app at `/account`: Identity's `AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager`, DocFlow's documents count (`GET /api/docflow/v1/stats`) and Payment's orders (`GET /api/payment/v1/orders`)."},
     {"topic": "Using a key (CORE-V1-E0-06 AC2)", "how": "The agent sends `Authorization: Bearer sk_01s_…` to the gateway, which exchanges it at `POST /token` and forwards the access token. Each service checks the token's `scopes` against the operation."},
     {"topic": "What a key can never do", "how": "Every endpoint on this page except `GET /me` requires `auth: session`, so a key cannot manage keys, change the password or delete the account. Payment's checkout gives an agent a `checkout_url` that a person must open (AC5)."},
     {"topic": "MCP (CORE-V1-E0-06 AC3)", "how": "Identity's MCP server at `POST /api/identity/mcp` exposes `getMe` only; the session-only operations are not tools."},
@@ -191,27 +191,27 @@ grant select, insert, update, delete on identity.api_keys to identity_service;
 """
 
 JOURNEYS = [
-    journey("See my account", "A signed-in user", "Opens Account from the user menu.", ["SVC-V1-E1-05"], [
+    journey("See my account", "A signed-in user", "Opens Account from the user menu.", ["IDENTITY-V1-E1-05"], [
         ("Sees their email, the date they joined, how many documents they have processed, and their orders.", "The page reads Identity `GET /me`, DocFlow's totals and Payment's orders."),
     ], "Nothing changes."),
-    journey("Change my password", "A signed-in user", "Taps Change password on the account page.", ["SVC-V1-E1-05"], [
+    journey("Change my password", "A signed-in user", "Taps Change password on the account page.", ["IDENTITY-V1-E1-05"], [
         ("Taps Change password.", "Identity starts a login and returns the address of Cognito's page."),
         ("On Cognito's page (not ours): receives a code by email, enters it and a new password.", "Cognito changes the password."),
         ("Signs in with the new password on Cognito's page.", "Identity signs them in, revokes their older sessions and records `auth.password_changed`."),
         ("Lands on the account page with 'Your password was changed'.", "The page reads `password_changed=1`."),
     ], "Only this browser stays signed in."),
-    journey("Delete my account", "A signed-in user", "Taps Delete account on the account page.", ["SVC-V1-E1-05"], [
+    journey("Delete my account", "A signed-in user", "Taps Delete account on the account page.", ["IDENTITY-V1-E1-05"], [
         ("Reads what will be deleted (documents, results, keys) and what is kept anonymized (orders, for records).", "Nothing is sent yet."),
         ("Types DELETE; the button becomes active; taps it.", "Identity deletes the Cognito user, then the account, and tells every service."),
         ("Lands on the home page, signed out, with 'Your account was deleted'.", "Each service deletes or anonymizes that person's data as the event arrives."),
     ], "The account is gone and cannot sign in. Signing up again with the same email creates a new, empty account."),
-    journey("Give an agent access", "A user who uses an AI agent", "Opens API keys on the account page.", ["SVC-V1-E1-10"], [
+    journey("Give an agent access", "A user who uses an AI agent", "Opens API keys on the account page.", ["IDENTITY-V1-E1-10"], [
         ("Taps New key, names it, picks what it may do and when it expires.", "Nothing is sent until they confirm."),
         ("Taps Create; sees the secret once, with Copy and 'You won't see this again'.", "Identity stores only the key's hash and records `auth.api_key_created`."),
         ("Pastes the key into the agent's settings.", "The agent's calls go through the gateway, which exchanges the key for a 5-minute token."),
         ("Later sees 'Last used 2 minutes ago' beside the key.", "Identity updates the key's last use at most once a minute."),
     ], "The agent can do what the scopes allow and nothing else; paying still needs the person."),
-    journey("Revoke a key", "A user", "Taps Revoke beside a key.", ["SVC-V1-E1-10"], [
+    journey("Revoke a key", "A user", "Taps Revoke beside a key.", ["IDENTITY-V1-E1-10"], [
         ("Confirms Revoke.", "Identity revokes the key and records `auth.api_key_revoked`."),
         ("The key leaves the list.", "The agent's next call fails with `invalid_api_key` within 5 minutes."),
     ], "The key never works again."),
@@ -251,7 +251,7 @@ MODULE = {
               "hosted": "In this version, setting a new password happens on Cognito's hosted page.", "token": "Claims added to Login's access token when the caller used an API key.",
               "schema": "The SQL for Account management, added to the `identity` schema after Login's tables."},
     "overview": {
-        "name": "Account management", "version": "Version 1 · Identity, second part", "status": "Designed, not built", "uiStatus": "UI components built in `@01scale/ui-identity` 0.3.0 (SVC-V1-E1-09), against a stand-in client; the service is designed, not built", "base": BASE,
+        "name": "Account management", "version": "Version 1 · Identity, second part", "status": "Designed, not built", "uiStatus": "UI components built in `@01scale/ui-identity` 0.3.0 (IDENTITY-V1-E1-09), against a stand-in client; the service is designed, not built", "base": BASE,
         "what": [
             "Account management lets a person see their account, change their password, delete their account, and give AI agents their own keys to act for them.",
             "It is the second part of the Identity service, after Login. It adds one table (API keys), the endpoint that announces a deleted account to every other service, and the lookup Delivery uses to find a person's email.",
@@ -263,8 +263,8 @@ MODULE = {
             {"title": "Dangerous actions keep a person in the loop", "text": "Only a browser session can create keys, change the password or delete the account; agents cannot pay."},
         ],
         "scope_in": ["`GET /me`, password change through Cognito, account deletion with `identity.user.deleted`", "API keys: create, list, revoke, scopes, expiry, exchange at the gateway", "A service lookup of a user's email for Delivery", "Components for any app's account page"],
-        "scope_out": ["Changing the email address: not planned for MVP1", "OAuth for agents instead of keys: later, after MVP2", "A password change on our own page: `SVC-V2-E8`, when identity is built by hand", "Exporting my data: not planned"],
-        "stories": ["SVC-V1-E1-05", "SVC-V1-E1-10", "CORE-V1-E0-06"],
+        "scope_out": ["Changing the email address: not planned for MVP1", "OAuth for agents instead of keys: later, after MVP2", "A password change on our own page: `IDENTITY-V2-E8`, when identity is built by hand", "Exporting my data: not planned"],
+        "stories": ["IDENTITY-V1-E1-05", "IDENTITY-V1-E1-10", "CORE-V1-E0-06"],
     },
     "flow": [
         {"who": "Browser", "what": "The account page shows Identity's components with DocFlow's totals and Payment's orders."},
@@ -295,11 +295,11 @@ MODULE = {
         {"name": "EVENTS_SIGNING_KEY", "value": "32 random bytes, base64", "secret": "Yes"},
     ],
     "openQuestions": [
-        "Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`SVC-V2-E8-10`).",
-        "Decided (#70): the column is `user_id`, as in `identity.sessions`; story `SVC-V1-E1-10` (then `MVP1-E0-06`) is updated.",
+        "Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`IDENTITY-V2-E8-10`).",
+        "Decided (#70): the column is `user_id`, as in `identity.sessions`; story `IDENTITY-V1-E1-10` (then `MVP1-E0-06`) is updated.",
         "Decided (#70): the key prefix is the first 8 characters after `sk_01s_`, since every key starts with `sk_01s_`.",
-        "Decided (#70): `GET /users/{userId}` is listed in `SVC-V1-E1-05` (Identity, which owns it) and `SVC-V1-E7-03` (Delivery, which calls it).",
-        "Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `SVC-V2-E8-11`, and only Identity changes.",
+        "Decided (#70): `GET /users/{userId}` is listed in `IDENTITY-V1-E1-05` (Identity, which owns it) and `DELIVERY-V1-E7-03` (Delivery, which calls it).",
+        "Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `IDENTITY-V2-E8-11`, and only Identity changes.",
         "API keys have no `payment:write` scope: only a person, through Stripe's page, completes a payment (`CORE-V1-E0-06` AC5).",
         "`docs/infra/cognito.md` needs a step for the IAM user that may call `AdminDeleteUser`.",
         "Starting limits: 10 active keys per person, 90-day default expiry, 1 year at most.",

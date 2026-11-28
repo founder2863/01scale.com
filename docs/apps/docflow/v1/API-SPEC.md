@@ -2,7 +2,7 @@
 
 > **Version 1 · The app that connects the services.** Status: designed, not built. Stories: `DOCFLOW-V1-E0-09`, `DOCFLOW-V1-E2-05`, `DOCFLOW-V1-E5-01`, `DOCFLOW-V1-E5-02`, `DOCFLOW-V1-E5-03`, `DOCFLOW-V1-E5-04`, `DOCFLOW-V1-E5-05`, `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`.
 
-Base address: `https://01scale.com/api/docflow/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/docflow/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Start a document.** Starts the DocFlow process for one invoice: creates the document and its upload in the Upload service with DocFlow's limits.
 
-Access: **Signed in** · Scope: `docflow:write` · Story: `SVC-V1-E2-02`
+Access: **Signed in** · Scope: `docflow:write` · Story: `UPLOAD-V1-E2-02`
 
 **Inputs**
 
@@ -104,7 +104,7 @@ Content-Type: application/json
 
 **Confirm the upload and start extraction.** Called by the upload component when the bytes are sent.
 
-Access: **Signed in** · Scope: `docflow:write` · Story: `SVC-V1-E2-03`
+Access: **Signed in** · Scope: `docflow:write` · Story: `UPLOAD-V1-E2-03`
 
 **Inputs**
 
@@ -279,7 +279,7 @@ Authorization: Bearer <access token>
 
 **Retry a failed extraction.** Starts a new extraction job after the last one failed.
 
-Access: **Signed in** · Scope: `docflow:write` · Story: `SVC-V1-E3-01`
+Access: **Signed in** · Scope: `docflow:write` · Story: `EXTRACTION-V1-E3-01`
 
 **Inputs**
 
@@ -337,7 +337,7 @@ Authorization: Bearer <access token>
 
 **Finish review.** Re-checks the corrected values and completes the review. The results are built from Review's values whenever they are looked at; nothing is stored.
 
-Access: **Signed in** · Scope: `docflow:write` · Story: `SVC-V1-E4-03`
+Access: **Signed in** · Scope: `docflow:write` · Story: `REVIEW-V1-E4-03`
 
 **Inputs**
 
@@ -604,7 +604,7 @@ Cache-Control: no-store
 
 **Start payment.** Sets the price and asks Payment for a checkout page.
 
-Access: **Signed in** · Scope: `docflow:write` · Story: `SVC-V1-E6-01`
+Access: **Signed in** · Scope: `docflow:write` · Story: `PAYMENT-V1-E6-01`
 
 **Inputs**
 
@@ -654,7 +654,7 @@ Authorization: Bearer <access token>
 
 **My DocFlow totals.** For the account page.
 
-Access: **Signed in** · Scope: `docflow:read` · Story: `SVC-V1-E1-05`
+Access: **Signed in** · Scope: `docflow:read` · Story: `IDENTITY-V1-E1-05`
 
 **Inputs:** none.
 

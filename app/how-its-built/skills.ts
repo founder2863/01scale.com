@@ -97,7 +97,7 @@ export const skills = [
     kind: "Across all modules",
     job: "Reads every module's design at once and checks the seams: calls between services, events, data ownership, failure cases, security and the sequence diagrams. Writes a findings report with severity, owner and proposal.",
     reads: "Every design, the architecture decisions and the stories",
-    makes: "An architecture review in docs/architecture/reviews",
+    makes: "An architecture review in docs/platform/architecture/reviews",
   },
 ].map((skill) => ({ ...skill, href: `${REPO}/.claude/skills/${skill.id}/SKILL.md` }));
 

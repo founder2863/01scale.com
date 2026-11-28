@@ -1,10 +1,10 @@
 # DocFlow V1 — Epics and stories
 
-Source: `docs/apps/docflow/v1/PRD.md`. Evals: `docs/evals/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/v1/EPICS.md`). Moved here from the former `MVP1-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
+Source: `docs/apps/docflow/v1/PRD.md`. Evals: `docs/services/extraction/v1/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/shared/v1/EPICS.md`). Moved here from the former `MVP1-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
 Each story becomes one GitHub issue: `[ID] Title`. Size, in person-days for a human team including tests, review and QA: S ≈ 3, M ≈ 8, L ≈ 15 (Nikhil's decision on PR #125; it replaced S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days).
 Acceptance criteria (AC) use Given / When / Then. A story is done when all its AC pass, tests exist for its logic, and its evals (if any) meet thresholds.
 
-**Architecture.** 01scale is a set of independent platform services (Identity, Upload, LLM Extraction, Human Review, Payment, Delivery) behind one gateway, and DocFlow is the first app assembled from them. See `docs/architecture/ARCHITECTURE.md`. Every story names the **Service** that owns it and carries an **API design** (endpoints, request, response, errors) and a **Database design** (tables in that service's own schema). They are the contract for the story: review them before code is written, and change the story first if the design needs to change. Shared rules are in `docs/architecture/API-DESIGN.md` and `docs/architecture/DATABASE-DESIGN.md`. Nothing here is built until its story is picked up.
+**Architecture.** 01scale is a set of independent platform services (Identity, Upload, LLM Extraction, Human Review, Payment, Delivery) behind one gateway, and DocFlow is the first app assembled from them. See `docs/platform/architecture/ARCHITECTURE.md`. Every story names the **Service** that owns it and carries an **API design** (endpoints, request, response, errors) and a **Database design** (tables in that service's own schema). They are the contract for the story: review them before code is written, and change the story first if the design needs to change. Shared rules are in `docs/platform/architecture/API-DESIGN.md` and `docs/platform/architecture/DATABASE-DESIGN.md`. Nothing here is built until its story is picked up.
 
 ---
 
@@ -81,7 +81,7 @@ As the owner, I want DocFlow to be a thin app that only connects platform servic
 
 ### DOCFLOW-V1-E5-05 · DocFlow holds results until payment — S
 As the owner, I want the full results unreadable through any API until the person has paid, so the preview is the only thing given away (API first: preview, then payment, then full data).
-- **AC1:** DocFlow starts every extraction job and review task with `hold: true` and a delegated token for the owner (`act: service:docflow`), so DocFlow is the holder (`SVC-V1-E3-08`, `SVC-V1-E4-06`).
+- **AC1:** DocFlow starts every extraction job and review task with `hold: true` and a delegated token for the owner (`act: service:docflow`), so DocFlow is the holder (`EXTRACTION-V1-E3-08`, `REVIEW-V1-E4-06`).
 - **AC2:** DocFlow reads results as the holder, with a delegated token, for the preview, the checks and the downloads; before payment its own API still returns only the four-field preview (`DOCFLOW-V1-E5-03` AC3).
 - **AC3:** On `payment.order.paid`, DocFlow releases the job and the task (each safe to repeat), then sets the document `paid` and asks Delivery for the email. If a release fails, the event is retried; the person is not blocked, because downloads are built by DocFlow as the holder.
 - **AC4:** A test shows that, before payment, the owner's own token gets only the flagged fields from Extraction and Review, and four fields from DocFlow; after payment, every field everywhere.
@@ -89,7 +89,7 @@ As the owner, I want the full results unreadable through any API until the perso
 - **API design:** No new endpoints. Uses Extraction `POST /jobs` with `hold`, `POST /jobs/{jobId}/release`, Review `POST /tasks` with `hold` and `POST /tasks/{taskId}/release`. Changes which token each step uses (see `docs/apps/docflow/v1/README.md`).
 - **Database design:** No tables. The hold lives in Extraction and Review.
 
-**Status: designed (#179), 23 Nov 2026 (Nikhil's decision; `docs/services/v1/DECISIONS.md`).**
+**Status: designed (#179), 23 Nov 2026 (Nikhil's decision; `docs/services/shared/v1/DECISIONS.md`).**
 
 ---
 
@@ -121,7 +121,7 @@ As the owner, I want the full results unreadable through any API until the perso
 ### DOCFLOW-V1-E9-01 · Go-live strategy and go/no-go checklist — M
 As the product manager, I want a written plan for taking DocFlow live, so the launch is a decision against criteria, not a date.
 - **AC1:** A go-live document in `docs/launch/` states the launch stages (private beta with invited users, then public), who is invited, and what each stage must show before the next.
-- **AC2:** A **go/no-go checklist** lists the entry criteria: every main-path story done, the pre-production stories in this epic done, evals at their thresholds (`docs/evals/EVALS.md`), no open severity-1 or severity-2 bugs, the spend cap tested.
+- **AC2:** A **go/no-go checklist** lists the entry criteria: every main-path story done, the pre-production stories in this epic done, evals at their thresholds (`docs/services/extraction/v1/EVALS.md`), no open severity-1 or severity-2 bugs, the spend cap tested.
 - **AC3:** It states the **rollback plan** (which version each service returns to and how), the communication plan (who hears what, where) and who decides go or no-go (Nikhil).
 - **AC4:** It names the launch metrics, taken from each module's Metrics section (`01SCALE-V1-E0-27`), and the targets for the first two weeks.
 - **Service:** Product (DocFlow and its services)
@@ -142,7 +142,7 @@ As an engineer, I want production set up the same way for every service, so the 
 As an engineer, I want every change to pass through staging and reach production the same way, so a release is predictable and can be undone.
 - **AC1:** A staging environment mirrors production (its own database branch, bucket and keys); every merge to `main` deploys a service to staging, and promotion to production is one step.
 - **AC2:** Database migrations run in staging first and are rehearsed against a copy of production's schema; a migration that cannot be undone needs a written plan in its PR.
-- **AC3:** Rolling back a service to its previous version takes one step and does not redeploy the others (`CORE-V1-E0-07` AC4).
+- **AC3:** Rolling back a service to its previous version takes one step and does not redeploy the others (`SERVICEKIT-V1-E0-07` AC4).
 - **AC4:** Risky changes can ship behind a flag that is off in production until turned on.
 - **Service:** Platform (operations) and Site (`apps/web`)
 - **API design:** No endpoints.
@@ -180,7 +180,7 @@ As a visitor, I want to know what happens to my data and what I agree to before 
 As the owner, I want to see the platform under load and under failure before users do, so limits and fallbacks are proven.
 - **AC1:** A load test against staging runs the whole journey at the expected peak and twice it; p95 latencies are compared with the targets in Monitoring (`CORE-V1-E0-25`).
 - **AC2:** The spend cap and rate limits are tested: past the cap, extraction stops with the documented error, and no further Claude calls are made.
-- **AC3:** Failure drills: each service taken down in turn returns the documented `503` problem response to its callers, retries are safe, and nothing is left half-done (`CORE-V1-E0-07` AC7).
+- **AC3:** Failure drills: each service taken down in turn returns the documented `503` problem response to its callers, retries are safe, and nothing is left half-done (`SERVICEKIT-V1-E0-07` AC7).
 - **AC4:** Results and fixes are written up; open issues go on the go/no-go checklist.
 - **Service:** Platform (operations) and Site (`apps/web`)
 - **API design:** No endpoints.
@@ -199,7 +199,7 @@ As the product manager, I want a few real people to use DocFlow before launch, s
 As a user or a developer, I want to know what each release changed, so I can trust and plan around it.
 - **AC1:** Each service and app keeps a changelog by version; each release has release notes: what changed, what was fixed, known issues, and any action a user or an API client must take.
 - **AC2:** The site shows the latest release notes for each module, from the changelogs, never typed twice.
-- **AC3:** API changes follow the versioning rules (`docs/architecture/API-DESIGN.md`): a breaking change is a new version with a deprecation date.
+- **AC3:** API changes follow the versioning rules (`docs/platform/architecture/API-DESIGN.md`): a breaking change is a new version with a deprecation date.
 - **Service:** Product and Site (`apps/web`)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -288,7 +288,7 @@ As sales and finance, I want every product we sell to have a SKU, so quotes, bil
 As a seller, I want to configure, price and quote a deal in one place, so quotes are right and approved.
 - **AC1:** Configure: a quote is built from SKUs (`DOCFLOW-V1-E10-03`) and bundles (`DOCFLOW-V1-E10-05`), with rules for what can be combined.
 - **AC2:** Price: list prices from Monetization (`01SCALE-V1-E0-28`), volume tiers, and discount bands with who may approve each band.
-- **AC3:** Quote: a quote document with terms and validity; an approved quote becomes a Stripe subscription or invoice (test mode), using the Stripe Billing spike's findings (`SVC-V1-E6-05`).
+- **AC3:** Quote: a quote document with terms and validity; an approved quote becomes a Stripe subscription or invoice (test mode), using the Stripe Billing spike's findings (`PAYMENT-V1-E6-05`).
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -461,7 +461,7 @@ As the product owner, I want the unit economics of each product, so pricing and 
 
 ### DOCFLOW-V1-E13-04 · Margin: current versus future — S
 As the product owner, I want to see today's margin against the margin as the services mature, so the path to profit is explicit.
-- **AC1:** Gross margin per product today (consuming external services) and as each service evolves to provide the capability itself (`docs/architecture/ARCHITECTURE.md`).
+- **AC1:** Gross margin per product today (consuming external services) and as each service evolves to provide the capability itself (`docs/platform/architecture/ARCHITECTURE.md`).
 - **AC2:** What changes the margin at each step: volume discounts, caching, smaller models, fewer reviews, own infrastructure.
 - **AC3:** A chart of margin over the roadmap's versions of each service.
 - **Service:** Business (CFO)
@@ -480,7 +480,7 @@ As the product owner, I want a list of ways to improve margin with their size an
 ### DOCFLOW-V1-E13-06 · Pricing page and billing operations — M
 As a buyer and as finance, I want clear public prices and billing that runs smoothly, so buying is easy and money is collected and refunded correctly.
 - **AC1:** A public pricing page for the platform services and DocFlow, from Monetization (`01SCALE-V1-E0-28`), SKUs (`DOCFLOW-V1-E10-03`) and bundles (`DOCFLOW-V1-E10-05`), with the free quota and what test mode means.
-- **AC2:** Billing operations: invoices and receipts, failed payments and retries, refunds policy (`SVC-V1-E6-04`), tax handling, and month-end reconciliation with Stripe (test mode).
+- **AC2:** Billing operations: invoices and receipts, failed payments and retries, refunds policy (`PAYMENT-V1-E6-04`), tax handling, and month-end reconciliation with Stripe (test mode).
 - **AC3:** Who owns each step, and the monthly billing report that feeds profitability tracking (`DOCFLOW-V1-E13-02`).
 - **Service:** Business (CFO)
 - **API design:** No endpoints.
@@ -583,7 +583,7 @@ As the security lead, I want to know which compliance requirements apply and whe
 
 ### DOCFLOW-V1-E15-04 · Responsible AI policy and AI disclosures — S
 As a user and as the security lead, I want clear rules for how AI is used in the product, so people know what the AI does and can trust it.
-- **AC1:** A responsible AI policy: what Claude does in each service, human review of low-confidence results, that customer documents are not used to train models, how model and prompt changes are evaluated (`docs/evals/EVALS.md`), and who is accountable.
+- **AC1:** A responsible AI policy: what Claude does in each service, human review of low-confidence results, that customer documents are not used to train models, how model and prompt changes are evaluated (`docs/services/extraction/v1/EVALS.md`), and who is accountable.
 - **AC2:** AI disclosures in the product and the documents: where AI extracts data, where a person reviews it, and how to report a wrong result.
 - **AC3:** The policy covers the joint marketing AI agent (`DOCFLOW-V1-E11-03`) and is checked in the compliance review (`DOCFLOW-V1-E15-03`).
 - **Service:** Business (CSO) and Platform

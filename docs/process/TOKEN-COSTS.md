@@ -11,25 +11,25 @@ Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,1
 | Phase 0 · Site launch (home page, demos, theme) | 7 | 5.09M | $2.65 | $0.70 | $3.35 | 78% |
 | Design · API and database for every story | 2 | 9.80M | $3.08 | $8.09 | $11.17 | 22% |
 | Architecture decision and Architecture page | 3 | 6.79M | $3.07 | $0.00 | $3.07 | 100% |
-| SVC-V1-E1 · Login design (Identity, version 1) | 6 | 13.64M | $9.90 | $9.04 | $18.94 | 38% |
-| SVC-V1-E1-01 · Cognito setup guidance | 4 | 3.17M | $1.00 | $0.00 | $1.00 | 100% |
+| IDENTITY-V1-E1 · Login design (Identity, version 1) | 6 | 13.64M | $9.90 | $9.04 | $18.94 | 38% |
+| IDENTITY-V1-E1-01 · Cognito setup guidance | 4 | 3.17M | $1.00 | $0.00 | $1.00 | 100% |
 | 01SCALE-V1-E0-10 · Products pages and navigation | 1 | 7.75M | $4.87 | $0.00 | $4.87 | 100% |
 | 01SCALE-V1-E0-11 · Product vision page | 3 | 9.08M | $2.45 | $0.95 | $3.40 | 66% |
 | CORE-V1-E0-12 · Design skills and How It's Built | 4 | 16.06M | $20.66 | $2.19 | $22.85 | 32% |
 | CORE-V1-E0-13 · Token cost tracking | 6 | 36.86M | $8.44 | $5.53 | $13.97 | 26% |
-| SVC-V1-E2 · Upload design | 4 | 33.51M | $5.01 | $2.23 | $7.24 | 62% |
-| SVC-V1-E3 · Extraction design | 1 | 15.65M | $4.03 | $0.00 | $4.03 | 100% |
-| SVC-V1-E4 · Human Review design | 6 | 20.75M | $1.73 | $2.52 | $4.25 | 28% |
+| UPLOAD-V1-E2 · Upload design | 4 | 33.51M | $5.01 | $2.23 | $7.24 | 62% |
+| EXTRACTION-V1-E3 · Extraction design | 1 | 15.65M | $4.03 | $0.00 | $4.03 | 100% |
+| REVIEW-V1-E4 · Human Review design | 6 | 20.75M | $1.73 | $2.52 | $4.25 | 28% |
 | DOCFLOW-V1-E5 · DocFlow app design (JSON and CSV output) | 1 | 2.67M | $0.94 | $0.00 | $0.94 | 100% |
-| SVC-V1-E6 · Payment design | 2 | 9.70M | $1.51 | $8.01 | $9.52 | 53% |
-| SVC-V1-E7 · Delivery design | 3 | 14.69M | $0.87 | $1.94 | $2.81 | 24% |
-| SVC-V1-E1-05, CORE-V1-E0-06 · Account management design | 3 | 9.04M | $1.77 | $16.48 | $18.25 | 21% |
-| CORE-V1-E0-07, CORE-V1-E0-08 · Service template and gateway design | 1 | 1.39M | $0.95 | $0.00 | $0.95 | 100% |
+| PAYMENT-V1-E6 · Payment design | 2 | 9.70M | $1.51 | $8.01 | $9.52 | 53% |
+| DELIVERY-V1-E7 · Delivery design | 3 | 14.69M | $0.87 | $1.94 | $2.81 | 24% |
+| IDENTITY-V1-E1-05, CORE-V1-E0-06 · Account management design | 3 | 9.04M | $1.77 | $16.48 | $18.25 | 21% |
+| SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 · Service template and gateway design | 1 | 1.39M | $0.95 | $0.00 | $0.95 | 100% |
 | Architect skill and MVP1 architecture review | 3 | 19.69M | $3.31 | $4.09 | $7.40 | 29% |
 | Founder decisions on MVP1 design questions (17 Nov) | 11 | 47.67M | $0.00 | $19.59 | $19.59 | 0% |
 | 01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · Market Outlook, PRD Reference and MCP (stories) | 2 | 4.07M | $0.91 | $0.00 | $0.91 | 100% |
 | 01SCALE-V1-E0-17 · Token yield explained on Token Costs | 2 | 11.77M | $2.19 | $0.00 | $2.19 | 100% |
-| SVC-V1-E3-06 · Ask questions about my documents, RAG (story) | 1 | 4.21M | $0.84 | $0.00 | $0.84 | 100% |
+| EXTRACTION-V1-E3-06 · Ask questions about my documents, RAG (story) | 1 | 4.21M | $0.84 | $0.00 | $0.84 | 100% |
 | MVP2 stories: agents, roles and groups; scheduled payments; deactivation | 2 | 5.61M | $7.99 | $0.00 | $7.99 | 100% |
 | Vercel Web Analytics on the site | 2 | 5.81M | $0.94 | $0.00 | $0.94 | 100% |
 | 01SCALE-V1-E0-18 to 01SCALE-V1-E0-21 · Try it, design system, architecture section, section order (stories) | 1 | 4.05M | $1.55 | $0.00 | $1.55 | 100% |
@@ -51,13 +51,13 @@ Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,1
 | 01SCALE-V1-E0-49 · Section menu on phones, and Previous / Next | 2 | 4.57M | $1.19 | $0.00 | $1.19 | 100% |
 | CORE-V1-E8-09 · Human cost script and skill | 2 | 4.91M | $0.00 | $0.00 | $0.00 (part pending) | 73% |
 | 01SCALE-V1-E8-10 · Total Projected Cost page, four tabs | 1 | 3.39M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
-| CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (CORE-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow) | 6 | 61.08M | $13.62 | $6.39 | $20.02 | 60% |
-| SVC-V1-E1-09, SVC-V1-E3-07, SVC-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review) | 1 | 16.68M | $4.46 | $0.00 | $4.46 | 100% |
+| CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (SERVICEKIT-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow) | 6 | 61.08M | $13.62 | $6.39 | $20.02 | 60% |
+| IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review) | 1 | 16.68M | $4.46 | $0.00 | $4.46 | 100% |
 | 01SCALE-V1-E8-11 · Name the navigation item "Total Cost" | 2 | 15.73M | $3.68 | $0.00 | $3.68 | 100% |
 | 01SCALE-V1-E0-50 · One Overview for every app (with the 01SCALE-V1-E0-51 story written alongside) | 3 | 4.97M | $2.47 | $0.00 | $2.47 | 100% |
 | 01SCALE-V1-E0-51 · DocFlow high-level design diagram | 1 | 5.37M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
-| SVC-V1-E3-08, SVC-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design) | 1 | 30.13M | $7.20 | $0.00 | $7.20 | 100% |
-| SVC-V1-E3-09 · A free daily quota for jobs a person starts (design) | 1 | 13.54M | $3.20 | $0.00 | $3.20 | 100% |
+| EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design) | 1 | 30.13M | $7.20 | $0.00 | $7.20 | 100% |
+| EXTRACTION-V1-E3-09 · A free daily quota for jobs a person starts (design) | 1 | 13.54M | $3.20 | $0.00 | $3.20 | 100% |
 | 01SCALE-V1-E0-52 · Design system page shows the components | 1 | 7.20M | $2.98 | $0.00 | $2.98 | 100% |
 | 01SCALE-V1-E0-53 · Hide the app flow bands on module pages | 1 | 1.73M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
 | 01SCALE-V1-E0-54 · Roadmap tab on How It's Built | 7 | 20.86M | $3.13 | $6.48 | $9.61 | 33% |
@@ -84,20 +84,22 @@ Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,1
 
 ## By epic: Product and Engineering
 
-Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.
+Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.
 
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CORE-V1-E0 · Foundation | 112.9M | $32.12 | $26.32 | $58.44 | $16.56 | 150.2M | $62.33 | $19.63 | $81.96 | $211.91 | $140.40 | $228.47 | $368.87 |
-| CORE-V1-E1 · Route protection | — | — | — | — | — | — | — | — | — | $9.93 | — | $9.93 | $9.93 |
+| CORE-V1-E0 · Foundation | 111.8M | $31.41 | $26.32 | $57.73 | $16.56 | 149.9M | $62.10 | $19.63 | $81.72 | $79.47 | $139.45 | $96.03 | $235.48 |
 | CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 169.7M | $45.97 | $18.52 | $64.50 | $76.16 | — | — | — | — | — | $64.50 | $76.16 | $140.66 |
-| SVC-V1-E0 · Eval harness (Extraction) | — | — | — | — | — | — | — | — | — | $26.49 | — | $26.49 | $26.49 |
-| SVC-V1-E1 · Accounts with AWS Cognito | 17.0M | $8.75 | $19.15 | $27.90 | — | 25.5M | $8.38 | $6.38 | $14.76 | $135.75 | $42.66 | $135.75 | $178.41 |
-| SVC-V1-E2 · Document upload to S3 | 25.1M | $3.75 | $1.67 | $5.43 | — | 8.4M | $1.25 | $0.56 | $1.81 | $72.84 | $7.24 | $72.84 | $80.08 |
-| SVC-V1-E3 · Extraction with Claude | 48.7M | $11.66 | $0.00 | $11.66 | — | 14.8M | $3.61 | $0.00 | $3.61 | $235.09 | $15.27 | $235.09 | $250.36 |
-| SVC-V1-E4 · Human review of low-confidence fields | 15.6M | $1.30 | $1.89 | $3.19 | — | 5.2M | $0.43 | $0.63 | $1.06 | $82.77 | $4.25 | $82.77 | $87.02 |
-| SVC-V1-E6 · Payment | 7.3M | $1.13 | $6.01 | $7.14 | — | 2.4M | $0.38 | $2.00 | $2.38 | $82.77 | $9.52 | $82.77 | $92.29 |
-| SVC-V1-E7 · Success, download and email | 11.0M | $0.65 | $1.46 | $2.11 | — | 3.7M | $0.22 | $0.49 | $0.70 | $26.49 | $2.81 | $26.49 | $29.30 |
+| GATEWAY-V1-E0 · Foundation | — | — | — | — | — | — | — | — | — | $26.49 | — | $26.49 | $26.49 |
+| GATEWAY-V1-E1 · Route protection | — | — | — | — | — | — | — | — | — | $9.93 | — | $9.93 | $9.93 |
+| SERVICEKIT-V1-E0 · Foundation | 1.0M | $0.71 | $0.00 | $0.71 | — | 0.3M | $0.24 | $0.00 | $0.24 | $105.95 | $0.95 | $105.95 | $106.90 |
+| IDENTITY-V1-E1 · Accounts with AWS Cognito | 17.0M | $8.75 | $19.15 | $27.90 | — | 25.5M | $8.38 | $6.38 | $14.76 | $135.75 | $42.66 | $135.75 | $178.41 |
+| UPLOAD-V1-E2 · Document upload to S3 | 25.1M | $3.75 | $1.67 | $5.43 | — | 8.4M | $1.25 | $0.56 | $1.81 | $72.84 | $7.24 | $72.84 | $80.08 |
+| EXTRACTION-V1-E0 · Eval harness (Extraction) | — | — | — | — | — | — | — | — | — | $26.49 | — | $26.49 | $26.49 |
+| EXTRACTION-V1-E3 · Extraction with Claude | 48.7M | $11.66 | $0.00 | $11.66 | — | 14.8M | $3.61 | $0.00 | $3.61 | $235.09 | $15.27 | $235.09 | $250.36 |
+| REVIEW-V1-E4 · Human review of low-confidence fields | 15.6M | $1.30 | $1.89 | $3.19 | — | 5.2M | $0.43 | $0.63 | $1.06 | $82.77 | $4.25 | $82.77 | $87.02 |
+| PAYMENT-V1-E6 · Payment | 7.3M | $1.13 | $6.01 | $7.14 | — | 2.4M | $0.38 | $2.00 | $2.38 | $82.77 | $9.52 | $82.77 | $92.29 |
+| DELIVERY-V1-E7 · Success, download and email | 11.0M | $0.65 | $1.46 | $2.11 | — | 3.7M | $0.22 | $0.49 | $0.70 | $26.49 | $2.81 | $26.49 | $29.30 |
 | DOCFLOW-V1-E0 · DocFlow app shell | — | — | — | — | — | — | — | — | — | $26.49 | — | $26.49 | $26.49 |
 | DOCFLOW-V1-E2 · Documents list | — | — | — | — | — | — | — | — | — | $9.93 | — | $9.93 | $9.93 |
 | DOCFLOW-V1-E5 · JSON review, metadata and CSV | 2.0M | $0.71 | $0.00 | $0.71 | — | 0.7M | $0.24 | $0.00 | $0.24 | $66.21 | $0.95 | $66.21 | $67.16 |
