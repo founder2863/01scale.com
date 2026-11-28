@@ -702,13 +702,13 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 8,
-      "buildTokens": 10370380,
-      "reworkTokens": 2737063,
+      "requests": 10,
+      "buildTokens": 11832631,
+      "reworkTokens": 3739528,
       "buildCost": 4.16,
       "reworkCost": 0.12,
       "totalCost": 4.28,
-      "yield": 79,
+      "yield": 76,
       "pending": true
     },
     {
@@ -737,8 +737,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 199,
-    "tokens": 939854953,
+    "requests": 201,
+    "tokens": 942319669,
     "buildCost": 256.42,
     "reworkCost": 151.67,
     "cost": 408.09,
@@ -789,17 +789,17 @@ export const costs = {
     "cost": 104.45
   },
   "totals": {
-    "requests": 317,
-    "tokens": 1168568813,
+    "requests": 319,
+    "tokens": 1171033529,
     "cost": 512.54,
     "buildCost": 256.42,
     "reworkCost": 151.67,
     "scaffoldingCost": 104.45,
     "storyYield": 64,
     "overallYield": 52,
-    "pendingRequests": 24,
-    "pendingEstimate": 15.03,
-    "pendingEstimated": 18
+    "pendingRequests": 26,
+    "pendingEstimate": 15.86,
+    "pendingEstimated": 20
   },
   "byKind": {
     "input": 0.2,
@@ -878,7 +878,7 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 176138892,
+            "tokens": 178603608,
             "build": 48.21,
             "rework": 18.65,
             "total": 66.85
@@ -1480,7 +1480,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 680772362,
+          "tokens": 683237078,
           "build": 142.44,
           "rework": 86.18,
           "total": 293.6
