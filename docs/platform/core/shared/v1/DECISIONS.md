@@ -98,3 +98,4 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Ledger rows for all services (DESIGN-ALL, ARCH-REVIEW) | Two backfilled Core stories of their own, `CORE-V1-E0-58` and `CORE-V1-E0-59`. |
 | Product Actual and Eng Actual | From the ledger's request timestamps: the gaps between requests in a session, each capped at 30 minutes, by story and phase, ÷ 8 hours; transcripts where they still exist. |
 | P&E Proj Token Cost on done stories | Kept (the projection from the story's sizes), so estimate and actual can be compared. |
+| MCP design | Missing so far: one Core story for the fundamentals (`CORE-V1-E0-60`) and one `MCP.md` design story per service, DocFlow and AutoRep. MCP design is done by product and engineering together with equal effort, so each has the same product and engineering size (Core M, the others S). |
