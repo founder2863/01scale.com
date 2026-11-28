@@ -1,6 +1,6 @@
 # @01scale/ui-core
 
-The 01scale design system (story `MVP1-E0-19`): design tokens and accessible base components that every service's UI package (`packages/ui-<service>`) builds on, so the platform looks like one product while each service ships on its own.
+The 01scale design system (story `CORE-V1-E0-19`): design tokens and accessible base components that every service's UI package (`packages/ui-<service>`) builds on, so the platform looks like one product while each service ships on its own.
 
 ## Use
 

@@ -1,6 +1,6 @@
 "use client";
 
-// Live component galleries for module pages (MVP1-E0-19 AC5): every built component, rendered from
+// Live component galleries for module pages (CORE-V1-E0-19 AC5): every built component, rendered from
 // its own package in each of its designed states. Each state gets its own client, fixed to answer
 // that way (loading never answers, failed answers with a problem, and so on), with synthetic data.
 // A component that is designed but not built yet says so instead (Nikhil's decision, 22 Nov 2026:

@@ -11,7 +11,7 @@ Assembly only. This skill adds no design content; it moves what exists onto the 
 
 | Source | Command | Generated |
 |---|---|---|
-| Stories in `docs/epics/*.md` | `npm run site:data` | `app/products/data.ts`: every module's requirements, endpoint list and data notes |
+| Stories in `docs/<product>/v<N>/EPICS.md` | `npm run site:data` | `app/products/data.ts`: every module's requirements, endpoint list and data notes |
 | `scripts/site/<key>_design.py` | `npm run site:data` | `docs/services/<service>/*.md`, `app/products/<key>.ts` and the registry `app/products/details.generated.ts` |
 
 Never edit a generated file by hand. Change the source and run the command.

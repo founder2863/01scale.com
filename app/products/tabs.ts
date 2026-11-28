@@ -1,5 +1,5 @@
 // The fifteen sections of every module page, in this order, under four headings
-// (story MVP1-E0-21, Nikhil's decision on PR #87: Market Outlook first).
+// (story 01SCALE-V1-E0-21, Nikhil's decision on PR #87: Market Outlook first).
 // Market Outlook opens at "/products/<module>"; every other section has its own address.
 export const tabGroups = [
   {

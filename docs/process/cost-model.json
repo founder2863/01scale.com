@@ -1,5 +1,5 @@
 {
-  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/decisions/MVP1-E8.md, 22 Nov 2026). The rate is an assumption until MVP1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
+  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
   "person_days_per_size": {
     "S": 3,
     "M": 8,
@@ -20,231 +20,234 @@
   "default_role": "engineer",
   "scope": {
     "epics_files": [
-      "docs/epics/MVP1-EPICS.md",
-      "docs/epics/AUTOREP-EPICS.md"
+      "docs/platform/core/v1/EPICS.md",
+      "docs/services/v1/EPICS.md",
+      "docs/apps/docflow/v1/EPICS.md",
+      "docs/01scale/v1/EPICS.md",
+      "docs/apps/autorep/v1/EPICS.md"
     ],
     "exclude_epics": [],
-    "why": "MVP1 only: Platform Core, the platform services, DocFlow (E0 to E7), the cost work itself (E8; Nikhil on PR #159) and AutoRep V1 (E1 to E6). MVP2 is out."
+    "why": "V1 of every product: Platform Core (with the cost work itself; Nikhil on PR #159), the platform services, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out."
   },
   "done": {
     "source": "Closed GitHub issues with state_reason completed, titled [ID] Title",
     "repo": "founder2863/01scale.com",
-    "fetched": "2026-11-27",
+    "fetched": "2026-11-28",
     "stories": [
       {
-        "id": "MVP1-E0-10",
+        "id": "01SCALE-V1-E0-10",
         "issue": 56,
         "closed": "2026-11-16"
       },
       {
-        "id": "MVP1-E0-11",
+        "id": "01SCALE-V1-E0-11",
         "issue": 58,
         "closed": "2026-11-16"
       },
       {
-        "id": "MVP1-E0-12",
-        "issue": 60,
-        "closed": "2026-11-17"
-      },
-      {
-        "id": "MVP1-E0-13",
-        "issue": 61,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E0-17",
+        "id": "01SCALE-V1-E0-17",
         "issue": 89,
         "closed": "2026-11-19"
       },
       {
-        "id": "MVP1-E0-19",
-        "issue": 96,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E0-21",
+        "id": "01SCALE-V1-E0-21",
         "issue": 98,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-22",
+        "id": "01SCALE-V1-E0-22",
         "issue": 99,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-23",
+        "id": "01SCALE-V1-E0-23",
         "issue": 100,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-31",
+        "id": "01SCALE-V1-E0-31",
         "issue": 109,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-32",
+        "id": "01SCALE-V1-E0-32",
         "issue": 113,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-33",
+        "id": "01SCALE-V1-E0-33",
         "issue": 114,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-34",
+        "id": "01SCALE-V1-E0-34",
         "issue": 115,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-35",
+        "id": "01SCALE-V1-E0-35",
         "issue": 116,
         "closed": "2026-11-21"
       },
       {
-        "id": "MVP1-E0-36",
+        "id": "01SCALE-V1-E0-36",
         "issue": 148,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-37",
+        "id": "01SCALE-V1-E0-37",
         "issue": 149,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-38",
+        "id": "01SCALE-V1-E0-38",
         "issue": 150,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-39",
+        "id": "01SCALE-V1-E0-39",
         "issue": 151,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-40",
+        "id": "01SCALE-V1-E0-40",
         "issue": 152,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-41",
+        "id": "01SCALE-V1-E0-41",
         "issue": 153,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-42",
+        "id": "01SCALE-V1-E0-42",
         "issue": 154,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-43",
+        "id": "01SCALE-V1-E0-43",
         "issue": 155,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-45",
+        "id": "01SCALE-V1-E0-45",
         "issue": 137,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-46",
+        "id": "01SCALE-V1-E0-46",
         "issue": 139,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-47",
+        "id": "01SCALE-V1-E0-47",
         "issue": 141,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-48",
+        "id": "01SCALE-V1-E0-48",
         "issue": 143,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-49",
+        "id": "01SCALE-V1-E0-49",
         "issue": 145,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E0-50",
+        "id": "01SCALE-V1-E0-50",
         "issue": 172,
         "closed": "2026-11-23"
       },
       {
-        "id": "MVP1-E0-52",
+        "id": "01SCALE-V1-E0-52",
         "issue": 182,
         "closed": "2026-11-23"
       },
       {
-        "id": "MVP1-E0-53",
+        "id": "01SCALE-V1-E0-53",
         "issue": 186,
         "closed": "2026-11-23"
       },
       {
-        "id": "MVP1-E0-54",
+        "id": "01SCALE-V1-E0-54",
         "issue": 188,
         "closed": "2026-11-26"
       },
       {
-        "id": "MVP1-E1-09",
-        "issue": 164,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E3-07",
-        "issue": 165,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E4-05",
-        "issue": 166,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E8-01",
+        "id": "01SCALE-V1-E8-01",
         "issue": 126,
         "closed": "2026-11-22"
       },
       {
-        "id": "MVP1-E8-09",
-        "issue": 156,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "MVP1-E8-10",
+        "id": "01SCALE-V1-E8-10",
         "issue": 157,
         "closed": "2026-11-23"
       },
       {
-        "id": "MVP1-E8-11",
+        "id": "01SCALE-V1-E8-11",
         "issue": 171,
         "closed": "2026-11-23"
       },
       {
-        "id": "MVP1-E8-12",
+        "id": "CORE-V1-E0-12",
+        "issue": 60,
+        "closed": "2026-11-17"
+      },
+      {
+        "id": "CORE-V1-E0-13",
+        "issue": 61,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "CORE-V1-E0-19",
+        "issue": 96,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "CORE-V1-E8-09",
+        "issue": 156,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "CORE-V1-E8-12",
         "issue": 192,
         "closed": "2026-11-26"
       },
       {
-        "id": "MVP1-E8-13",
+        "id": "CORE-V1-E8-13",
         "issue": 242,
         "closed": "2026-11-27"
       },
       {
-        "id": "MVP1-E8-14",
+        "id": "CORE-V1-E8-14",
         "issue": 252,
         "closed": "2026-11-27"
       },
       {
-        "id": "MVP1-E8-15",
+        "id": "CORE-V1-E8-15",
         "issue": 254,
         "closed": "2026-11-27"
       },
       {
-        "id": "MVP1-E8-16",
+        "id": "CORE-V1-E8-16",
         "issue": 256,
         "closed": "2026-11-27"
+      },
+      {
+        "id": "SVC-V1-E1-09",
+        "issue": 164,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "SVC-V1-E3-07",
+        "issue": 165,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "SVC-V1-E4-05",
+        "issue": 166,
+        "closed": "2026-11-22"
       }
     ]
   }

@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Nikhil Shrivastava |
 | Status | Decided by me: distributed services (Option 3). The supporting decisions are in §10. |
-| Related | `API-DESIGN.md`, `DATABASE-DESIGN.md`, `docs/prd/`, `docs/epics/` |
+| Related | `API-DESIGN.md`, `DATABASE-DESIGN.md`, the PRDs and epics in `docs/<product>/v<N>/` (`docs/platform/core/v1/PRD.md` §4) |
 
 ## 1. Summary
 
@@ -331,7 +331,7 @@ flowchart TB
 ## 11. What this changed in the plan
 
 - **Every story now names its owning service**, and its API design and database design follow this architecture: endpoints live under `/api/{service}/v1`, and tables live in that service's own schema.
-- **Three stories were added to the foundation epic**: the service template (`MVP1-E0-07`), the gateway (`MVP1-E0-08`) and the DocFlow app shell (`MVP1-E0-09`).
+- **Three stories were added to the foundation epic**: the service template (`CORE-V1-E0-07`), the gateway (`CORE-V1-E0-08`) and the DocFlow app shell (`DOCFLOW-V1-E0-09`).
 - **DocFlow became a thin app.** It owns only the process record (which file, job, review task and order belong together) and the invoice outputs. Everything else is a platform service it calls.
 - **Services became app-agnostic.** Upload stores files, not invoices; Payment takes an order with an opaque reference; Review reviews a set of fields. That is what lets Procure-to-Pay or Order-to-Cash reuse them.
 - **Build order:** service template and gateway → Identity → Upload → Extraction → Review → Payment → Delivery, with DocFlow growing by one step as each service ships.
@@ -397,7 +397,7 @@ Solid arrows are synchronous API calls, each through the gateway. Dashed arrows 
 
 - **[person]**: the signed-in person's own token, for steps they start.
 - **[delegated]**: a 5-minute token for that person, issued by Identity to the acting service, which is named in its `act` claim. It is used when no person is present (after an event), and always for Payment and Delivery, so only an app's server can set a price or send an email.
-- **Held results** (`MVP1-E3-08`, `E4-06`, `E5-05`): an app that starts work for a person may hold its results, with `hold: true` and a delegated token; the acting app in `act` becomes the holder. While held, the owner sees only the flagged fields, enough to review, and only the holder reads everything. The holder releases them when its own condition is met; DocFlow does so when the order is paid. I chose this over DocFlow owning the jobs and proxying every read, because the services stay app-agnostic (they know "held until the app releases", never "payment"), each service's components still call their own API, and every later app can gate results the same way. Decision log: `docs/decisions/MVP1-E5.md`.
+- **Held results** (`SVC-V1-E3-08`, `SVC-V1-E4-06`, `DOCFLOW-V1-E5-05`): an app that starts work for a person may hold its results, with `hold: true` and a delegated token; the acting app in `act` becomes the holder. While held, the owner sees only the flagged fields, enough to review, and only the holder reads everything. The holder releases them when its own condition is met; DocFlow does so when the order is paid. I chose this over DocFlow owning the jobs and proxying every read, because the services stay app-agnostic (they know "held until the app releases", never "payment"), each service's components still call their own API, and every later app can gate results the same way. Decision log: `docs/services/v1/DECISIONS.md`.
 - **[service]**: the service acting as itself, never for a user's data.
 
 DocFlow ignores an event that is not about the document's current job or order, so a late or repeated event changes nothing.
@@ -495,7 +495,7 @@ I decided this on 17 November 2026, while settling the open questions on the Doc
 
 | Stage | Owner | What it keeps | How long |
 |---|---|---|---|
-| Original document | Upload | The PDF or photo, a file in S3 | 30 days (S3 lifecycle rule); longer retention is `MVP2-E9-04` |
+| Original document | Upload | The PDF or photo, a file in S3 | 30 days (S3 lifecycle rule); longer retention is `SVC-V2-E9-04` |
 | Extracted data | LLM Extraction | Every field with value, confidence and source quote, linked to the user and the original file ID | Until the user deletes their account |
 | Reviewed data | Human Review | The final value of every field, and every change with who made it and when | Until the user deletes their account |
 | Results (JSON and CSV) | DocFlow | Nothing stored: built on demand from Review's final values plus Extraction's metadata | Always reflects the latest reviewed values |
@@ -505,7 +505,7 @@ I decided this on 17 November 2026, while settling the open questions on the Doc
 1. **The app hands the extracted fields to Review; Review never fetches from Extraction.** If Review called Extraction itself, Review would only work for documents that came through Extraction. A Procure-to-Pay app reviewing a typed-in purchase order, or a customer feeding Review from their own OCR tool, could not use it. Because DocFlow passes a plain list of fields, Review does not know or care where they came from. This keeps each component plug-and-play, and it follows §12.2: the app orchestrates, and services do not call each other to drive the process.
 2. **The final document is Review's data, and results are built when they are downloaded.** DocFlow keeps no result files. A download reads the final values from Review and the model and prompt version from Extraction, then builds `result.json` (validated against `schemas/invoice-v1.json`) and `result.csv` on the spot. Nothing expires after 30 days, and there is no copy that can fall out of date.
 3. **The person can edit fields after the review is completed, including after paying.** Edits are saved in Review like any correction, and the latest values are the final document. Payment is for the document, not for one version of it, so editing never asks for a new payment.
-4. **Extracted and reviewed data are kept until the user deletes their account.** The original document keeps the 30-day limit for now, because keeping it longer costs storage and holds more personal data. Keeping it longer, so it can be shown beside old results, is backlog story `MVP2-E9-04`.
+4. **Extracted and reviewed data are kept until the user deletes their account.** The original document keeps the 30-day limit for now, because keeping it longer costs storage and holds more personal data. Keeping it longer, so it can be shown beside old results, is backlog story `SVC-V2-E9-04`.
 
 **What this keeps true for every component:**
 - Each service is deployed on its own and holds only its own stage's data.
@@ -514,11 +514,11 @@ I decided this on 17 November 2026, while settling the open questions on the Doc
 
 ## 13. AutoRep: a second app, with its own agents
 
-AutoRep drafts replies to Google reviews with a team of AI agents (`docs/prd/AUTOREP-PRD.md`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
+AutoRep drafts replies to Google reviews with a team of AI agents (`docs/apps/autorep/v1/PRD.md`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
 
 I bent one rule on purpose. Apps are meant to be thin, and logic that a second app could use belongs in a service. For AutoRep V1, I keep the agent graph inside the app: the agents exist to answer reviews, and no other app would reuse them today. When a second app needs agents, the shared parts move into a service. The Google Business Profile code also stays in AutoRep; only a generic OAuth connection could become a platform service later.
 
-AutoRep runs as Python LangGraph on AWS Lambda, with its checkpoints in its own `autorep` schema in Neon, because a run can take minutes and then wait days for the owner's approval. The decisions and their trade-offs are in `docs/decisions/AUTOREP-E1.md`.
+AutoRep runs as Python LangGraph on AWS Lambda, with its checkpoints in its own `autorep` schema in Neon, because a run can take minutes and then wait days for the owner's approval. The decisions and their trade-offs are in `docs/apps/autorep/v1/DECISIONS.md`.
 
 §12.6 named the second app as the trigger to move to an event-driven architecture. AutoRep is that app, but it consumes no other app's events, so I kept orchestration for it (PR #112). I now move to events when two apps consume the same events.
 

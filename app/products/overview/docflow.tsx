@@ -1,8 +1,8 @@
 import type { AppOverviewData } from "../app-overview";
 import { DocflowDiagram } from "../docflow-diagram";
 
-// DocFlow V1's Overview content (MVP1-E0-50), from docs/prd/MVP1-PRD.md and MVP2-PRD.md.
-// Its design diagram is MVP1-E0-51.
+// DocFlow V1's Overview content (01SCALE-V1-E0-50), from docs/apps/docflow/v1/PRD.md and MVP2-PRD.md.
+// Its design diagram is 01SCALE-V1-E0-51.
 export const docflowOverview: AppOverviewData = {
   tryIt: {
     text: "Click through the whole DocFlow V1 journey: sign in, upload an invoice, watch it being read, check the flagged fields, pay in test mode and download the results.",

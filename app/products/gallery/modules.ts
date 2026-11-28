@@ -1,4 +1,4 @@
-// The modules whose UI Components section has a live gallery (MVP1-E0-19 AC5). Kept apart from
+// The modules whose UI Components section has a live gallery (CORE-V1-E0-19 AC5). Kept apart from
 // gallery.tsx, a client module, so the server-rendered page can read it.
 export const GALLERY_MODULES = [
   "login-using-aws",

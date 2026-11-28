@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-review: Human Review's components (docs/services/review/UI-COMPONENTS.md). They work
+// @01scale/ui-review: Human Review's components (docs/services/review/v1/UI-COMPONENTS.md). They work
 // for any set of fields: labels come from field names, checks from field types. Evidence is always
 // beside the value it supports. Re-checking values against document rules is the app's step.
 
@@ -348,7 +348,7 @@ export function CompleteReviewButton({
   );
 }
 
-// ---- Admin (MVP1-E4-05). Inside the app only; nothing here exports or copies user data.
+// ---- Admin (SVC-V1-E4-05). Inside the app only; nothing here exports or copies user data.
 
 const isNotFound = (e: unknown) => (e as { problem?: { status?: number } })?.problem?.status === 404;
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;

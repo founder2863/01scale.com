@@ -1,4 +1,4 @@
-// Nikhil's profile content for the home page (MVP1-E0-36 to E0-42). Every word and figure here is his:
+// Nikhil's profile content for the home page (01SCALE-V1-E0-36 to 01SCALE-V1-E0-42). Every word and figure here is his:
 // from his summary graphic, his résumés (conflicts resolved by him on PR #119), his functional
 // responsibilities chart and his other site. Change a figure here and it changes everywhere.
 
@@ -9,7 +9,7 @@ export const nameStrip = {
   headline: "Platform & AI Product Leader",
 };
 
-// ---------------------------------------------------------------- cover (E0-36)
+// ---------------------------------------------------------------- cover (01SCALE-V1-E0-36)
 
 export const cover = {
   title: "Apps & platforms I launched, enabled and scaled",
@@ -44,7 +44,7 @@ export const cover = {
   ],
 } as const;
 
-// ---------------------------------------------------------------- snapshot (E0-36)
+// ---------------------------------------------------------------- snapshot (01SCALE-V1-E0-36)
 
 export const snapshot = [
   {
@@ -61,7 +61,7 @@ export const snapshot = [
   },
 ] as const;
 
-// ---------------------------------------------------------------- in numbers (E0-37)
+// ---------------------------------------------------------------- in numbers (01SCALE-V1-E0-37)
 
 export const numbers = [
   { figure: "$100M+", label: "GTV in 18 months from embedded payments", source: "GovOS" },
@@ -74,7 +74,7 @@ export const numbers = [
   { figure: "17+", label: "years in platform, identity, payments and AI", source: "Career" },
 ] as const;
 
-// ---------------------------------------------------------------- companies worked for (E0-38, E0-39)
+// ---------------------------------------------------------------- companies worked for (01SCALE-V1-E0-38, 01SCALE-V1-E0-39)
 
 // One entry per company (Nikhil's decisions on PR #119): the role and dates, then his own breakdown
 // by category. Logo files are his, kept in public/logos/. GovOS product names are his fictional names:
@@ -247,7 +247,7 @@ export const companies: readonly {
   },
 ];
 
-// ---------------------------------------------------------------- academics (E0-40)
+// ---------------------------------------------------------------- academics (01SCALE-V1-E0-40)
 
 // No years on any degree (Nikhil's decision on PR #119).
 // Logo files supplied by Nikhil, trimmed and kept in public/logos/.
@@ -285,7 +285,7 @@ export const certifications = [
   "SAFe Product Owner / Product Manager (POPM)",
 ] as const;
 
-// ---------------------------------------------------------------- recommendations (E0-41)
+// ---------------------------------------------------------------- recommendations (01SCALE-V1-E0-41)
 
 // From LinkedIn, as published on Nikhil's other site: role and company only, no names.
 export const recommendations = [
@@ -297,7 +297,7 @@ export const recommendations = [
   { quote: "Nik was in charge of defining our B2B platform strategy, which became part of key applications.", role: "VP", company: "RegScale" },
 ] as const;
 
-// ---------------------------------------------------------------- LinkedIn and contact (E0-42)
+// ---------------------------------------------------------------- LinkedIn and contact (01SCALE-V1-E0-42)
 
 export const linkedin = {
   url: LINKEDIN,

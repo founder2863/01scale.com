@@ -17,7 +17,7 @@ const DOC_URL =
 type Step = { from: string; to: string; what: string; token: string | null; event: boolean };
 
 // The DocFlow sequence is read from the Mermaid diagram in ARCHITECTURE.md §12.2 at build time,
-// so this page and the architecture document cannot drift apart (MVP1-E0-23 AC3).
+// so this page and the architecture document cannot drift apart (01SCALE-V1-E0-23 AC3).
 function docflowSequence(): { steps: Step[]; note: string | null } {
   const doc = readFileSync(join(process.cwd(), "docs/architecture/ARCHITECTURE.md"), "utf8");
   const section = doc.slice(doc.indexOf("### 12.2"));
@@ -51,7 +51,7 @@ function docflowSequence(): { steps: Step[]; note: string | null } {
   return { steps, note };
 }
 
-// The DocFlow process record, from story MVP1-E0-09.
+// The DocFlow process record, from story DOCFLOW-V1-E0-09.
 const statuses = [
   "pending_upload",
   "uploaded",
@@ -67,7 +67,7 @@ const statuses = [
 const futureApps = [
   {
     name: APPS.autorep.name,
-    note: "AI-drafted replies to Google reviews, with its own agent graph (ARCHITECTURE.md §13). Designed; its Architecture & System Design comes with AUTOREP-E1-02.",
+    note: "AI-drafted replies to Google reviews, with its own agent graph (ARCHITECTURE.md §13). Designed; its Architecture & System Design comes with AUTOREP-V1-E1-02.",
     href: appHref("autorep", "V1"),
   },
   { name: `${APPS.p2pflow.name} (Procure-to-Pay)`, note: "Purchase orders, invoices and payments, reusing the same services.", href: null },

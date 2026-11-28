@@ -1,4 +1,4 @@
-// What 01scale costs to run and the limits that keep it cheap (story MVP1-E0-31).
+// What 01scale costs to run and the limits that keep it cheap (story 01SCALE-V1-E0-31).
 // Every value here is a decision recorded in a story; when a story changes, change this file in the same PR.
 
 // What is actually paid. The Claude API budget is the only cost beyond existing subscriptions.
@@ -53,7 +53,7 @@ export const providers = [
 // The Total line under the providers table: the cash ceilings added up (Claude $10 + Vercel $20).
 export const providersTotal = "$30, with AWS inside its credit";
 
-// Estimates until Extraction is built and measures them (MVP1-E3-05).
+// Estimates until Extraction is built and measures them (SVC-V1-E3-05).
 export const perExtraction = [
   {
     model: "Claude Opus 5.5",
@@ -75,54 +75,54 @@ export const constraints = [
     limit: "Changes per user",
     value: "10 a minute",
     why: "Demo services, not for batch or programmatic use",
-    story: "MVP1-E0-08",
+    story: "CORE-V1-E0-08",
   },
   {
     limit: "Reads per user",
     value: "60 a minute",
     why: "Enough for pages and progress checks",
-    story: "MVP1-E0-08",
+    story: "CORE-V1-E0-08",
   },
   {
     limit: "Calls with an API key",
     value: "10 a minute in total",
     why: "Agents can try every operation, but not in bulk",
-    story: "MVP1-E0-08",
+    story: "CORE-V1-E0-08",
   },
   {
     limit: "Extractions per user",
     value: "20 a day",
     why: "One person cannot use up the month's budget",
-    story: "MVP1-E0-26",
+    story: "CORE-V1-E0-26",
   },
   {
     limit: "Claude budget",
     value: "$5 on Opus 5.5, then $5 on Haiku 5.5, each month",
     why: "Keeps the bill fixed; the extraction page says which model read the document",
-    story: "MVP1-E3-02",
+    story: "SVC-V1-E3-02",
   },
   {
     limit: "When both budgets are used",
     value: "Extraction pauses until next month",
     why: "Visitors see when it is back instead of an error",
-    story: "MVP1-E3-04",
+    story: "SVC-V1-E3-04",
   },
   {
     limit: "Payments",
     value: "Stripe test mode",
     why: "The whole journey works and no real money moves",
-    story: "MVP1-E0-26",
+    story: "CORE-V1-E0-26",
   },
   {
     limit: "Original files",
     value: "Deleted after 30 days",
     why: "Less to store and less personal data kept",
-    story: "MVP1-E2-01",
+    story: "SVC-V1-E2-01",
   },
   {
     limit: "Secrets",
     value: "Never in the repository or a browser",
     why: "The repository is public; keys live only in Vercel and AWS",
-    story: "MVP1-E0-26",
+    story: "CORE-V1-E0-26",
   },
 ];

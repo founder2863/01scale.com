@@ -71,7 +71,7 @@ Services never see cookies or API keys, and they do not call Identity on each re
 
 ## Agent access
 
-- **API keys** (`MVP1-E0-06`): created by a signed-in user in Identity, shown once, stored as a hash, scoped per service, revocable.
+- **API keys** (`SVC-V1-E1-10`; accepted at the gateway by `CORE-V1-E0-06`): created by a signed-in user in Identity, shown once, stored as a hash, scoped per service, revocable.
 - **MCP**: each service exposes its operations as tools at `POST /api/{service}/mcp`; the gateway offers all of them at `POST /api/mcp`, namespaced by service.
 - **Humans stay in the loop where it matters**: an agent gets a `checkout_url` for the user to pay; it cannot manage keys, change the password or delete the account.
 - **Later**: OAuth for agent identity, so a third-party agent acts under its own identity with delegated consent.
@@ -84,10 +84,10 @@ Endpoints every service provides, from the shared service template.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `GET` | `/api/{service}/v1/audit-events` | Signed in | List my audit events in that service (admins: all users). | `MVP1-E0-02` |
-| `GET` | `/api/{service}/v1/health` | Public | Liveness check for that service. | `MVP1-E0-05` |
-| `GET` | `/api/{service}/v1/openapi.json` | Public | That service's OpenAPI 3.1 contract. | `MVP1-E0-05` |
-| `POST` | `/api/{service}/mcp` | Signed in | That service's MCP server: its operations exposed as tools for AI agents. | `MVP1-E0-06` |
+| `GET` | `/api/{service}/v1/audit-events` | Signed in | List my audit events in that service (admins: all users). | `CORE-V1-E0-02` |
+| `GET` | `/api/{service}/v1/health` | Public | Liveness check for that service. | `CORE-V1-E0-05` |
+| `GET` | `/api/{service}/v1/openapi.json` | Public | That service's OpenAPI 3.1 contract. | `CORE-V1-E0-05` |
+| `POST` | `/api/{service}/mcp` | Signed in | That service's MCP server: its operations exposed as tools for AI agents. | `CORE-V1-E0-06` |
 
 ### Gateway (platform)
 
@@ -95,9 +95,9 @@ The single front door at 01scale.com: routes each request to the service that ow
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `GET` | `/api/health` | Public | Health of the platform: the gateway and each service behind it. | `MVP1-E0-08` |
-| `GET` | `/api/openapi.json` | Public | One combined OpenAPI document for every service. | `MVP1-E0-08` |
-| `POST` | `/api/mcp` | Signed in | One combined MCP server: every service's tools, namespaced by service. | `MVP1-E0-08` |
+| `GET` | `/api/health` | Public | Health of the platform: the gateway and each service behind it. | `CORE-V1-E0-08` |
+| `GET` | `/api/openapi.json` | Public | One combined OpenAPI document for every service. | `CORE-V1-E0-08` |
+| `POST` | `/api/mcp` | Signed in | One combined MCP server: every service's tools, namespaced by service. | `CORE-V1-E0-08` |
 
 ### Identity (service)
 
@@ -105,43 +105,43 @@ Sign-in, sessions, accounts, API keys and the tokens every other service trusts.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `GET` | `/api/identity/v1/api-keys` | Signed in | List my API keys (name, prefix, scopes, last used). Never returns the secret. | `MVP1-E0-06` |
-| `POST` | `/api/identity/v1/api-keys` | Signed in | Create an API key for an agent or script. The secret is shown once. | `MVP1-E0-06` |
-| `DELETE` | `/api/identity/v1/api-keys/{keyId}` | Signed in | Revoke an API key immediately. | `MVP1-E0-06` |
-| `GET` | `/api/identity/v1/auth/login` | Public | Start sign-in or sign-up: redirects to the identity provider (OIDC + PKCE). | `MVP1-E1-02` |
-| `GET` | `/api/identity/v1/auth/callback` | Public | OIDC redirect target: exchanges the code and creates the session. | `MVP1-E1-03` |
-| `POST` | `/api/identity/v1/auth/logout` | Signed in | End the current session and sign out of the identity provider. | `MVP1-E1-03` |
-| `GET` | `/api/identity/v1/session` | Signed in | Who am I: the current session and user, or 401. | `MVP1-E1-03` |
-| `POST` | `/api/identity/v1/token` | Service | Exchange a session cookie or API key for a short-lived access token (called by the gateway). | `MVP1-E1-03` |
-| `POST` | `/api/identity/v1/token` (client credentials, token exchange) | Service | A service signs in as itself; a service allowed to act for users gets a 5-minute delegated token for one user (`act` claim). | `MVP1-E1-03` |
-| `GET` | `/api/identity/v1/users/{userId}` | Service | A user's verified email, for services that write to them (Delivery). | `MVP1-E7-01` |
-| `GET` | `/api/identity/v1/jwks` | Public | The public keys services use to verify access tokens. | `MVP1-E1-03` |
-| `GET` | `/api/identity/v1/me` | Signed in | My account: email and joined date. | `MVP1-E1-05` |
-| `POST` | `/api/identity/v1/me/password-change` | Signed in | Start a password change through the identity provider. | `MVP1-E1-05` |
-| `DELETE` | `/api/identity/v1/me` | Signed in | Delete my account. Every service then deletes that user's data. | `MVP1-E1-05` |
-| `POST` | `/api/identity/v1/auth/magic-links` | Public | Request a sign-in email. Always answers the same way. | `MVP2-E8-02` |
-| `POST` | `/api/identity/v1/auth/magic-links/confirm` | Public | Exchange a magic-link token for a session (deliberate POST). | `MVP2-E8-02` |
-| `POST` | `/api/identity/v1/auth/email-codes/verify` | Public | Sign in with the 6-digit code from the same email. | `MVP2-E8-03` |
-| `POST` | `/api/identity/v1/passkeys/registration-options` | Signed in | WebAuthn options to register a new passkey. | `MVP2-E8-04` |
-| `POST` | `/api/identity/v1/passkeys` | Signed in | Verify the registration and save the passkey. | `MVP2-E8-04` |
-| `GET` | `/api/identity/v1/passkeys` | Signed in | List my passkeys. | `MVP2-E8-04` |
-| `PATCH` | `/api/identity/v1/passkeys/{passkeyId}` | Signed in | Rename a passkey. | `MVP2-E8-04` |
-| `DELETE` | `/api/identity/v1/passkeys/{passkeyId}` | Signed in | Remove a passkey (needs recent re-authentication). | `MVP2-E8-04` |
-| `POST` | `/api/identity/v1/auth/passkeys/authentication-options` | Public | WebAuthn options to sign in with a passkey (no email needed). | `MVP2-E8-04` |
-| `POST` | `/api/identity/v1/auth/passkeys/verify` | Public | Verify a passkey assertion and create a session. | `MVP2-E8-04` |
-| `POST` | `/api/identity/v1/recovery-codes` | Signed in | Regenerate recovery codes; the old set stops working. | `MVP2-E8-05` |
-| `POST` | `/api/identity/v1/auth/recovery-codes/verify` | Public | Sign in with a single-use recovery code. | `MVP2-E8-05` |
-| `GET` | `/api/identity/v1/sessions` | Signed in | List my active sessions with device and last active time. | `MVP2-E8-06` |
-| `DELETE` | `/api/identity/v1/sessions/{sessionId}` | Signed in | Revoke one session. | `MVP2-E8-06` |
-| `DELETE` | `/api/identity/v1/sessions` | Signed in | Sign out everywhere else. | `MVP2-E8-06` |
-| `POST` | `/api/identity/v1/auth/reauthentication` | Signed in | Start re-authentication for a sensitive action. | `MVP2-E8-07` |
-| `POST` | `/api/identity/v1/auth/reauthentication/verify` | Signed in | Finish re-authentication; valid for 5 minutes. | `MVP2-E8-07` |
-| `POST` | `/api/identity/v1/me/email-change` | Signed in | Ask to change my email (confirmation goes to the new address). | `MVP2-E8-07` |
-| `POST` | `/api/identity/v1/me/email-change/confirm` | Signed in | Confirm the new email address. | `MVP2-E8-07` |
-| `GET` | `/api/identity/v1/admin/migration-report` | Admin | Users migrated from Cognito vs not yet migrated. | `MVP2-E8-08` |
-| `POST` | `/api/identity/v1/me/phone` | Signed in | Add a phone number; sends a 6-digit code. | `MVP2-E14-02` |
-| `POST` | `/api/identity/v1/me/phone/verify` | Signed in | Verify the phone number. | `MVP2-E14-02` |
-| `DELETE` | `/api/identity/v1/me/phone` | Signed in | Remove my phone number. | `MVP2-E14-02` |
+| `GET` | `/api/identity/v1/api-keys` | Signed in | List my API keys (name, prefix, scopes, last used). Never returns the secret. | `SVC-V1-E1-10` |
+| `POST` | `/api/identity/v1/api-keys` | Signed in | Create an API key for an agent or script. The secret is shown once. | `SVC-V1-E1-10` |
+| `DELETE` | `/api/identity/v1/api-keys/{keyId}` | Signed in | Revoke an API key immediately. | `SVC-V1-E1-10` |
+| `GET` | `/api/identity/v1/auth/login` | Public | Start sign-in or sign-up: redirects to the identity provider (OIDC + PKCE). | `SVC-V1-E1-02` |
+| `GET` | `/api/identity/v1/auth/callback` | Public | OIDC redirect target: exchanges the code and creates the session. | `SVC-V1-E1-03` |
+| `POST` | `/api/identity/v1/auth/logout` | Signed in | End the current session and sign out of the identity provider. | `SVC-V1-E1-03` |
+| `GET` | `/api/identity/v1/session` | Signed in | Who am I: the current session and user, or 401. | `SVC-V1-E1-03` |
+| `POST` | `/api/identity/v1/token` | Service | Exchange a session cookie or API key for a short-lived access token (called by the gateway). | `SVC-V1-E1-03` |
+| `POST` | `/api/identity/v1/token` (client credentials, token exchange) | Service | A service signs in as itself; a service allowed to act for users gets a 5-minute delegated token for one user (`act` claim). | `SVC-V1-E1-03` |
+| `GET` | `/api/identity/v1/users/{userId}` | Service | A user's verified email, for services that write to them (Delivery). | `DOCFLOW-V1-E7-01` |
+| `GET` | `/api/identity/v1/jwks` | Public | The public keys services use to verify access tokens. | `SVC-V1-E1-03` |
+| `GET` | `/api/identity/v1/me` | Signed in | My account: email and joined date. | `SVC-V1-E1-05` |
+| `POST` | `/api/identity/v1/me/password-change` | Signed in | Start a password change through the identity provider. | `SVC-V1-E1-05` |
+| `DELETE` | `/api/identity/v1/me` | Signed in | Delete my account. Every service then deletes that user's data. | `SVC-V1-E1-05` |
+| `POST` | `/api/identity/v1/auth/magic-links` | Public | Request a sign-in email. Always answers the same way. | `SVC-V2-E8-02` |
+| `POST` | `/api/identity/v1/auth/magic-links/confirm` | Public | Exchange a magic-link token for a session (deliberate POST). | `SVC-V2-E8-02` |
+| `POST` | `/api/identity/v1/auth/email-codes/verify` | Public | Sign in with the 6-digit code from the same email. | `SVC-V2-E8-03` |
+| `POST` | `/api/identity/v1/passkeys/registration-options` | Signed in | WebAuthn options to register a new passkey. | `SVC-V2-E8-04` |
+| `POST` | `/api/identity/v1/passkeys` | Signed in | Verify the registration and save the passkey. | `SVC-V2-E8-04` |
+| `GET` | `/api/identity/v1/passkeys` | Signed in | List my passkeys. | `SVC-V2-E8-04` |
+| `PATCH` | `/api/identity/v1/passkeys/{passkeyId}` | Signed in | Rename a passkey. | `SVC-V2-E8-04` |
+| `DELETE` | `/api/identity/v1/passkeys/{passkeyId}` | Signed in | Remove a passkey (needs recent re-authentication). | `SVC-V2-E8-04` |
+| `POST` | `/api/identity/v1/auth/passkeys/authentication-options` | Public | WebAuthn options to sign in with a passkey (no email needed). | `SVC-V2-E8-04` |
+| `POST` | `/api/identity/v1/auth/passkeys/verify` | Public | Verify a passkey assertion and create a session. | `SVC-V2-E8-04` |
+| `POST` | `/api/identity/v1/recovery-codes` | Signed in | Regenerate recovery codes; the old set stops working. | `SVC-V2-E8-05` |
+| `POST` | `/api/identity/v1/auth/recovery-codes/verify` | Public | Sign in with a single-use recovery code. | `SVC-V2-E8-05` |
+| `GET` | `/api/identity/v1/sessions` | Signed in | List my active sessions with device and last active time. | `SVC-V2-E8-06` |
+| `DELETE` | `/api/identity/v1/sessions/{sessionId}` | Signed in | Revoke one session. | `SVC-V2-E8-06` |
+| `DELETE` | `/api/identity/v1/sessions` | Signed in | Sign out everywhere else. | `SVC-V2-E8-06` |
+| `POST` | `/api/identity/v1/auth/reauthentication` | Signed in | Start re-authentication for a sensitive action. | `SVC-V2-E8-07` |
+| `POST` | `/api/identity/v1/auth/reauthentication/verify` | Signed in | Finish re-authentication; valid for 5 minutes. | `SVC-V2-E8-07` |
+| `POST` | `/api/identity/v1/me/email-change` | Signed in | Ask to change my email (confirmation goes to the new address). | `SVC-V2-E8-07` |
+| `POST` | `/api/identity/v1/me/email-change/confirm` | Signed in | Confirm the new email address. | `SVC-V2-E8-07` |
+| `GET` | `/api/identity/v1/admin/migration-report` | Admin | Users migrated from Cognito vs not yet migrated. | `SVC-V2-E8-08` |
+| `POST` | `/api/identity/v1/me/phone` | Signed in | Add a phone number; sends a 6-digit code. | `SVC-V2-E14-02` |
+| `POST` | `/api/identity/v1/me/phone/verify` | Signed in | Verify the phone number. | `SVC-V2-E14-02` |
+| `DELETE` | `/api/identity/v1/me/phone` | Signed in | Remove my phone number. | `SVC-V2-E14-02` |
 
 ### Upload (service)
 
@@ -149,12 +149,12 @@ Secure file intake and storage with short-lived links.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/upload/v1/files` | Signed in | Create a file record and get a presigned upload URL. | `MVP1-E2-02` |
-| `GET` | `/api/upload/v1/files/{fileId}` | Signed in | Get one file's details and status. | `MVP1-E2-02` |
-| `DELETE` | `/api/upload/v1/files/{fileId}` | Signed in | Delete a file and its stored object. | `MVP1-E2-02` |
-| `POST` | `/api/upload/v1/files/{fileId}/complete` | Signed in | Confirm the upload; the service verifies the stored file. | `MVP1-E2-03` |
-| `GET` | `/api/upload/v1/files/{fileId}/download-url` | Signed in | A short-lived link to read the file. | `MVP1-E2-03` |
-| `GET` | `/api/upload/v1/files` | Signed in | List my files. | `MVP1-E2-05` |
+| `POST` | `/api/upload/v1/files` | Signed in | Create a file record and get a presigned upload URL. | `SVC-V1-E2-02` |
+| `GET` | `/api/upload/v1/files/{fileId}` | Signed in | Get one file's details and status. | `SVC-V1-E2-02` |
+| `DELETE` | `/api/upload/v1/files/{fileId}` | Signed in | Delete a file and its stored object. | `SVC-V1-E2-02` |
+| `POST` | `/api/upload/v1/files/{fileId}/complete` | Signed in | Confirm the upload; the service verifies the stored file. | `SVC-V1-E2-03` |
+| `GET` | `/api/upload/v1/files/{fileId}/download-url` | Signed in | A short-lived link to read the file. | `SVC-V1-E2-03` |
+| `GET` | `/api/upload/v1/files` | Signed in | List my files. | `DOCFLOW-V1-E2-05` |
 
 ### LLM Extraction (service)
 
@@ -162,16 +162,16 @@ Turns a file into structured fields with confidence and evidence.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/extraction/v1/jobs` | Signed in | Start an extraction job for a file. Safe to call twice. A person's own jobs count toward a free daily quota (`MVP1-E3-09`). | `MVP1-E3-01` |
-| `GET` | `/api/extraction/v1/jobs/{jobId}` | Signed in | Extraction job status, for polling. | `MVP1-E3-01` |
-| `GET` | `/api/extraction/v1/jobs/{jobId}/fields` | Signed in | The extracted fields with value, confidence and evidence; only the flagged fields while a job is held for an app (`MVP1-E3-08`). | `MVP1-E3-02` |
-| `POST` | `/api/extraction/v1/jobs/{jobId}/release` | Service | The app holding a job's results releases them to the owner (`hold: true` on `POST /jobs`). | `MVP1-E3-08` |
-| `GET` | `/api/extraction/v1/usage` | Signed in | Today's free jobs a person started themselves, out of their daily quota. | `MVP1-E3-09` |
-| `POST` | `/api/extraction/v1/validations` | Signed in | Run the rule checks for a schema on a set of values. | `MVP1-E3-03` |
-| `GET` | `/api/extraction/v1/admin/jobs` | Admin | Last 100 jobs with tokens, cost, duration and failure rate. | `MVP1-E3-05` |
-| `POST` | `/api/extraction/v1/job-groups` | Signed in | Run several extraction jobs as one group with a concurrency limit. | `MVP2-E9-02` |
-| `GET` | `/api/extraction/v1/job-groups/{groupId}` | Signed in | Group status with each job's current step. | `MVP2-E9-02` |
-| `GET` | `/api/extraction/v1/jobs/{jobId}/enrichment` | Signed in | Web-sourced vendor metadata with citations for a job. | `MVP2-E11-01` |
+| `POST` | `/api/extraction/v1/jobs` | Signed in | Start an extraction job for a file. Safe to call twice. A person's own jobs count toward a free daily quota (`SVC-V1-E3-09`). | `SVC-V1-E3-01` |
+| `GET` | `/api/extraction/v1/jobs/{jobId}` | Signed in | Extraction job status, for polling. | `SVC-V1-E3-01` |
+| `GET` | `/api/extraction/v1/jobs/{jobId}/fields` | Signed in | The extracted fields with value, confidence and evidence; only the flagged fields while a job is held for an app (`SVC-V1-E3-08`). | `SVC-V1-E3-02` |
+| `POST` | `/api/extraction/v1/jobs/{jobId}/release` | Service | The app holding a job's results releases them to the owner (`hold: true` on `POST /jobs`). | `SVC-V1-E3-08` |
+| `GET` | `/api/extraction/v1/usage` | Signed in | Today's free jobs a person started themselves, out of their daily quota. | `SVC-V1-E3-09` |
+| `POST` | `/api/extraction/v1/validations` | Signed in | Run the rule checks for a schema on a set of values. | `SVC-V1-E3-03` |
+| `GET` | `/api/extraction/v1/admin/jobs` | Admin | Last 100 jobs with tokens, cost, duration and failure rate. | `SVC-V1-E3-05` |
+| `POST` | `/api/extraction/v1/job-groups` | Signed in | Run several extraction jobs as one group with a concurrency limit. | `SVC-V2-E9-02` |
+| `GET` | `/api/extraction/v1/job-groups/{groupId}` | Signed in | Group status with each job's current step. | `SVC-V2-E9-02` |
+| `GET` | `/api/extraction/v1/jobs/{jobId}/enrichment` | Signed in | Web-sourced vendor metadata with citations for a job. | `SVC-V2-E11-01` |
 
 ### Human Review (service)
 
@@ -179,20 +179,20 @@ A person checks the fields the system is unsure about.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/review/v1/tasks` | Signed in | Create a review task from a set of fields. | `MVP1-E4-01` |
-| `GET` | `/api/review/v1/tasks/{taskId}` | Signed in | The review queue: flagged fields first, lowest confidence first. | `MVP1-E4-01` |
-| `PATCH` | `/api/review/v1/tasks/{taskId}/fields/{fieldId}` | Signed in | Accept, edit or mark a field as not on the document. | `MVP1-E4-02` |
-| `POST` | `/api/review/v1/tasks/{taskId}/complete` | Signed in | Complete the task once every flagged field is resolved. | `MVP1-E4-03` |
-| `POST` | `/api/review/v1/tasks/{taskId}/release` | Service | The app holding a task's unflagged fields releases them to the owner (`hold: true` on `POST /tasks`). | `MVP1-E4-06` |
-| `GET` | `/api/review/v1/admin/eval-candidates` | Admin | Human corrections waiting for approval as eval cases. | `MVP1-E4-04` |
-| `GET` | `/api/review/v1/admin/accuracy` | Admin | How often people correct each field: counts and rates only, never values (decision on #41). | `MVP1-E4-04` |
-| `GET` | `/api/review/v1/admin/quality` | Admin | Judge vs human: agreement, confusion matrix, weakest fields (30 days). | `MVP2-E10-03` |
-| `POST` | `/api/review/v1/admin/quality/candidates` | Admin | Add judge/human disagreements to eval candidates inside Review's database; a count only, nothing leaves the service (#41). | `MVP2-E10-03` |
-| `GET` | `/api/review/v1/tasks/{taskId}/chat/messages` | Signed in | The correction chat history for a task. | `MVP2-E11-03` |
-| `POST` | `/api/review/v1/tasks/{taskId}/chat/messages` | Signed in | Ask the correction agent to fix data in plain language. | `MVP2-E11-03` |
-| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/apply` | Signed in | Apply a proposed change. | `MVP2-E11-03` |
-| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/reject` | Signed in | Reject a proposed change. | `MVP2-E11-03` |
-| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/undo` | Signed in | Undo an applied change. | `MVP2-E11-03` |
+| `POST` | `/api/review/v1/tasks` | Signed in | Create a review task from a set of fields. | `SVC-V1-E4-01` |
+| `GET` | `/api/review/v1/tasks/{taskId}` | Signed in | The review queue: flagged fields first, lowest confidence first. | `SVC-V1-E4-01` |
+| `PATCH` | `/api/review/v1/tasks/{taskId}/fields/{fieldId}` | Signed in | Accept, edit or mark a field as not on the document. | `SVC-V1-E4-02` |
+| `POST` | `/api/review/v1/tasks/{taskId}/complete` | Signed in | Complete the task once every flagged field is resolved. | `SVC-V1-E4-03` |
+| `POST` | `/api/review/v1/tasks/{taskId}/release` | Service | The app holding a task's unflagged fields releases them to the owner (`hold: true` on `POST /tasks`). | `SVC-V1-E4-06` |
+| `GET` | `/api/review/v1/admin/eval-candidates` | Admin | Human corrections waiting for approval as eval cases. | `SVC-V1-E4-04` |
+| `GET` | `/api/review/v1/admin/accuracy` | Admin | How often people correct each field: counts and rates only, never values (decision on #41). | `SVC-V1-E4-04` |
+| `GET` | `/api/review/v1/admin/quality` | Admin | Judge vs human: agreement, confusion matrix, weakest fields (30 days). | `SVC-V2-E10-03` |
+| `POST` | `/api/review/v1/admin/quality/candidates` | Admin | Add judge/human disagreements to eval candidates inside Review's database; a count only, nothing leaves the service (#41). | `SVC-V2-E10-03` |
+| `GET` | `/api/review/v1/tasks/{taskId}/chat/messages` | Signed in | The correction chat history for a task. | `SVC-V2-E11-03` |
+| `POST` | `/api/review/v1/tasks/{taskId}/chat/messages` | Signed in | Ask the correction agent to fix data in plain language. | `SVC-V2-E11-03` |
+| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/apply` | Signed in | Apply a proposed change. | `SVC-V2-E11-03` |
+| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/reject` | Signed in | Reject a proposed change. | `SVC-V2-E11-03` |
+| `POST` | `/api/review/v1/tasks/{taskId}/proposals/{proposalId}/undo` | Signed in | Undo an applied change. | `SVC-V2-E11-03` |
 
 ### Payment (service)
 
@@ -200,16 +200,16 @@ Orders, checkout and payment status.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/payment/v1/orders` | Service | Create an order and a Stripe Checkout session. Called by an app's server, never the browser. | `MVP1-E6-01` |
-| `POST` | `/api/payment/v1/webhooks/stripe` | Service | Stripe webhook: marks orders paid, expired or failed. | `MVP1-E6-02` |
-| `GET` | `/api/payment/v1/orders` | Signed in | List my orders. | `MVP1-E6-03` |
-| `GET` | `/api/payment/v1/orders/{orderId}` | Signed in | Get one order, for payment and success pages to poll. | `MVP1-E6-03` |
-| `POST` | `/api/payment/v1/payment-methods/setup-intents` | Signed in | Start saving a card (Stripe SetupIntent). | `MVP2-E13-02` |
-| `GET` | `/api/payment/v1/payment-methods` | Signed in | List my saved cards. | `MVP2-E13-03` |
-| `PATCH` | `/api/payment/v1/payment-methods/{paymentMethodId}` | Signed in | Make a card the default. | `MVP2-E13-03` |
-| `DELETE` | `/api/payment/v1/payment-methods/{paymentMethodId}` | Signed in | Remove a saved card (needs recent re-authentication). | `MVP2-E13-03` |
-| `POST` | `/api/payment/v1/payments` | Service | Charge a saved card. Called by an app's server, which sets the amount. | `MVP2-E13-04` |
-| `GET` | `/api/payment/v1/payments` | Signed in | Payment history, newest first. | `MVP2-E13-05` |
+| `POST` | `/api/payment/v1/orders` | Service | Create an order and a Stripe Checkout session. Called by an app's server, never the browser. | `SVC-V1-E6-01` |
+| `POST` | `/api/payment/v1/webhooks/stripe` | Service | Stripe webhook: marks orders paid, expired or failed. | `SVC-V1-E6-02` |
+| `GET` | `/api/payment/v1/orders` | Signed in | List my orders. | `SVC-V1-E6-03` |
+| `GET` | `/api/payment/v1/orders/{orderId}` | Signed in | Get one order, for payment and success pages to poll. | `SVC-V1-E6-03` |
+| `POST` | `/api/payment/v1/payment-methods/setup-intents` | Signed in | Start saving a card (Stripe SetupIntent). | `SVC-V2-E13-02` |
+| `GET` | `/api/payment/v1/payment-methods` | Signed in | List my saved cards. | `SVC-V2-E13-03` |
+| `PATCH` | `/api/payment/v1/payment-methods/{paymentMethodId}` | Signed in | Make a card the default. | `SVC-V2-E13-03` |
+| `DELETE` | `/api/payment/v1/payment-methods/{paymentMethodId}` | Signed in | Remove a saved card (needs recent re-authentication). | `SVC-V2-E13-03` |
+| `POST` | `/api/payment/v1/payments` | Service | Charge a saved card. Called by an app's server, which sets the amount. | `SVC-V2-E13-04` |
+| `GET` | `/api/payment/v1/payments` | Signed in | Payment history, newest first. | `SVC-V2-E13-05` |
 
 ### Delivery (service)
 
@@ -217,16 +217,16 @@ Email and, later, SMS and push notifications.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/delivery/v1/messages` | Service | Send a templated email to a user. Called by an app's server. | `MVP1-E7-03` |
-| `GET` | `/api/delivery/v1/messages` | Signed in | My messages and their delivery status. | `MVP1-E7-03` |
-| `GET` | `/api/delivery/v1/notification-preferences` | Signed in | My notification settings per channel and event. | `MVP2-E14-01` |
-| `PUT` | `/api/delivery/v1/notification-preferences` | Signed in | Replace my notification settings. | `MVP2-E14-01` |
-| `POST` | `/api/delivery/v1/webhooks/sms` | Service | Inbound SMS webhook: handles STOP opt-outs. | `MVP2-E14-02` |
-| `GET` | `/api/delivery/v1/push/public-key` | Public | The VAPID public key for web push. | `MVP2-E14-03` |
-| `POST` | `/api/delivery/v1/push-subscriptions` | Signed in | Register this device for push notifications. | `MVP2-E14-03` |
-| `DELETE` | `/api/delivery/v1/push-subscriptions/{subscriptionId}` | Signed in | Remove a device. | `MVP2-E14-03` |
-| `POST` | `/api/delivery/v1/notifications` | Service | Notify a user about an event on every channel they have enabled. Called by an app's server. | `MVP2-E14-04` |
-| `GET` | `/api/delivery/v1/notifications` | Signed in | My notification log: each attempt per channel. | `MVP2-E14-04` |
+| `POST` | `/api/delivery/v1/messages` | Service | Send a templated email to a user. Called by an app's server. | `SVC-V1-E7-03` |
+| `GET` | `/api/delivery/v1/messages` | Signed in | My messages and their delivery status. | `SVC-V1-E7-03` |
+| `GET` | `/api/delivery/v1/notification-preferences` | Signed in | My notification settings per channel and event. | `SVC-V2-E14-01` |
+| `PUT` | `/api/delivery/v1/notification-preferences` | Signed in | Replace my notification settings. | `SVC-V2-E14-01` |
+| `POST` | `/api/delivery/v1/webhooks/sms` | Service | Inbound SMS webhook: handles STOP opt-outs. | `SVC-V2-E14-02` |
+| `GET` | `/api/delivery/v1/push/public-key` | Public | The VAPID public key for web push. | `SVC-V2-E14-03` |
+| `POST` | `/api/delivery/v1/push-subscriptions` | Signed in | Register this device for push notifications. | `SVC-V2-E14-03` |
+| `DELETE` | `/api/delivery/v1/push-subscriptions/{subscriptionId}` | Signed in | Remove a device. | `SVC-V2-E14-03` |
+| `POST` | `/api/delivery/v1/notifications` | Service | Notify a user about an event on every channel they have enabled. Called by an app's server. | `SVC-V2-E14-04` |
+| `GET` | `/api/delivery/v1/notifications` | Signed in | My notification log: each attempt per channel. | `SVC-V2-E14-04` |
 
 ### DocFlow (app)
 
@@ -234,26 +234,26 @@ The first app: the invoice process assembled from the platform services.
 
 | Method | Path | Access | What it does | Story |
 |---|---|---|---|---|
-| `POST` | `/api/docflow/v1/webhooks/{service}` | Service | Receives signed events from platform services and moves the process forward. | `MVP1-E0-09` |
-| `GET` | `/api/docflow/v1/stats` | Signed in | My DocFlow totals for the account page. | `MVP1-E1-05` |
-| `POST` | `/api/docflow/v1/documents` | Signed in | Start the DocFlow process for one invoice: creates the document and its upload. | `MVP1-E2-02` |
-| `POST` | `/api/docflow/v1/documents/{documentId}/upload-complete` | Signed in | Confirm the upload and start extraction. | `MVP1-E2-03` |
-| `GET` | `/api/docflow/v1/documents` | Signed in | List my DocFlow documents with status and the next action. | `MVP1-E2-05` |
-| `GET` | `/api/docflow/v1/documents/{documentId}` | Signed in | Get one DocFlow document and the IDs of its parts in each service. | `MVP1-E2-05` |
-| `POST` | `/api/docflow/v1/documents/{documentId}/retry-extraction` | Signed in | Retry a failed extraction for a document. | `MVP1-E3-01` |
-| `POST` | `/api/docflow/v1/documents/{documentId}/complete-review` | Signed in | Finish review for a document: re-checks the corrected data and completes the review. | `MVP1-E4-03` |
-| `GET` | `/api/docflow/v1/documents/{documentId}/outputs` | Signed in | Results status: whether download is unlocked and whether the current values pass every check. | `MVP1-E5-01` |
-| `GET` | `/api/docflow/v1/documents/{documentId}/outputs/{format}/preview` | Signed in | Preview the JSON or CSV on screen before paying. | `MVP1-E5-01` |
-| `GET` | `/api/docflow/v1/documents/{documentId}/outputs/{format}/download` | Signed in | Download an output, built from Review's latest values. Locked until the order is paid. | `MVP1-E5-03` |
-| `POST` | `/api/docflow/v1/documents/{documentId}/checkout` | Signed in | Start payment for a document. | `MVP1-E6-01` |
-| `POST` | `/api/docflow/v1/batches` | Signed in | Create a batch of up to 10 documents; each file is checked on its own. | `MVP2-E9-01` |
-| `POST` | `/api/docflow/v1/batches/{batchId}/process` | Signed in | Start extraction for the batch once the uploads are confirmed. | `MVP2-E9-01` |
-| `GET` | `/api/docflow/v1/batches` | Signed in | List my batches. | `MVP2-E9-03` |
-| `GET` | `/api/docflow/v1/batches/{batchId}` | Signed in | Batch status with each document's step and status. | `MVP2-E9-03` |
-| `GET` | `/api/docflow/v1/batches/{batchId}/review` | Signed in | Review state across a batch: flagged fields left per document. | `MVP2-E12-01` |
-| `PATCH` | `/api/docflow/v1/batches/{batchId}/documents/{documentId}` | Signed in | Leave a document out of the batch (or put it back). | `MVP2-E12-01` |
-| `POST` | `/api/docflow/v1/batches/{batchId}/complete-review` | Signed in | Complete the batch review and build the batch outputs. | `MVP2-E12-01` |
-| `GET` | `/api/docflow/v1/batches/{batchId}/outputs` | Signed in | The outputs available for a batch. | `MVP2-E12-02` |
-| `GET` | `/api/docflow/v1/batches/{batchId}/outputs/{format}/preview` | Signed in | Preview the combined JSON or CSV. | `MVP2-E12-02` |
-| `GET` | `/api/docflow/v1/batches/{batchId}/outputs/{format}/download` | Signed in | Download batch.json, batch.csv or batch.zip. | `MVP2-E12-02` |
-| `POST` | `/api/docflow/v1/batches/{batchId}/pay` | Signed in | Pay for a batch with my default card in one tap. | `MVP2-E13-04` |
+| `POST` | `/api/docflow/v1/webhooks/{service}` | Service | Receives signed events from platform services and moves the process forward. | `DOCFLOW-V1-E0-09` |
+| `GET` | `/api/docflow/v1/stats` | Signed in | My DocFlow totals for the account page. | `SVC-V1-E1-05` |
+| `POST` | `/api/docflow/v1/documents` | Signed in | Start the DocFlow process for one invoice: creates the document and its upload. | `SVC-V1-E2-02` |
+| `POST` | `/api/docflow/v1/documents/{documentId}/upload-complete` | Signed in | Confirm the upload and start extraction. | `SVC-V1-E2-03` |
+| `GET` | `/api/docflow/v1/documents` | Signed in | List my DocFlow documents with status and the next action. | `DOCFLOW-V1-E2-05` |
+| `GET` | `/api/docflow/v1/documents/{documentId}` | Signed in | Get one DocFlow document and the IDs of its parts in each service. | `DOCFLOW-V1-E2-05` |
+| `POST` | `/api/docflow/v1/documents/{documentId}/retry-extraction` | Signed in | Retry a failed extraction for a document. | `SVC-V1-E3-01` |
+| `POST` | `/api/docflow/v1/documents/{documentId}/complete-review` | Signed in | Finish review for a document: re-checks the corrected data and completes the review. | `SVC-V1-E4-03` |
+| `GET` | `/api/docflow/v1/documents/{documentId}/outputs` | Signed in | Results status: whether download is unlocked and whether the current values pass every check. | `DOCFLOW-V1-E5-01` |
+| `GET` | `/api/docflow/v1/documents/{documentId}/outputs/{format}/preview` | Signed in | Preview the JSON or CSV on screen before paying. | `DOCFLOW-V1-E5-01` |
+| `GET` | `/api/docflow/v1/documents/{documentId}/outputs/{format}/download` | Signed in | Download an output, built from Review's latest values. Locked until the order is paid. | `DOCFLOW-V1-E5-03` |
+| `POST` | `/api/docflow/v1/documents/{documentId}/checkout` | Signed in | Start payment for a document. | `SVC-V1-E6-01` |
+| `POST` | `/api/docflow/v1/batches` | Signed in | Create a batch of up to 10 documents; each file is checked on its own. | `DOCFLOW-V2-E9-01` |
+| `POST` | `/api/docflow/v1/batches/{batchId}/process` | Signed in | Start extraction for the batch once the uploads are confirmed. | `DOCFLOW-V2-E9-01` |
+| `GET` | `/api/docflow/v1/batches` | Signed in | List my batches. | `DOCFLOW-V2-E9-03` |
+| `GET` | `/api/docflow/v1/batches/{batchId}` | Signed in | Batch status with each document's step and status. | `DOCFLOW-V2-E9-03` |
+| `GET` | `/api/docflow/v1/batches/{batchId}/review` | Signed in | Review state across a batch: flagged fields left per document. | `DOCFLOW-V2-E12-01` |
+| `PATCH` | `/api/docflow/v1/batches/{batchId}/documents/{documentId}` | Signed in | Leave a document out of the batch (or put it back). | `DOCFLOW-V2-E12-01` |
+| `POST` | `/api/docflow/v1/batches/{batchId}/complete-review` | Signed in | Complete the batch review and build the batch outputs. | `DOCFLOW-V2-E12-01` |
+| `GET` | `/api/docflow/v1/batches/{batchId}/outputs` | Signed in | The outputs available for a batch. | `DOCFLOW-V2-E12-02` |
+| `GET` | `/api/docflow/v1/batches/{batchId}/outputs/{format}/preview` | Signed in | Preview the combined JSON or CSV. | `DOCFLOW-V2-E12-02` |
+| `GET` | `/api/docflow/v1/batches/{batchId}/outputs/{format}/download` | Signed in | Download batch.json, batch.csv or batch.zip. | `DOCFLOW-V2-E12-02` |
+| `POST` | `/api/docflow/v1/batches/{batchId}/pay` | Signed in | Pay for a batch with my default card in one tap. | `SVC-V2-E13-04` |

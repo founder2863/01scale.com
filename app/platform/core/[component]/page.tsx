@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-// One Platform Core component (MVP1-E0-22 AC3): purpose, what a service gets, how to use it,
+// One Platform Core component (01SCALE-V1-E0-22 AC3): purpose, what a service gets, how to use it,
 // version, status and the stories that build it. The Design system also shows its components
-// live (MVP1-E0-52).
+// live (01SCALE-V1-E0-52).
 export default async function CoreComponentPage({ params }: { params: Promise<Params> }) {
   const component = find((await params).component);
   if (!component) notFound();
@@ -42,7 +42,7 @@ export default async function CoreComponentPage({ params }: { params: Promise<Pa
           <p className="lead">{component.purpose}</p>
           <p className="hero-meta">
             <span>{component.status}</span>
-            {/* The design system shows its package's version, read from package.json (MVP1-E0-52 AC3). */}
+            {/* The design system shows its package's version, read from package.json (01SCALE-V1-E0-52 AC3). */}
             <span>{component.slug === "design-system" ? `${UI_CORE.name} ${UI_CORE.version}` : component.version}</span>
           </p>
         </div>

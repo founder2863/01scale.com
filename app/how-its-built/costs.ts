@@ -40,8 +40,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E1",
-      "name": "MVP1-E1 · Login design (Identity, version 1)",
+      "key": "SVC-V1-E1",
+      "name": "SVC-V1-E1 · Login design (Identity, version 1)",
       "requests": 6,
       "buildTokens": 5197416,
       "reworkTokens": 8445956,
@@ -52,8 +52,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E1-01",
-      "name": "MVP1-E1-01 · Cognito setup guidance",
+      "key": "SVC-V1-E1-01",
+      "name": "SVC-V1-E1-01 · Cognito setup guidance",
       "requests": 4,
       "buildTokens": 3170067,
       "reworkTokens": 0,
@@ -64,8 +64,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-10",
-      "name": "MVP1-E0-10 · Products pages and navigation",
+      "key": "01SCALE-V1-E0-10",
+      "name": "01SCALE-V1-E0-10 · Products pages and navigation",
       "requests": 1,
       "buildTokens": 7750409,
       "reworkTokens": 0,
@@ -76,8 +76,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-11",
-      "name": "MVP1-E0-11 · Product vision page",
+      "key": "01SCALE-V1-E0-11",
+      "name": "01SCALE-V1-E0-11 · Product vision page",
       "requests": 3,
       "buildTokens": 6000124,
       "reworkTokens": 3077736,
@@ -88,8 +88,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-12",
-      "name": "MVP1-E0-12 · Design skills and How It's Built",
+      "key": "CORE-V1-E0-12",
+      "name": "CORE-V1-E0-12 · Design skills and How It's Built",
       "requests": 4,
       "buildTokens": 5187231,
       "reworkTokens": 10875540,
@@ -100,8 +100,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-13",
-      "name": "MVP1-E0-13 · Token cost tracking",
+      "key": "CORE-V1-E0-13",
+      "name": "CORE-V1-E0-13 · Token cost tracking",
       "requests": 6,
       "buildTokens": 9488541,
       "reworkTokens": 27372363,
@@ -112,8 +112,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E2",
-      "name": "MVP1-E2 · Upload design",
+      "key": "SVC-V1-E2",
+      "name": "SVC-V1-E2 · Upload design",
       "requests": 4,
       "buildTokens": 20858627,
       "reworkTokens": 12646959,
@@ -124,8 +124,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E3",
-      "name": "MVP1-E3 · Extraction design",
+      "key": "SVC-V1-E3",
+      "name": "SVC-V1-E3 · Extraction design",
       "requests": 1,
       "buildTokens": 15653506,
       "reworkTokens": 0,
@@ -136,8 +136,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E4",
-      "name": "MVP1-E4 · Human Review design",
+      "key": "SVC-V1-E4",
+      "name": "SVC-V1-E4 · Human Review design",
       "requests": 6,
       "buildTokens": 5810683,
       "reworkTokens": 14935667,
@@ -148,8 +148,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E5",
-      "name": "MVP1-E5 · DocFlow app design (JSON and CSV output)",
+      "key": "DOCFLOW-V1-E5",
+      "name": "DOCFLOW-V1-E5 · DocFlow app design (JSON and CSV output)",
       "requests": 1,
       "buildTokens": 2668470,
       "reworkTokens": 0,
@@ -160,8 +160,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E6",
-      "name": "MVP1-E6 · Payment design",
+      "key": "SVC-V1-E6",
+      "name": "SVC-V1-E6 · Payment design",
       "requests": 2,
       "buildTokens": 5154747,
       "reworkTokens": 4541588,
@@ -172,8 +172,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E7",
-      "name": "MVP1-E7 · Delivery design",
+      "key": "SVC-V1-E7",
+      "name": "SVC-V1-E7 · Delivery design",
       "requests": 3,
       "buildTokens": 3491642,
       "reworkTokens": 11194252,
@@ -184,8 +184,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E1-05",
-      "name": "MVP1-E1-05, E0-06 · Account management design",
+      "key": "SVC-V1-E1-05",
+      "name": "SVC-V1-E1-05, CORE-V1-E0-06 · Account management design",
       "requests": 3,
       "buildTokens": 1892303,
       "reworkTokens": 7148317,
@@ -196,8 +196,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-07",
-      "name": "MVP1-E0-07, E0-08 · Service template and gateway design",
+      "key": "CORE-V1-E0-07",
+      "name": "CORE-V1-E0-07, CORE-V1-E0-08 · Service template and gateway design",
       "requests": 1,
       "buildTokens": 1391192,
       "reworkTokens": 0,
@@ -232,8 +232,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-14-16",
-      "name": "MVP1-E0-14 to E0-16 · Market Outlook, PRD Reference and MCP (stories)",
+      "key": "01SCALE-V1-E0-14-16",
+      "name": "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · Market Outlook, PRD Reference and MCP (stories)",
       "requests": 2,
       "buildTokens": 4072016,
       "reworkTokens": 0,
@@ -244,8 +244,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-17",
-      "name": "MVP1-E0-17 · Token yield explained on Token Costs",
+      "key": "01SCALE-V1-E0-17",
+      "name": "01SCALE-V1-E0-17 · Token yield explained on Token Costs",
       "requests": 2,
       "buildTokens": 11774013,
       "reworkTokens": 0,
@@ -256,8 +256,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E3-06",
-      "name": "MVP1-E3-06 · Ask questions about my documents, RAG (story)",
+      "key": "SVC-V1-E3-06",
+      "name": "SVC-V1-E3-06 · Ask questions about my documents, RAG (story)",
       "requests": 1,
       "buildTokens": 4213259,
       "reworkTokens": 0,
@@ -292,8 +292,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-18-21",
-      "name": "MVP1-E0-18 to E0-21 · Try it, design system, architecture section, section order (stories)",
+      "key": "01SCALE-V1-E0-18-21",
+      "name": "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21 · Try it, design system, architecture section, section order (stories)",
       "requests": 1,
       "buildTokens": 4054132,
       "reworkTokens": 0,
@@ -304,8 +304,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-22-30",
-      "name": "MVP1-E0-22 to E0-30 · Platform Core, monitoring, security, product sections (stories)",
+      "key": "01SCALE-V1-E0-22-30",
+      "name": "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30 · Platform Core, monitoring, security, product sections (stories)",
       "requests": 2,
       "buildTokens": 1724987,
       "reworkTokens": 849206,
@@ -316,8 +316,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-31",
-      "name": "MVP1-E0-31 · Costs tab and the Claude demo budget",
+      "key": "01SCALE-V1-E0-31",
+      "name": "01SCALE-V1-E0-31 · Costs tab and the Claude demo budget",
       "requests": 1,
       "buildTokens": 5076346,
       "reworkTokens": 0,
@@ -328,8 +328,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-22-23",
-      "name": "MVP1-E0-22, E0-23 · Platform menu, Core and architecture pages",
+      "key": "01SCALE-V1-E0-22-23",
+      "name": "01SCALE-V1-E0-22, 01SCALE-V1-E0-23 · Platform menu, Core and architecture pages",
       "requests": 1,
       "buildTokens": 7335722,
       "reworkTokens": 0,
@@ -340,8 +340,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-21",
-      "name": "MVP1-E0-21 · Module page sections and two entry pages",
+      "key": "01SCALE-V1-E0-21",
+      "name": "01SCALE-V1-E0-21 · Module page sections and two entry pages",
       "requests": 3,
       "buildTokens": 4741669,
       "reworkTokens": 4048002,
@@ -364,8 +364,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-32-35",
-      "name": "MVP1-E0-32 to E0-35 · Products menu, app and service pages, a flow per app",
+      "key": "01SCALE-V1-E0-32-35",
+      "name": "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35 · Products menu, app and service pages, a flow per app",
       "requests": 5,
       "buildTokens": 10344428,
       "reworkTokens": 18636245,
@@ -376,8 +376,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-36-42",
-      "name": "MVP1-E0-36 to E0-42 · Home page: cover, numbers, companies, academics, recommendations",
+      "key": "01SCALE-V1-E0-36-42",
+      "name": "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42 · Home page: cover, numbers, companies, academics, recommendations",
       "requests": 15,
       "buildTokens": 16064641,
       "reworkTokens": 38065528,
@@ -388,8 +388,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-43",
-      "name": "MVP1-E0-43 · Platform Architecture diagram",
+      "key": "01SCALE-V1-E0-43",
+      "name": "01SCALE-V1-E0-43 · Platform Architecture diagram",
       "requests": 2,
       "buildTokens": 5288446,
       "reworkTokens": 0,
@@ -400,8 +400,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "AUTOREP-E6-03",
-      "name": "AUTOREP-E6-03 · AutoRep overview diagram",
+      "key": "AUTOREP-V1-E6-03",
+      "name": "AUTOREP-V1-E6-03 · AutoRep overview diagram",
       "requests": 2,
       "buildTokens": 8591095,
       "reworkTokens": 0,
@@ -412,8 +412,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8",
-      "name": "MVP1-E8 · Total projected cost (tab and stories)",
+      "key": "CORE-V1-E8",
+      "name": "CORE-V1-E8 · Total projected cost (tab and stories)",
       "requests": 4,
       "buildTokens": 14992701,
       "reworkTokens": 5041623,
@@ -424,8 +424,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E0-44",
-      "name": "MVP1-E0-44 · Product names and versions (story)",
+      "key": "CORE-V1-E0-44",
+      "name": "CORE-V1-E0-44 · Product names and versions (story)",
       "requests": 6,
       "buildTokens": 7744069,
       "reworkTokens": 289300,
@@ -436,8 +436,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-47",
-      "name": "MVP1-E0-47 · Payments article on Expensive Mistakes",
+      "key": "01SCALE-V1-E0-47",
+      "name": "01SCALE-V1-E0-47 · Payments article on Expensive Mistakes",
       "requests": 7,
       "buildTokens": 6625286,
       "reworkTokens": 2208872,
@@ -448,8 +448,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E0-45",
-      "name": "MVP1-E0-45 · Total tokens so far on the Token Costs tab",
+      "key": "01SCALE-V1-E0-45",
+      "name": "01SCALE-V1-E0-45 · Total tokens so far on the Token Costs tab",
       "requests": 2,
       "buildTokens": 1926762,
       "reworkTokens": 913026,
@@ -460,8 +460,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-46",
-      "name": "MVP1-E0-46 · Expensive Mistakes tab and four lessons",
+      "key": "01SCALE-V1-E0-46",
+      "name": "01SCALE-V1-E0-46 · Expensive Mistakes tab and four lessons",
       "requests": 2,
       "buildTokens": 3443224,
       "reworkTokens": 0,
@@ -472,8 +472,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-48",
-      "name": "MVP1-E0-48 · App pages with the module side menu",
+      "key": "01SCALE-V1-E0-48",
+      "name": "01SCALE-V1-E0-48 · App pages with the module side menu",
       "requests": 2,
       "buildTokens": 3804863,
       "reworkTokens": 0,
@@ -484,8 +484,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-49",
-      "name": "MVP1-E0-49 · Section menu on phones, and Previous / Next",
+      "key": "01SCALE-V1-E0-49",
+      "name": "01SCALE-V1-E0-49 · Section menu on phones, and Previous / Next",
       "requests": 2,
       "buildTokens": 4572178,
       "reworkTokens": 0,
@@ -496,8 +496,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-09",
-      "name": "MVP1-E8-09 · Human cost script and skill",
+      "key": "CORE-V1-E8-09",
+      "name": "CORE-V1-E8-09 · Human cost script and skill",
       "requests": 2,
       "buildTokens": 3588547,
       "reworkTokens": 1322068,
@@ -508,8 +508,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E8-10",
-      "name": "MVP1-E8-10 · Total Projected Cost page, four tabs",
+      "key": "01SCALE-V1-E8-10",
+      "name": "01SCALE-V1-E8-10 · Total Projected Cost page, four tabs",
       "requests": 1,
       "buildTokens": 3386558,
       "reworkTokens": 0,
@@ -520,8 +520,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E0-19",
-      "name": "MVP1-E0-19 · Design system (packages/ui-core), service UI packages (E0-07 AC6) and the DocFlow V1 clickable prototype (E0-18 for DocFlow)",
+      "key": "CORE-V1-E0-19",
+      "name": "CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (CORE-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow)",
       "requests": 6,
       "buildTokens": 36887681,
       "reworkTokens": 24193311,
@@ -532,8 +532,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E1-09-E4-05",
-      "name": "MVP1-E1-09, E3-07, E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
+      "key": "SVC-V1-E1-09-E4-05",
+      "name": "SVC-V1-E1-09, SVC-V1-E3-07, SVC-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
       "requests": 1,
       "buildTokens": 16678321,
       "reworkTokens": 0,
@@ -544,8 +544,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-11",
-      "name": "MVP1-E8-11 · Name the navigation item \"Total Cost\"",
+      "key": "01SCALE-V1-E8-11",
+      "name": "01SCALE-V1-E8-11 · Name the navigation item \"Total Cost\"",
       "requests": 2,
       "buildTokens": 15732229,
       "reworkTokens": 0,
@@ -556,8 +556,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-50",
-      "name": "MVP1-E0-50 · One Overview for every app (with the E0-51 story written alongside)",
+      "key": "01SCALE-V1-E0-50",
+      "name": "01SCALE-V1-E0-50 · One Overview for every app (with the 01SCALE-V1-E0-51 story written alongside)",
       "requests": 3,
       "buildTokens": 4972444,
       "reworkTokens": 0,
@@ -568,8 +568,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-51",
-      "name": "MVP1-E0-51 · DocFlow high-level design diagram",
+      "key": "01SCALE-V1-E0-51",
+      "name": "01SCALE-V1-E0-51 · DocFlow high-level design diagram",
       "requests": 1,
       "buildTokens": 5368106,
       "reworkTokens": 0,
@@ -580,8 +580,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E3-08-E5-05",
-      "name": "MVP1-E3-08, E4-06, E5-05 · Results held for the app until it releases them (design)",
+      "key": "SVC-V1-E3-08-E5-05",
+      "name": "SVC-V1-E3-08, SVC-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design)",
       "requests": 1,
       "buildTokens": 30132017,
       "reworkTokens": 0,
@@ -592,8 +592,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E3-09",
-      "name": "MVP1-E3-09 · A free daily quota for jobs a person starts (design)",
+      "key": "SVC-V1-E3-09",
+      "name": "SVC-V1-E3-09 · A free daily quota for jobs a person starts (design)",
       "requests": 1,
       "buildTokens": 13541286,
       "reworkTokens": 0,
@@ -604,8 +604,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-52",
-      "name": "MVP1-E0-52 · Design system page shows the components",
+      "key": "01SCALE-V1-E0-52",
+      "name": "01SCALE-V1-E0-52 · Design system page shows the components",
       "requests": 1,
       "buildTokens": 7202246,
       "reworkTokens": 0,
@@ -616,8 +616,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E0-53",
-      "name": "MVP1-E0-53 · Hide the app flow bands on module pages",
+      "key": "01SCALE-V1-E0-53",
+      "name": "01SCALE-V1-E0-53 · Hide the app flow bands on module pages",
       "requests": 1,
       "buildTokens": 1726216,
       "reworkTokens": 0,
@@ -628,8 +628,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "MVP1-E0-54",
-      "name": "MVP1-E0-54 · Roadmap tab on How It's Built",
+      "key": "01SCALE-V1-E0-54",
+      "name": "01SCALE-V1-E0-54 · Roadmap tab on How It's Built",
       "requests": 7,
       "buildTokens": 6977449,
       "reworkTokens": 13878935,
@@ -640,8 +640,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-12",
-      "name": "MVP1-E8-12 · Four estimates per story, and the plan without and with Claude Code",
+      "key": "CORE-V1-E8-12",
+      "name": "CORE-V1-E8-12 · Four estimates per story, and the plan without and with Claude Code",
       "requests": 5,
       "buildTokens": 52859092,
       "reworkTokens": 4965406,
@@ -652,8 +652,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-13",
-      "name": "MVP1-E8-13 · Roadmap v5: a second product manager, and the cost of each plan",
+      "key": "CORE-V1-E8-13",
+      "name": "CORE-V1-E8-13 · Roadmap v5: a second product manager, and the cost of each plan",
       "requests": 1,
       "buildTokens": 13399399,
       "reworkTokens": 0,
@@ -664,8 +664,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-14",
-      "name": "MVP1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",
+      "key": "CORE-V1-E8-14",
+      "name": "CORE-V1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",
       "requests": 1,
       "buildTokens": 13820535,
       "reworkTokens": 0,
@@ -676,8 +676,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-15",
-      "name": "MVP1-E8-15 · Total Cost from the latest roadmap: so far and projected",
+      "key": "CORE-V1-E8-15",
+      "name": "CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected",
       "requests": 3,
       "buildTokens": 13160360,
       "reworkTokens": 22275600,
@@ -688,8 +688,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-16",
-      "name": "MVP1-E8-16 · Token Costs by Product and Engineering, so far and projected",
+      "key": "CORE-V1-E8-16",
+      "name": "CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected",
       "requests": 4,
       "buildTokens": 10946977,
       "reworkTokens": 6659141,
@@ -700,8 +700,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "MVP1-E8-18",
-      "name": "MVP1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
+      "key": "CORE-V1-E8-18",
+      "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
       "requests": 5,
       "buildTokens": 6716638,
       "reworkTokens": 0,
@@ -814,35 +814,91 @@ export const costs = {
   "split": {
     "rows": [
       {
-        "key": "MVP1-E0",
-        "name": "E0 · Foundation",
+        "key": "CORE-V1-E0",
+        "name": "CORE-V1-E0 · Foundation",
         "product": {
           "actual": {
-            "tokens": 152569431,
-            "build": 43.17,
-            "rework": 33.94,
-            "total": 77.11
+            "tokens": 89045177,
+            "build": 29.36,
+            "rework": 26.36,
+            "total": 55.71
           },
-          "projected": 58.5
+          "projected": 16.56
         },
         "engineering": {
           "actual": {
-            "tokens": 278238625,
-            "build": 71.79,
-            "rework": 55.39,
-            "total": 127.18
+            "tokens": 118338298,
+            "build": 41.67,
+            "rework": 19.59,
+            "total": 61.26
           },
-          "projected": 387.4
+          "projected": 211.91
         },
         "grand": {
-          "actual": 204.29,
-          "projected": 445.9,
-          "total": 650.19
+          "actual": 116.97,
+          "projected": 228.47,
+          "total": 345.44
         }
       },
       {
-        "key": "MVP1-E1",
-        "name": "E1 · Accounts with AWS Cognito",
+        "key": "CORE-V1-E1",
+        "name": "CORE-V1-E1 · Route protection",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 9.93
+        },
+        "grand": {
+          "actual": null,
+          "projected": 9.93,
+          "total": 9.93
+        }
+      },
+      {
+        "key": "CORE-V1-E8",
+        "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
+        "product": {
+          "actual": {
+            "tokens": 169748087,
+            "build": 45.97,
+            "rework": 18.52,
+            "total": 64.5
+          },
+          "projected": 76.16
+        },
+        "engineering": {
+          "actual": null,
+          "projected": null
+        },
+        "grand": {
+          "actual": 64.5,
+          "projected": 76.16,
+          "total": 140.66
+        }
+      },
+      {
+        "key": "SVC-V1-E0",
+        "name": "SVC-V1-E0 · Eval harness (Extraction)",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 26.49
+        },
+        "grand": {
+          "actual": null,
+          "projected": 26.49,
+          "total": 26.49
+        }
+      },
+      {
+        "key": "SVC-V1-E1",
+        "name": "SVC-V1-E1 · Accounts with AWS Cognito",
         "product": {
           "actual": {
             "tokens": 17012994,
@@ -859,17 +915,17 @@ export const costs = {
             "rework": 6.38,
             "total": 14.76
           },
-          "projected": 145.68
+          "projected": 135.75
         },
         "grand": {
           "actual": 42.66,
-          "projected": 145.68,
-          "total": 188.34
+          "projected": 135.75,
+          "total": 178.41
         }
       },
       {
-        "key": "MVP1-E2",
-        "name": "E2 · Document upload to S3",
+        "key": "SVC-V1-E2",
+        "name": "SVC-V1-E2 · Document upload to S3",
         "product": {
           "actual": {
             "tokens": 25129190,
@@ -886,17 +942,17 @@ export const costs = {
             "rework": 0.56,
             "total": 1.81
           },
-          "projected": 82.77
+          "projected": 72.84
         },
         "grand": {
           "actual": 7.24,
-          "projected": 82.77,
-          "total": 90.01
+          "projected": 72.84,
+          "total": 80.08
         }
       },
       {
-        "key": "MVP1-E3",
-        "name": "E3 · Extraction with Claude",
+        "key": "SVC-V1-E3",
+        "name": "SVC-V1-E3 · Extraction with Claude",
         "product": {
           "actual": {
             "tokens": 48708366,
@@ -922,8 +978,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E4",
-        "name": "E4 · Human review of low-confidence fields",
+        "key": "SVC-V1-E4",
+        "name": "SVC-V1-E4 · Human review of low-confidence fields",
         "product": {
           "actual": {
             "tokens": 15559762,
@@ -949,35 +1005,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E5",
-        "name": "E5 · JSON review, metadata and CSV",
-        "product": {
-          "actual": {
-            "tokens": 2001352,
-            "build": 0.71,
-            "rework": 0.0,
-            "total": 0.71
-          },
-          "projected": null
-        },
-        "engineering": {
-          "actual": {
-            "tokens": 667118,
-            "build": 0.24,
-            "rework": 0.0,
-            "total": 0.24
-          },
-          "projected": 66.21
-        },
-        "grand": {
-          "actual": 0.95,
-          "projected": 66.21,
-          "total": 67.16
-        }
-      },
-      {
-        "key": "MVP1-E6",
-        "name": "E6 · Payment",
+        "key": "SVC-V1-E6",
+        "name": "SVC-V1-E6 · Payment",
         "product": {
           "actual": {
             "tokens": 7272251,
@@ -1003,8 +1032,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E7",
-        "name": "E7 · Success, download and email",
+        "key": "SVC-V1-E7",
+        "name": "SVC-V1-E7 · Success, download and email",
         "product": {
           "actual": {
             "tokens": 11014420,
@@ -1021,39 +1050,95 @@ export const costs = {
             "rework": 0.49,
             "total": 0.7
           },
-          "projected": 62.91
+          "projected": 26.49
         },
         "grand": {
           "actual": 2.81,
-          "projected": 62.91,
-          "total": 65.72
+          "projected": 26.49,
+          "total": 29.3
         }
       },
       {
-        "key": "MVP1-E8",
-        "name": "E8 · Total projected cost: a human team versus Claude Code",
+        "key": "DOCFLOW-V1-E0",
+        "name": "DOCFLOW-V1-E0 · DocFlow app shell",
         "product": {
-          "actual": {
-            "tokens": 188866874,
-            "build": 49.66,
-            "rework": 18.52,
-            "total": 68.18
-          },
-          "projected": 76.16
-        },
-        "engineering": {
           "actual": null,
           "projected": null
         },
+        "engineering": {
+          "actual": null,
+          "projected": 26.49
+        },
         "grand": {
-          "actual": 68.18,
-          "projected": 76.16,
-          "total": 144.34
+          "actual": null,
+          "projected": 26.49,
+          "total": 26.49
         }
       },
       {
-        "key": "MVP1-E9",
-        "name": "E9 · Go-live and operations",
+        "key": "DOCFLOW-V1-E2",
+        "name": "DOCFLOW-V1-E2 · Documents list",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 9.93
+        },
+        "grand": {
+          "actual": null,
+          "projected": 9.93,
+          "total": 9.93
+        }
+      },
+      {
+        "key": "DOCFLOW-V1-E5",
+        "name": "DOCFLOW-V1-E5 · JSON review, metadata and CSV",
+        "product": {
+          "actual": {
+            "tokens": 2001352,
+            "build": 0.71,
+            "rework": 0.0,
+            "total": 0.71
+          },
+          "projected": null
+        },
+        "engineering": {
+          "actual": {
+            "tokens": 667118,
+            "build": 0.24,
+            "rework": 0.0,
+            "total": 0.24
+          },
+          "projected": 66.21
+        },
+        "grand": {
+          "actual": 0.95,
+          "projected": 66.21,
+          "total": 67.16
+        }
+      },
+      {
+        "key": "DOCFLOW-V1-E7",
+        "name": "DOCFLOW-V1-E7 · Success page and secure downloads",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 36.42
+        },
+        "grand": {
+          "actual": null,
+          "projected": 36.42,
+          "total": 36.42
+        }
+      },
+      {
+        "key": "DOCFLOW-V1-E9",
+        "name": "DOCFLOW-V1-E9 · Go-live and operations",
         "product": {
           "actual": null,
           "projected": 28.69
@@ -1069,8 +1154,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E10",
-        "name": "E10 · CRO function enablement: sales",
+        "key": "DOCFLOW-V1-E10",
+        "name": "DOCFLOW-V1-E10 · CRO function enablement: sales",
         "product": {
           "actual": null,
           "projected": 47.46
@@ -1086,8 +1171,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E11",
-        "name": "E11 · CMO function enablement: marketing",
+        "key": "DOCFLOW-V1-E11",
+        "name": "DOCFLOW-V1-E11 · CMO function enablement: marketing",
         "product": {
           "actual": null,
           "projected": 35.32
@@ -1103,8 +1188,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E12",
-        "name": "E12 · COO function enablement: operations and support",
+        "key": "DOCFLOW-V1-E12",
+        "name": "DOCFLOW-V1-E12 · COO function enablement: operations and support",
         "product": {
           "actual": null,
           "projected": 39.73
@@ -1120,8 +1205,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E13",
-        "name": "E13 · CFO function enablement: finance",
+        "key": "DOCFLOW-V1-E13",
+        "name": "DOCFLOW-V1-E13 · CFO function enablement: finance",
         "product": {
           "actual": null,
           "projected": 41.94
@@ -1137,8 +1222,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E14",
-        "name": "E14 · Chief Customer Officer function enablement: customer success",
+        "key": "DOCFLOW-V1-E14",
+        "name": "DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success",
         "product": {
           "actual": null,
           "projected": 41.94
@@ -1154,8 +1239,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E15",
-        "name": "E15 · Chief Security Officer function: security requirements",
+        "key": "DOCFLOW-V1-E15",
+        "name": "DOCFLOW-V1-E15 · Chief Security Officer function: security requirements",
         "product": {
           "actual": null,
           "projected": 29.8
@@ -1171,8 +1256,8 @@ export const costs = {
         }
       },
       {
-        "key": "MVP1-E16",
-        "name": "E16 · General Counsel function enablement: legal",
+        "key": "DOCFLOW-V1-E16",
+        "name": "DOCFLOW-V1-E16 · General Counsel function enablement: legal",
         "product": {
           "actual": null,
           "projected": 8.83
@@ -1185,6 +1270,55 @@ export const costs = {
           "actual": null,
           "projected": 8.83,
           "total": 8.83
+        }
+      },
+      {
+        "key": "01SCALE-V1-E0",
+        "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
+        "product": {
+          "actual": {
+            "tokens": 63524254,
+            "build": 13.81,
+            "rework": 7.58,
+            "total": 21.4
+          },
+          "projected": 41.94
+        },
+        "engineering": {
+          "actual": {
+            "tokens": 159900327,
+            "build": 30.12,
+            "rework": 35.8,
+            "total": 65.92
+          },
+          "projected": 122.51
+        },
+        "grand": {
+          "actual": 87.32,
+          "projected": 164.45,
+          "total": 251.77
+        }
+      },
+      {
+        "key": "01SCALE-V1-E8",
+        "name": "01SCALE-V1-E8 · Total Cost pages on How It's Built",
+        "product": {
+          "actual": {
+            "tokens": 19118787,
+            "build": 3.68,
+            "rework": 0.0,
+            "total": 3.68
+          },
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": null
+        },
+        "grand": {
+          "actual": 3.68,
+          "projected": null,
+          "total": 3.68
         }
       },
       {
@@ -1216,7 +1350,7 @@ export const costs = {
       },
       {
         "key": "MVP2",
-        "name": "MVP2 stories",
+        "name": "V2 stories",
         "product": {
           "actual": {
             "tokens": 5614053,

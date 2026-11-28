@@ -6,7 +6,7 @@ Every skill in `.claude/skills/design-*` and `publish-product-page` reads this f
 
 | Document | File in `docs/services/<service>/` | Skill |
 |---|---|---|
-| Requirements | (the stories in `docs/epics/`) | none: written by Nikhil, never generated |
+| Requirements | (the stories in `docs/<product>/v<N>/EPICS.md`) | none: written by Nikhil, never generated |
 | API specification | `API-SPEC.md` | `design-api-spec` |
 | Data model | `DATA-MODEL.md` | `design-data-model` |
 | Schema | `SCHEMA.md` | `design-schema` |
@@ -22,12 +22,12 @@ Every skill in `.claude/skills/design-*` and `publish-product-page` reads this f
 1. **API spec** and **data model** first. Everything else refers to them.
 2. **Schema** next. It must match the data model field for field.
 3. **User journeys** and **UI components**. Journeys use the API's error codes; components call the API's endpoints.
-4. **Read me** last. It summarises the others and must not say anything they do not. On the site it is the technical entry page: the template wraps it with **At a glance** (links to the Product sections) and **Go deeper** (links to the Design, Interfaces and Data sections), built from `app/products/tabs.ts`. Write only the guide itself; link to the other sections, never repeat them. Market Outlook, at `/products/<module>`, is the page for market-facing visitors (`MVP1-E0-21`).
+4. **Read me** last. It summarises the others and must not say anything they do not. On the site it is the technical entry page: the template wraps it with **At a glance** (links to the Product sections) and **Go deeper** (links to the Design, Interfaces and Data sections), built from `app/products/tabs.ts`. Write only the guide itself; link to the other sections, never repeat them. Market Outlook, at `/products/<module>`, is the page for market-facing visitors (`01SCALE-V1-E0-21`).
 5. **Product page**: assembly only, no new content.
 
 ## Rules for all documents
 
-1. **The stories are the source.** Read the module's stories in `docs/epics/` first. Design exactly what their acceptance criteria require. If a story is silent, make the smallest reasonable choice and list it under "Open questions" or "Refinements beyond the stories"; never present a guess as settled.
+1. **The stories are the source.** Read the module's stories in their product's `docs/<product>/v<N>/EPICS.md` first. Design exactly what their acceptance criteria require. If a story is silent, make the smallest reasonable choice and list it under "Open questions" or "Refinements beyond the stories"; never present a guess as settled.
 2. **Scope is the current version only.** Do not describe a later version's behaviour except in one "Not in this version" list.
 3. **Never invent to fill a gap.** If something is not decided, the document says so. On the site, an undecided section shows "Coming Soon...".
 4. **One source per module.** A module's design content lives in one file, `scripts/site/<key>_design.py`, which holds data only; `scripts/site/render.py` turns it into the documents and the site data with `npm run site:data`. Never edit a generated file by hand: `docs/services/<service>/*.md`, `app/products/<key>.ts`, `app/products/data.ts`, `app/products/details.generated.ts`.
@@ -38,7 +38,7 @@ Every skill in `.claude/skills/design-*` and `publish-product-page` reads this f
 9. **Status is stated.** Every document opens with the version and whether it is designed or built.
 10. **Sample data is safe.** Use `example.com` addresses and made-up IDs. Never real names, emails, keys or secrets.
 11. **Security defaults.** Store hashes, never tokens or passwords. Other users' records return `404`. Never reveal whether an account exists. See `CLAUDE.md`, "Secure by default".
-12. **Build on the design system.** A service's components (`packages/ui-<service>`) are built from `@01scale/ui-core` (`MVP1-E0-19`): its tokens for every colour, size and space, and its base components for every button, field, badge, dialog, tab and notice. Never restyle a base component inside a service; if one is missing or wrong, change `ui-core` and bump its version.
+12. **Build on the design system.** A service's components (`packages/ui-<service>`) are built from `@01scale/ui-core` (`CORE-V1-E0-19`): its tokens for every colour, size and space, and its base components for every button, field, badge, dialog, tab and notice. Never restyle a base component inside a service; if one is missing or wrong, change `ui-core` and bump its version.
 13. **User data stays private.** A user's data never leaves that user's account: it is never seen by another user and never written to the public repository (code, docs, datasets, fixtures, eval reports, logs, issues or PR comments). Test data in the repository is synthetic or public with a clear licence. A design that exports, copies or publishes user data (for example to `evals/`) is a finding. Admin views of all users are for the owner only, behind `is_admin`.
 
 ## Definition of done for a module's design
@@ -51,4 +51,4 @@ Every skill in `.claude/skills/design-*` and `publish-product-page` reads this f
 
 ## Reference example
 
-Identity, version 1 (login with AWS Cognito): `docs/services/identity/` and `/products/login-using-aws`. Its source, `scripts/site/identity_design.py`, predates the shared renderer and also holds its own rendering code; new modules hold data only. Upload (`scripts/site/upload_design.py`) is the first module written the new way.
+Identity, version 1 (login with AWS Cognito): `docs/services/identity/v1/` and `/products/login-using-aws`. Its source, `scripts/site/identity_design.py`, predates the shared renderer and also holds its own rendering code; new modules hold data only. Upload (`scripts/site/upload_design.py`) is the first module written the new way.

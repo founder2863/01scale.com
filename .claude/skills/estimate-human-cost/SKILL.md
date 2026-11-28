@@ -5,7 +5,7 @@ description: Work out what a human team would cost for each 01scale story, so fa
 
 # Estimate human cost
 
-One script works out the human team's cost from the stories, so the site, the issues and the projections use the same numbers and none is typed by hand (story `MVP1-E8-09`).
+One script works out the human team's cost from the stories, so the site, the issues and the projections use the same numbers and none is typed by hand (story `CORE-V1-E8-09`).
 
 ## Where things are
 
@@ -14,13 +14,13 @@ One script works out the human team's cost from the stories, so the site, the is
 | `docs/process/cost-model.json` | Person-days per size (S 3, M 8, L 15), the rate per role, the scope, and the done stories saved from GitHub |
 | `scripts/costs/human_costs.py` (`npm run human-costs`) | Reads the epics files, the closed issues and the token ledger; writes `app/how-its-built/human-costs.ts` |
 | `scripts/costs/tests/` (`npm run test:costs`) | Tests on a small synthetic epics file |
-| `docs/decisions/MVP1-E8.md` | Where the sizes, the rate and the scope were decided |
+| `docs/platform/core/v1/DECISIONS.md` | Where the sizes, the rate and the scope were decided |
 
 ## When to run it
 
 - **When a story's issue is closed.** Close the issue first, then run `npm run human-costs`: the done list comes from closed issues. Take the story's size, person-days and estimated human cost from the script's output (or `human-costs.ts`) for the closing comment (CLAUDE.md step 8), with its measured token cost from the Token Costs table.
-- **When stories are added or resized** in `docs/epics/MVP1-EPICS.md` or `docs/epics/AUTOREP-EPICS.md`.
-- **When the cost model changes** (for example when `MVP1-E8-02` sets the rates per role).
+- **When stories are added or resized** in any product's `EPICS.md` (`docs/<product>/v<N>/EPICS.md`; the list is `scope.epics_files` in `docs/process/cost-model.json`).
+- **When the cost model changes** (for example when `CORE-V1-E8-02` sets the rates per role).
 
 Commit `docs/process/cost-model.json` and `app/how-its-built/human-costs.ts` together in the same PR.
 
@@ -34,8 +34,8 @@ Commit `docs/process/cost-model.json` and `app/how-its-built/human-costs.ts` tog
 ## Rules that are easy to get wrong
 
 - **Sizes only from the epics files.** A size is the `— S|M|L` at the end of the story's heading. A story without one is **TBD**: listed, left out of the totals, never guessed. To fix it, size the story in the epics file.
-- **The rate is an assumption** until `MVP1-E8-02` sets a loaded rate per role: $1,000 per person-day for an engineer (Nikhil, 22 Nov 2026). Say "assumption" wherever the figure appears: the issue comment, the PR, the page.
+- **The rate is an assumption** until `CORE-V1-E8-02` sets a loaded rate per role: $1,000 per person-day for an engineer (Nikhil, 22 Nov 2026). Say "assumption" wherever the figure appears: the issue comment, the PR, the page.
 - **Nothing entered by hand.** Never type a cost into `human-costs.ts`, the done list or a page; change the epics file or the cost model and run the script.
 - **Done means the issue was closed as completed.** A story built without an issue (AutoRep stories live in the file only) is not counted as done (Nikhil on PR #159).
 - **Scope:** MVP1 (E0 to E8, the cost work included; Nikhil on PR #159) and AutoRep V1 (E1 to E6). MVP2 is out.
-- **Measured token cost** is the ledger's build + rework cost, the same as the Token Costs table. A ledger entry covering several stories ("MVP1-E0-36 to E0-42") is split by person-days and marked shared. An entry naming only an epic or no story is listed as unassigned, not spread over stories.
+- **Measured token cost** is the ledger's build + rework cost, the same as the Token Costs table. A ledger entry covering several stories ("01SCALE-V1-E0-36 to 01SCALE-V1-E0-42") is split by person-days and marked shared. An entry naming only an epic or no story is listed as unassigned, not spread over stories.

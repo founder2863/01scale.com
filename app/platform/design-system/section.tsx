@@ -2,7 +2,7 @@ import Link from "next/link";
 import { packageCards, UI_CORE } from "./packages";
 import { DesignSystemShowcase } from "./showcase";
 
-// What the Design system page adds to the Platform Core component page (MVP1-E0-52): the base
+// What the Design system page adds to the Platform Core component page (01SCALE-V1-E0-52): the base
 // components live, then a card per service package linking to its one gallery. The service
 // galleries are not copied here: each component keeps one gallery (AC2).
 export function DesignSystemSections() {

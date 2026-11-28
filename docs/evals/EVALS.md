@@ -19,7 +19,7 @@ Every LLM feature is measured against a fixed dataset with thresholds that block
 | `enrichment` | Real public vendors with hand-verified metadata (MVP2) | 30 |
 | `chat` | Scripted correction instructions with expected diffs (MVP2) | 40 |
 
-**Sourcing:** synthetic invoices generated from templates (varied layouts, fonts, currencies) and public sample invoices with clear licences. Nothing in `evals/` comes from a user: the repository is public, and a user's data never leaves their account (Nikhil's decision on #41). Real users' corrections stay in Human Review's database (MVP1-E4-04); anything reported from them is an aggregate, never a value.
+**Sourcing:** synthetic invoices generated from templates (varied layouts, fonts, currencies) and public sample invoices with clear licences. Nothing in `evals/` comes from a user: the repository is public, and a user's data never leaves their account (Nikhil's decision on #41). Real users' corrections stay in Human Review's database (SVC-V1-E4-04); anything reported from them is an aggregate, never a value.
 
 **Coverage required in each invoice set:** clean digital PDF; scanned or photographed (skewed, low light); multi-page line items; no tax; multiple taxes; non-USD currency; handwritten notes; credit note (negative totals); missing invoice number; dense line items (>25 rows).
 
@@ -48,7 +48,7 @@ Every LLM feature is measured against a fixed dataset with thresholds that block
 
 **Why EXT-5 and EXT-6 come as a pair:** flagging everything gives perfect recall and a useless product. Tune the threshold so both hold, and plot the trade-off curve in the report.
 
-### Questions over my documents (RAG) — MVP1-E3-06
+### Questions over my documents (RAG) — SVC-V1-E3-06
 Dataset `rag`: questions written over the synthetic invoices, each with the passages that answer it and the expected answer; a third are unanswerable from the documents.
 
 | ID | Metric | Definition | Threshold |

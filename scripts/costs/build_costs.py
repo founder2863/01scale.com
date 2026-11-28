@@ -12,7 +12,7 @@ Definitions
 - Token yield (per story): build tokens divided by build plus rework tokens.
   100% means everything spent on the story was kept the first time.
 
-Product and Engineering (MVP1-E8-16, Nikhil's rules of 27 Nov 2026): every ledger row is counted
+Product and Engineering (CORE-V1-E8-16, Nikhil's rules of 27 Nov 2026): every ledger row is counted
 toward Product, Engineering or both, by docs/process/token-classes.json. So far comes from the
 ledger; projected comes from the latest roadmap's cost by story, read from
 app/how-its-built/total-cost.ts (each remaining story follows the roadmap's owner).
@@ -23,6 +23,10 @@ Run from the repo root:  npm run costs   (after `npm run total-cost` when the ro
 import json
 import os
 import re
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import products  # noqa: E402  (naming rules: CORE-V1-E0-55)
 
 LEDGER = "docs/process/token-ledger.json"
 CLASSES = "docs/process/token-classes.json"
@@ -113,14 +117,15 @@ def by_side(rows, names, classes, overhead, projected):
     return out
 
 
-EXTRA_ROWS = {"AUTOREP": "AutoRep V1", "MVP2": "MVP2 stories"}
+EXTRA_ROWS = {"AUTOREP": "AutoRep V1", "MVP2": "V2 stories"}
 
 
 def epic_of(area, classes):
-    """The Token Costs row of a story area: the first MVP1 epic its key names, else the 'epics' map."""
-    m = re.match(r"MVP1-E(\d+)", area)
-    if m:
-        return f"MVP1-E{int(m.group(1))}"
+    """The Token Costs row of a story area: the first epic its key names (CORE-V1-E0-07 -> CORE-V1-E0;
+    AutoRep's stories share one row), else the 'epics' map."""
+    epic = products.epic_of(area)
+    if epic:
+        return "AUTOREP" if epic.startswith("AUTOREP-") else epic
     entry = classes.get("epics", {}).get(area)
     if entry is None:
         raise SystemExit(f"costs: story area {area!r} names no epic; add it under 'epics' in {CLASSES}")
@@ -128,7 +133,7 @@ def epic_of(area, classes):
 
 
 def by_epic(rows, classes, sides, projected, epic_names):
-    """One row per epic (MVP1-E8-16, Nikhil's layout of 27 Nov 2026): for Product and Engineering,
+    """One row per epic (CORE-V1-E8-16, Nikhil's layout of 27 Nov 2026): for Product and Engineering,
     actuals (tokens, build, rework, total) and projected (total only: the roadmap prices a story,
     it does not split it), then a grand total. A cell with no data is None ("—" on the page). The
     pre-requisites are one row, with no build/rework split and no projection. Pure."""
@@ -166,11 +171,11 @@ def by_epic(rows, classes, sides, projected, epic_names):
         return {"actual": a, "projected": p, "total": money((a or 0) + (p or 0))}
 
     keys = {e for e, _ in acc} | {e for e, _ in proj}
-    order = sorted((k for k in keys if k.startswith("MVP1-E")), key=lambda k: int(k.split("-E")[1]))
+    order = sorted((k for k in keys if products.epic_of(k) and k not in EXTRA_ROWS), key=products.epic_sort_key)
     order += [k for k in EXTRA_ROWS if k in keys]
     out = []
     for epic in order:
-        row = {"key": epic, "name": EXTRA_ROWS.get(epic) or f"{epic.replace('MVP1-', '')} · {epic_names.get(epic, '')}".rstrip(" ·")}
+        row = {"key": epic, "name": EXTRA_ROWS.get(epic) or f"{epic} · {epic_names.get(epic, '')}".rstrip(" ·")}
         for side in SIDES:
             row[side] = cell(epic, side)
         row["grand"] = grand(row)
@@ -197,15 +202,6 @@ def by_epic(rows, classes, sides, projected, epic_names):
                        "projected": money(sum(projs)) if projs else None}
     total["grand"] = grand(total)
     return {"rows": out, "prereq": prereq, "total": total}
-
-
-def epic_names_from(paths):
-    names = {}
-    for path in paths:
-        if os.path.exists(path):
-            for m in re.finditer(r"^## (E\d+) · (.+)$", open(path, encoding="utf-8").read(), re.M):
-                names[f"MVP1-{m.group(1)}"] = re.sub(r'\s*\(MVP1 "[a-z]"\)|\s*—\s*`llm`', "", m.group(2)).strip()
-    return names
 
 
 def read_ts(path):
@@ -303,7 +299,7 @@ def main():
             by_kind[k] = round(by_kind.get(k, 0) + v, 2)
     expensive = sorted((r for r in rows if r["cost_usd"]), key=lambda r: r["cost_usd"], reverse=True)[:5]
 
-    # Figures for the Expensive Mistakes tab (MVP1-E0-46), worked out here so no number on it is typed by hand.
+    # Figures for the Expensive Mistakes tab (01SCALE-V1-E0-46), worked out here so no number on it is typed by hand.
     def story_split(key):
         mine = [r for r in rows if r["area"] == key]
         build = sum(r["cost_usd"] or 0 for r in mine if r["kind"] == "build")
@@ -320,7 +316,7 @@ def main():
     late = [r for r in rows if "merged too late" in r["summary"]]
     mistakes = {
         "designRedo": story_split("DESIGN-ALL"),
-        "homePage": story_split("MVP1-E0-36-42"),
+        "homePage": story_split("01SCALE-V1-E0-36-42"),
         "reloads": {
             "requests": len(after_break),
             "cost": money(sum(after_break)),
@@ -332,12 +328,12 @@ def main():
         "mergedTooSoon": {"requests": len(late), "cost": money(sum(r["cost_usd"] or 0 for r in late))},
     }
 
-    # Product and Engineering, so far and projected (MVP1-E8-16).
+    # Product and Engineering, so far and projected (CORE-V1-E8-16).
     classes = json.load(open(CLASSES, encoding="utf-8"))
     total_cost = read_ts(TOTAL_COST) if os.path.exists(TOTAL_COST) else None
     projected = total_cost["projected"]["byStory"] if total_cost else []
     sides = by_side(rows, names, classes, overhead, projected)
-    grid = by_epic(rows, classes, sides, projected, epic_names_from(["docs/epics/MVP1-EPICS.md"]))
+    grid = by_epic(rows, classes, sides, projected, products.epic_names())
     split = {
         **grid,
         "roadmap": total_cost["version"] if total_cost else None,
@@ -392,7 +388,7 @@ def main():
         return "—" if x is None else f"{x / 1e6:.1f}M"
 
     lines += ["", "## By epic: Product and Engineering", "",
-              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/decisions/MVP1-E8.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
+              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
               "| Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in grid["rows"] + [grid["prereq"], grid["total"]]:

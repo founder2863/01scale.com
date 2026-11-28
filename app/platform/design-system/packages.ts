@@ -1,4 +1,4 @@
-// The packages the Design system page lists (MVP1-E0-52 AC2, AC3). Versions are read from each
+// The packages the Design system page lists (01SCALE-V1-E0-52 AC2, AC3). Versions are read from each
 // package's package.json and component counts from the module design data, so neither is typed
 // by hand and the page cannot go stale.
 import core from "../../../packages/ui-core/package.json";

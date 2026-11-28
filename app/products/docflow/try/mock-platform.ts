@@ -1,10 +1,10 @@
-// An in-browser mock of the platform services DocFlow V1 is built on (MVP1-E0-18 AC2).
+// An in-browser mock of the platform services DocFlow V1 is built on (01SCALE-V1-E0-18 AC2).
 //
 // Each service answers in the shapes its API spec gives (docs/services/<service>/API-SPEC.md),
 // with synthetic data only. Nothing leaves the browser and nothing is kept between visits (AC4):
 // Reset throws the whole platform away. When a service is built, the prototype's components call
 // the real API through the gateway instead, and this file is replaced by service-kit's mock
-// generator (MVP1-E0-07 AC10).
+// generator (CORE-V1-E0-07 AC10).
 //
 // Every call is written to a log so the visitor can watch which service answers each step.
 
@@ -80,7 +80,7 @@ export type DocflowDocument = {
 export type Preview = { limited: boolean; fields_hidden: number; line_items_hidden: number };
 export type Outputs = {
   locked: boolean;
-  /** Before payment, only the preview fields (MVP1-E5-03 AC1 and AC3, enforced here, on the server's side). */
+  /** Before payment, only the preview fields (DOCFLOW-V1-E5-03 AC1 and AC3, enforced here, on the server's side). */
   values: InvoiceValues;
   preview: Preview;
   checks: CheckResult[];
@@ -173,7 +173,7 @@ export function toValues(fields: { name: string; line_index: number | null; valu
 const cents = (v: string | null | undefined) => (v && /^-?\d+(\.\d+)?$/.test(v) ? Math.round(Number(v) * 100) : null);
 const money = (c: number) => (c / 100).toFixed(2);
 
-/** Extraction's invoice-v1 rules (docs/services/extraction/API-SPEC.md, POST /checks). */
+/** Extraction's invoice-v1 rules (docs/services/extraction/v1/API-SPEC.md, POST /checks). */
 export function runChecks(values: InvoiceValues): CheckResult[] {
   const lines = (values.line_items as LineItem[]) ?? [];
   const results: CheckResult[] = [];
@@ -530,7 +530,7 @@ export function createPlatform(settings: Settings, onLog: (entry: LogEntry) => v
     },
   };
 
-  // ---- DocFlow (the thin app: its own API calls the services in a fixed order, MVP1-E0-09)
+  // ---- DocFlow (the thin app: its own API calls the services in a fixed order, DOCFLOW-V1-E0-09)
   const docs = new Map<string, DocflowDocument>();
   function own(id: string) {
     const doc = docs.get(id);

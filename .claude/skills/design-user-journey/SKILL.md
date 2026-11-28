@@ -9,7 +9,7 @@ Written from the person's side. A reader should be able to picture using the mod
 
 ## Read first
 
-`docs/process/DESIGN-RULES.md`, the module's stories, its API specification (for error codes), and `docs/services/identity/USER-JOURNEYS.md` as the example.
+`docs/process/DESIGN-RULES.md`, the module's stories, its API specification (for error codes), and `docs/services/identity/v1/USER-JOURNEYS.md` as the example.
 
 ## For every journey, write
 

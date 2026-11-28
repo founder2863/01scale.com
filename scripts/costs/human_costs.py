@@ -1,9 +1,9 @@
-"""Work out the human team's cost per story, so far and projected (MVP1-E8-09).
+"""Work out the human team's cost per story, so far and projected (CORE-V1-E8-09).
 
 Reads:
 - docs/process/cost-model.json   person-days per size, the rate, the scope, and the
                                   done stories (saved from closed GitHub issues)
-- docs/epics/*.md (from the model's scope)  every story's ID, title and size
+- every product's EPICS.md (scope.epics_files) every story's ID, title and size
 - docs/process/token-ledger.json  the measured token cost, where a story has one
 
 Writes:
@@ -14,7 +14,7 @@ Rules (skill: .claude/skills/estimate-human-cost):
 - A size comes only from the story's heading in the epics file. A story without
   one is TBD: it is listed, never guessed, and left out of the totals.
 - A story is done when its GitHub issue is closed as completed.
-- The rate is an assumption until MVP1-E8-02 sets a loaded rate per role.
+- The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role.
 - No figure is entered by hand.
 
 Run from the repo root:  npm run human-costs
@@ -25,14 +25,19 @@ import re
 import subprocess
 import sys
 from datetime import date
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import products  # noqa: E402  (naming rules: CORE-V1-E0-55)
 
 MODEL = "docs/process/cost-model.json"
 LEDGER = "docs/process/token-ledger.json"
 OUT = "app/how-its-built/human-costs.ts"
 
-HEADING = re.compile(r"^### ((?:[A-Z0-9]+)-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?\s*$")
-ISSUE_TITLE = re.compile(r"^\[([A-Z0-9]+-E\d+-\d+)\]")
-LEDGER_ID = re.compile(r"^(?:([A-Z0-9]+)-)?E(\d+)-(\d+)$")
+HEADING = re.compile(r"^### ([0-9A-Z]+-V\d+-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?\s*$")
+ISSUE_TITLE = re.compile(r"^\[([0-9A-Z]+-V\d+-E\d+-\d+)\]")
+OLD_ISSUE_TITLE = re.compile(r"^\[((?:MVP\d|AUTOREP)-E\d+-\d+)\]")
+LEDGER_ID = re.compile(r"^(?:([0-9A-Z]+-V\d+)-)?E(\d+)-(\d+)$")
 
 
 def money(x):
@@ -52,15 +57,15 @@ def parse_epics(text):
             "id": sid,
             "title": title.strip(),
             "product": product,
-            "epic": f"{product}-E{epic_no}",
+            "epic": products.epic_of(sid),
             "size": size,
         })
     return stories
 
 
 def ledger_story_ids(name, known_ids):
-    """The story IDs a ledger entry covers, from its name: "MVP1-E0-14 to E0-16 · …",
-    "MVP1-E1-05, E0-06 · …" or "AUTOREP-E6-03 · …". An epic-level name ("MVP1-E1 · …")
+    """The story IDs a ledger entry covers, from its name: "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · …",
+    "SVC-V1-E1-05, CORE-V1-E0-06 · …" or "AUTOREP-V1-E6-03 · …". An epic-level name ("SVC-V1-E1 · …")
     or a name with no ID covers no story and is reported as unassigned."""
     prefix = name.split(" · ")[0]
     ids, product = [], None
@@ -73,12 +78,17 @@ def ledger_story_ids(name, known_ids):
             product = m.group(1) or product
             if not product:
                 return []
-            ends.append(f"{product}-E{m.group(2)}-{m.group(3)}")
+            ends.append((product, int(m.group(2)), int(m.group(3))))
         if len(ends) == 1:
-            ids.append(ends[0])
-        elif len(ends) == 2 and ends[0] in known_ids and ends[1] in known_ids:
-            i, j = known_ids.index(ends[0]), known_ids.index(ends[1])
-            ids.extend(known_ids[i:j + 1])
+            ids.append(f"{ends[0][0]}-E{ends[0][1]}-{ends[0][2]:02d}")
+        elif len(ends) == 2 and ends[0][1] == ends[1][1]:
+            # A range covers every story of that version and epic between the two numbers, whatever
+            # product each now belongs to ("01SCALE-V1-E0-18 to 01SCALE-V1-E0-21" includes CORE-V1-E0-19).
+            version = ends[0][0].split("-")[1]
+            for k in known_ids:
+                m2 = re.match(r"^[0-9A-Z]+-(V\d+)-E(\d+)-(\d+)$", k)
+                if m2 and m2.group(1) == version and int(m2.group(2)) == ends[0][1] and ends[0][2] <= int(m2.group(3)) <= ends[1][2]:
+                    ids.append(k)
         else:
             return []
     return [i for i in ids if i in known_ids]
@@ -126,9 +136,10 @@ def fetch_done(repo):
     done = {}
     for line in out.splitlines():
         number, title, closed = line.split("\t")
-        m = ISSUE_TITLE.match(title)
+        m = ISSUE_TITLE.match(title) or OLD_ISSUE_TITLE.match(title)
         if m:
-            done[m.group(1)] = {"id": m.group(1), "issue": int(number), "closed": closed[:10]}
+            sid = products.new_id(m.group(1))  # an issue not yet retitled carries its old ID
+            done[sid] = {"id": sid, "issue": int(number), "closed": closed[:10]}
     return sorted(done.values(), key=lambda d: d["id"])
 
 
@@ -233,7 +244,7 @@ def main(argv):
 
     so_far, proj = data["soFar"], data["projected"]
     rate = data["rate"]["usdPerPersonDay"]
-    print(f"Rate: ${rate:,} per person-day ({data['rate']['role']}, assumption until MVP1-E8-02)")
+    print(f"Rate: ${rate:,} per person-day ({data['rate']['role']}, assumption until CORE-V1-E8-02)")
     print(f"So far:    {so_far['stories']} done stories, {so_far['personDays']} person-days, ${so_far['cost']:,}")
     print(f"Projected: {proj['stories']} stories, {proj['personDays']} person-days, ${proj['cost']:,}")
     if proj["tbd"]:

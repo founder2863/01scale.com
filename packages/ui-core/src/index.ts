@@ -1,4 +1,4 @@
-// @01scale/ui-core — design tokens and base components (MVP1-E0-19).
+// @01scale/ui-core — design tokens and base components (CORE-V1-E0-19).
 // Import the styles once in the app: "@01scale/ui-core/tokens.css" and "@01scale/ui-core/styles.css".
 // No business logic and no calls to any service live here (AC3).
 export { cx } from "./cx";

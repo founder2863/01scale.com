@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { APP_ORDER, APPS, appHref, appStatus, SERVICE_ORDER, SERVICES, serviceHref } from "./apps";
 
-// The header's Products menu (MVP1-E0-32): Apps and Services by name, two columns on wide screens
+// The header's Products menu (01SCALE-V1-E0-32): Apps and Services by name, two columns on wide screens
 // and one list on a phone. No versions here: each app's and service's versions are on its page.
 export default function ProductsMenu() {
   const [open, setOpen] = useState(false);

@@ -1,6 +1,6 @@
 import { products, type Product } from "./data";
 
-// The apps and services, and their versions (MVP1-E0-32 to E0-34). Each name is defined once, here,
+// The apps and services, and their versions (01SCALE-V1-E0-32 to 01SCALE-V1-E0-34). Each name is defined once, here,
 // so a rename is one edit. App versions and service versions are independent: each app version
 // says which version of each service it is built on. Phases (MVP1, MVP2) stay the way the work is
 // organised; a module's service version is its phase (MVP1 is V1, MVP2 is V2).
@@ -52,6 +52,23 @@ export const SERVICES = {
       "Latency management: batching, caching, parallelism, time budgets",
       "Logs and observability",
       "LLM-as-judge, compared with human decisions",
+    ],
+    // Parts that belong to this service and no other yet. The eval harness moved here from
+    // Platform Core (Nikhil, 28 Nov 2026: it is specific to Extraction until a second product needs it).
+    parts: [
+      {
+        name: "Eval harness",
+        purpose:
+          "Measures the quality of every LLM output against labelled data, so a prompt or model change is judged by numbers, not impressions.",
+        gives: [
+          "Every metric in EVALS.md with pass or fail against its threshold, plus cost and latency",
+          "A non-zero exit when a threshold fails or a metric drops from its baseline",
+          "Recorded model responses, so later runs need no API calls",
+        ],
+        usage: "npm run eval -- --set dev",
+        story: "SVC-V1-E0-04",
+        docs: "https://github.com/founder2863/01scale.com/blob/main/docs/evals/EVALS.md",
+      },
     ],
   },
   review: {
@@ -144,9 +161,9 @@ type AppVersion = {
   version: Version;
   status: string;
   summary?: string;
-  // Set when nothing is designed yet: what will appear (MVP1-E0-33 AC2).
+  // Set when nothing is designed yet: what will appear (01SCALE-V1-E0-33 AC2).
   comingSoon?: string;
-  // Which version of each service this app version is built on (MVP1-E0-33 AC3).
+  // Which version of each service this app version is built on (01SCALE-V1-E0-33 AC3).
   // "TBD" until it is decided: never assumed (Nikhil's decision on PR #118).
   builtOn: Partial<Record<ServiceKey, ServiceVersion>>;
 };
@@ -166,7 +183,7 @@ export const appVersions: readonly AppVersion[] = [
     app: "docflow",
     version: "V2",
     status: "Coming later",
-    // V2 is coming later (Nikhil's decision for MVP1-E0-48): one page until it is designed.
+    // V2 is coming later (Nikhil's decision for 01SCALE-V1-E0-48): one page until it is designed.
     comingSoon:
       "Batches of documents, a second model that judges the first, web enrichment with sources, fixes by chat, saved cards, notifications, and sign-in rebuilt by hand with passkeys. DocFlow V2 will appear here when it is designed.",
     // Not decided yet, so every service version is TBD (Nikhil's decision on PR #118).
@@ -206,7 +223,7 @@ export function findAppVersion(app: AppKey, version: Version) {
   return appVersions.find((item) => item.app === app && item.version === version)!;
 }
 
-// An app is "Coming soon" in the menu until one of its versions is designed (MVP1-E0-32 AC3).
+// An app is "Coming soon" in the menu until one of its versions is designed (01SCALE-V1-E0-32 AC3).
 export function appStatus(app: AppKey) {
   return appVersions.find((item) => item.app === app && !item.comingSoon)?.status ?? "Coming soon";
 }
@@ -219,7 +236,7 @@ export function appLabel(app: AppKey, version: Version) {
   return `${APPS[app].name} ${version}`;
 }
 
-// The app versions built on a given version of a service (MVP1-E0-34 AC2).
+// The app versions built on a given version of a service (01SCALE-V1-E0-34 AC2).
 export function usedBy(service: ServiceKey, version: Version) {
   return appVersions.filter((item) => item.builtOn[service] === version);
 }

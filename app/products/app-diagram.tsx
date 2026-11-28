@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Building blocks shared by every app's high-level design diagram (AUTOREP-E6-03, MVP1-E0-51),
+// Building blocks shared by every app's high-level design diagram (AUTOREP-V1-E6-03, 01SCALE-V1-E0-51),
 // so DocFlow's and AutoRep's diagrams look the same. Styles are the `.ar-*` classes in globals.css.
 
 export type Accent = "purple" | "green" | "blue" | "teal" | "amber" | "red";

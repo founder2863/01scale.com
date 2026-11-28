@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DocFlowPrototype from "./prototype";
 
-// /products/docflow/try: the whole DocFlow V1 journey, clickable (MVP1-E0-18 for the DocFlow app),
-// built on the design system in packages/ui-core (MVP1-E0-19).
+// /products/docflow/try: the whole DocFlow V1 journey, clickable (01SCALE-V1-E0-18 for the DocFlow app),
+// built on the design system in packages/ui-core (CORE-V1-E0-19).
 export const metadata: Metadata = {
   title: "Try DocFlow V1 — 01scale",
   description:

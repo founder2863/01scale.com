@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { coreComponents } from "./core";
 
-// The header's "Platform" menu (MVP1-E0-22): Platform Core with its components,
+// The header's "Platform" menu (01SCALE-V1-E0-22): Platform Core with its components,
 // then Platform Architecture and Apps Architecture.
 export default function PlatformMenu() {
   const [open, setOpen] = useState(false);

@@ -3,7 +3,7 @@ import { Companies } from "./home/brands";
 import { Cover } from "./home/cover";
 import { Academics, Contact, LinkedIn, Numbers, Recommendations, Snapshot } from "./home/sections";
 
-// The home page, in Nikhil's order (MVP1-E0-36 to E0-42): cover, hero, snapshot, numbers,
+// The home page, in Nikhil's order (01SCALE-V1-E0-36 to 01SCALE-V1-E0-42): cover, hero, snapshot, numbers,
 // companies worked for (with what I owned), academics, recommendations, LinkedIn, contact.
 export default function Home() {
   return (

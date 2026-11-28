@@ -29,7 +29,7 @@ const services = [
   { name: "Delivery", job: "Email, later SMS and push" },
 ];
 
-// What the services run on (MVP1-E0-43), from the hosting and data decisions in ARCHITECTURE.md.
+// What the services run on (01SCALE-V1-E0-43), from the hosting and data decisions in ARCHITECTURE.md.
 const infrastructure = {
   name: "IaaS & PaaS",
   job: "Vercel (hosting and functions) · AWS (S3 storage, Lambda, Cognito) · Neon (Postgres)",
@@ -217,7 +217,7 @@ export default function Architecture() {
           <p className="note">
             Each link opens the Architecture &amp; System Design section of
             that module&apos;s page. The sections are filled in module by
-            module (story MVP1-E0-20).
+            module (story 01SCALE-V1-E0-20).
           </p>
           <dl className="decisions">
             {serviceNames.map((service) => (
