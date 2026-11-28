@@ -632,6 +632,10 @@
     "c5c5ca89#27": {
       "product": 1.0,
       "why": "Issues, status and handoff"
+    },
+    "3837e261#12": {
+      "product": 0.5,
+      "why": "Session handoff (STATUS.md): no single subject"
     }
   },
   "epics": {
