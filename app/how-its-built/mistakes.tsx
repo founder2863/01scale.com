@@ -247,7 +247,7 @@ export const mistakes: Mistake[] = [
     slug: "named-by-phase",
     title: "Named by phase, not by product",
     oneLine: "I numbered the work by release phase and filed documents by type; making each product the unit took two renames in one day.",
-    cost: `${usd(n.total)} in tokens; about ${dollars(renameHumanCost)} for a human team`,
+    cost: `${millions(n.tokens)} tokens, ${usd(n.total)}; about ${dollars(renameHumanCost)} for a human team`,
     sections: [
       {
         heading: "What happened",

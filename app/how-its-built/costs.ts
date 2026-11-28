@@ -429,9 +429,9 @@ export const costs = {
       "requests": 10,
       "buildTokens": 63440665,
       "reworkTokens": 289300,
-      "buildCost": 42.43,
+      "buildCost": 42.79,
       "reworkCost": 0.08,
-      "totalCost": 42.51,
+      "totalCost": 42.86,
       "yield": 100,
       "pending": false
     },
@@ -714,13 +714,13 @@ export const costs = {
     {
       "key": "01SCALE-V1-E0-56",
       "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-      "requests": 3,
+      "requests": 4,
       "buildTokens": 8910399,
-      "reworkTokens": 10337116,
-      "buildCost": 1.82,
-      "reworkCost": 0.9,
-      "totalCost": 2.73,
-      "yield": 46,
+      "reworkTokens": 15415049,
+      "buildCost": 1.85,
+      "reworkCost": 2.54,
+      "totalCost": 4.39,
+      "yield": 37,
       "pending": true
     },
     {
@@ -729,20 +729,20 @@ export const costs = {
       "requests": 3,
       "buildTokens": 22849127,
       "reworkTokens": 0,
-      "buildCost": 8.9,
+      "buildCost": 9.02,
       "reworkCost": 0,
-      "totalCost": 8.9,
+      "totalCost": 9.02,
       "yield": 100,
       "pending": false
     }
   ],
   "storyTotals": {
-    "requests": 195,
-    "tokens": 926678853,
-    "buildCost": 253.68,
-    "reworkCost": 149.91,
-    "cost": 403.59,
-    "yield": 65,
+    "requests": 196,
+    "tokens": 931756786,
+    "buildCost": 254.18,
+    "reworkCost": 151.55,
+    "cost": 405.73,
+    "yield": 64,
     "pending": true
   },
   "scaffolding": [
@@ -789,16 +789,16 @@ export const costs = {
     "cost": 104.37
   },
   "totals": {
-    "requests": 309,
-    "tokens": 1153174295,
-    "cost": 507.96,
-    "buildCost": 253.68,
-    "reworkCost": 149.91,
+    "requests": 310,
+    "tokens": 1158252228,
+    "cost": 510.1,
+    "buildCost": 254.18,
+    "reworkCost": 151.55,
     "scaffoldingCost": 104.37,
-    "storyYield": 65,
+    "storyYield": 64,
     "overallYield": 52,
     "pendingRequests": 22,
-    "pendingEstimate": 14.08,
+    "pendingEstimate": 13.23,
     "pendingEstimated": 16
   },
   "byKind": {
@@ -827,8 +827,8 @@ export const costs = {
       "cost": 105.4,
       "share": 21,
       "median": 8.2,
-      "typical": 0.68,
-      "extra": 95.87
+      "typical": 0.7,
+      "extra": 95.61
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -837,9 +837,9 @@ export const costs = {
     "namedByPhase": {
       "decide": 17.97,
       "decideAfterBreak": 16.61,
-      "first": 24.54,
-      "second": 8.9,
-      "total": 51.41,
+      "first": 24.9,
+      "second": 9.02,
+      "total": 51.89,
       "tokens": 86579092,
       "pending": 0
     }
@@ -852,25 +852,25 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 123257960,
-            "build": 36.42,
+            "build": 36.66,
             "rework": 26.32,
-            "total": 62.74
+            "total": 62.98
           },
           "projected": 16.56
         },
         "engineering": {
           "actual": {
             "tokens": 161280046,
-            "build": 67.1,
+            "build": 67.34,
             "rework": 19.63,
-            "total": 86.73
+            "total": 86.97
           },
           "projected": 79.47
         },
         "grand": {
-          "actual": 149.47,
+          "actual": 149.95,
           "projected": 96.03,
-          "total": 245.5
+          "total": 245.98
         }
       },
       {
@@ -1354,10 +1354,10 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 82771769,
-            "build": 15.63,
-            "rework": 8.49,
-            "total": 24.12
+            "tokens": 87849702,
+            "build": 15.66,
+            "rework": 10.12,
+            "total": 25.78
           },
           "projected": 41.94
         },
@@ -1371,9 +1371,9 @@ export const costs = {
           "projected": 122.51
         },
         "grand": {
-          "actual": 90.04,
+          "actual": 91.7,
           "projected": 164.45,
-          "total": 254.49
+          "total": 256.15
         }
       },
       {
@@ -1456,7 +1456,7 @@ export const costs = {
           "tokens": 130353053,
           "build": null,
           "rework": null,
-          "total": 64.85
+          "total": 64.86
         },
         "projected": null
       },
@@ -1470,9 +1470,9 @@ export const costs = {
         "projected": null
       },
       "grand": {
-        "actual": 104.36,
+        "actual": 104.37,
         "projected": null,
-        "total": 104.36
+        "total": 104.37
       }
     },
     "total": {
@@ -1480,26 +1480,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 666235892,
-          "build": 139.95,
-          "rework": 84.42,
-          "total": 289.25
+          "tokens": 671313825,
+          "build": 140.21,
+          "rework": 86.06,
+          "total": 291.15
         },
         "projected": 408.37
       },
       "engineering": {
         "actual": {
           "tokens": 486938403,
-          "build": 113.73,
+          "build": 113.96,
           "rework": 65.5,
-          "total": 218.71
+          "total": 218.95
         },
         "projected": 1314.47
       },
       "grand": {
-        "actual": 507.96,
+        "actual": 510.1,
         "projected": 1722.84,
-        "total": 2230.8
+        "total": 2232.94
       }
     },
     "roadmap": {
@@ -1513,7 +1513,7 @@ export const costs = {
   "mostExpensive": [
     {
       "summary": "Build E0-44: freeze roadmap v6, rename IDs and move documents by script, split epics and decision logs, fix generators and cost scripts, draft three PRDs, link check, retitle 191 GitHub issues and attach sub-issues",
-      "cost": 21.98,
+      "cost": 22.3,
       "tokens": 52402397,
       "outputTokens": 284450
     },

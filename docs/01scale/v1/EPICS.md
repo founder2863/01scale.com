@@ -459,6 +459,7 @@ As a hiring manager, I want to read what renaming every story, document and issu
 - **AC4:** The article works from 320 to 1920 pixels wide, in light and dark mode.
 - **AC5:** "Why it happened" gives Nikhil's reason (PR #275): as a platform product manager his product thinking evolved, and he changed the naming strategy with the product strategy; thinking about naming conventions at the beginning would have avoided the expensive rework.
 - **AC6:** It names the decisions that caused the rework (Nikhil, 28 Nov 2026): IDs by release phase; documents filed by type instead of by product; a rename decided and left waiting for six days; a first rename that grouped the services as one release against the architecture's own principle; shared documents named after one app.
+- **AC7:** The article's cost line, on its card and under its title, shows the total tokens used, their cost and what a human team would have cost (for example "86.6M tokens, $51.41; about $23,000 for a human team"; Nikhil on PR #279).
 - **Service:** Site (`apps/web`) and repository tooling (`scripts/costs/build_costs.py`)
 - **API design:** No endpoints.
 - **Database design:** No tables.

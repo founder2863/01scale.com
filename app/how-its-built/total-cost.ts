@@ -14,7 +14,7 @@ export const totalCost = {
   },
   "productShare": 0.1,
   "soFar": {
-    "tokensSpent": 504.2,
+    "tokensSpent": 506.34,
     "tokensPending": 22,
     "stories": 47,
     "productDays": 51.5,
