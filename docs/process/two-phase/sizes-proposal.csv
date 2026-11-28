@@ -1,0 +1,189 @@
+story,issue,title,epics_file,state,today_size,today_days,product_size,engineering_size,product_days,engineering_days,total_days,difference_days,reason
+CORE-V1-E0-06,18,Agent access: API keys and MCP,docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,API keys and MCP at the gateway: the MCP tool surface and scopes are not designed yet (product S); build as today's M.
+CORE-V1-E0-12,60,Design skills and How It's Built page,docs/platform/core/shared/v1/EPICS.md,done,M,8,S,M,3,8,11,3,"Done. Choosing the design skills and the How It's Built content was product work (S); the skills, scripts and page were the build (M)."
+CORE-V1-E0-13,61,Token cost tracking,docs/platform/core/shared/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. A small product call on what to measure; the ledger and extractor scripts were the build.
+CORE-V1-E0-19,96,Design system: shared tokens and base components (`packages/ui-core`),docs/platform/core/shared/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Tokens and component design with UX (S); packages/ui-core and the live galleries were the build (M).
+CORE-V1-E0-25,102,Monitoring,docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,"Monitoring: which signals, alerts and dashboards is still to decide (S); build as today's M."
+CORE-V1-E0-26,103,"Security baseline, secrets and a safe live demo",docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,Security baseline and safe demo: the threat model and demo limits are product design (S); build as today's M.
+CORE-V1-E0-44,133,"Product names and versions in folders, documents and story IDs",docs/platform/core/shared/v1/EPICS.md,done,L,15,S,L,3,15,18,3,"Done. The naming was decided in E0-55; this story was the repository-wide move of folders, IDs and issues (L)."
+CORE-V1-E0-55,271,"Naming conventions: products, versions, IDs, documents and issues",docs/platform/core/shared/v1/EPICS.md,done,S,3,S,none,3,0,3,0,"Done. Naming rules written and approved: documents only, no code."
+CORE-V1-E0-57,276,"One product folder per service and core component, each with v1 and v2",docs/platform/core/shared/v1/EPICS.md,done,M,8,S,M,3,8,11,3,"Done. Deciding a product per service and drafting PRDs (S); moving folders, links and scripts (M)."
+CORE-V1-E8-02,127,The cost model's assumptions,docs/platform/core/shared/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,The cost model's assumptions are product decisions (rates per role); showing them on the page is small.
+CORE-V1-E8-03,128,Effort for every story,docs/platform/core/shared/v1/EPICS.md,not built,M,8,M,S,8,3,11,3,Effort for every story is estimating work (product M); the script and view are S.
+CORE-V1-E8-04,129,A dependency-aware timeline,docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,Timeline rules are product (S); the dependency-aware scheduler is the bigger build (M).
+CORE-V1-E8-05,130,"The human team's cost, per story and in total",docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,What to price and how to show it (S); script and page (S).
+CORE-V1-E8-06,131,The cost of building it with Claude Code and one product manager,docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,The Claude Code plus one PM model (S); script and page (S).
+CORE-V1-E8-07,132,The difference,docs/platform/core/shared/v1/EPICS.md,not built,S,3,XS,XS,1,1,2,-1,A difference of two figures already computed: small on both sides.
+CORE-V1-E8-08,135,"Token estimate for every V1 story, and a story for every document",docs/platform/core/shared/v1/EPICS.md,not built,L,15,L,S,15,3,18,3,Estimating tokens for every V1 story and writing a story for every document is heavy product work (L); the script is S.
+CORE-V1-E8-09,156,Human cost script and skill,docs/platform/core/shared/v1/EPICS.md,done,M,8,XS,M,1,8,9,1,"Done. The cost model was set in decisions; the script, skill and data file were the build (M)."
+CORE-V1-E8-12,192,"Four estimates per story, and the plan without and with Claude Code",docs/platform/core/shared/v1/EPICS.md,done,M,8,M,S,8,3,11,3,Done. Four estimates per story and the two plans were planning work (M); roadmap script and view (S).
+CORE-V1-E8-13,242,"Roadmap v5: a second product manager, and the cost of each plan",docs/platform/core/shared/v1/EPICS.md,done,M,8,M,S,8,3,11,3,"Done. Roadmap v5 was mostly a planning model (second PM, plan cost: M); script changes (S)."
+CORE-V1-E8-14,252,"Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",docs/platform/core/shared/v1/EPICS.md,done,M,8,M,S,8,3,11,3,"Done. Roadmap v6 was planning (sprints, readiness ten days ahead: M); script changes (S)."
+CORE-V1-E8-15,254,Total Cost from the latest roadmap: so far and projected,docs/platform/core/shared/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. What Total Cost shows was agreed quickly (S); total_cost.py and the two tabs were the build (M).
+CORE-V1-E8-16,256,"Token Costs: Product and Engineering, so far and projected",docs/platform/core/shared/v1/EPICS.md,done,M,8,S,M,3,8,11,3,"Done. The classification rules (S); token-classes.json, build_costs.py and the epic table (M)."
+CORE-V1-E8-17,258,Pre-requisite work as an epic with stories and a projection,docs/platform/core/shared/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,Writing the pre-requisite stories and allowance (S); moving the projection into a row (S).
+CORE-V1-E8-18,259,"Stories in two phases: product, then engineering",docs/platform/core/shared/v1/EPICS.md,not built,L,15,M,M,8,8,16,1,"This story: sizing every story and the phase model is product (M); roadmap v7, human costs, ledger phases and the table are engineering (M)."
+GATEWAY-V1-E0-08,21,Gateway,docs/platform/core/gateway/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,The gateway's routing and token exchange are in ARCHITECTURE.md but not yet specified as a component design (S); build M.
+GATEWAY-V1-E1-06,27,Route protection,docs/platform/core/gateway/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Route protection rules follow from the gateway design: refine only (XS); build S.
+SERVICEKIT-V1-E0-01,14,Database and migrations,docs/platform/core/service-kit/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Schema-per-service rules are decided: refine only (XS); build S.
+SERVICEKIT-V1-E0-02,16,Audit log,docs/platform/core/service-kit/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Audit event list exists in the services' designs: refine only (XS); build S.
+SERVICEKIT-V1-E0-03,17,CI,docs/platform/core/service-kit/v1/EPICS.md,not built,S,3,none,S,0,3,3,0,CI set-up: engineering only.
+SERVICEKIT-V1-E0-05,15,API contract in every service,docs/platform/core/service-kit/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,API rules are written in API-DESIGN.md: refine only (XS); zod-to-OpenAPI in every service (M).
+SERVICEKIT-V1-E0-07,13,Service template,docs/platform/core/service-kit/v1/EPICS.md,not built,L,15,S,L,3,15,18,3,"The template's shape (auth, errors, logging, events) needs a component design before build (S); build L, it includes the move to apps/web."
+SVC-V1-E9-01,261,Go-live and business-readiness epics for SVC and AutoRep,docs/services/shared/v1/EPICS.md,not built,none,0,M,none,8,0,8,8,"Writing go-live and business-readiness epics for SVC and AutoRep: product only. Only the writing is sized here, not the epics (#261)."
+IDENTITY-V1-E1-01,22,Cognito user pool setup,docs/services/identity/v1/EPICS.md,not built,S,3,none,S,0,3,3,0,"Cognito user pool set-up: engineering only (configuration, as a sandbox set-up)."
+IDENTITY-V1-E1-02,23,Sign up with email verification,docs/services/identity/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+IDENTITY-V1-E1-03,24,Sign in and sign out,docs/services/identity/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+IDENTITY-V1-E1-04,25,Forgot and reset password,docs/services/identity/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+IDENTITY-V1-E1-05,26,Account page,docs/services/identity/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+IDENTITY-V1-E1-07,53,Branded sign-in page and address,docs/services/identity/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Configuration story, designed: refine only (XS); domain, certificate and SES set-up (S)."
+IDENTITY-V1-E1-08,54,Sign in with Google,docs/services/identity/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,Designed (API and data rules in the story): refine only (XS); build M.
+IDENTITY-V1-E1-09,164,Account screens as UI components (`ui-identity`),docs/services/identity/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Components came from the existing design (XS); ui-identity package (S).
+IDENTITY-V1-E1-10,272,API keys for agents,docs/services/identity/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+UPLOAD-V1-E2-01,28,S3 bucket and IAM,docs/services/upload/v1/EPICS.md,not built,S,3,none,S,0,3,3,0,S3 bucket and IAM set-up: engineering only.
+UPLOAD-V1-E2-02,29,Presigned upload URL,docs/services/upload/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+UPLOAD-V1-E2-03,30,Upload confirmation and checks,docs/services/upload/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+UPLOAD-V1-E2-04,31,Upload page UI,docs/services/upload/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E0-04,20,Eval harness skeleton,docs/services/extraction/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-01,33,Extraction job lifecycle,docs/services/extraction/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-02,34,Claude extraction call,docs/services/extraction/v1/EPICS.md,not built,L,15,XS,L,1,15,16,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-03,35,Rule checks and final confidence,docs/services/extraction/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-04,36,Extraction page,docs/services/extraction/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-05,37,Cost and latency logging,docs/services/extraction/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-06,88,Ask questions about my documents (RAG),docs/services/extraction/v1/EPICS.md,not built,L,15,S,L,3,15,18,3,RAG still has an open question (embeddings provider) and its decision session (S); build L.
+EXTRACTION-V1-E3-07,165,Jobs table for the admin as a UI component (`ui-extraction`),docs/services/extraction/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Components came from the existing design (XS); ui-extraction package (S).
+EXTRACTION-V1-E3-08,177,Hold a job's fields for the app that started it,docs/services/extraction/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-09,181,A free daily quota for jobs a person starts,docs/services/extraction/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+EXTRACTION-V1-E3-10,190,"Spike: LLM extraction options (AWS, Claude, Microsoft)",docs/services/extraction/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,"Spike: framing the comparison and the decision record are product (S); running three options on the dataset, timeboxed, is engineering (S, down from M: the 8-day box is shared)."
+REVIEW-V1-E4-01,38,Review queue,docs/services/review/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+REVIEW-V1-E4-02,39,"Accept, edit or mark not present",docs/services/review/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+REVIEW-V1-E4-03,40,Complete review,docs/services/review/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+REVIEW-V1-E4-04,41,Corrections feed the eval set,docs/services/review/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+REVIEW-V1-E4-05,166,Eval candidates and accuracy for the admin as UI components (`ui-review`),docs/services/review/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Components came from the existing design (XS); ui-review package (S).
+REVIEW-V1-E4-06,178,Hold a review task's fields for the app that started it,docs/services/review/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+PAYMENT-V1-E6-01,46,Checkout session,docs/services/payment/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+PAYMENT-V1-E6-02,47,Webhook,docs/services/payment/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+PAYMENT-V1-E6-03,48,Payment page and states,docs/services/payment/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+PAYMENT-V1-E6-04,92,Refunds,docs/services/payment/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+PAYMENT-V1-E6-05,191,Spike: Stripe Billing APIs,docs/services/payment/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Spike: the question is framed in the story (XS); trying Stripe Billing in test mode (S, 3-day box)."
+DELIVERY-V1-E7-03,51,Email delivery,docs/services/delivery/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E0-09,19,DocFlow app shell,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E2-05,32,Documents list,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E5-01,42,Final JSON with metadata,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E5-02,43,CSV export,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E5-03,44,Locked preview,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E5-04,45,Build outputs on demand,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E5-05,179,DocFlow holds results until payment,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E7-01,49,Success page,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E7-02,50,Secure downloads,docs/apps/docflow/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,"Designed (API spec, data model, schema, journeys, components): XS remainder for refinement and acceptance; build at today's size."
+DOCFLOW-V1-E9-01,195,Go-live strategy and go/no-go checklist,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,Go-live strategy and go/no-go checklist: product only.
+DOCFLOW-V1-E9-02,196,"Production environments, domains and secrets",docs/apps/docflow/v1/EPICS.md,not built,M,8,none,M,0,8,8,0,"Production environments, domains and secrets: engineering only (set-up)."
+DOCFLOW-V1-E9-03,197,"Staging, release pipeline and rollback",docs/apps/docflow/v1/EPICS.md,not built,M,8,none,M,0,8,8,0,"Staging, release pipeline and rollback: engineering only (set-up)."
+DOCFLOW-V1-E9-04,198,Backups and a restore drill,docs/apps/docflow/v1/EPICS.md,not built,S,3,none,S,0,3,3,0,Backups and a restore drill: engineering only.
+DOCFLOW-V1-E9-05,199,Launch security and privacy review,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,Launch security and privacy review: PM signs off (XS); the review and fixes are engineering (M).
+DOCFLOW-V1-E9-06,200,"Privacy policy, terms and cookie notice",docs/apps/docflow/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,"Privacy policy, terms and cookie notice are product and legal writing (S); publishing the pages is XS."
+DOCFLOW-V1-E9-07,201,"Load, spend-cap and failure testing",docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,Spend caps and failure scenarios set by PM (XS); load and failure testing (M).
+DOCFLOW-V1-E9-08,202,User acceptance testing with beta users,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,UAT with beta users is run by the PM (S); engineering support XS (fixes are counted in their stories).
+DOCFLOW-V1-E9-09,203,Release documentation,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,Release documentation: product only.
+DOCFLOW-V1-E9-10,204,Support documentation: playbook and runbooks,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,Support playbook is product (S); runbooks need engineering input (XS).
+DOCFLOW-V1-E9-11,205,Post-production testing,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,"Post-production testing: test plan from PM (XS), tests by engineering (M)."
+DOCFLOW-V1-E9-12,206,Hypercare and incident response,docs/apps/docflow/v1/EPICS.md,not built,M,8,XS,M,1,8,9,1,Hypercare and incident response is mostly engineering on call (M); PM comms (XS).
+DOCFLOW-V1-E9-13,207,Handling support issues,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,Handling support issues: triage is product (S); engineering joins for fixes (XS).
+DOCFLOW-V1-E9-14,208,Post-launch review,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,Post-launch review: product only.
+DOCFLOW-V1-E10-01,215,Sales demo,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,XS,8,1,9,1,Sales demo is product work (M); a demo environment or data set needs XS of engineering.
+DOCFLOW-V1-E10-02,216,Sales training,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E10-03,217,SKU setup,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E10-04,218,CPQ setup,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E10-05,219,Packaging of multiple products: bundles,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E10-06,243,Partner programme terms,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E11-01,220,GTM strategy with sales,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E11-02,221,Positioning document,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E11-03,222,Joint marketing AI agent with partners,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,M,8,8,16,8,A joint marketing AI agent with partners is a product to build on the platform: strategy (M) and build (M).
+DOCFLOW-V1-E11-04,244,Launch communications,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-01,223,Support SOP,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-02,224,Issue categorization,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-03,225,Issue escalation paths,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-04,226,Issue resolution timelines,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-05,227,Support staff training,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-06,228,"Release management: test, pilot, phase 1 and GA",docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E12-07,245,Product analytics,docs/apps/docflow/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,Product analytics: which events and dashboards (S); instrumenting the app and services (M).
+DOCFLOW-V1-E13-01,229,P&L ownership and explanation,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E13-02,230,Profitability tracking,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E13-03,231,Unit economics,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E13-04,232,Margin: current versus future,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E13-05,233,Margin improvement strategies,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E13-06,246,Pricing page and billing operations,docs/apps/docflow/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,Pricing page and billing operations: pricing and process (S); the page and billing set-up (S).
+DOCFLOW-V1-E14-01,234,Configuration team training,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E14-02,235,Customer success team training,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E14-03,236,Customer success documentation: internal and shareable,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E14-04,237,Upsell opportunity training,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E14-05,247,Customer onboarding and in-product help,docs/apps/docflow/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,Onboarding and in-product help: content and flows (S); in-product build (S).
+DOCFLOW-V1-E14-06,248,Voice of the customer,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,none,3,0,3,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E15-01,238,Security testing strategy,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,XS,8,1,9,1,Security testing strategy: product and CSO writing (M); engineering input (XS).
+DOCFLOW-V1-E15-02,239,Vulnerability identification and management,docs/apps/docflow/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,Vulnerability management: the process (S); scanning and fixing set-up (S).
+DOCFLOW-V1-E15-03,240,Compliance review,docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+DOCFLOW-V1-E15-04,249,Responsible AI policy and AI disclosures,docs/apps/docflow/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,Responsible AI policy (S); AI disclosures in the UI (XS).
+DOCFLOW-V1-E16-01,250,"Customer contracts: terms of service, data processing agreement and order form",docs/apps/docflow/v1/EPICS.md,not built,M,8,M,none,8,0,8,0,"Business readiness: product only, at today's size."
+AUTOREP-V1-E1-01,,Python app on AWS Lambda behind the gateway,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E1-02,,AutoRep's Architecture & System Design,docs/apps/autorep/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,"AutoRep's architecture and system design is technical design, so product phase (S); publishing it on the page is XS."
+AUTOREP-V1-E1-03,,Review sources: demo and Google Business Profile,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E1-04,,AutoRep's own module page,docs/apps/autorep/v1/EPICS.md,done,M,8,XS,M,1,8,9,1,Built (no issue by design). Content existed in the PRD (XS); the module page build (M).
+AUTOREP-V1-E2-01,,"Graph, runs and checkpoints",docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E2-02,,Analyst,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,AutoRep's technical design is not done: product XS for design and acceptance; build at today's size.
+AUTOREP-V1-E2-03,,Researcher: a tool loop,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E2-04,,Writer,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,AutoRep's technical design is not done: product XS for design and acceptance; build at today's size.
+AUTOREP-V1-E2-05,,Critic and the reflection loop,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E3-01,,Risk router,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,AutoRep's technical design is not done: product XS for design and acceptance; build at today's size.
+AUTOREP-V1-E3-02,,Human approval through Human Review,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E3-03,,"""A reply needs your approval"" email",docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Email wording and template (XS); Delivery template and trigger (S).
+AUTOREP-V1-E3-04,,Publisher,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,AutoRep's technical design is not done: product XS for design and acceptance; build at today's size.
+AUTOREP-V1-E4-01,,Untrusted input and prompt injection,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E4-02,,Privacy,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,AutoRep's technical design is not done: product XS for design and acceptance; build at today's size.
+AUTOREP-V1-E5-01,,Labelled eval set and metrics,docs/apps/autorep/v1/EPICS.md,not built,M,8,M,S,8,3,11,3,"A labelled eval set and its metrics is product work, the labelling especially (M); the runner is S."
+AUTOREP-V1-E5-02,,Show that the critic loop improves replies,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Showing the critic loop helps: the metric is set in E5-01 (XS); runs and report (S).
+AUTOREP-V1-E6-01,,Demo mode and the run trace on the page,docs/apps/autorep/v1/EPICS.md,not built,M,8,S,M,3,8,11,3,AutoRep's technical design is not done: product S for design and acceptance; build at today's size.
+AUTOREP-V1-E6-02,,AutoRep's monthly budget,docs/apps/autorep/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Budget figure is a product call (XS); enforcement (S).
+AUTOREP-V1-E6-03,,Overview diagram on AutoRep's page,docs/apps/autorep/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Built (no issue by design). The overview diagram is design work (S); placing it on the page XS.
+01SCALE-V1-E0-10,56,Site navigation and product page template,docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Navigation and the 15-section template were designed with Nikhil (S); the build (M).
+01SCALE-V1-E0-11,58,Product vision page and flow diagram,docs/01scale/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Done. Vision text and flow diagram are product (S); the page was small (XS).
+01SCALE-V1-E0-14,84,Market Outlook section on every module page,docs/01scale/v1/EPICS.md,not built,M,8,M,S,8,3,11,3,Market Outlook for every module is research and writing (M); the section rendering (S).
+01SCALE-V1-E0-15,85,PRD Reference section on every module page,docs/01scale/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,PRD Reference: writing per module (S); linking the PRDs (XS).
+01SCALE-V1-E0-16,86,MCP section on every module page,docs/01scale/v1/EPICS.md,not built,M,8,S,S,3,3,6,-2,MCP section: the tools per service are not designed yet (S); rendering them (S).
+01SCALE-V1-E0-17,89,Explain how token yield is calculated on the Token Costs dashboard,docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. A definition and a short explanation on the tab.
+01SCALE-V1-E0-18,95,"A working journey on every module page (""Try it"")",docs/01scale/v1/EPICS.md,not built,L,15,S,L,3,15,18,3,Try it on every module: each journey's flow is designed (S of refinement); building working journeys for every module (L).
+01SCALE-V1-E0-20,97,Architecture & System Design section for every service and app,docs/01scale/v1/EPICS.md,not built,M,8,M,S,8,3,11,3,"Architecture and sequence diagrams for every service and app are technical design, so product phase (M); the section (S)."
+01SCALE-V1-E0-21,98,Module page: section order and grouped navigation,docs/01scale/v1/EPICS.md,done,S,3,S,S,3,3,6,3,Done. Section order and grouping under four headings were product decisions (S); the navigation (S).
+01SCALE-V1-E0-22,99,Platform menu and Platform Core section,docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. What Platform Core shows (S); platform_core.py and the pages (M).
+01SCALE-V1-E0-23,100,Platform Architecture and Apps Architecture pages,docs/01scale/v1/EPICS.md,done,S,3,S,S,3,3,6,3,Done. The architecture pages' content and diagrams (S); the pages (S).
+01SCALE-V1-E0-24,101,"""Built on"" panel on every service and app page",docs/01scale/v1/EPICS.md,not built,S,3,XS,S,1,3,4,1,Built on panel: data exists in the flow files (XS); the panel (S).
+01SCALE-V1-E0-27,104,Metrics section on every module page,docs/01scale/v1/EPICS.md,not built,M,8,M,M,8,8,16,8,Metrics: per-module metrics and the open question of how live numbers reach the page (M); a live data path (M).
+01SCALE-V1-E0-28,105,Monetization section on every module page,docs/01scale/v1/EPICS.md,not built,M,8,M,XS,8,1,9,1,Monetization: pricing per module is product (M); rendering is XS on the existing section.
+01SCALE-V1-E0-29,106,GTM section on every module page,docs/01scale/v1/EPICS.md,not built,M,8,M,XS,8,1,9,1,GTM per module is product (M); rendering is XS.
+01SCALE-V1-E0-30,107,Support section on every module page,docs/01scale/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,Support per module is product (S); rendering is XS.
+01SCALE-V1-E0-31,109,Costs tab on How It's Built,docs/01scale/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. A tab layout from existing data.
+01SCALE-V1-E0-32,113,Products menu: apps and services,docs/01scale/v1/EPICS.md,done,M,8,S,S,3,3,6,-2,Done. Apps and Services lists and versions (S); the menu (S).
+01SCALE-V1-E0-33,114,"A page for each app, with its versions",docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. App pages with versions: what each version names (S); the build (M).
+01SCALE-V1-E0-34,115,"A page for each service, with its versions",docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Service pages with versions (S); the build (M).
+01SCALE-V1-E0-35,116,"A flow for each app, highlighted on every module that takes part",docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Each app's flow and which modules belong to each step (S); the flow component (M).
+01SCALE-V1-E0-36,148,"Home page cover, order and snapshot",docs/01scale/v1/EPICS.md,done,S,3,S,S,3,3,6,3,Done. Cover wording and order (S); the build (S).
+01SCALE-V1-E0-37,149,In numbers,docs/01scale/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Done. Choosing and checking the numbers (S); the block (XS).
+01SCALE-V1-E0-38,150,Companies worked for,docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. A list of companies and logos.
+01SCALE-V1-E0-39,151,"What I owned, per company",docs/01scale/v1/EPICS.md,done,M,8,M,S,8,3,11,3,Done. What I owned per company is mostly writing (M); the component (S).
+01SCALE-V1-E0-40,152,Academics,docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. Short content block.
+01SCALE-V1-E0-41,153,What leaders say (recommendations),docs/01scale/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Done. Selecting and editing recommendations (S); the block (XS).
+01SCALE-V1-E0-42,154,LinkedIn and contact,docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. Links and contact.
+01SCALE-V1-E0-43,155,"Platform Architecture diagram: apps in one row, and what the services run on",docs/01scale/v1/EPICS.md,done,S,3,S,S,3,3,6,3,Done. Diagram content and layout (S); the SVG build (S).
+01SCALE-V1-E0-45,137,Total tokens so far on the Token Costs tab,docs/01scale/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. One figure added to the tab.
+01SCALE-V1-E0-46,139,Expensive Mistakes tab: lessons with their measured cost,docs/01scale/v1/EPICS.md,done,M,8,M,S,8,3,11,3,Done. Writing the lessons with their measured cost is product (M); the tab (S).
+01SCALE-V1-E0-47,141,Payments lessons on the Expensive Mistakes tab,docs/01scale/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Done. The Payments article is writing (S); placing it (XS).
+01SCALE-V1-E0-48,143,App pages with the module side menu,docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Side menu design (S); app page restructure (M).
+01SCALE-V1-E0-49,145,"Section menu on phones, and Previous / Next",docs/01scale/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Phone section menu and Previous / Next.
+01SCALE-V1-E0-50,172,One Overview for every app,docs/01scale/v1/EPICS.md,done,M,8,M,S,8,3,11,3,Done. One Overview template with six sections and their content for each app (M); the template (S).
+01SCALE-V1-E0-51,173,DocFlow high-level design diagram,docs/01scale/v1/EPICS.md,not built,S,3,S,XS,3,1,4,1,"The DocFlow high-level design diagram is technical design, so product (S); placing it is XS."
+01SCALE-V1-E0-52,182,Design system page shows the components,docs/01scale/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Live components on the Design system page.
+01SCALE-V1-E0-53,186,Hide the app flow bands on module pages,docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. One switch to hide the flow bands.
+01SCALE-V1-E0-54,188,Roadmap tab on How It's Built,docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,Done. Roadmap tab: what a version shows (S); per-version scripts and views (M).
+01SCALE-V1-E0-56,274,"Expensive mistake: named by phase, not by product",docs/01scale/v1/EPICS.md,done,S,3,S,XS,3,1,4,1,Done. The Expensive Mistakes article is writing (S); adding it (XS).
+01SCALE-V1-E8-01,126,"Rename Costs to Total Projected Cost, and split out Constraints",docs/01scale/v1/EPICS.md,done,S,3,XS,S,1,3,4,1,Done. Renaming and splitting out Constraints.
+01SCALE-V1-E8-10,157,"Total Projected Cost page: four tabs, so far and projected",docs/01scale/v1/EPICS.md,done,M,8,S,M,3,8,11,3,"Done. Four tabs, so far and projected: what each shows (S); the build (M)."
+01SCALE-V1-E8-11,171,"Name the navigation item ""Total Cost""",docs/01scale/v1/EPICS.md,done,S,3,XS,XS,1,1,2,-1,Done. A navigation label.
