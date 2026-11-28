@@ -4,9 +4,9 @@
 |---|---|
 | Owner | Nikhil Shrivastava |
 | Status | **Draft** (28 Nov 2026), written by Claude Code from existing documents only, for Nikhil's review (`CORE-V1-E0-44` AC2) |
-| Epics | `docs/01scale/v1/EPICS.md` |
-| Decisions | `docs/01scale/v1/DECISIONS.md` |
-| Built on | Platform Core V1 (`docs/platform/core/v1/PRD.md`): the design system and the site & docs template; it shows the services and apps but uses none of them |
+| Epics | [`EPICS.md`](EPICS.md) |
+| Decisions | [`DECISIONS.md`](DECISIONS.md) |
+| Built on | Platform Core V1 ([shared PRD](../../platform/core/shared/v1/PRD.md)): the design system and the site & docs template; it shows the services and apps but uses none of them |
 
 ## 1. Summary
 01scale.com is Nikhil Shrivastava's live portfolio of working prototypes. It shows hiring managers for platform product leadership roles his hands-on experience building with AI (CLAUDE.md, "What this is"). The site is not an app: it uses no platform service and is not listed under Products (Nikhil, 22 Nov 2026).

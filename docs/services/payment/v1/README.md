@@ -1,6 +1,6 @@
 # Payment service — developer guide
 
-> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`.
+> **Version 1 · Stripe Checkout, test mode.** Status: designed, not built. Stories: `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/payment/readme`.
 
@@ -33,8 +33,8 @@ Stripe's signed message, not the person's browser, is what marks an order paid. 
 
 **Not in this version**
 
-- Saved cards and one-tap payment: `SVC-V2-E13`
-- Paying for a batch of documents: `SVC-V2-E13-04`
+- Saved cards and one-tap payment: `PAYMENT-V2-E13`
+- Paying for a batch of documents: `PAYMENT-V2-E13-04`
 - Refunds: not designed
 - Live (real-money) payments: not planned for the portfolio
 - Currencies other than USD
@@ -125,5 +125,5 @@ Environment variables on the service's own deployment. Secrets are never committ
 ## Open questions
 
 - Decided by Nikhil on 20 Nov 2026 (#67): a Stripe Checkout page stays open for 1 hour (Stripe allows 30 minutes to 24 hours).
-- Refunds are pending: story `SVC-V1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.
+- Refunds are pending: story `PAYMENT-V1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.
 - Rate limits are starting values.

@@ -10,7 +10,7 @@ Runs the seven design skills for one module in the right order and checks that t
 ## Before starting
 
 1. Read `docs/process/DESIGN-RULES.md`. Its rules apply to every step.
-2. Read `docs/architecture/ARCHITECTURE.md`, `API-DESIGN.md` and `DATABASE-DESIGN.md`.
+2. Read `docs/platform/architecture/ARCHITECTURE.md`, `API-DESIGN.md` and `DATABASE-DESIGN.md`.
 3. Find the module in `scripts/site/build_products.py` (`MODULES`) to get its slug, service, epic and story IDs, then read those stories in their product's `docs/<product>/v<N>/EPICS.md`.
 4. Open the reference example: `scripts/site/identity_design.py` and `docs/services/identity/v1/`.
 

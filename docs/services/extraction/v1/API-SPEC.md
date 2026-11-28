@@ -1,8 +1,8 @@
 # LLM Extraction service — API specification
 
-> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-03`, `SVC-V1-E3-04`, `SVC-V1-E3-05`, `SVC-V1-E3-08`, `SVC-V1-E3-09`.
+> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-03`, `EXTRACTION-V1-E3-04`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-08`, `EXTRACTION-V1-E3-09`.
 
-Base address: `https://01scale.com/api/extraction/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/extraction/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Start extracting a file.** Starts reading a ready file into structured fields. Returns at once; the work continues in the background. Calling it again for the same file while a job is running returns that job instead of starting another.
 
-Access: **Signed in** · Scope: `extraction:write` · Story: `SVC-V1-E3-01`
+Access: **Signed in** · Scope: `extraction:write` · Story: `EXTRACTION-V1-E3-01`
 
 **Inputs**
 
@@ -34,15 +34,15 @@ Access: **Signed in** · Scope: `extraction:write` · Story: `SVC-V1-E3-01`
 | `file_id` | body | uuid | Yes | A file of the caller's in the Upload service, with status `ready`. | The document to read. |
 | `schema` | body | string | Yes | In version 1, only `invoice-v1`. | Which fields to extract. Each schema has its own prompt and rule checks. |
 | `reference` | body | string | No | 1 to 200 characters. Opaque to Extraction. | The caller's own label for the job, returned in its events. DocFlow sends `docflow:{document_id}`. |
-| `hold` | body | boolean | No | Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false. | Hold the results for the app until it releases them (`SVC-V1-E3-08`). While held, the owner sees only the flagged fields. |
+| `hold` | body | boolean | No | Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false. | Hold the results for the app until it releases them (`EXTRACTION-V1-E3-08`). While held, the owner sees only the flagged fields. |
 
 **Behaviour**
 
 - Checks the file through Upload, forwarding the caller's access token, so only the caller's own ready files can be read.
 - If a job for this file and schema is `queued` or `processing`, returns it with `200`. Nothing new is started or charged.
 - Otherwise records a job as `queued`, with the model ID and prompt version from configuration, and returns `202`.
-- With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`SVC-V1-E3-08`). A person's own token or an API key cannot place a hold.
-- A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`SVC-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.
+- With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`EXTRACTION-V1-E3-08`). A person's own token or an API key cannot place a hold.
+- A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`EXTRACTION-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.
 - The job then runs in the background: with a delegated token for the owner, fetch the file through a 5-minute Upload link, and read its text. A PDF with a text layer gives its text directly; a scanned PDF or a photo is read by OCR (Claude transcribing each page, in a call separate from extraction so the quote check stays independent). Each page's text is saved for the quote check.
 - If no text is found on any page, the job fails with `no_text_found` and the message 'No text found'. It is not retryable: the same file would give the same result.
 - Otherwise it sends the document to Claude with the versioned prompt, checks the answer against the schema, applies the rule checks (including every quote against the saved text, for photos and scans too), and saves the fields.
@@ -66,7 +66,7 @@ Access: **Signed in** · Scope: `extraction:write` · Story: `SVC-V1-E3-01`
 | `422` | `hold_requires_app` | `hold: true` without a delegated token, so there is no app to hold the results for. |
 | `422` | `validation_failed` | Another input is missing or malformed. |
 | `429` | `rate_limited` | More than 10 jobs a minute for one user. |
-| `429` | `quota_exceeded` | The person has used today's free jobs (`SVC-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open. |
+| `429` | `quota_exceeded` | The person has used today's free jobs (`EXTRACTION-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open. |
 | `503` | `dependency_unavailable` | Upload could not be reached to check the file. Safe to retry. |
 | `401` | `not_authenticated` | No valid access token. |
 
@@ -140,7 +140,7 @@ Content-Type: application/json
 
 **Check a job.** Where a job is, step by step. A page polls this every 2 seconds while the job runs.
 
-Access: **Signed in** · Scope: `extraction:read` · Story: `SVC-V1-E3-01`
+Access: **Signed in** · Scope: `extraction:read` · Story: `EXTRACTION-V1-E3-01`
 
 **Inputs**
 
@@ -154,7 +154,7 @@ Access: **Signed in** · Scope: `extraction:read` · Story: `SVC-V1-E3-01`
 - `steps[]` lists `fetching_file`, `reading_text`, `reading_document`, `checking_rules`, `saving`, each `waiting`, `running`, `done` or `failed`.
 - A failed job has `error_code`, a plain-language `error_message`, and `retryable`: true when starting a new job may succeed.
 - Sends `Retry-After: 2` while the job is `queued` or `processing`.
-- `held_by` names the app holding the results, or is empty; `released_at` is when it released them (`SVC-V1-E3-08`).
+- `held_by` names the app holding the results, or is empty; `released_at` is when it released them (`EXTRACTION-V1-E3-08`).
 
 **Responses**
 
@@ -227,7 +227,7 @@ Authorization: Bearer <access token>
 
 **Get the extracted fields.** Every field the job extracted, with its value, how confident the system is, and the exact text it was read from.
 
-Access: **Signed in** · Scope: `extraction:read` · Story: `SVC-V1-E3-02`
+Access: **Signed in** · Scope: `extraction:read` · Story: `EXTRACTION-V1-E3-02`
 
 **Inputs**
 
@@ -241,7 +241,7 @@ Access: **Signed in** · Scope: `extraction:read` · Story: `SVC-V1-E3-02`
 - Read only. Fields never change after a job saves them; corrections happen in the Human Review service, on its own copy.
 - Ordered by the schema's field order; line-item fields by `line_index`, then field.
 - Amounts and quantities are decimal strings (`"1240.00"`), never floating-point numbers, so no value is rounded on the way.
-- While the job is held (`SVC-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field.
+- While the job is held (`EXTRACTION-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field.
 
 **Responses**
 
@@ -292,7 +292,7 @@ Authorization: Bearer <access token>
 
 **Check values against a schema's rules.** Runs the same rule checks the job runs, on any set of values. An app uses it to re-check values after a person has corrected them.
 
-Access: **Signed in** · Scope: `extraction:write` · Story: `SVC-V1-E3-03`
+Access: **Signed in** · Scope: `extraction:write` · Story: `EXTRACTION-V1-E3-03`
 
 **Inputs**
 
@@ -414,7 +414,7 @@ Content-Type: application/json
 
 **Today's free jobs.** How many jobs the person has started themselves today, out of their free daily quota, and when it resets. An agent checks this before starting a job.
 
-Access: **Signed in** · Scope: `extraction:read` · Story: `SVC-V1-E3-09`
+Access: **Signed in** · Scope: `extraction:read` · Story: `EXTRACTION-V1-E3-09`
 
 **Inputs:** none.
 
@@ -459,7 +459,7 @@ Authorization: Bearer <access token>
 
 **Release held results.** The holding app lets the owner see every field, once its own condition is met (for DocFlow, the order is paid). Extraction never knows why.
 
-Access: **Service** · Scope: `extraction:write` · Story: `SVC-V1-E3-08`
+Access: **Service** · Scope: `extraction:write` · Story: `EXTRACTION-V1-E3-08`
 
 **Inputs**
 
@@ -546,7 +546,7 @@ Authorization: Bearer <delegated token, act: service:docflow>
 
 **Recent jobs with cost and timing.** The last 100 jobs across all users, with tokens, cost and duration, and the failure rate. For the owner, to watch quality and spend.
 
-Access: **Admin** · Scope: `is_admin` · Story: `SVC-V1-E3-05`
+Access: **Admin** · Scope: `is_admin` · Story: `EXTRACTION-V1-E3-05`
 
 **Inputs**
 
@@ -611,7 +611,7 @@ Authorization: Bearer <access token>
 
 **Receive platform events.** Where other services' signed events arrive. In version 1 Extraction acts on one: a user's account was deleted, so their jobs and the values read from their documents go too.
 
-Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
+Access: **Service** · Scope: None: HMAC signature · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -666,12 +666,12 @@ HTTP/1.1 200 OK
 | Topic | How it works |
 |---|---|
 | Events Extraction announces | `extraction.job.completed` with `{job_id, file_id, reference, fields_total, fields_flagged}`, and `extraction.job.failed` with `{job_id, file_id, reference, error_code, retryable}`. Signed and delivered with retries from the outbox to each subscribed app (DocFlow's webhook, `DOCFLOW-V1-E0-09`). |
-| The Claude call (SVC-V1-E3-02) | Inside the job, not an endpoint. The document goes to Claude as a document or image input with the versioned prompt `prompts/extract-invoice/v1.md`. The answer is forced into the invoice v1 schema with a tool definition, then validated with zod. A failure triggers one repair attempt; if that fails too, the job fails with `output_invalid` and nothing is stored. |
-| Final confidence (SVC-V1-E3-03) | Each field's final confidence is the lower of the model's own confidence and its rule result: a failed check sets 0.3. A field under the threshold (0.85 by default, set in configuration) or failing a check is `flagged`, with each reason stored. |
+| The Claude call (EXTRACTION-V1-E3-02) | Inside the job, not an endpoint. The document goes to Claude as a document or image input with the versioned prompt `prompts/extract-invoice/v1.md`. The answer is forced into the invoice v1 schema with a tool definition, then validated with zod. A failure triggers one repair attempt; if that fails too, the job fails with `output_invalid` and nothing is stored. |
+| Final confidence (EXTRACTION-V1-E3-03) | Each field's final confidence is the lower of the model's own confidence and its rule result: a failed check sets 0.3. A field under the threshold (0.85 by default, set in configuration) or failing a check is `flagged`, with each reason stored. |
 | Where the job runs | In the Extraction service itself, continuing after the `202` response. A sweep every minute picks up any job left `queued` for over a minute, so a lost background task is not a lost job. |
 | DocFlow's retry endpoint | `POST /api/docflow/v1/documents/{documentId}/retry-extraction` belongs to the DocFlow app. It calls `POST /jobs` again; a failed job is never restarted, a new one is created. |
 | AI agents | Each endpoint a person can call is also a tool on Extraction's MCP server, `POST /api/extraction/mcp`, with the same inputs and errors; an agent checks `getUsage` before starting a job. The service-only `POST /jobs/{jobId}/release` has no tool: only the holding app releases. |
-| Health and contract | Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`). |
+| Health and contract | Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`). |
 
 ## Constraints at the API level
 

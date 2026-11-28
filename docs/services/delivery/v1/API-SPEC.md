@@ -1,8 +1,8 @@
 # Delivery service — API specification
 
-> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `SVC-V1-E7-03`.
+> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `DELIVERY-V1-E7-03`.
 
-Base address: `https://01scale.com/api/delivery/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/delivery/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Send a templated email to a user.** An app's server asks Delivery to email one of its users, acting for that user. Delivery looks up the address, fills the template, sends it through Resend and retries if needed. Only a delegated token is accepted, so a browser can never send email in 01scale's name.
 
-Access: **Service** · Scope: `delivery:write`, on a delegated token only · Story: `SVC-V1-E7-03`
+Access: **Service** · Scope: `delivery:write`, on a delegated token only · Story: `DELIVERY-V1-E7-03`
 
 **Inputs**
 
@@ -105,7 +105,7 @@ Content-Type: application/json
 
 **My messages and their status.** The signed-in person's messages, newest first. The success page uses it to show 'Email couldn't be sent' when a send failed.
 
-Access: **Signed in** · Scope: `delivery:read` · Story: `SVC-V1-E7-03`
+Access: **Signed in** · Scope: `delivery:read` · Story: `DELIVERY-V1-E7-03`
 
 **Inputs**
 
@@ -165,7 +165,7 @@ Authorization: Bearer <access token>
 
 **Receive platform events.** Where other services' signed events arrive. In version 1 Delivery acts on one: a user's account was deleted.
 
-Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
+Access: **Service** · Scope: None: HMAC signature · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -220,9 +220,9 @@ HTTP/1.1 200 OK
 | The success page (DOCFLOW-V1-E7-01) | DocFlow's page polls the Payment order for up to 30 seconds, then says 'We'll email you when it's ready'. It reads the email's status from `GET /messages`. Designed with the DocFlow app shell. |
 | Secure downloads (DOCFLOW-V1-E7-02) | DocFlow's download endpoint checks ownership and the paid order, then redirects to a 5-minute Upload link and records `delivery.downloaded`. Designed with the DocFlow app shell. |
 | Events Delivery announces | `delivery.message.sent` and `delivery.message.failed`, with `{message_id, app, reference}`. |
-| Sending domain (SVC-V1-E7-03 AC3) | 01scale.com is verified in Resend with its SPF and DKIM DNS records. Setup steps belong in `docs/infra/` when the service is built. |
+| Sending domain (DELIVERY-V1-E7-03 AC3) | 01scale.com is verified in Resend with its SPF and DKIM DNS records. Setup steps belong in `docs/infra/` when the service is built. |
 | AI agents | `GET /messages` is a tool on Delivery's MCP server. Sending is never offered to agents. |
-| Health and contract | `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`). |
+| Health and contract | `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`). |
 
 ## Constraints at the API level
 

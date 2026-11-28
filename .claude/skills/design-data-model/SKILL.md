@@ -9,7 +9,7 @@ The data model explains the data to someone who needs to understand it. The SQL 
 
 ## Read first
 
-`docs/process/DESIGN-RULES.md`, `docs/architecture/DATABASE-DESIGN.md`, the module's stories (their "Database design" lines), and `docs/services/identity/v1/DATA-MODEL.md` as the example.
+`docs/process/DESIGN-RULES.md`, `docs/platform/architecture/DATABASE-DESIGN.md`, the module's stories (their "Database design" lines), and `docs/services/identity/v1/DATA-MODEL.md` as the example.
 
 ## Write
 

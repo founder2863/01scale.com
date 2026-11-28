@@ -1,12 +1,12 @@
 # Human Review service — user journeys
 
-> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `SVC-V1-E4-01`, `SVC-V1-E4-02`, `SVC-V1-E4-03`, `SVC-V1-E4-04`, `SVC-V1-E4-06`.
+> **Version 1 · A person checks flagged fields.** Status: designed, not built. Stories: `REVIEW-V1-E4-01`, `REVIEW-V1-E4-02`, `REVIEW-V1-E4-03`, `REVIEW-V1-E4-04`, `REVIEW-V1-E4-06`.
 
 What a person sees and what the system does while checking flagged values, in version 1.
 
 ## Check the flagged values
 
-**Who:** Someone whose document has flagged fields · **Starts when:** Taps 'Review 3 flagged fields'. · **Stories:** `SVC-V1-E4-01`, `SVC-V1-E4-02`
+**Who:** Someone whose document has flagged fields · **Starts when:** Taps 'Review 3 flagged fields'. · **Stories:** `REVIEW-V1-E4-01`, `REVIEW-V1-E4-02`
 
 | Step | The person | The system |
 |---|---|---|
@@ -20,7 +20,7 @@ What a person sees and what the system does while checking flagged values, in ve
 
 ## Finish the review
 
-**Who:** Someone who has decided every flagged field · **Starts when:** Taps Complete review, now enabled. · **Stories:** `SVC-V1-E4-03`
+**Who:** Someone who has decided every flagged field · **Starts when:** Taps Complete review, now enabled. · **Stories:** `REVIEW-V1-E4-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -33,7 +33,7 @@ What a person sees and what the system does while checking flagged values, in ve
 
 ## Correct a value after finishing
 
-**Who:** Someone looking at their results, before or after paying · **Starts when:** Spots a wrong value on the results page. · **Stories:** `SVC-V1-E4-02`, `DOCFLOW-V1-E5-04`
+**Who:** Someone looking at their results, before or after paying · **Starts when:** Spots a wrong value on the results page. · **Stories:** `REVIEW-V1-E4-02`, `DOCFLOW-V1-E5-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -44,7 +44,7 @@ What a person sees and what the system does while checking flagged values, in ve
 
 ## Review on a computer with the keyboard
 
-**Who:** Someone checking many fields quickly · **Starts when:** Opens the review queue on a desktop. · **Stories:** `SVC-V1-E4-02`
+**Who:** Someone checking many fields quickly · **Starts when:** Opens the review queue on a desktop. · **Stories:** `REVIEW-V1-E4-02`
 
 | Step | The person | The system |
 |---|---|---|
@@ -56,7 +56,7 @@ What a person sees and what the system does while checking flagged values, in ve
 
 ## Approve corrections as test cases
 
-**Who:** The owner (admin) · **Starts when:** Opens the eval candidates list. · **Stories:** `SVC-V1-E4-04`
+**Who:** The owner (admin) · **Starts when:** Opens the eval candidates list. · **Stories:** `REVIEW-V1-E4-04`
 
 | Step | The person | The system |
 |---|---|---|

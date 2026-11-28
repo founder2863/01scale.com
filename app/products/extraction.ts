@@ -4,7 +4,7 @@ export const extraction = {
   "docsPath": "docs/services/extraction/v1",
   "extraDocs": [
     {
-      "path": "docs/evals/EVALS.md",
+      "path": "docs/services/extraction/v1/EVALS.md",
       "label": "Eval plan: how extraction quality is measured"
     }
   ],
@@ -64,20 +64,20 @@ export const extraction = {
       "Cost, tokens and time per job, and a recent-jobs view for the admin"
     ],
     "scope_out": [
-      "Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `SVC-V2-E9-02`",
-      "A second model judging the first: `SVC-V2-E10`",
-      "Enriching vendor details from the web: `SVC-V2-E11-01`",
+      "Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`",
+      "A second model judging the first: `EXTRACTION-V2-E10`",
+      "Enriching vendor details from the web: `EXTRACTION-V2-E11-01`",
       "Document types other than invoices: a later version, with a new schema and prompt",
       "Correcting values: that is the Human Review service"
     ],
     "stories": [
-      "SVC-V1-E3-01",
-      "SVC-V1-E3-02",
-      "SVC-V1-E3-03",
-      "SVC-V1-E3-04",
-      "SVC-V1-E3-05",
-      "SVC-V1-E3-08",
-      "SVC-V1-E3-09"
+      "EXTRACTION-V1-E3-01",
+      "EXTRACTION-V1-E3-02",
+      "EXTRACTION-V1-E3-03",
+      "EXTRACTION-V1-E3-04",
+      "EXTRACTION-V1-E3-05",
+      "EXTRACTION-V1-E3-08",
+      "EXTRACTION-V1-E3-09"
     ],
     "uiStatus": "UI components built in `@01scale/ui-extraction` 0.3.0, against a stand-in client; the service is designed, not built"
   },
@@ -176,7 +176,7 @@ export const extraction = {
       "method": "POST",
       "path": "/api/extraction/v1/jobs",
       "access": "Signed in",
-      "story": "SVC-V1-E3-01",
+      "story": "EXTRACTION-V1-E3-01",
       "title": "Start extracting a file",
       "summary": "Starts reading a ready file into structured fields. Returns at once; the work continues in the background. Calling it again for the same file while a job is running returns that job instead of starting another.",
       "params": [
@@ -210,15 +210,15 @@ export const extraction = {
           "type": "boolean",
           "required": "No",
           "constraints": "Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false.",
-          "meaning": "Hold the results for the app until it releases them (`SVC-V1-E3-08`). While held, the owner sees only the flagged fields."
+          "meaning": "Hold the results for the app until it releases them (`EXTRACTION-V1-E3-08`). While held, the owner sees only the flagged fields."
         }
       ],
       "behaviour": [
         "Checks the file through Upload, forwarding the caller's access token, so only the caller's own ready files can be read.",
         "If a job for this file and schema is `queued` or `processing`, returns it with `200`. Nothing new is started or charged.",
         "Otherwise records a job as `queued`, with the model ID and prompt version from configuration, and returns `202`.",
-        "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`SVC-V1-E3-08`). A person's own token or an API key cannot place a hold.",
-        "A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`SVC-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.",
+        "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`EXTRACTION-V1-E3-08`). A person's own token or an API key cannot place a hold.",
+        "A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`EXTRACTION-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.",
         "The job then runs in the background: with a delegated token for the owner, fetch the file through a 5-minute Upload link, and read its text. A PDF with a text layer gives its text directly; a scanned PDF or a photo is read by OCR (Claude transcribing each page, in a call separate from extraction so the quote check stays independent). Each page's text is saved for the quote check.",
         "If no text is found on any page, the job fails with `no_text_found` and the message 'No text found'. It is not retryable: the same file would give the same result.",
         "Otherwise it sends the document to Claude with the versioned prompt, checks the answer against the schema, applies the rule checks (including every quote against the saved text, for photos and scans too), and saves the fields.",
@@ -271,7 +271,7 @@ export const extraction = {
         {
           "status": "429",
           "code": "`quota_exceeded`",
-          "when": "The person has used today's free jobs (`SVC-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open."
+          "when": "The person has used today's free jobs (`EXTRACTION-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open."
         },
         {
           "status": "503",
@@ -293,7 +293,7 @@ export const extraction = {
       "method": "GET",
       "path": "/api/extraction/v1/jobs/{jobId}",
       "access": "Signed in",
-      "story": "SVC-V1-E3-01",
+      "story": "EXTRACTION-V1-E3-01",
       "title": "Check a job",
       "summary": "Where a job is, step by step. A page polls this every 2 seconds while the job runs.",
       "params": [
@@ -311,7 +311,7 @@ export const extraction = {
         "`steps[]` lists `fetching_file`, `reading_text`, `reading_document`, `checking_rules`, `saving`, each `waiting`, `running`, `done` or `failed`.",
         "A failed job has `error_code`, a plain-language `error_message`, and `retryable`: true when starting a new job may succeed.",
         "Sends `Retry-After: 2` while the job is `queued` or `processing`.",
-        "`held_by` names the app holding the results, or is empty; `released_at` is when it released them (`SVC-V1-E3-08`)."
+        "`held_by` names the app holding the results, or is empty; `released_at` is when it released them (`EXTRACTION-V1-E3-08`)."
       ],
       "responses": [
         {
@@ -341,7 +341,7 @@ export const extraction = {
       "method": "GET",
       "path": "/api/extraction/v1/jobs/{jobId}/fields",
       "access": "Signed in",
-      "story": "SVC-V1-E3-02",
+      "story": "EXTRACTION-V1-E3-02",
       "title": "Get the extracted fields",
       "summary": "Every field the job extracted, with its value, how confident the system is, and the exact text it was read from.",
       "params": [
@@ -366,7 +366,7 @@ export const extraction = {
         "Read only. Fields never change after a job saves them; corrections happen in the Human Review service, on its own copy.",
         "Ordered by the schema's field order; line-item fields by `line_index`, then field.",
         "Amounts and quantities are decimal strings (`\"1240.00\"`), never floating-point numbers, so no value is rounded on the way.",
-        "While the job is held (`SVC-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field."
+        "While the job is held (`EXTRACTION-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field."
       ],
       "responses": [
         {
@@ -401,7 +401,7 @@ export const extraction = {
       "method": "POST",
       "path": "/api/extraction/v1/validations",
       "access": "Signed in",
-      "story": "SVC-V1-E3-03",
+      "story": "EXTRACTION-V1-E3-03",
       "title": "Check values against a schema's rules",
       "summary": "Runs the same rule checks the job runs, on any set of values. An app uses it to re-check values after a person has corrected them.",
       "params": [
@@ -467,7 +467,7 @@ export const extraction = {
       "method": "GET",
       "path": "/api/extraction/v1/usage",
       "access": "Signed in",
-      "story": "SVC-V1-E3-09",
+      "story": "EXTRACTION-V1-E3-09",
       "title": "Today's free jobs",
       "summary": "How many jobs the person has started themselves today, out of their free daily quota, and when it resets. An agent checks this before starting a job.",
       "params": [],
@@ -498,7 +498,7 @@ export const extraction = {
       "method": "POST",
       "path": "/api/extraction/v1/jobs/{jobId}/release",
       "access": "Service",
-      "story": "SVC-V1-E3-08",
+      "story": "EXTRACTION-V1-E3-08",
       "title": "Release held results",
       "summary": "The holding app lets the owner see every field, once its own condition is met (for DocFlow, the order is paid). Extraction never knows why.",
       "params": [
@@ -554,7 +554,7 @@ export const extraction = {
       "method": "GET",
       "path": "/api/extraction/v1/admin/jobs",
       "access": "Admin",
-      "story": "SVC-V1-E3-05",
+      "story": "EXTRACTION-V1-E3-05",
       "title": "Recent jobs with cost and timing",
       "summary": "The last 100 jobs across all users, with tokens, cost and duration, and the failure rate. For the owner, to watch quality and spend.",
       "params": [
@@ -598,7 +598,7 @@ export const extraction = {
       "method": "POST",
       "path": "/api/extraction/v1/events",
       "access": "Service",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Receive platform events",
       "summary": "Where other services' signed events arrive. In version 1 Extraction acts on one: a user's account was deleted, so their jobs and the values read from their documents go too.",
       "params": [
@@ -663,11 +663,11 @@ export const extraction = {
       "how": "`extraction.job.completed` with `{job_id, file_id, reference, fields_total, fields_flagged}`, and `extraction.job.failed` with `{job_id, file_id, reference, error_code, retryable}`. Signed and delivered with retries from the outbox to each subscribed app (DocFlow's webhook, `DOCFLOW-V1-E0-09`)."
     },
     {
-      "topic": "The Claude call (SVC-V1-E3-02)",
+      "topic": "The Claude call (EXTRACTION-V1-E3-02)",
       "how": "Inside the job, not an endpoint. The document goes to Claude as a document or image input with the versioned prompt `prompts/extract-invoice/v1.md`. The answer is forced into the invoice v1 schema with a tool definition, then validated with zod. A failure triggers one repair attempt; if that fails too, the job fails with `output_invalid` and nothing is stored."
     },
     {
-      "topic": "Final confidence (SVC-V1-E3-03)",
+      "topic": "Final confidence (EXTRACTION-V1-E3-03)",
       "how": "Each field's final confidence is the lower of the model's own confidence and its rule result: a failed check sets 0.3. A field under the threshold (0.85 by default, set in configuration) or failing a check is `flagged`, with each reason stored."
     },
     {
@@ -684,7 +684,7 @@ export const extraction = {
     },
     {
       "topic": "Health and contract",
-      "how": "Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."
+      "how": "Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."
     }
   ],
   "tables": [
@@ -762,7 +762,7 @@ export const extraction = {
           "nullable": "No",
           "default": "",
           "constraints": "1 to 100 characters",
-          "meaning": "The Claude model used, from configuration at the time (`SVC-V1-E3-02` AC3)."
+          "meaning": "The Claude model used, from configuration at the time (`EXTRACTION-V1-E3-02` AC3)."
         },
         {
           "name": "prompt_version",
@@ -802,7 +802,7 @@ export const extraction = {
           "nullable": "Yes",
           "default": "",
           "constraints": "0 or more",
-          "meaning": "Tokens sent to the model, across the attempt and any repair (`SVC-V1-E3-05`)."
+          "meaning": "Tokens sent to the model, across the attempt and any repair (`EXTRACTION-V1-E3-05`)."
         },
         {
           "name": "tokens_out",
@@ -850,7 +850,7 @@ export const extraction = {
           "nullable": "No",
           "default": "'person'",
           "constraints": "`person`, or like `service:docflow`: the delegated token's `act` claim",
-          "meaning": "Who started the job: the person themselves, which counts toward their free daily quota (`SVC-V1-E3-09`), or an app acting for them."
+          "meaning": "Who started the job: the person themselves, which counts toward their free daily quota (`EXTRACTION-V1-E3-09`), or an app acting for them."
         },
         {
           "name": "held_by",
@@ -858,7 +858,7 @@ export const extraction = {
           "nullable": "Yes",
           "default": "",
           "constraints": "Like `service:docflow`; set only at creation, from the delegated token's `act` claim",
-          "meaning": "The app holding the results until it releases them (`SVC-V1-E3-08`). Empty: not held."
+          "meaning": "The app holding the results until it releases them (`EXTRACTION-V1-E3-08`). Empty: not held."
         },
         {
           "name": "released_at",
@@ -1324,8 +1324,8 @@ export const extraction = {
         "Amounts are kept as decimal strings, never floating-point numbers.",
         "Deleting a user's account deletes their fields, which hold document content. Their jobs are kept with IDs, counts, tokens and cost only, for the cost records.",
         "Each job records the model and prompt version it used, so any result can be traced and re-run.",
-        "A person may start 3 jobs a day themselves, free (`SVC-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.",
-        "A held job shows its owner only the flagged fields until the holding app releases it (`SVC-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold."
+        "A person may start 3 jobs a day themselves, free (`EXTRACTION-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.",
+        "A held job shows its owner only the flagged fields until the holding app releases it (`EXTRACTION-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold."
       ]
     }
   ],
@@ -1395,9 +1395,9 @@ export const extraction = {
       "who": "Someone who has just uploaded an invoice",
       "trigger": "The app starts extraction after the upload.",
       "stories": [
-        "SVC-V1-E3-01",
-        "SVC-V1-E3-02",
-        "SVC-V1-E3-04"
+        "EXTRACTION-V1-E3-01",
+        "EXTRACTION-V1-E3-02",
+        "EXTRACTION-V1-E3-04"
       ],
       "steps": [
         {
@@ -1424,7 +1424,7 @@ export const extraction = {
       "who": "Someone looking at an extracted value",
       "trigger": "Taps a field.",
       "stories": [
-        "SVC-V1-E3-04"
+        "EXTRACTION-V1-E3-04"
       ],
       "steps": [
         {
@@ -1447,7 +1447,7 @@ export const extraction = {
       "who": "Someone whose extraction hit a problem",
       "trigger": "The model is overloaded.",
       "stories": [
-        "SVC-V1-E3-01"
+        "EXTRACTION-V1-E3-01"
       ],
       "steps": [
         {
@@ -1474,7 +1474,7 @@ export const extraction = {
       "who": "The owner (admin)",
       "trigger": "Opens the jobs page.",
       "stories": [
-        "SVC-V1-E3-05"
+        "EXTRACTION-V1-E3-05"
       ],
       "steps": [
         {

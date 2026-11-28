@@ -1,8 +1,8 @@
 # Identity service — API specification
 
-> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `SVC-V1-E1-01`, `SVC-V1-E1-02`, `SVC-V1-E1-03`, `SVC-V1-E1-04`, `CORE-V1-E1-06`.
+> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `IDENTITY-V1-E1-01`, `IDENTITY-V1-E1-02`, `IDENTITY-V1-E1-03`, `IDENTITY-V1-E1-04`, `GATEWAY-V1-E1-06`.
 
-Login endpoints only. Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Login endpoints only. Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Conventions
 
@@ -57,7 +57,7 @@ A JWT signed with ES256. The header carries `kid`, the name of the signing key.
 
 **Start sign-in or sign-up.** Redirects the browser to Cognito's hosted page. This is a link the browser follows, not a call made from code.
 
-Access: **Public** · Story: `SVC-V1-E1-02`
+Access: **Public** · Story: `IDENTITY-V1-E1-02`
 
 **Inputs**
 
@@ -106,7 +106,7 @@ Set-Cookie: __Host-01s_login=eyJhbGciOiJkaXIi...; Max-Age=600; Path=/; HttpOnly;
 
 **Finish sign-in.** Cognito sends the browser here after the user signs in. Identity checks the response, creates the user if new, and creates the session.
 
-Access: **Public** · Story: `SVC-V1-E1-03`
+Access: **Public** · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 
@@ -123,7 +123,7 @@ Access: **Public** · Story: `SVC-V1-E1-03`
 - Validates the ID token: signature against Cognito's keys, issuer, audience (the client ID), expiry, and `nonce`.
 - Requires `email_verified` to be true, and an email of at most 254 characters (the longest a mail server accepts). Both are checked before anything is stored.
 - Finds the user by `cognito_sub`. If none exists, creates one and records `auth.signup`.
-- Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story SVC-V1-E1-04).
+- Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story IDENTITY-V1-E1-04).
 - Creates a session, sets `__Host-01s_session`, deletes `__Host-01s_login`, records `auth.signin` and redirects to `return_to`.
 - Cognito's tokens are used once here and then discarded. They are never stored or sent to the browser.
 - On any failure, a browser (a request that accepts `text/html`) is redirected to the friendly page `/sign-in-error?code=<code>`, which explains the problem in plain language with one button to start again. Any other client, such as an app or an AI agent, gets the `application/problem+json` error below.
@@ -168,7 +168,7 @@ Set-Cookie: __Host-01s_login=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax
 
 **Who am I.** Returns the signed-in user and when the session ends. Apps call this to decide whether to show Sign in or the user's email.
 
-Access: **Signed in** · Story: `SVC-V1-E1-03`
+Access: **Signed in** · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 
@@ -224,7 +224,7 @@ Cookie: __Host-01s_session=q3ZxT0m8Jd1sV5nH2bK7wY4cR9uE6aLpF0gI3oXtNzM
 
 **Sign out.** Ends the current session and returns the address that also signs the user out of Cognito.
 
-Access: **Signed in** · Story: `SVC-V1-E1-03`
+Access: **Signed in** · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 
@@ -273,7 +273,7 @@ Cookie: __Host-01s_session=q3ZxT0m8Jd1sV5nH2bK7wY4cR9uE6aLpF0gI3oXtNzM
 
 **Exchange a session for an access token.** Called only by the gateway. Turns the session token from the browser's cookie into a 5-minute access token that the other services accept.
 
-Access: **Service** · Story: `SVC-V1-E1-03`
+Access: **Service** · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 
@@ -328,7 +328,7 @@ Content-Type: application/json
 
 **Public keys.** The public keys that verify access tokens. Every service fetches this once and caches it.
 
-Access: **Public** · Story: `SVC-V1-E1-03`
+Access: **Public** · Story: `IDENTITY-V1-E1-03`
 
 **Inputs:** none.
 
@@ -373,9 +373,9 @@ Host: 01scale.com
 
 | Topic | How it works |
 |---|---|
-| Forgot and reset password (SVC-V1-E1-04) | Handled entirely on Cognito's hosted page, which answers the same way whether or not the account exists. On the next sign-in, Identity revokes that user's older sessions. |
-| Route protection (CORE-V1-E1-06) | Not an Identity endpoint. The gateway redirects signed-out visitors to `/auth/login` with `return_to` set, returns `401` for API calls without a session, and each service returns `404` for another user's data. |
-| Health and contract | Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (CORE-V1-E0-05). |
+| Forgot and reset password (IDENTITY-V1-E1-04) | Handled entirely on Cognito's hosted page, which answers the same way whether or not the account exists. On the next sign-in, Identity revokes that user's older sessions. |
+| Route protection (GATEWAY-V1-E1-06) | Not an Identity endpoint. The gateway redirects signed-out visitors to `/auth/login` with `return_to` set, returns `401` for API calls without a session, and each service returns `404` for another user's data. |
+| Health and contract | Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (SERVICEKIT-V1-E0-05). |
 
 ## Constraints at the API level
 

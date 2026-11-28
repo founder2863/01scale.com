@@ -1,6 +1,6 @@
 # Account management service — developer guide
 
-> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `SVC-V1-E1-05`, `SVC-V1-E1-10`, `CORE-V1-E0-06`.
+> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-05`, `IDENTITY-V1-E1-10`, `CORE-V1-E0-06`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/account-management/readme`.
 
@@ -32,7 +32,7 @@ It is the second part of the Identity service, after Login. It adds one table (A
 
 - Changing the email address: not planned for MVP1
 - OAuth for agents instead of keys: later, after MVP2
-- A password change on our own page: `SVC-V2-E8`, when identity is built by hand
+- A password change on our own page: `IDENTITY-V2-E8`, when identity is built by hand
 - Exporting my data: not planned
 
 ## How it works
@@ -116,11 +116,11 @@ Environment variables on the service's own deployment. Secrets are never committ
 
 ## Open questions
 
-- Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`SVC-V2-E8-10`).
-- Decided (#70): the column is `user_id`, as in `identity.sessions`; story `SVC-V1-E1-10` (then `MVP1-E0-06`) is updated.
+- Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`IDENTITY-V2-E8-10`).
+- Decided (#70): the column is `user_id`, as in `identity.sessions`; story `IDENTITY-V1-E1-10` (then `MVP1-E0-06`) is updated.
 - Decided (#70): the key prefix is the first 8 characters after `sk_01s_`, since every key starts with `sk_01s_`.
-- Decided (#70): `GET /users/{userId}` is listed in `SVC-V1-E1-05` (Identity, which owns it) and `SVC-V1-E7-03` (Delivery, which calls it).
-- Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `SVC-V2-E8-11`, and only Identity changes.
+- Decided (#70): `GET /users/{userId}` is listed in `IDENTITY-V1-E1-05` (Identity, which owns it) and `DELIVERY-V1-E7-03` (Delivery, which calls it).
+- Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `IDENTITY-V2-E8-11`, and only Identity changes.
 - API keys have no `payment:write` scope: only a person, through Stripe's page, completes a payment (`CORE-V1-E0-06` AC5).
 - `docs/infra/cognito.md` needs a step for the IAM user that may call `AdminDeleteUser`.
 - Starting limits: 10 active keys per person, 90-day default expiry, 1 year at most.

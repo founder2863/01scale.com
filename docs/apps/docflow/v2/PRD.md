@@ -5,14 +5,14 @@
 | Owner | Nikhil Shrivastava |
 | Status | Draft |
 | Depends on | MVP1 shipped |
-| Epics | `docs/apps/docflow/v2/EPICS.md` (DocFlow's own); the services' in `docs/services/v2/EPICS.md` (E8–E14), Platform Core's in `docs/platform/core/v2/EPICS.md` |
-| Evals | `docs/evals/EVALS.md` (MVP2 section) |
-| Built on | Platform services V2 (`docs/services/v2/EPICS.md`) and Platform Core V2 (`docs/platform/core/v2/EPICS.md`) |
+| Epics | [`EPICS.md`](EPICS.md) (DocFlow's own); each service's V2 in its own folder: [Identity](../../../services/identity/v2/EPICS.md), [Upload](../../../services/upload/v2/EPICS.md), [LLM Extraction](../../../services/extraction/v2/EPICS.md), [Human Review](../../../services/review/v2/EPICS.md), [Payment](../../../services/payment/v2/EPICS.md), [Delivery](../../../services/delivery/v2/EPICS.md); Platform Core's in [shared](../../../platform/core/shared/v2/EPICS.md), [gateway](../../../platform/core/gateway/v2/EPICS.md) and [service kit](../../../platform/core/service-kit/v2/EPICS.md) |
+| Evals | [LLM Extraction V2](../../../services/extraction/v2/EVALS.md), [Human Review V2](../../../services/review/v2/EVALS.md) |
+| Built on | Each platform service's V2 and Platform Core V2 (above) |
 
 ## 1. Summary
 MVP2 replaces Cognito with a hand-built passwordless identity system, handles batches of documents, adds an LLM judge and web enrichment with chat-based correction, introduces saved payment methods and payment history, and notifies users by SMS and push as well as email.
 
-**How it is built.** MVP2 is the next version of each platform service, not a rewrite of the app: Identity moves from consuming Cognito to being its own provider, Extraction gains orchestration and a judge, Payment and Delivery gain new capabilities. Each service keeps its API contract, so DocFlow changes only where it uses a new capability. See `docs/architecture/ARCHITECTURE.md` §8.
+**How it is built.** MVP2 is the next version of each platform service, not a rewrite of the app: Identity moves from consuming Cognito to being its own provider, Extraction gains orchestration and a judge, Payment and Delivery gain new capabilities. Each service keeps its API contract, so DocFlow changes only where it uses a new capability. See `docs/platform/architecture/ARCHITECTURE.md` §8.
 
 ## 2. Why
 - **Identity:** prove the ability to build what an identity company sells (magic links, passkeys, sessions, account recovery), not just configure a vendor.

@@ -2,7 +2,7 @@
 
 Data only: scripts/site/render.py turns MODULE into docs/platform/core/service-kit/v1/*.md.
 No product page of its own (slug ""): the template is shown through every service.
-Stories: CORE-V1-E0-01, CORE-V1-E0-02, CORE-V1-E0-03, CORE-V1-E0-05 and CORE-V1-E0-07 (CORE-V1-E0-06's MCP server part).
+Stories: SERVICEKIT-V1-E0-01, SERVICEKIT-V1-E0-02, SERVICEKIT-V1-E0-03, SERVICEKIT-V1-E0-05 and SERVICEKIT-V1-E0-07 (CORE-V1-E0-06's MCP server part).
 """
 import json
 
@@ -16,17 +16,17 @@ U1 = "0193a5b2-7c1e-7a3f-9b2d-4e6f8a1c2d3e"
 NOT_AUTH = error("401", "not_authenticated", "No valid access token.")
 
 ENDPOINTS = [
-    endpoint("health", "GET", f"/api/{S}/v1/health", "Public", "CORE-V1-E0-05", "Is the service up",
+    endpoint("health", "GET", f"/api/{S}/v1/health", "Public", "SERVICEKIT-V1-E0-05", "Is the service up",
              "Liveness for the gateway's platform health check.", [],
              ["Answers without touching the database, so a slow database does not make the service look down."],
              [response("200", "Always, while the process runs", "`status` (`ok`), `service`, `version`.")], [],
              "GET /api/upload/v1/health HTTP/1.1", json.dumps({"status": "ok", "service": "upload", "version": "1.4.0"}, indent=2)),
-    endpoint("openapi", "GET", f"/api/{S}/v1/openapi.json", "Public", "CORE-V1-E0-05", "The service's contract",
+    endpoint("openapi", "GET", f"/api/{S}/v1/openapi.json", "Public", "SERVICEKIT-V1-E0-05", "The service's contract",
              "OpenAPI 3.1, generated from the zod schemas the handlers validate with.", [],
              ["Served from the committed file; the pipeline fails if it differs from what the code generates.", "Operations agents may use are tagged `agent`."],
              [response("200", "Always", "The OpenAPI document.")], [],
              "GET /api/upload/v1/openapi.json HTTP/1.1", json.dumps({"openapi": "3.1.0", "info": {"title": "01scale Upload", "version": "1.4.0"}, "paths": {"/api/upload/v1/files": {"post": {"operationId": "createFile", "tags": ["agent"]}}}}, indent=2)),
-    endpoint("audit-events", "GET", f"/api/{S}/v1/audit-events", "Signed in", "CORE-V1-E0-02", "My audit events in this service",
+    endpoint("audit-events", "GET", f"/api/{S}/v1/audit-events", "Signed in", "SERVICEKIT-V1-E0-02", "My audit events in this service",
              "What happened to the caller's things in this service; admins see everyone's.",
              [param("action", "query", "string", "No", "An action from the fixed list, or a prefix such as `auth.*`.", "Filter."),
               param("cursor, limit", "query", "string, integer", "No", "`limit` 1 to 100, default 20.", "Paging.")],
@@ -34,7 +34,7 @@ ENDPOINTS = [
              [response("200", "Always", "`data[]` of audit events and `next_cursor`.")], [error("422", "validation_failed", "Unknown action or bad cursor."), NOT_AUTH],
              "GET /api/payment/v1/audit-events?action=order.* HTTP/1.1\nAuthorization: Bearer <access token>",
              json.dumps({"data": [{"id": "0193b122-0000-7000-8000-000000000001", "actor_id": U1, "actor_type": "user", "action": "order.created", "target_type": "order", "target_id": "0193b120-5a6b-7c7d-8e8f-9a0b1c2d3e4f", "metadata": {"amount": 500, "currency": "usd"}, "request_id": "req_0193b11f", "created_at": "2026-11-17T09:16:30Z"}], "next_cursor": None}, indent=2)),
-    endpoint("receive-events", "POST", f"/api/{S}/v1/events", "Service", "CORE-V1-E0-07", "Receive platform events",
+    endpoint("receive-events", "POST", f"/api/{S}/v1/events", "Service", "SERVICEKIT-V1-E0-07", "Receive platform events",
              "Where a service receives another service's signed events, such as `identity.user.deleted`. Apps use their own webhook instead.",
              [param("X-01scale-Signature", "header", "string", "Yes", "`sha256=` and the HMAC-SHA256 of the raw body, compared in constant time.", "Proves the sender."),
               param("event_id, type, occurred_at, data", "body", "uuid, string, date-time, object", "Yes", "`occurred_at` at most 1 day old.", "The event.")],
@@ -54,18 +54,18 @@ ENDPOINTS = [
 ENDPOINTS[4]["scope"] = "Per tool: each tool needs the scope of the endpoint it mirrors"
 
 NO_ENDPOINT = [
-    {"topic": "Errors (CORE-V1-E0-05 AC2)", "how": "RFC 9457 `application/problem+json`: `type`, `title`, `status`, `detail`, `code`, `request_id`, and `errors[]` (`field`, `code`, `message`) for validation. Codes shared by every service: `not_authenticated`, `insufficient_scope`, `validation_failed`, `idempotency_key_reused`, `rate_limited`, `dependency_unavailable`, `not_found`."},
-    {"topic": "Access tokens (CORE-V1-E1-06, decision on #24)", "how": "`requireUser(scope)` verifies the ES256 token against Identity's `GET /jwks` (cached, refreshed on an unknown `kid`), checks `aud`, `exp` and the scope, and gives the handler `{userId, isAdmin, auth, akid, act, app}`. It accepts `session`, `api_key` and `delegated` tokens: a delegated token is the user's token, so ownership checks are unchanged. `requireService(scope)` accepts only `auth: service`. Queries on user-owned tables always filter by `owner_id` in the data-access layer."},
+    {"topic": "Errors (SERVICEKIT-V1-E0-05 AC2)", "how": "RFC 9457 `application/problem+json`: `type`, `title`, `status`, `detail`, `code`, `request_id`, and `errors[]` (`field`, `code`, `message`) for validation. Codes shared by every service: `not_authenticated`, `insufficient_scope`, `validation_failed`, `idempotency_key_reused`, `rate_limited`, `dependency_unavailable`, `not_found`."},
+    {"topic": "Access tokens (GATEWAY-V1-E1-06, decision on #24)", "how": "`requireUser(scope)` verifies the ES256 token against Identity's `GET /jwks` (cached, refreshed on an unknown `kid`), checks `aud`, `exp` and the scope, and gives the handler `{userId, isAdmin, auth, akid, act, app}`. It accepts `session`, `api_key` and `delegated` tokens: a delegated token is the user's token, so ownership checks are unchanged. `requireService(scope)` accepts only `auth: service`. Queries on user-owned tables always filter by `owner_id` in the data-access layer."},
     {"topic": "Scopes (review finding M3)", "how": "Every endpoint states its scope: `<service>:read` for GET and `<service>:write` otherwise, unless its spec says otherwise (session only, admin, per tool, signature). A browser session has `*`; API keys and service clients have only what they were given."},
-    {"topic": "Idempotency (CORE-V1-E0-05 AC4)", "how": "`withIdempotency()` on create endpoints: the same key and body returns the stored response; the same key with another body answers `422 idempotency_key_reused`. Keys expire after 24 hours."},
-    {"topic": "Pagination (CORE-V1-E0-05 AC3)", "how": "Opaque cursor (base64url of the last row's `created_at` and `id`); `limit` 1 to 100; answers `{data, next_cursor}`."},
-    {"topic": "Request IDs and logs (CORE-V1-E0-05 AC6)", "how": "Takes `X-Request-Id` from the gateway (or makes one), returns it, and passes it on every outgoing call. Logs are JSON lines with the request ID, never document contents, tokens or personal data."},
-    {"topic": "Outbound events (CORE-V1-E0-07 AC5, decision on #13)", "how": "`emit(type, data)` writes one `outbound_events` row in the caller's transaction, addressed to the app that started the work: the `reference` prefix (`docflow:` …) is looked up in `EVENT_ROUTES`. An event with no route is stored as `failed` and never sent. Platform-wide events (`identity.user.deleted`) get one row per service and app. A delivery job sends them with an HMAC signature; retries back off 1 minute, 5, 30, 2 hours, 12 hours, then `failed`. The app stays the orchestrator; a broker replaces this routing when a second app arrives."},
-    {"topic": "Calls to other services (CORE-V1-E0-07 AC7, decision on #21)", "how": "`callService()` always calls `https://01scale.com/api/{service}/v1/…` through the gateway, never a deployment address. It sends the caller's own token, or a service token, or a delegated token for a user (cached until 30 seconds before expiry), with a 5-second timeout, one retry for safe or idempotent calls, and a `503 dependency_unavailable` problem when the other service cannot answer."},
+    {"topic": "Idempotency (SERVICEKIT-V1-E0-05 AC4)", "how": "`withIdempotency()` on create endpoints: the same key and body returns the stored response; the same key with another body answers `422 idempotency_key_reused`. Keys expire after 24 hours."},
+    {"topic": "Pagination (SERVICEKIT-V1-E0-05 AC3)", "how": "Opaque cursor (base64url of the last row's `created_at` and `id`); `limit` 1 to 100; answers `{data, next_cursor}`."},
+    {"topic": "Request IDs and logs (SERVICEKIT-V1-E0-05 AC6)", "how": "Takes `X-Request-Id` from the gateway (or makes one), returns it, and passes it on every outgoing call. Logs are JSON lines with the request ID, never document contents, tokens or personal data."},
+    {"topic": "Outbound events (SERVICEKIT-V1-E0-07 AC5, decision on #13)", "how": "`emit(type, data)` writes one `outbound_events` row in the caller's transaction, addressed to the app that started the work: the `reference` prefix (`docflow:` …) is looked up in `EVENT_ROUTES`. An event with no route is stored as `failed` and never sent. Platform-wide events (`identity.user.deleted`) get one row per service and app. A delivery job sends them with an HMAC signature; retries back off 1 minute, 5, 30, 2 hours, 12 hours, then `failed`. The app stays the orchestrator; a broker replaces this routing when a second app arrives."},
+    {"topic": "Calls to other services (SERVICEKIT-V1-E0-07 AC7, decision on #21)", "how": "`callService()` always calls `https://01scale.com/api/{service}/v1/…` through the gateway, never a deployment address. It sends the caller's own token, or a service token, or a delegated token for a user (cached until 30 seconds before expiry), with a 5-second timeout, one retry for safe or idempotent calls, and a `503 dependency_unavailable` problem when the other service cannot answer."},
     {"topic": "Audit of delegated calls", "how": "A call made with a delegated token is audited with the user as `actor_id`, `actor_type: service`, and `act` (for example `service:docflow`) in `metadata`, so the record shows both who it was for and who did it."},
-    {"topic": "Audit (CORE-V1-E0-02)", "how": "`audit(actor, action, target, metadata)` checks the action against the fixed list and the metadata against an allow-list of keys, then inserts. The role cannot update or delete audit rows."},
-    {"topic": "Migrations (CORE-V1-E0-01)", "how": "Drizzle migrations per service, run before a new version serves traffic. Each service's role can reach only its own schema; a test proves it cannot read another's."},
-    {"topic": "Boundaries (CORE-V1-E0-07 AC3)", "how": "A lint rule fails if a service imports another service's folder or names another schema in SQL. Services share only `packages/` and published contracts."},
+    {"topic": "Audit (SERVICEKIT-V1-E0-02)", "how": "`audit(actor, action, target, metadata)` checks the action against the fixed list and the metadata against an allow-list of keys, then inserts. The role cannot update or delete audit rows."},
+    {"topic": "Migrations (SERVICEKIT-V1-E0-01)", "how": "Drizzle migrations per service, run before a new version serves traffic. Each service's role can reach only its own schema; a test proves it cannot read another's."},
+    {"topic": "Boundaries (SERVICEKIT-V1-E0-07 AC3)", "how": "A lint rule fails if a service imports another service's folder or names another schema in SQL. Services share only `packages/` and published contracts."},
 ]
 
 AUDIT = {"name": "template.audit_events", "purpose": "Every important thing that happened in the service. Append-only.", "columns": [
@@ -190,13 +190,13 @@ grant select, insert on template.audit_events, template.inbound_events to templa
 """
 
 JOURNEYS = [
-    journey("Start a new service", "The owner, building a service", "A new service's story is picked up.", ["CORE-V1-E0-07"], [
+    journey("Start a new service", "The owner, building a service", "A new service's story is picked up.", ["SERVICEKIT-V1-E0-07"], [
         ("Copies `services/_template` to `services/<name>` and sets the name.", "The template brings health, OpenAPI, MCP, audit, events, idempotency and the four tables."),
         ("Writes the story's zod schemas, service functions and route handlers.", "OpenAPI and MCP tools are generated from the zod schemas."),
         ("Opens a pull request.", "Only that service's pipeline runs: lint, types, tests, migrations on PGlite, the boundary check and the OpenAPI diff."),
         ("Merges.", "The service deploys on its own Vercel project; migrations run first."),
     ], "A new service that behaves like every other one."),
-    journey("An agent discovers and uses a service", "An AI agent with a user's API key", "Is pointed at 01scale.com.", ["CORE-V1-E0-05", "CORE-V1-E0-06"], [
+    journey("An agent discovers and uses a service", "An AI agent with a user's API key", "Is pointed at 01scale.com.", ["SERVICEKIT-V1-E0-05", "CORE-V1-E0-06"], [
         ("Reads `GET /api/openapi.json` or connects to `POST /api/mcp`.", "The gateway combines every service's contract and tools."),
         ("Calls a tool, retrying with the same idempotency key after a timeout.", "The service returns the first response again instead of acting twice."),
         ("Gets an error and branches on its `code`.", "Every service uses the same problem shape and codes."),
@@ -229,9 +229,9 @@ MODULE = {
             {"title": "Independent releases", "text": "Each service has its own pipeline and deploys alone; the template is the only thing they share."},
             {"title": "Nothing lost between services", "text": "The outbox and inbox make events reliable without a message broker."},
         ],
-        "scope_in": ["Health, OpenAPI and MCP endpoints", "Audit, idempotency, outbox and inbox tables in every schema", "Token checks, errors, paging, request IDs, logs, service calls", "Per-service pipelines and the boundary check (CORE-V1-E0-03, CORE-V1-E0-07)"],
-        "scope_out": ["A message queue (SQS): MVP2, where a second consumer needs one", "OAuth for agents: later", "The eval harness: Extraction's (SVC-V1-E0-04)"],
-        "stories": ["CORE-V1-E0-01", "CORE-V1-E0-02", "CORE-V1-E0-03", "CORE-V1-E0-05", "CORE-V1-E0-07"],
+        "scope_in": ["Health, OpenAPI and MCP endpoints", "Audit, idempotency, outbox and inbox tables in every schema", "Token checks, errors, paging, request IDs, logs, service calls", "Per-service pipelines and the boundary check (SERVICEKIT-V1-E0-03, SERVICEKIT-V1-E0-07)"],
+        "scope_out": ["A message queue (SQS): MVP2, where a second consumer needs one", "OAuth for agents: later", "The eval harness: Extraction's (EXTRACTION-V1-E0-04)"],
+        "stories": ["SERVICEKIT-V1-E0-01", "SERVICEKIT-V1-E0-02", "SERVICEKIT-V1-E0-03", "SERVICEKIT-V1-E0-05", "SERVICEKIT-V1-E0-07"],
     },
     "flow": [
         {"who": "Gateway", "what": "Forwards a request with an access token and `X-Request-Id`."},

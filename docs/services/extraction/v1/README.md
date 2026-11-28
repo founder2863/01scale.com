@@ -1,6 +1,6 @@
 # LLM Extraction service — developer guide
 
-> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `SVC-V1-E3-01`, `SVC-V1-E3-02`, `SVC-V1-E3-03`, `SVC-V1-E3-04`, `SVC-V1-E3-05`, `SVC-V1-E3-08`, `SVC-V1-E3-09`.
+> **Version 1 · One Claude call per document.** Status: designed, not built. Stories: `EXTRACTION-V1-E3-01`, `EXTRACTION-V1-E3-02`, `EXTRACTION-V1-E3-03`, `EXTRACTION-V1-E3-04`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-08`, `EXTRACTION-V1-E3-09`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md). The same content is on the site at `/products/extraction-with-claude/readme`.
 
@@ -36,9 +36,9 @@ It does not trust the model on its own word. The answer must fit the schema, the
 
 **Not in this version**
 
-- Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `SVC-V2-E9-02`
-- A second model judging the first: `SVC-V2-E10`
-- Enriching vendor details from the web: `SVC-V2-E11-01`
+- Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`
+- A second model judging the first: `EXTRACTION-V2-E10`
+- Enriching vendor details from the web: `EXTRACTION-V2-E11-01`
 - Document types other than invoices: a later version, with a new schema and prompt
 - Correcting values: that is the Human Review service
 

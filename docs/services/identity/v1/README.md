@@ -1,6 +1,6 @@
 # Identity service — developer guide
 
-> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `SVC-V1-E1-01`, `SVC-V1-E1-02`, `SVC-V1-E1-03`, `SVC-V1-E1-04`, `CORE-V1-E1-06`.
+> **Version 1 · Login with AWS Cognito.** Status: designed, not built. Stories: `IDENTITY-V1-E1-01`, `IDENTITY-V1-E1-02`, `IDENTITY-V1-E1-03`, `IDENTITY-V1-E1-04`, `GATEWAY-V1-E1-06`.
 
 This guide covers **login only**, as it works in version 1 with AWS Cognito. The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md), and the [AWS setup](../../../infra/cognito.md). The same content is on the site at `/products/login-using-aws/readme`.
 
@@ -35,9 +35,9 @@ It then issues short-lived access tokens that every other service can verify on 
 **Not in this guide**
 
 - Account page, change password from the account page, delete account (the Account management module)
-- API keys for AI agents (story SVC-V1-E1-10)
-- A branded sign-in page at auth.01scale.com (pending story SVC-V1-E1-07)
-- Sign in with Google (pending story SVC-V1-E1-08)
+- API keys for AI agents (story IDENTITY-V1-E1-10)
+- A branded sign-in page at auth.01scale.com (pending story IDENTITY-V1-E1-07)
+- Sign in with Google (pending story IDENTITY-V1-E1-08)
 - Two-step verification
 - Magic links, passkeys and anything else from version 2
 
@@ -181,7 +181,7 @@ Set as environment variables on the Identity service's own Vercel project. Secre
 |---|---|
 | Failed sign-in in a browser | A browser is sent to a friendly page that explains the problem and offers one button to start again. Apps and AI agents still get the error with its code. |
 | Session length | 7 days from sign-in, not extended by use. |
-| Several ways to sign in for one person | Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`SVC-V1-E1-08`), which moves the data then. |
+| Several ways to sign in for one person | Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`IDENTITY-V1-E1-08`), which moves the data then. |
 | An email longer than 254 characters | Sign-in checks it before saving and returns the error `email_not_supported`, instead of failing on the database's own check. |
 
 ## Open questions

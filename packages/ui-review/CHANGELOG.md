@@ -4,7 +4,7 @@
 
 - Uses `@01scale/ui-core` 0.1.2 (themes can be set on any element).
 
-## 0.2.0 — 23 Nov 2026 (SVC-V1-E4-05)
+## 0.2.0 — 23 Nov 2026 (REVIEW-V1-E4-05)
 
 - New: EvalCandidatesTable and AccuracyReport, for an admin (counts and rates only; nothing exported). The client adds optional listEvalCandidates, decideEvalCandidate and getAccuracy.
 - Each is shown live, in each of its states, on its module's UI Components section.

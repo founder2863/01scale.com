@@ -52,8 +52,8 @@ export const docflow = {
       "Asking Delivery to email when paid"
     ],
     "scope_out": [
-      "Batches of documents: `SVC-V2-E9`, `DOCFLOW-V2-E12`",
-      "Paying with a saved card: `SVC-V2-E13`",
+      "Batches of documents: `EXTRACTION-V2-E9`, `DOCFLOW-V2-E12`",
+      "Paying with a saved card: `PAYMENT-V2-E13`",
       "Anything a service does: it is designed in that service"
     ],
     "stories": [
@@ -140,7 +140,7 @@ export const docflow = {
       "method": "POST",
       "path": "/api/docflow/v1/documents",
       "access": "Signed in",
-      "story": "SVC-V1-E2-02",
+      "story": "UPLOAD-V1-E2-02",
       "title": "Start a document",
       "summary": "Starts the DocFlow process for one invoice: creates the document and its upload in the Upload service with DocFlow's limits.",
       "params": [
@@ -224,7 +224,7 @@ export const docflow = {
       "method": "POST",
       "path": "/api/docflow/v1/documents/{documentId}/upload-complete",
       "access": "Signed in",
-      "story": "SVC-V1-E2-03",
+      "story": "UPLOAD-V1-E2-03",
       "title": "Confirm the upload and start extraction",
       "summary": "Called by the upload component when the bytes are sent.",
       "params": [
@@ -371,7 +371,7 @@ export const docflow = {
       "method": "POST",
       "path": "/api/docflow/v1/documents/{documentId}/retry-extraction",
       "access": "Signed in",
-      "story": "SVC-V1-E3-01",
+      "story": "EXTRACTION-V1-E3-01",
       "title": "Retry a failed extraction",
       "summary": "Starts a new extraction job after the last one failed.",
       "params": [
@@ -425,7 +425,7 @@ export const docflow = {
       "method": "POST",
       "path": "/api/docflow/v1/documents/{documentId}/complete-review",
       "access": "Signed in",
-      "story": "SVC-V1-E4-03",
+      "story": "REVIEW-V1-E4-03",
       "title": "Finish review",
       "summary": "Re-checks the corrected values and completes the review. The results are built from Review's values whenever they are looked at; nothing is stored.",
       "params": [
@@ -682,7 +682,7 @@ export const docflow = {
       "method": "POST",
       "path": "/api/docflow/v1/documents/{documentId}/checkout",
       "access": "Signed in",
-      "story": "SVC-V1-E6-01",
+      "story": "PAYMENT-V1-E6-01",
       "title": "Start payment",
       "summary": "Sets the price and asks Payment for a checkout page.",
       "params": [
@@ -742,7 +742,7 @@ export const docflow = {
       "method": "GET",
       "path": "/api/docflow/v1/stats",
       "access": "Signed in",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "My DocFlow totals",
       "summary": "For the account page.",
       "params": [],
@@ -1135,7 +1135,7 @@ export const docflow = {
       "stories": [
         "DOCFLOW-V1-E5-01",
         "DOCFLOW-V1-E5-03",
-        "SVC-V1-E6-01",
+        "PAYMENT-V1-E6-01",
         "DOCFLOW-V1-E7-01",
         "DOCFLOW-V1-E7-02"
       ],
@@ -1165,7 +1165,7 @@ export const docflow = {
       "trigger": "Spots a wrong value in the preview.",
       "stories": [
         "DOCFLOW-V1-E5-04",
-        "SVC-V1-E4-02"
+        "REVIEW-V1-E4-02"
       ],
       "steps": [
         {

@@ -69,10 +69,10 @@ export const upload = {
       "Reading what a document says: that is the LLM Extraction service"
     ],
     "stories": [
-      "SVC-V1-E2-01",
-      "SVC-V1-E2-02",
-      "SVC-V1-E2-03",
-      "SVC-V1-E2-04",
+      "UPLOAD-V1-E2-01",
+      "UPLOAD-V1-E2-02",
+      "UPLOAD-V1-E2-03",
+      "UPLOAD-V1-E2-04",
       "DOCFLOW-V1-E2-05"
     ],
     "uiStatus": "UI components built in `@01scale/ui-upload` 0.2.1, against a stand-in client; the service is designed, not built"
@@ -160,7 +160,7 @@ export const upload = {
       "method": "POST",
       "path": "/api/upload/v1/files",
       "access": "Signed in",
-      "story": "SVC-V1-E2-02",
+      "story": "UPLOAD-V1-E2-02",
       "title": "Create a file and get an upload link",
       "summary": "Records a new file and returns a link the browser uses to send the file straight to private storage. The file itself never passes through the API.",
       "params": [
@@ -259,7 +259,7 @@ export const upload = {
       "method": "POST",
       "path": "/api/upload/v1/files/{fileId}/complete",
       "access": "Signed in",
-      "story": "SVC-V1-E2-03",
+      "story": "UPLOAD-V1-E2-03",
       "title": "Confirm the upload and check the file",
       "summary": "Called after the browser has sent the file. Upload checks what actually arrived in storage and marks the file ready or rejected. Safe to call more than once.",
       "params": [
@@ -328,7 +328,7 @@ export const upload = {
       "method": "GET",
       "path": "/api/upload/v1/files/{fileId}",
       "access": "Signed in",
-      "story": "SVC-V1-E2-02",
+      "story": "UPLOAD-V1-E2-02",
       "title": "Get one file",
       "summary": "A file's details and status.",
       "params": [
@@ -432,7 +432,7 @@ export const upload = {
       "method": "GET",
       "path": "/api/upload/v1/files/{fileId}/download-url",
       "access": "Signed in",
-      "story": "SVC-V1-E2-03",
+      "story": "UPLOAD-V1-E2-03",
       "title": "Get a link to read the file",
       "summary": "A link valid for 5 minutes that opens or downloads the file directly from storage.",
       "params": [
@@ -508,7 +508,7 @@ export const upload = {
       "method": "DELETE",
       "path": "/api/upload/v1/files/{fileId}",
       "access": "Signed in",
-      "story": "SVC-V1-E2-02",
+      "story": "UPLOAD-V1-E2-02",
       "title": "Delete a file",
       "summary": "Removes the stored object and marks the file deleted. Safe to call more than once.",
       "params": [
@@ -558,7 +558,7 @@ export const upload = {
       "method": "POST",
       "path": "/api/upload/v1/events",
       "access": "Service",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Receive platform events",
       "summary": "Where other services' signed events arrive. In version 1 Upload acts on one: a user's account was deleted, so their files go too.",
       "params": [
@@ -619,11 +619,11 @@ export const upload = {
   ],
   "noEndpoint": [
     {
-      "topic": "Sending the file (SVC-V1-E2-02)",
+      "topic": "Sending the file (UPLOAD-V1-E2-02)",
       "how": "The browser PUTs the bytes straight to S3 with the link from `POST /files`, sending exactly the `headers` returned. Upload never receives the file's content through its API."
     },
     {
-      "topic": "The storage bucket (SVC-V1-E2-01)",
+      "topic": "The storage bucket (UPLOAD-V1-E2-01)",
       "how": "Private, encrypted, no public access, objects deleted after 30 days, and CORS open only to 01scale.com and localhost. Setup steps in `docs/infra/s3.md`."
     },
     {
@@ -640,7 +640,7 @@ export const upload = {
     },
     {
       "topic": "Health and contract",
-      "how": "Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."
+      "how": "Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."
     }
   ],
   "tables": [
@@ -960,7 +960,7 @@ export const upload = {
     },
     {
       "name": "UPLOAD_AWS_ACCESS_KEY_ID",
-      "value": "The access key of the IAM user that may only read, write, check and delete objects in this bucket (`SVC-V1-E2-01`)",
+      "value": "The access key of the IAM user that may only read, write, check and delete objects in this bucket (`UPLOAD-V1-E2-01`)",
       "secret": "Yes"
     },
     {
@@ -980,7 +980,7 @@ export const upload = {
     }
   ],
   "openQuestions": [
-    "Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`SVC-V2-E13-06`).",
+    "Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`PAYMENT-V2-E13-06`).",
     "Decided (#64): files are deleted after 30 days with no notice beforehand. The upload story says so, and each file's `expires_at` is returned with it.",
     "Decided (#64): each uploaded file is its own file. Several photos of the pages of one invoice are several files, and several documents; joining them into one is not in this version.",
     "`FilePreview` renders PDFs in the browser (for example with PDF.js) from the 5-minute inline link; the file never passes through Upload's API. Which library is chosen when the component is built."
@@ -992,9 +992,9 @@ export const upload = {
       "who": "Someone with a document on their computer",
       "trigger": "Drags a file onto the upload area, or chooses Upload a file.",
       "stories": [
-        "SVC-V1-E2-02",
-        "SVC-V1-E2-03",
-        "SVC-V1-E2-04"
+        "UPLOAD-V1-E2-02",
+        "UPLOAD-V1-E2-03",
+        "UPLOAD-V1-E2-04"
       ],
       "steps": [
         {
@@ -1025,7 +1025,7 @@ export const upload = {
       "who": "Someone with a paper invoice or a file on their phone",
       "trigger": "Taps Choose file or Take photo.",
       "stories": [
-        "SVC-V1-E2-04"
+        "UPLOAD-V1-E2-04"
       ],
       "steps": [
         {
@@ -1048,7 +1048,7 @@ export const upload = {
       "who": "Someone who picked the wrong file, for example a renamed spreadsheet",
       "trigger": "The browser reports a PDF, but the content is something else.",
       "stories": [
-        "SVC-V1-E2-03"
+        "UPLOAD-V1-E2-03"
       ],
       "steps": [
         {
@@ -1071,7 +1071,7 @@ export const upload = {
       "who": "Someone on a weak mobile connection",
       "trigger": "The connection drops while the bar is moving.",
       "stories": [
-        "SVC-V1-E2-04"
+        "UPLOAD-V1-E2-04"
       ],
       "steps": [
         {
@@ -1094,7 +1094,7 @@ export const upload = {
       "who": "The file's owner, for example checking the original next to extracted data",
       "trigger": "Taps the file's name or View original.",
       "stories": [
-        "SVC-V1-E2-03"
+        "UPLOAD-V1-E2-03"
       ],
       "steps": [
         {
@@ -1117,7 +1117,7 @@ export const upload = {
       "who": "The file's owner",
       "trigger": "Chooses Delete on a file and confirms.",
       "stories": [
-        "SVC-V1-E2-02"
+        "UPLOAD-V1-E2-02"
       ],
       "steps": [
         {
@@ -1352,7 +1352,7 @@ export const upload = {
     {
       "name": "FilePreview",
       "kind": "Component",
-      "purpose": "Shows a stored PDF page by page, or an image, inside the page, so a person can read the document beside other information. New: decided on #36 and confirmed on PR #65, used on DocFlow's upload screen (`SVC-V1-E2-04`) and extraction page (`SVC-V1-E3-04`), and by any other app.",
+      "purpose": "Shows a stored PDF page by page, or an image, inside the page, so a person can read the document beside other information. New: decided on #36 and confirmed on PR #65, used on DocFlow's upload screen (`UPLOAD-V1-E2-04`) and extraction page (`EXTRACTION-V1-E3-04`), and by any other app.",
       "props": [
         {
           "name": "fileId",

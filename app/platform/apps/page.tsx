@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 const DOC_URL =
-  "https://github.com/founder2863/01scale.com/blob/main/docs/architecture/ARCHITECTURE.md";
+  "https://github.com/founder2863/01scale.com/blob/main/docs/platform/architecture/ARCHITECTURE.md";
 
 type Step = { from: string; to: string; what: string; token: string | null; event: boolean };
 
 // The DocFlow sequence is read from the Mermaid diagram in ARCHITECTURE.md §12.2 at build time,
 // so this page and the architecture document cannot drift apart (01SCALE-V1-E0-23 AC3).
 function docflowSequence(): { steps: Step[]; note: string | null } {
-  const doc = readFileSync(join(process.cwd(), "docs/architecture/ARCHITECTURE.md"), "utf8");
+  const doc = readFileSync(join(process.cwd(), "docs/platform/architecture/ARCHITECTURE.md"), "utf8");
   const section = doc.slice(doc.indexOf("### 12.2"));
   const block = section.slice(section.indexOf("```mermaid"), section.indexOf("```", section.indexOf("```mermaid") + 3));
   const names = new Map<string, string>();

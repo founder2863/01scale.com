@@ -65,7 +65,7 @@ def parse_epics(text):
 
 def ledger_story_ids(name, known_ids):
     """The story IDs a ledger entry covers, from its name: "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · …",
-    "SVC-V1-E1-05, CORE-V1-E0-06 · …" or "AUTOREP-V1-E6-03 · …". An epic-level name ("SVC-V1-E1 · …")
+    "IDENTITY-V1-E1-05, CORE-V1-E0-06 · …" or "AUTOREP-V1-E6-03 · …". An epic-level name ("IDENTITY-V1-E1 · …")
     or a name with no ID covers no story and is reported as unassigned."""
     prefix = name.split(" · ")[0]
     ids, product = [], None

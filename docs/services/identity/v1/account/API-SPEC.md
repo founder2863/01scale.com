@@ -1,8 +1,8 @@
 # Account management service — API specification
 
-> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `SVC-V1-E1-05`, `SVC-V1-E1-10`, `CORE-V1-E0-06`.
+> **Version 1 · Identity, second part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-05`, `IDENTITY-V1-E1-10`, `CORE-V1-E0-06`.
 
-Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -35,7 +35,7 @@ Claims added to Login's access token when the caller used an API key.
 
 **My account.** The signed-in person's email and when they joined.
 
-Access: **Signed in** · Scope: Any: a session, an API key or a delegated token · Story: `SVC-V1-E1-05`
+Access: **Signed in** · Scope: Any: a session, an API key or a delegated token · Story: `IDENTITY-V1-E1-05`
 
 **Inputs:** none.
 
@@ -77,7 +77,7 @@ Authorization: Bearer <access token>
 
 **Start a password change.** Sends the person to Cognito's hosted page to set a new password, and back to the account page afterwards.
 
-Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `SVC-V1-E1-05`
+Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `IDENTITY-V1-E1-05`
 
 **Inputs:** none.
 
@@ -86,7 +86,7 @@ Access: **Signed in** · Scope: Session only: refused for API keys and service t
 - Session only.
 - Starts a login exactly as `GET /auth/login` does (state, nonce and PKCE in the login cookie), with `return_to` = `/account?password_changed=1`.
 - Returns the address of Cognito's hosted forgot-password page for this app. The person receives a code by email, sets a new password, then signs in.
-- On that sign-in, Login's callback revokes every older session (as for a reset, `SVC-V1-E1-04`) and records `auth.password_changed`.
+- On that sign-in, Login's callback revokes every older session (as for a reset, `IDENTITY-V1-E1-04`) and records `auth.password_changed`.
 
 **Responses**
 
@@ -122,7 +122,7 @@ Origin: https://01scale.com
 
 **Delete my account.** Deletes the person's account; every service then deletes that person's data.
 
-Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `SVC-V1-E1-05`
+Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -178,7 +178,7 @@ Content-Type: application/json
 
 **List my API keys.** The person's keys with name, prefix, scopes and when each was last used. Never the secret.
 
-Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `SVC-V1-E1-10`
+Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `IDENTITY-V1-E1-10`
 
 **Inputs:** none.
 
@@ -235,7 +235,7 @@ Origin: https://01scale.com
 
 **Create an API key.** A key an agent or script uses instead of a browser. The secret is shown once.
 
-Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `SVC-V1-E1-10`
+Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `IDENTITY-V1-E1-10`
 
 **Inputs**
 
@@ -316,7 +316,7 @@ Idempotency-Key: 6f1c2a9e-key-create
 
 **Revoke an API key.** Stops a key working at once.
 
-Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `SVC-V1-E1-10`
+Access: **Signed in** · Scope: Session only: refused for API keys and service tokens · Story: `IDENTITY-V1-E1-10`
 
 **Inputs**
 
@@ -464,7 +464,7 @@ Authorization: Bearer <service access token>
 
 | Topic | How it works |
 |---|---|
-| The account page (SVC-V1-E1-05) | Composed by the DocFlow app at `/account`: Identity's `AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager`, DocFlow's documents count (`GET /api/docflow/v1/stats`) and Payment's orders (`GET /api/payment/v1/orders`). |
+| The account page (IDENTITY-V1-E1-05) | Composed by the DocFlow app at `/account`: Identity's `AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager`, DocFlow's documents count (`GET /api/docflow/v1/stats`) and Payment's orders (`GET /api/payment/v1/orders`). |
 | Using a key (CORE-V1-E0-06 AC2) | The agent sends `Authorization: Bearer sk_01s_…` to the gateway, which exchanges it at `POST /token` and forwards the access token. Each service checks the token's `scopes` against the operation. |
 | What a key can never do | Every endpoint on this page except `GET /me` requires `auth: session`, so a key cannot manage keys, change the password or delete the account. Payment's checkout gives an agent a `checkout_url` that a person must open (AC5). |
 | MCP (CORE-V1-E0-06 AC3) | Identity's MCP server at `POST /api/identity/mcp` exposes `getMe` only; the session-only operations are not tools. |

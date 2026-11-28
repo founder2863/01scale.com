@@ -1,13 +1,13 @@
 # AWS Cognito setup — Identity service, version 1
 
-Story `SVC-V1-E1-01`. This is the one-time setup you do in the AWS console so the Identity service can offer sign-up and sign-in. Nothing here is code.
+Story `IDENTITY-V1-E1-01`. This is the one-time setup you do in the AWS console so the Identity service can offer sign-up and sign-in. Nothing here is code.
 
 | | |
 |---|---|
 | Region | **US East (N. Virginia), `us-east-1`** |
 | Sign-in | Email and password, email verified by code |
 | Sign-in page address | The AWS-provided address (`https://<prefix>.auth.us-east-1.amazoncognito.com`) |
-| Not in this setup | Your own address `auth.01scale.com` and page branding (`SVC-V1-E1-07`), Sign in with Google (`SVC-V1-E1-08`), two-step verification |
+| Not in this setup | Your own address `auth.01scale.com` and page branding (`IDENTITY-V1-E1-07`), Sign in with Google (`IDENTITY-V1-E1-08`), two-step verification |
 | Time | About 45 minutes including the new AWS account |
 
 > AWS renames console screens from time to time. If a label below does not match what you see, pick the closest one and note the difference here so this file stays rebuildable. The settings and values matter, not the exact button names.
@@ -46,7 +46,7 @@ Open the user pool, then in the left menu:
    - **Attribute verification and user account confirmation**: allow Cognito to automatically send messages to verify; verify the **email** attribute
 3. **Authentication → Sign-in → Multi-factor authentication**: **No MFA** (two-step verification is out of scope for this version).
 4. **Authentication → Sign-in → User account recovery**: enable self-service recovery, delivered by **Email only**.
-5. **Authentication methods → Email**: keep **Send email with Cognito**. This default sender is limited to about 50 emails a day, which is enough for a demo. Switching to Amazon SES with your own sender address is part of `SVC-V1-E1-07`.
+5. **Authentication methods → Email**: keep **Send email with Cognito**. This default sender is limited to about 50 emails a day, which is enough for a demo. Switching to Amazon SES with your own sender address is part of `IDENTITY-V1-E1-07`.
 6. If asked to choose a **feature plan**, choose **Essentials**. It includes the current managed login pages. Check AWS's current Cognito pricing page for the free allowance; at this project's size the expected cost is zero, and the budget alert from Part 0 will tell you otherwise.
 
 ## Part 3 — The sign-in page address
@@ -54,7 +54,7 @@ Open the user pool, then in the left menu:
 1. **Branding → Domain** → **Actions → Create Cognito domain**.
 2. Enter a prefix, for example `01scale`. If it is taken, try `01scale-login`. The full address becomes `https://<prefix>.auth.us-east-1.amazoncognito.com`.
 3. **Branding version**: choose **Managed login** (the newer pages), not Hosted UI (classic).
-4. **Branding → Managed login** → **Create a style** for the app client `01scale-identity` and accept the defaults. Without a style the page shows an error. Colours and logo come later with `SVC-V1-E1-07`.
+4. **Branding → Managed login** → **Create a style** for the app client `01scale-identity` and accept the defaults. Without a style the page shows an error. Colours and logo come later with `IDENTITY-V1-E1-07`.
 
 ## Part 4 — The app client
 

@@ -55,15 +55,15 @@ export const account = {
     "scope_out": [
       "Changing the email address: not planned for MVP1",
       "OAuth for agents instead of keys: later, after MVP2",
-      "A password change on our own page: `SVC-V2-E8`, when identity is built by hand",
+      "A password change on our own page: `IDENTITY-V2-E8`, when identity is built by hand",
       "Exporting my data: not planned"
     ],
     "stories": [
-      "SVC-V1-E1-05",
-      "SVC-V1-E1-10",
+      "IDENTITY-V1-E1-05",
+      "IDENTITY-V1-E1-10",
       "CORE-V1-E0-06"
     ],
-    "uiStatus": "UI components built in `@01scale/ui-identity` 0.3.0 (SVC-V1-E1-09), against a stand-in client; the service is designed, not built"
+    "uiStatus": "UI components built in `@01scale/ui-identity` 0.3.0 (IDENTITY-V1-E1-09), against a stand-in client; the service is designed, not built"
   },
   "flow": [
     {
@@ -154,7 +154,7 @@ export const account = {
       "method": "GET",
       "path": "/api/identity/v1/me",
       "access": "Signed in",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "My account",
       "summary": "The signed-in person's email and when they joined.",
       "params": [],
@@ -184,7 +184,7 @@ export const account = {
       "method": "POST",
       "path": "/api/identity/v1/me/password-change",
       "access": "Signed in",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Start a password change",
       "summary": "Sends the person to Cognito's hosted page to set a new password, and back to the account page afterwards.",
       "params": [],
@@ -192,7 +192,7 @@ export const account = {
         "Session only.",
         "Starts a login exactly as `GET /auth/login` does (state, nonce and PKCE in the login cookie), with `return_to` = `/account?password_changed=1`.",
         "Returns the address of Cognito's hosted forgot-password page for this app. The person receives a code by email, sets a new password, then signs in.",
-        "On that sign-in, Login's callback revokes every older session (as for a reset, `SVC-V1-E1-04`) and records `auth.password_changed`."
+        "On that sign-in, Login's callback revokes every older session (as for a reset, `IDENTITY-V1-E1-04`) and records `auth.password_changed`."
       ],
       "responses": [
         {
@@ -222,7 +222,7 @@ export const account = {
       "method": "DELETE",
       "path": "/api/identity/v1/me",
       "access": "Signed in",
-      "story": "SVC-V1-E1-05",
+      "story": "IDENTITY-V1-E1-05",
       "title": "Delete my account",
       "summary": "Deletes the person's account; every service then deletes that person's data.",
       "params": [
@@ -279,7 +279,7 @@ export const account = {
       "method": "GET",
       "path": "/api/identity/v1/api-keys",
       "access": "Signed in",
-      "story": "SVC-V1-E1-10",
+      "story": "IDENTITY-V1-E1-10",
       "title": "List my API keys",
       "summary": "The person's keys with name, prefix, scopes and when each was last used. Never the secret.",
       "params": [],
@@ -314,7 +314,7 @@ export const account = {
       "method": "POST",
       "path": "/api/identity/v1/api-keys",
       "access": "Signed in",
-      "story": "SVC-V1-E1-10",
+      "story": "IDENTITY-V1-E1-10",
       "title": "Create an API key",
       "summary": "A key an agent or script uses instead of a browser. The secret is shown once.",
       "params": [
@@ -395,7 +395,7 @@ export const account = {
       "method": "DELETE",
       "path": "/api/identity/v1/api-keys/{keyId}",
       "access": "Signed in",
-      "story": "SVC-V1-E1-10",
+      "story": "IDENTITY-V1-E1-10",
       "title": "Revoke an API key",
       "summary": "Stops a key working at once.",
       "params": [
@@ -551,7 +551,7 @@ export const account = {
   ],
   "noEndpoint": [
     {
-      "topic": "The account page (SVC-V1-E1-05)",
+      "topic": "The account page (IDENTITY-V1-E1-05)",
       "how": "Composed by the DocFlow app at `/account`: Identity's `AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager`, DocFlow's documents count (`GET /api/docflow/v1/stats`) and Payment's orders (`GET /api/payment/v1/orders`)."
     },
     {
@@ -762,11 +762,11 @@ export const account = {
     }
   ],
   "openQuestions": [
-    "Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`SVC-V2-E8-10`).",
-    "Decided (#70): the column is `user_id`, as in `identity.sessions`; story `SVC-V1-E1-10` (then `MVP1-E0-06`) is updated.",
+    "Decided by Nikhil on 20 Nov 2026 (#70): the password change goes through Cognito's forgot-password page (a code by email) in MVP1; our own screens come with MVP2 (`IDENTITY-V2-E8-10`).",
+    "Decided (#70): the column is `user_id`, as in `identity.sessions`; story `IDENTITY-V1-E1-10` (then `MVP1-E0-06`) is updated.",
     "Decided (#70): the key prefix is the first 8 characters after `sk_01s_`, since every key starts with `sk_01s_`.",
-    "Decided (#70): `GET /users/{userId}` is listed in `SVC-V1-E1-05` (Identity, which owns it) and `SVC-V1-E7-03` (Delivery, which calls it).",
-    "Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `SVC-V2-E8-11`, and only Identity changes.",
+    "Decided (#70): `GET /users/{userId}` is listed in `IDENTITY-V1-E1-05` (Identity, which owns it) and `DELIVERY-V1-E7-03` (Delivery, which calls it).",
+    "Decided by Nikhil on 20 Nov 2026 (#70): in MVP1, deleting an account deletes it at once, as designed here. Deactivation with a 30-day restore window is MVP2 story `IDENTITY-V2-E8-11`, and only Identity changes.",
     "API keys have no `payment:write` scope: only a person, through Stripe's page, completes a payment (`CORE-V1-E0-06` AC5).",
     "`docs/infra/cognito.md` needs a step for the IAM user that may call `AdminDeleteUser`.",
     "Starting limits: 10 active keys per person, 90-day default expiry, 1 year at most."
@@ -778,7 +778,7 @@ export const account = {
       "who": "A signed-in user",
       "trigger": "Opens Account from the user menu.",
       "stories": [
-        "SVC-V1-E1-05"
+        "IDENTITY-V1-E1-05"
       ],
       "steps": [
         {
@@ -793,7 +793,7 @@ export const account = {
       "who": "A signed-in user",
       "trigger": "Taps Change password on the account page.",
       "stories": [
-        "SVC-V1-E1-05"
+        "IDENTITY-V1-E1-05"
       ],
       "steps": [
         {
@@ -820,7 +820,7 @@ export const account = {
       "who": "A signed-in user",
       "trigger": "Taps Delete account on the account page.",
       "stories": [
-        "SVC-V1-E1-05"
+        "IDENTITY-V1-E1-05"
       ],
       "steps": [
         {
@@ -843,7 +843,7 @@ export const account = {
       "who": "A user who uses an AI agent",
       "trigger": "Opens API keys on the account page.",
       "stories": [
-        "SVC-V1-E1-10"
+        "IDENTITY-V1-E1-10"
       ],
       "steps": [
         {
@@ -870,7 +870,7 @@ export const account = {
       "who": "A user",
       "trigger": "Taps Revoke beside a key.",
       "stories": [
-        "SVC-V1-E1-10"
+        "IDENTITY-V1-E1-10"
       ],
       "steps": [
         {

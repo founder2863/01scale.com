@@ -63,18 +63,18 @@ export const identity = {
     ],
     "scope_out": [
       "Account page, change password from the account page, delete account (the Account management module)",
-      "API keys for AI agents (story SVC-V1-E1-10)",
-      "A branded sign-in page at auth.01scale.com (pending story SVC-V1-E1-07)",
-      "Sign in with Google (pending story SVC-V1-E1-08)",
+      "API keys for AI agents (story IDENTITY-V1-E1-10)",
+      "A branded sign-in page at auth.01scale.com (pending story IDENTITY-V1-E1-07)",
+      "Sign in with Google (pending story IDENTITY-V1-E1-08)",
       "Two-step verification",
       "Magic links, passkeys and anything else from version 2"
     ],
     "stories": [
-      "SVC-V1-E1-01",
-      "SVC-V1-E1-02",
-      "SVC-V1-E1-03",
-      "SVC-V1-E1-04",
-      "CORE-V1-E1-06"
+      "IDENTITY-V1-E1-01",
+      "IDENTITY-V1-E1-02",
+      "IDENTITY-V1-E1-03",
+      "IDENTITY-V1-E1-04",
+      "GATEWAY-V1-E1-06"
     ]
   },
   "flow": [
@@ -230,7 +230,7 @@ export const identity = {
       "id": "auth-login",
       "method": "GET",
       "access": "Public",
-      "story": "SVC-V1-E1-02",
+      "story": "IDENTITY-V1-E1-02",
       "title": "Start sign-in or sign-up",
       "summary": "Redirects the browser to Cognito's hosted page. This is a link the browser follows, not a call made from code.",
       "behaviour": [
@@ -289,7 +289,7 @@ export const identity = {
       "id": "auth-callback",
       "method": "GET",
       "access": "Public",
-      "story": "SVC-V1-E1-03",
+      "story": "IDENTITY-V1-E1-03",
       "title": "Finish sign-in",
       "summary": "Cognito sends the browser here after the user signs in. Identity checks the response, creates the user if new, and creates the session.",
       "behaviour": [
@@ -297,7 +297,7 @@ export const identity = {
         "Validates the ID token: signature against Cognito's keys, issuer, audience (the client ID), expiry, and `nonce`.",
         "Requires `email_verified` to be true, and an email of at most 254 characters (the longest a mail server accepts). Both are checked before anything is stored.",
         "Finds the user by `cognito_sub`. If none exists, creates one and records `auth.signup`.",
-        "Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story SVC-V1-E1-04).",
+        "Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story IDENTITY-V1-E1-04).",
         "Creates a session, sets `__Host-01s_session`, deletes `__Host-01s_login`, records `auth.signin` and redirects to `return_to`.",
         "Cognito's tokens are used once here and then discarded. They are never stored or sent to the browser.",
         "On any failure, a browser (a request that accepts `text/html`) is redirected to the friendly page `/sign-in-error?code=<code>`, which explains the problem in plain language with one button to start again. Any other client, such as an app or an AI agent, gets the `application/problem+json` error below.",
@@ -389,7 +389,7 @@ export const identity = {
       "id": "session",
       "method": "GET",
       "access": "Signed in",
-      "story": "SVC-V1-E1-03",
+      "story": "IDENTITY-V1-E1-03",
       "title": "Who am I",
       "summary": "Returns the signed-in user and when the session ends. Apps call this to decide whether to show Sign in or the user's email.",
       "behaviour": [
@@ -432,7 +432,7 @@ export const identity = {
       "id": "auth-logout",
       "method": "POST",
       "access": "Signed in",
-      "story": "SVC-V1-E1-03",
+      "story": "IDENTITY-V1-E1-03",
       "title": "Sign out",
       "summary": "Ends the current session and returns the address that also signs the user out of Cognito.",
       "behaviour": [
@@ -485,7 +485,7 @@ export const identity = {
       "id": "token",
       "method": "POST",
       "access": "Service",
-      "story": "SVC-V1-E1-03",
+      "story": "IDENTITY-V1-E1-03",
       "title": "Exchange a session for an access token",
       "summary": "Called only by the gateway. Turns the session token from the browser's cookie into a 5-minute access token that the other services accept.",
       "behaviour": [
@@ -543,7 +543,7 @@ export const identity = {
       "id": "jwks",
       "method": "GET",
       "access": "Public",
-      "story": "SVC-V1-E1-03",
+      "story": "IDENTITY-V1-E1-03",
       "title": "Public keys",
       "summary": "The public keys that verify access tokens. Every service fetches this once and caches it.",
       "behaviour": [
@@ -567,16 +567,16 @@ export const identity = {
   ],
   "noEndpoint": [
     {
-      "topic": "Forgot and reset password (SVC-V1-E1-04)",
+      "topic": "Forgot and reset password (IDENTITY-V1-E1-04)",
       "how": "Handled entirely on Cognito's hosted page, which answers the same way whether or not the account exists. On the next sign-in, Identity revokes that user's older sessions."
     },
     {
-      "topic": "Route protection (CORE-V1-E1-06)",
+      "topic": "Route protection (GATEWAY-V1-E1-06)",
       "how": "Not an Identity endpoint. The gateway redirects signed-out visitors to `/auth/login` with `return_to` set, returns `401` for API calls without a session, and each service returns `404` for another user's data."
     },
     {
       "topic": "Health and contract",
-      "how": "Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (CORE-V1-E0-05)."
+      "how": "Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (SERVICEKIT-V1-E0-05)."
     }
   ],
   "tables": [
@@ -1055,7 +1055,7 @@ export const identity = {
     },
     {
       "question": "Several ways to sign in for one person",
-      "decision": "Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`SVC-V1-E1-08`), which moves the data then."
+      "decision": "Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`IDENTITY-V1-E1-08`), which moves the data then."
     },
     {
       "question": "An email longer than 254 characters",
@@ -1068,8 +1068,8 @@ export const identity = {
       "who": "A new visitor",
       "trigger": "Taps Create account on any 01scale page.",
       "stories": [
-        "SVC-V1-E1-02",
-        "SVC-V1-E1-03"
+        "IDENTITY-V1-E1-02",
+        "IDENTITY-V1-E1-03"
       ],
       "outcome": "A verified user exists and is signed in for 7 days on this browser.",
       "steps": [
@@ -1096,7 +1096,7 @@ export const identity = {
       "who": "A returning user",
       "trigger": "Taps Sign in.",
       "stories": [
-        "SVC-V1-E1-03"
+        "IDENTITY-V1-E1-03"
       ],
       "outcome": "A new session on this browser. Sessions on other devices are untouched.",
       "steps": [
@@ -1119,7 +1119,7 @@ export const identity = {
       "who": "Anyone following a link",
       "trigger": "Opens a page such as `/documents` without being signed in.",
       "stories": [
-        "CORE-V1-E1-06"
+        "GATEWAY-V1-E1-06"
       ],
       "outcome": "The user never has to find their way back.",
       "steps": [
@@ -1142,7 +1142,7 @@ export const identity = {
       "who": "A user who cannot sign in",
       "trigger": "Taps Forgot your password? on the sign-in page.",
       "stories": [
-        "SVC-V1-E1-04"
+        "IDENTITY-V1-E1-04"
       ],
       "outcome": "Only the browser that just signed in stays signed in.",
       "steps": [
@@ -1165,7 +1165,7 @@ export const identity = {
       "who": "A signed-in user",
       "trigger": "Opens the user menu and taps Sign out.",
       "stories": [
-        "SVC-V1-E1-03"
+        "IDENTITY-V1-E1-03"
       ],
       "outcome": "The next sign-in shows the login form again. A token already issued to a service stops working within 5 minutes.",
       "steps": [

@@ -19,7 +19,7 @@ What a person sees across the whole DocFlow journey, and where DocFlow's own ste
 
 ## Preview, pay and download
 
-**Who:** Someone with reviewed results · **Starts when:** Opens the results. · **Stories:** `DOCFLOW-V1-E5-01`, `DOCFLOW-V1-E5-03`, `SVC-V1-E6-01`, `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`
+**Who:** Someone with reviewed results · **Starts when:** Opens the results. · **Stories:** `DOCFLOW-V1-E5-01`, `DOCFLOW-V1-E5-03`, `PAYMENT-V1-E6-01`, `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`
 
 | Step | The person | The system |
 |---|---|---|
@@ -32,7 +32,7 @@ What a person sees across the whole DocFlow journey, and where DocFlow's own ste
 
 ## Correct a value on the results page
 
-**Who:** Someone with results, before or after paying · **Starts when:** Spots a wrong value in the preview. · **Stories:** `DOCFLOW-V1-E5-04`, `SVC-V1-E4-02`
+**Who:** Someone with results, before or after paying · **Starts when:** Spots a wrong value in the preview. · **Stories:** `DOCFLOW-V1-E5-04`, `REVIEW-V1-E4-02`
 
 | Step | The person | The system |
 |---|---|---|

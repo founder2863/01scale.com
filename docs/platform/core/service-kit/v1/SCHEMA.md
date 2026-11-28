@@ -1,6 +1,6 @@
 # Service template service — schema
 
-> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `CORE-V1-E0-01`, `CORE-V1-E0-02`, `CORE-V1-E0-03`, `CORE-V1-E0-05`, `CORE-V1-E0-07`.
+> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `SERVICEKIT-V1-E0-01`, `SERVICEKIT-V1-E0-02`, `SERVICEKIT-V1-E0-03`, `SERVICEKIT-V1-E0-05`, `SERVICEKIT-V1-E0-07`.
 
 The tables every service gets, shown in a schema named `template`. What each field means is in [`DATA-MODEL.md`](DATA-MODEL.md). In the build this is produced by Drizzle migrations; the SQL below is the target.
 

@@ -2,7 +2,7 @@
 
 Data only: scripts/site/render.py turns MODULE into docs/services/upload/v1/*.md and
 app/products/upload.ts. Run `npm run site:data` after any change.
-Stories: SVC-V1-E2-01 to DOCFLOW-V1-E2-05 (Upload's part; the DocFlow app's endpoints in
+Stories: UPLOAD-V1-E2-01 to DOCFLOW-V1-E2-05 (Upload's part; the DocFlow app's endpoints in
 those stories are designed with the DocFlow app shell, DOCFLOW-V1-E0-09).
 """
 import json
@@ -39,7 +39,7 @@ ERRORS_COMMON = [
 
 ENDPOINTS = [
     endpoint(
-        "create-file", "POST", f"{BASE}/files", "Signed in", "SVC-V1-E2-02",
+        "create-file", "POST", f"{BASE}/files", "Signed in", "UPLOAD-V1-E2-02",
         "Create a file and get an upload link",
         "Records a new file and returns a link the browser uses to send the file straight to private storage. The file itself never passes through the API.",
         [
@@ -75,7 +75,7 @@ ENDPOINTS = [
         }, indent=2),
     ),
     endpoint(
-        "complete-upload", "POST", f"{BASE}/files/{{fileId}}/complete", "Signed in", "SVC-V1-E2-03",
+        "complete-upload", "POST", f"{BASE}/files/{{fileId}}/complete", "Signed in", "UPLOAD-V1-E2-03",
         "Confirm the upload and check the file",
         "Called after the browser has sent the file. Upload checks what actually arrived in storage and marks the file ready or rejected. Safe to call more than once.",
         [param("fileId", "path", "uuid", "Yes", "A file of the caller's.", "The file to confirm.")],
@@ -98,7 +98,7 @@ ENDPOINTS = [
         json.dumps({"file": FILE_READY}, indent=2),
     ),
     endpoint(
-        "get-file", "GET", f"{BASE}/files/{{fileId}}", "Signed in", "SVC-V1-E2-02",
+        "get-file", "GET", f"{BASE}/files/{{fileId}}", "Signed in", "UPLOAD-V1-E2-02",
         "Get one file",
         "A file's details and status.",
         [param("fileId", "path", "uuid", "Yes", "A UUID.", "The file.")],
@@ -124,7 +124,7 @@ ENDPOINTS = [
         json.dumps({"data": [FILE_READY], "next_cursor": None}, indent=2),
     ),
     endpoint(
-        "download-url", "GET", f"{BASE}/files/{{fileId}}/download-url", "Signed in", "SVC-V1-E2-03",
+        "download-url", "GET", f"{BASE}/files/{{fileId}}/download-url", "Signed in", "UPLOAD-V1-E2-03",
         "Get a link to read the file",
         "A link valid for 5 minutes that opens or downloads the file directly from storage.",
         [
@@ -139,7 +139,7 @@ ENDPOINTS = [
         json.dumps({"url": f"{BUCKET}/{KEY1}?response-content-disposition=attachment%3B%20filename%3D%22acme-invoice-0042.pdf%22&{SIGNED.replace('content-length%3Bcontent-type%3B', '')}", "expires_at": "2026-11-17T09:25:00Z"}, indent=2),
     ),
     endpoint(
-        "delete-file", "DELETE", f"{BASE}/files/{{fileId}}", "Signed in", "SVC-V1-E2-02",
+        "delete-file", "DELETE", f"{BASE}/files/{{fileId}}", "Signed in", "UPLOAD-V1-E2-02",
         "Delete a file",
         "Removes the stored object and marks the file deleted. Safe to call more than once.",
         [param("fileId", "path", "uuid", "Yes", "A file of the caller's.", "The file.")],
@@ -150,7 +150,7 @@ ENDPOINTS = [
         "HTTP/1.1 204 No Content",
     ),
     endpoint(
-        "events", "POST", f"{BASE}/events", "Service", "SVC-V1-E1-05",
+        "events", "POST", f"{BASE}/events", "Service", "IDENTITY-V1-E1-05",
         "Receive platform events",
         "Where other services' signed events arrive. In version 1 Upload acts on one: a user's account was deleted, so their files go too.",
         [
@@ -375,7 +375,7 @@ SCHEMA_RULES = [
 JOURNEYS = [
     journey(
         "Upload a document on a computer", "Someone with a document on their computer",
-        "Drags a file onto the upload area, or chooses Upload a file.", ["SVC-V1-E2-02", "SVC-V1-E2-03", "SVC-V1-E2-04"],
+        "Drags a file onto the upload area, or chooses Upload a file.", ["UPLOAD-V1-E2-02", "UPLOAD-V1-E2-03", "UPLOAD-V1-E2-04"],
         [
             ("Drops a PDF onto the upload area, or picks it with Choose file.", "The upload area checks the type and size in the browser first, so an obvious mistake is caught before anything is sent."),
             ("Sees the file name and a progress bar starting at 0%.", "Upload records the file as `pending_upload` and returns a link valid for 5 minutes."),
@@ -387,7 +387,7 @@ JOURNEYS = [
     ),
     journey(
         "Upload from a phone", "Someone with a paper invoice or a file on their phone",
-        "Taps Choose file or Take photo.", ["SVC-V1-E2-04"],
+        "Taps Choose file or Take photo.", ["UPLOAD-V1-E2-04"],
         [
             ("Taps Take photo and photographs the invoice, or taps Choose file and picks a PDF or image.", "The phone's own camera or file picker opens. Nothing depends on dragging, which phones cannot do."),
             ("Sees the photo's name and the progress bar.", "As on a computer: the file is recorded and sent straight to storage."),
@@ -397,7 +397,7 @@ JOURNEYS = [
     ),
     journey(
         "Upload a file that is not what it says", "Someone who picked the wrong file, for example a renamed spreadsheet",
-        "The browser reports a PDF, but the content is something else.", ["SVC-V1-E2-03"],
+        "The browser reports a PDF, but the content is something else.", ["UPLOAD-V1-E2-03"],
         [
             ("Uploads the file; the bar reaches 100%.", "The file arrives in storage."),
             ("Sees 'This file isn't a readable PDF, PNG or JPEG. Choose another file.'", "The check finds the first bytes do not match the type. Upload marks the file `rejected` with the reason `type_mismatch` and deletes it from storage at once."),
@@ -407,7 +407,7 @@ JOURNEYS = [
     ),
     journey(
         "Lose the connection during an upload", "Someone on a weak mobile connection",
-        "The connection drops while the bar is moving.", ["SVC-V1-E2-04"],
+        "The connection drops while the bar is moving.", ["UPLOAD-V1-E2-04"],
         [
             ("Sees 'The upload stopped. Check your connection and try again.' and a Retry button.", "The browser's transfer failed. Upload still has the file as `pending_upload`."),
             ("Taps Retry.", "If the 5-minute link is still valid, the browser sends the file again with it; if not, it asks Upload for a new file and link."),
@@ -417,7 +417,7 @@ JOURNEYS = [
     ),
     journey(
         "Open a stored file", "The file's owner, for example checking the original next to extracted data",
-        "Taps the file's name or View original.", ["SVC-V1-E2-03"],
+        "Taps the file's name or View original.", ["UPLOAD-V1-E2-03"],
         [
             ("Taps View original.", "The app asks Upload for a link to the file."),
             ("Sees the PDF or image open in a new tab.", "Upload returns a link valid for 5 minutes; the browser reads the file straight from storage."),
@@ -426,7 +426,7 @@ JOURNEYS = [
         "The person sees their file. The link stops working after 5 minutes, so a forwarded link is of no use to anyone else.",
     ),
     journey(
-        "Delete a file", "The file's owner", "Chooses Delete on a file and confirms.", ["SVC-V1-E2-02"],
+        "Delete a file", "The file's owner", "Chooses Delete on a file and confirms.", ["UPLOAD-V1-E2-02"],
         [
             ("Chooses Delete, then confirms 'Delete this file? This can't be undone.'", "The app asks Upload to delete the file."),
             ("Sees the file disappear from the list.", "Upload removes the object from storage, marks the file `deleted` and records `file.deleted`."),
@@ -533,7 +533,7 @@ COMPONENTS = [
     ),
     component(
         "FilePreview", "Component",
-        "Shows a stored PDF page by page, or an image, inside the page, so a person can read the document beside other information. New: decided on #36 and confirmed on PR #65, used on DocFlow's upload screen (`SVC-V1-E2-04`) and extraction page (`SVC-V1-E3-04`), and by any other app.",
+        "Shows a stored PDF page by page, or an image, inside the page, so a person can read the document beside other information. New: decided on #36 and confirmed on PR #65, used on DocFlow's upload screen (`UPLOAD-V1-E2-04`) and extraction page (`EXTRACTION-V1-E3-04`), and by any other app.",
         [
             ("fileId", "string", "The file."),
             ("page", "number, optional", "The page to show; changing it scrolls to that page. Default 1."),
@@ -624,7 +624,7 @@ ENV = [
     {"name": "UPLOAD_DATABASE_URL", "value": "Neon connection string for the `upload_service` role", "secret": "Yes"},
     {"name": "UPLOAD_BUCKET", "value": "`01scale-uploads`", "secret": "No"},
     {"name": "AWS_REGION", "value": "`us-east-1`", "secret": "No"},
-    {"name": "UPLOAD_AWS_ACCESS_KEY_ID", "value": "The access key of the IAM user that may only read, write, check and delete objects in this bucket (`SVC-V1-E2-01`)", "secret": "Yes"},
+    {"name": "UPLOAD_AWS_ACCESS_KEY_ID", "value": "The access key of the IAM user that may only read, write, check and delete objects in this bucket (`UPLOAD-V1-E2-01`)", "secret": "Yes"},
     {"name": "UPLOAD_AWS_SECRET_ACCESS_KEY", "value": "That IAM user's secret key", "secret": "Yes"},
     {"name": "IDENTITY_JWKS_URL", "value": "`https://01scale.com/api/identity/v1/jwks`: where access tokens are verified", "secret": "No"},
     {"name": "EVENTS_SIGNING_KEY", "value": "32 random bytes, base64: verifies the signature on platform events", "secret": "Yes"},
@@ -645,7 +645,7 @@ MODULE = {
     "overview": {
         "name": "Upload", "version": "Version 1 · Files to AWS S3", "status": "Designed, not built", "uiStatus": "UI components built in `@01scale/ui-upload` 0.2.1, against a stand-in client; the service is designed, not built", "base": BASE,
         "what": OVERVIEW_WHAT, "why": OVERVIEW_WHY, "scope_in": SCOPE_IN, "scope_out": SCOPE_OUT,
-        "stories": ["SVC-V1-E2-01", "SVC-V1-E2-02", "SVC-V1-E2-03", "SVC-V1-E2-04", "DOCFLOW-V1-E2-05"],
+        "stories": ["UPLOAD-V1-E2-01", "UPLOAD-V1-E2-02", "UPLOAD-V1-E2-03", "UPLOAD-V1-E2-04", "DOCFLOW-V1-E2-05"],
     },
     "flow": FLOW,
     "concepts": CONCEPTS,
@@ -665,12 +665,12 @@ MODULE = {
     "components": COMPONENTS,
     "queries": QUERIES,
     "noEndpoint": [
-        {"topic": "Sending the file (SVC-V1-E2-02)", "how": "The browser PUTs the bytes straight to S3 with the link from `POST /files`, sending exactly the `headers` returned. Upload never receives the file's content through its API."},
-        {"topic": "The storage bucket (SVC-V1-E2-01)", "how": "Private, encrypted, no public access, objects deleted after 30 days, and CORS open only to 01scale.com and localhost. Setup steps in `docs/infra/s3.md`."},
+        {"topic": "Sending the file (UPLOAD-V1-E2-02)", "how": "The browser PUTs the bytes straight to S3 with the link from `POST /files`, sending exactly the `headers` returned. Upload never receives the file's content through its API."},
+        {"topic": "The storage bucket (UPLOAD-V1-E2-01)", "how": "Private, encrypted, no public access, objects deleted after 30 days, and CORS open only to 01scale.com and localhost. Setup steps in `docs/infra/s3.md`."},
         {"topic": "Abandoned uploads", "how": "A daily clean-up deletes files still `pending_upload` after 24 hours, and their object if one arrived. Files past 30 days are marked `expired` to match the bucket's own deletion."},
         {"topic": "DocFlow's endpoints in these stories", "how": "`POST /api/docflow/v1/documents`, `…/upload-complete` and the documents list belong to the DocFlow app, which calls this service. They are designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`)."},
         {"topic": "AI agents", "how": "Each endpoint above is also a tool on Upload's MCP server, `POST /api/upload/mcp`, with the same inputs and errors. An agent creates a file and receives the upload link; sending the bytes is an ordinary HTTPS PUT."},
-        {"topic": "Health and contract", "how": "Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."},
+        {"topic": "Health and contract", "how": "Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."},
     ],
     "rules": [
         {"level": "API level: checked on every request before anything is stored", "items": [
@@ -689,7 +689,7 @@ MODULE = {
         {"level": "Data model level: business rules the service guarantees", "items": DATA_MODEL["rule"]},
     ],
     "openQuestions": [
-        "Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`SVC-V2-E13-06`).",
+        "Decided by Nikhil on 17 Nov 2026 (#64): these are demo services, with no batch or programmatic use yet. Each user may make 10 requests a minute that change something, on any service, and 60 reads a minute so pages and progress checks keep working; calls with an API key are limited to 10 a minute in total. Higher limits come with paid plans (`PAYMENT-V2-E13-06`).",
         "Decided (#64): files are deleted after 30 days with no notice beforehand. The upload story says so, and each file's `expires_at` is returned with it.",
         "Decided (#64): each uploaded file is its own file. Several photos of the pages of one invoice are several files, and several documents; joining them into one is not in this version.",
         "`FilePreview` renders PDFs in the browser (for example with PDF.js) from the 5-minute inline link; the file never passes through Upload's API. Which library is chosen when the component is built.",

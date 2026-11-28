@@ -1,6 +1,6 @@
 # AutoRep — Epics and stories
 
-Source: `docs/apps/autorep/v1/PRD.md`. Decisions: `docs/apps/autorep/v1/DECISIONS.md`. Evals: `docs/evals/EVALS.md`.
+Source: `docs/apps/autorep/v1/PRD.md`. Decisions: `docs/apps/autorep/v1/DECISIONS.md`. Evals: `docs/services/extraction/v1/EVALS.md`.
 Stories stay in this file, with no GitHub issues, like MVP2 (Nikhil's decision, 21 Nov 2026). IDs: `AUTOREP-V1-E1-01` = AutoRep, epic 1, story 1. Size, in person-days for a human team including tests, review and QA: S ≈ 3, M ≈ 8, L ≈ 15 (Nikhil's decision on PR #125; it replaced S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days).
 
 **Architecture.** AutoRep is an app on the 01scale platform, like DocFlow, with one deliberate difference for V1: it holds its own multi-agent graph (ARCHITECTURE.md §13). It calls Identity, Human Review and Delivery through the gateway, unchanged, and never reads their data. Its own data lives in the `autorep` schema. Every story names its **Service** and has an **API design** and a **Database design**; nothing is built until its story is picked up.
@@ -13,14 +13,14 @@ Stories stay in this file, with no GitHub issues, like MVP2 (Nikhil's decision, 
 ### AUTOREP-V1-E1-01 · Python app on AWS Lambda behind the gateway — M
 As the owner, I want AutoRep to run where a long agent run and a wait for approval fit, while behaving like every other app on the platform.
 - **AC1:** AutoRep is Python, running on AWS Lambda (decision in `docs/apps/autorep/v1/DECISIONS.md`). The gateway routes `/api/autorep/…` to it; it is reachable at no other public address.
-- **AC2:** It verifies the gateway's access tokens, answers errors as `application/problem+json`, writes structured logs with the request ID and no review text, and audits approvals and publications, the same as the TypeScript service template (`CORE-V1-E0-07`). Until a Python template exists, the libraries that do this are chosen in this story and named in the decision log.
+- **AC2:** It verifies the gateway's access tokens, answers errors as `application/problem+json`, writes structured logs with the request ID and no review text, and audits approvals and publications, the same as the TypeScript service template (`SERVICEKIT-V1-E0-07`). Until a Python template exists, the libraries that do this are chosen in this story and named in the decision log.
 - **AC3:** Calls to Identity, Human Review and Delivery go through the gateway with the person's token or a delegated token (decisions on #21 and #24).
 - **AC4:** It has its own pipeline and deploys on its own.
 - **Service:** AutoRep app
 - **API design:**
   - `GET /api/autorep/v1/health` (public) — Liveness. → `200 {status: "ok", service: "autorep", version}`.
   - `GET /api/autorep/v1/openapi.json` (public) — AutoRep's OpenAPI 3.1 contract.
-- **Database design:** The `autorep` schema and its own database role in the Neon project, reaching only that schema (`CORE-V1-E0-01`).
+- **Database design:** The `autorep` schema and its own database role in the Neon project, reaching only that schema (`SERVICEKIT-V1-E0-01`).
 
 ### AUTOREP-V1-E1-02 · AutoRep's Architecture & System Design — S
 As a hiring manager or an engineer, I want AutoRep's architecture on its page, so I can see how the agents, the checkpoints and the hosting fit together.
@@ -126,7 +126,7 @@ As the owner, I want to approve or edit a risky reply before it is published.
 - **Service:** AutoRep app, using Human Review
 - **API design:**
   - `POST /api/autorep/v1/runs/{runId}/resume` (signed in) — Resume after the owner completed the review task. → `202 {run}`. Errors: `404`, `409 task_not_completed`, `409 run_not_waiting`.
-  - Uses Human Review `POST /tasks`, `GET /tasks/{taskId}` and the person completing the task (`SVC-V1-E4-01` to `SVC-V1-E4-03`).
+  - Uses Human Review `POST /tasks`, `GET /tasks/{taskId}` and the person completing the task (`REVIEW-V1-E4-01` to `REVIEW-V1-E4-03`).
 - **Database design:** `runs.review_task_id` holds Human Review's task ID, a plain ID with no foreign key.
 
 ### AUTOREP-V1-E3-03 · "A reply needs your approval" email — S

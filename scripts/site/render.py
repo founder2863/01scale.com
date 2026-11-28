@@ -153,7 +153,7 @@ def render_readme(m):
 def render_api(m):
     o = m["overview"]
     parts = [header(m, "API specification"),
-             f"Base address: `https://01scale.com{o['base']}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`]({up(m)}architecture/API-DESIGN.md).\n"]
+             f"Base address: `https://01scale.com{o['base']}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`]({up(m)}platform/architecture/API-DESIGN.md).\n"]
     if m["errorSample"]:
         parts.append("## Errors\n\nEvery error uses `application/problem+json` with a stable `code`. Branch on `code`, never on the text.\n\n```json\n" + m["errorSample"] + "\n```\n")
     if m["cookies"]:
@@ -183,7 +183,7 @@ def render_api(m):
 
 def render_data_model(m):
     parts = [header(m, "data model"),
-             f"What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`]({up(m)}architecture/DATABASE-DESIGN.md).\n"]
+             f"What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`]({up(m)}platform/architecture/DATABASE-DESIGN.md).\n"]
     if m["entities"]:
         parts.append("## Entities\n\n" + table(["Entity", "Table", "What it is", "How it relates"], [(e["name"], e["table"], e["what"], e["relations"]) for e in m["entities"]]) + "\n")
     if m["lifecycles"]:

@@ -1,8 +1,8 @@
 # Upload service — API specification
 
-> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `SVC-V1-E2-01`, `SVC-V1-E2-02`, `SVC-V1-E2-03`, `SVC-V1-E2-04`, `DOCFLOW-V1-E2-05`.
+> **Version 1 · Files to AWS S3.** Status: designed, not built. Stories: `UPLOAD-V1-E2-01`, `UPLOAD-V1-E2-02`, `UPLOAD-V1-E2-03`, `UPLOAD-V1-E2-04`, `DOCFLOW-V1-E2-05`.
 
-Base address: `https://01scale.com/api/upload/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/upload/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -25,7 +25,7 @@ Every error uses `application/problem+json` with a stable `code`. Branch on `cod
 
 **Create a file and get an upload link.** Records a new file and returns a link the browser uses to send the file straight to private storage. The file itself never passes through the API.
 
-Access: **Signed in** · Scope: `upload:write` · Story: `SVC-V1-E2-02`
+Access: **Signed in** · Scope: `upload:write` · Story: `UPLOAD-V1-E2-02`
 
 **Inputs**
 
@@ -119,7 +119,7 @@ Content-Type: application/json
 
 **Confirm the upload and check the file.** Called after the browser has sent the file. Upload checks what actually arrived in storage and marks the file ready or rejected. Safe to call more than once.
 
-Access: **Signed in** · Scope: `upload:write` · Story: `SVC-V1-E2-03`
+Access: **Signed in** · Scope: `upload:write` · Story: `UPLOAD-V1-E2-03`
 
 **Inputs**
 
@@ -185,7 +185,7 @@ Authorization: Bearer <access token>
 
 **Get one file.** A file's details and status.
 
-Access: **Signed in** · Scope: `upload:read` · Story: `SVC-V1-E2-02`
+Access: **Signed in** · Scope: `upload:read` · Story: `UPLOAD-V1-E2-02`
 
 **Inputs**
 
@@ -304,7 +304,7 @@ Authorization: Bearer <access token>
 
 **Get a link to read the file.** A link valid for 5 minutes that opens or downloads the file directly from storage.
 
-Access: **Signed in** · Scope: `upload:read` · Story: `SVC-V1-E2-03`
+Access: **Signed in** · Scope: `upload:read` · Story: `UPLOAD-V1-E2-03`
 
 **Inputs**
 
@@ -356,7 +356,7 @@ Authorization: Bearer <access token>
 
 **Delete a file.** Removes the stored object and marks the file deleted. Safe to call more than once.
 
-Access: **Signed in** · Scope: `upload:write` · Story: `SVC-V1-E2-02`
+Access: **Signed in** · Scope: `upload:write` · Story: `UPLOAD-V1-E2-02`
 
 **Inputs**
 
@@ -401,7 +401,7 @@ HTTP/1.1 204 No Content
 
 **Receive platform events.** Where other services' signed events arrive. In version 1 Upload acts on one: a user's account was deleted, so their files go too.
 
-Access: **Service** · Scope: None: HMAC signature · Story: `SVC-V1-E1-05`
+Access: **Service** · Scope: None: HMAC signature · Story: `IDENTITY-V1-E1-05`
 
 **Inputs**
 
@@ -455,12 +455,12 @@ HTTP/1.1 200 OK
 
 | Topic | How it works |
 |---|---|
-| Sending the file (SVC-V1-E2-02) | The browser PUTs the bytes straight to S3 with the link from `POST /files`, sending exactly the `headers` returned. Upload never receives the file's content through its API. |
-| The storage bucket (SVC-V1-E2-01) | Private, encrypted, no public access, objects deleted after 30 days, and CORS open only to 01scale.com and localhost. Setup steps in `docs/infra/s3.md`. |
+| Sending the file (UPLOAD-V1-E2-02) | The browser PUTs the bytes straight to S3 with the link from `POST /files`, sending exactly the `headers` returned. Upload never receives the file's content through its API. |
+| The storage bucket (UPLOAD-V1-E2-01) | Private, encrypted, no public access, objects deleted after 30 days, and CORS open only to 01scale.com and localhost. Setup steps in `docs/infra/s3.md`. |
 | Abandoned uploads | A daily clean-up deletes files still `pending_upload` after 24 hours, and their object if one arrived. Files past 30 days are marked `expired` to match the bucket's own deletion. |
 | DocFlow's endpoints in these stories | `POST /api/docflow/v1/documents`, `…/upload-complete` and the documents list belong to the DocFlow app, which calls this service. They are designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`). |
 | AI agents | Each endpoint above is also a tool on Upload's MCP server, `POST /api/upload/mcp`, with the same inputs and errors. An agent creates a file and receives the upload link; sending the bytes is an ordinary HTTPS PUT. |
-| Health and contract | Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`). |
+| Health and contract | Like every service, Upload also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`). |
 
 ## Constraints at the API level
 

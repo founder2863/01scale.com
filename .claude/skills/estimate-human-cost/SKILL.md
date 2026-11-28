@@ -14,7 +14,7 @@ One script works out the human team's cost from the stories, so the site, the is
 | `docs/process/cost-model.json` | Person-days per size (S 3, M 8, L 15), the rate per role, the scope, and the done stories saved from GitHub |
 | `scripts/costs/human_costs.py` (`npm run human-costs`) | Reads the epics files, the closed issues and the token ledger; writes `app/how-its-built/human-costs.ts` |
 | `scripts/costs/tests/` (`npm run test:costs`) | Tests on a small synthetic epics file |
-| `docs/platform/core/v1/DECISIONS.md` | Where the sizes, the rate and the scope were decided |
+| `docs/platform/core/shared/v1/DECISIONS.md` | Where the sizes, the rate and the scope were decided |
 
 ## When to run it
 

@@ -2,7 +2,7 @@
 
 Data only: scripts/site/render.py turns MODULE into docs/services/extraction/v1/*.md
 and app/products/extraction.ts. Run `npm run site:data` after any change.
-Stories: SVC-V1-E3-01 to SVC-V1-E3-05, SVC-V1-E3-08 (results held for an app) and SVC-V1-E3-09 (a free daily quota for jobs a person starts). The DocFlow endpoint in SVC-V1-E3-01
+Stories: EXTRACTION-V1-E3-01 to EXTRACTION-V1-E3-05, EXTRACTION-V1-E3-08 (results held for an app) and EXTRACTION-V1-E3-09 (a free daily quota for jobs a person starts). The DocFlow endpoint in EXTRACTION-V1-E3-01
 (retry-extraction) is designed with the DocFlow app shell, DOCFLOW-V1-E0-09.
 """
 import json
@@ -49,21 +49,21 @@ NOT_AUTH = error("401", "not_authenticated", "No valid access token.")
 
 ENDPOINTS = [
     endpoint(
-        "create-job", "POST", f"{BASE}/jobs", "Signed in", "SVC-V1-E3-01",
+        "create-job", "POST", f"{BASE}/jobs", "Signed in", "EXTRACTION-V1-E3-01",
         "Start extracting a file",
         "Starts reading a ready file into structured fields. Returns at once; the work continues in the background. Calling it again for the same file while a job is running returns that job instead of starting another.",
         [
             param("file_id", "body", "uuid", "Yes", "A file of the caller's in the Upload service, with status `ready`.", "The document to read."),
             param("schema", "body", "string", "Yes", "In version 1, only `invoice-v1`.", "Which fields to extract. Each schema has its own prompt and rule checks."),
             param("reference", "body", "string", "No", "1 to 200 characters. Opaque to Extraction.", "The caller's own label for the job, returned in its events. DocFlow sends `docflow:{document_id}`."),
-            param("hold", "body", "boolean", "No", "Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false.", "Hold the results for the app until it releases them (`SVC-V1-E3-08`). While held, the owner sees only the flagged fields."),
+            param("hold", "body", "boolean", "No", "Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false.", "Hold the results for the app until it releases them (`EXTRACTION-V1-E3-08`). While held, the owner sees only the flagged fields."),
         ],
         [
             "Checks the file through Upload, forwarding the caller's access token, so only the caller's own ready files can be read.",
             "If a job for this file and schema is `queued` or `processing`, returns it with `200`. Nothing new is started or charged.",
             "Otherwise records a job as `queued`, with the model ID and prompt version from configuration, and returns `202`.",
-            "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`SVC-V1-E3-08`). A person's own token or an API key cannot place a hold.",
-            "A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`SVC-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.",
+            "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`EXTRACTION-V1-E3-08`). A person's own token or an API key cannot place a hold.",
+            "A job started with a person's own token or API key counts toward that person's free daily quota: 3 a day by default (`EXTRACTION_DIRECT_DAILY_QUOTA`), reset at 00:00 UTC (`EXTRACTION-V1-E3-09`). A job an app starts with a delegated token counts toward the app, not the person. Returning a job that is already running, and a job that fails for a temporary reason, do not count. `started_by` records which it was.",
             "The job then runs in the background: with a delegated token for the owner, fetch the file through a 5-minute Upload link, and read its text. A PDF with a text layer gives its text directly; a scanned PDF or a photo is read by OCR (Claude transcribing each page, in a call separate from extraction so the quote check stays independent). Each page's text is saved for the quote check.",
             "If no text is found on any page, the job fails with `no_text_found` and the message 'No text found'. It is not retryable: the same file would give the same result.",
             "Otherwise it sends the document to Claude with the versioned prompt, checks the answer against the schema, applies the rule checks (including every quote against the saved text, for photos and scans too), and saves the fields.",
@@ -81,7 +81,7 @@ ENDPOINTS = [
             error("422", "hold_requires_app", "`hold: true` without a delegated token, so there is no app to hold the results for."),
             error("422", "validation_failed", "Another input is missing or malformed."),
             error("429", "rate_limited", "More than 10 jobs a minute for one user."),
-            error("429", "quota_exceeded", "The person has used today's free jobs (`SVC-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open."),
+            error("429", "quota_exceeded", "The person has used today's free jobs (`EXTRACTION-V1-E3-09`). `Retry-After` gives the seconds until 00:00 UTC; the message says how many were used and when more open."),
             error("503", "dependency_unavailable", "Upload could not be reached to check the file. Safe to retry."),
             NOT_AUTH,
         ],
@@ -91,7 +91,7 @@ ENDPOINTS = [
         + json.dumps({"job": {**JOB_RUNNING, "status": "queued", "steps": [{"name": s["name"], "state": "waiting"} for s in JOB_RUNNING["steps"]]}}, indent=2),
     ),
     endpoint(
-        "get-job", "GET", f"{BASE}/jobs/{{jobId}}", "Signed in", "SVC-V1-E3-01",
+        "get-job", "GET", f"{BASE}/jobs/{{jobId}}", "Signed in", "EXTRACTION-V1-E3-01",
         "Check a job",
         "Where a job is, step by step. A page polls this every 2 seconds while the job runs.",
         [param("jobId", "path", "uuid", "Yes", "A UUID.", "The job.")],
@@ -100,7 +100,7 @@ ENDPOINTS = [
             "`steps[]` lists `fetching_file`, `reading_text`, `reading_document`, `checking_rules`, `saving`, each `waiting`, `running`, `done` or `failed`.",
             "A failed job has `error_code`, a plain-language `error_message`, and `retryable`: true when starting a new job may succeed.",
             "Sends `Retry-After: 2` while the job is `queued` or `processing`.",
-            "`held_by` names the app holding the results, or is empty; `released_at` is when it released them (`SVC-V1-E3-08`).",
+            "`held_by` names the app holding the results, or is empty; `released_at` is when it released them (`EXTRACTION-V1-E3-08`).",
         ],
         [response("200", "The job exists and is the caller's", "`job`.")],
         [NOT_FOUND, NOT_AUTH],
@@ -108,7 +108,7 @@ ENDPOINTS = [
         json.dumps({"job": JOB_EXTRACTED}, indent=2),
     ),
     endpoint(
-        "get-fields", "GET", f"{BASE}/jobs/{{jobId}}/fields", "Signed in", "SVC-V1-E3-02",
+        "get-fields", "GET", f"{BASE}/jobs/{{jobId}}/fields", "Signed in", "EXTRACTION-V1-E3-02",
         "Get the extracted fields",
         "Every field the job extracted, with its value, how confident the system is, and the exact text it was read from.",
         [
@@ -119,7 +119,7 @@ ENDPOINTS = [
             "Read only. Fields never change after a job saves them; corrections happen in the Human Review service, on its own copy.",
             "Ordered by the schema's field order; line-item fields by `line_index`, then field.",
             "Amounts and quantities are decimal strings (`\"1240.00\"`), never floating-point numbers, so no value is rounded on the way.",
-            "While the job is held (`SVC-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field.",
+            "While the job is held (`EXTRACTION-V1-E3-08`), the owner's own token or API key gets only the flagged fields, whatever `flagged` says, so a person can check them; the holding app, with a delegated token naming it in `act`, gets every field. After release, everyone the owner allows gets every field.",
         ],
         [response("200", "The job has finished extracting", "`data[]` of fields: `id`, `name`, `line_index` (line items only), `value`, `confidence` (final), `model_confidence`, `source_page`, `source_quote`, `flagged`, `flag_reasons[]`; and `held` (true while the results are held from this caller) with `fields_hidden`, how many fields were left out.")],
         [NOT_FOUND, error("409", "job_not_finished", "The job is still running, or failed."), NOT_AUTH],
@@ -127,7 +127,7 @@ ENDPOINTS = [
         json.dumps({"data": [FIELD_TOTAL]}, indent=2),
     ),
     endpoint(
-        "validate", "POST", f"{BASE}/validations", "Signed in", "SVC-V1-E3-03",
+        "validate", "POST", f"{BASE}/validations", "Signed in", "EXTRACTION-V1-E3-03",
         "Check values against a schema's rules",
         "Runs the same rule checks the job runs, on any set of values. An app uses it to re-check values after a person has corrected them.",
         [
@@ -152,7 +152,7 @@ ENDPOINTS = [
         ]}, indent=2),
     ),
     endpoint(
-        "get-usage", "GET", f"{BASE}/usage", "Signed in", "SVC-V1-E3-09",
+        "get-usage", "GET", f"{BASE}/usage", "Signed in", "EXTRACTION-V1-E3-09",
         "Today's free jobs",
         "How many jobs the person has started themselves today, out of their free daily quota, and when it resets. An agent checks this before starting a job.",
         [],
@@ -166,7 +166,7 @@ ENDPOINTS = [
         json.dumps({"date": "2026-11-23", "direct_jobs_used": 2, "direct_jobs_limit": 3, "resets_at": "2026-11-24T00:00:00Z", "plan": "free"}, indent=2),
     ),
     endpoint(
-        "release-job", "POST", f"{BASE}/jobs/{{jobId}}/release", "Service", "SVC-V1-E3-08",
+        "release-job", "POST", f"{BASE}/jobs/{{jobId}}/release", "Service", "EXTRACTION-V1-E3-08",
         "Release held results",
         "The holding app lets the owner see every field, once its own condition is met (for DocFlow, the order is paid). Extraction never knows why.",
         [param("jobId", "path", "uuid", "Yes", "A held job.", "The job.")],
@@ -181,7 +181,7 @@ ENDPOINTS = [
         json.dumps({"job": {**JOB_EXTRACTED, "released_at": "2026-11-17T09:20:05Z"}}, indent=2),
     ),
     endpoint(
-        "admin-jobs", "GET", f"{BASE}/admin/jobs", "Admin", "SVC-V1-E3-05",
+        "admin-jobs", "GET", f"{BASE}/admin/jobs", "Admin", "EXTRACTION-V1-E3-05",
         "Recent jobs with cost and timing",
         "The last 100 jobs across all users, with tokens, cost and duration, and the failure rate. For the owner, to watch quality and spend.",
         [param("limit", "query", "integer", "No", "1 to 100. Default 100.", "How many jobs.")],
@@ -193,7 +193,7 @@ ENDPOINTS = [
                     "summary": {"jobs": 100, "failure_rate": 0.02, "avg_cost_usd": "0.0412", "p95_duration_ms": 41200}}, indent=2),
     ),
     endpoint(
-        "events", "POST", f"{BASE}/events", "Service", "SVC-V1-E1-05",
+        "events", "POST", f"{BASE}/events", "Service", "IDENTITY-V1-E1-05",
         "Receive platform events",
         "Where other services' signed events arrive. In version 1 Extraction acts on one: a user's account was deleted, so their jobs and the values read from their documents go too.",
         [
@@ -231,19 +231,19 @@ JOBS = {
         column("status", "text", "No", "'queued'", f"One of {JOB_STATUSES}", "Where the job is."),
         column("step", "text", "Yes", "", "One of `fetching_file`, `reading_text`, `reading_document`, `checking_rules`, `saving`", "The step running now, or the step that failed. Empty while queued and after success."),
         column("attempt", "smallint", "No", "1", "1 to 3", "Which try this is within the job: the first, or one of the 2 retries after a temporary failure."),
-        column("model", "text", "No", "", "1 to 100 characters", "The Claude model used, from configuration at the time (`SVC-V1-E3-02` AC3)."),
+        column("model", "text", "No", "", "1 to 100 characters", "The Claude model used, from configuration at the time (`EXTRACTION-V1-E3-02` AC3)."),
         column("prompt_version", "text", "No", "", "Like `extract-invoice/v1`", "The versioned prompt used, so a result can always be traced to its prompt."),
         column("pages", "smallint", "Yes", "", "1 to 10", "Pages sent to the model, from Upload."),
         column("fields_total", "smallint", "Yes", "", "0 or more; set when extracted", "How many fields were saved."),
         column("fields_flagged", "smallint", "Yes", "", "0 to `fields_total`", "How many need a person's check."),
-        column("tokens_in", "integer", "Yes", "", "0 or more", "Tokens sent to the model, across the attempt and any repair (`SVC-V1-E3-05`)."),
+        column("tokens_in", "integer", "Yes", "", "0 or more", "Tokens sent to the model, across the attempt and any repair (`EXTRACTION-V1-E3-05`)."),
         column("tokens_out", "integer", "Yes", "", "0 or more", "Tokens the model returned."),
         column("cost_usd", "numeric(10,6)", "Yes", "", "0 or more", "Estimated model cost of this job, from the tokens and the model's price per token in configuration. Six decimals because one job costs fractions of a cent."),
         column("duration_ms", "integer", "Yes", "", "0 or more", "Time from start of processing to the end, in milliseconds."),
         column("error_code", "text", "Yes", "", f"One of {ERROR_CODES}; set exactly when failed", "Why the job failed, as a stable code."),
         column("error_message", "text", "Yes", "", "Set exactly when failed", "The plain-language message a person sees."),
-        column("started_by", "text", "No", "'person'", "`person`, or like `service:docflow`: the delegated token's `act` claim", "Who started the job: the person themselves, which counts toward their free daily quota (`SVC-V1-E3-09`), or an app acting for them."),
-        column("held_by", "text", "Yes", "", "Like `service:docflow`; set only at creation, from the delegated token's `act` claim", "The app holding the results until it releases them (`SVC-V1-E3-08`). Empty: not held."),
+        column("started_by", "text", "No", "'person'", "`person`, or like `service:docflow`: the delegated token's `act` claim", "Who started the job: the person themselves, which counts toward their free daily quota (`EXTRACTION-V1-E3-09`), or an app acting for them."),
+        column("held_by", "text", "Yes", "", "Like `service:docflow`; set only at creation, from the delegated token's `act` claim", "The app holding the results until it releases them (`EXTRACTION-V1-E3-08`). Empty: not held."),
         column("released_at", "timestamptz", "Yes", "", "Set only when `held_by` is set", "When the holder released the results. Empty while held."),
         column("created_at", "timestamptz", "No", "now()", "", "When the job was asked for."),
         column("started_at", "timestamptz", "Yes", "", "Not before `created_at`", "When processing began."),
@@ -308,8 +308,8 @@ DATA_MODEL_RULES = [
     "Amounts are kept as decimal strings, never floating-point numbers.",
     "Deleting a user's account deletes their fields, which hold document content. Their jobs are kept with IDs, counts, tokens and cost only, for the cost records.",
     "Each job records the model and prompt version it used, so any result can be traced and re-run.",
-    "A person may start 3 jobs a day themselves, free (`SVC-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.",
-    "A held job shows its owner only the flagged fields until the holding app releases it (`SVC-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold.",
+    "A person may start 3 jobs a day themselves, free (`EXTRACTION-V1-E3-09`); jobs an app starts for them count toward the app. The quota is checked when a job is created and counted from `started_by` and `created_at`, so it cannot be dodged by retrying.",
+    "A held job shows its owner only the flagged fields until the holding app releases it (`EXTRACTION-V1-E3-08`). Only a delegated token can place a hold, and only the holder can release it, so a person cannot read held results early and cannot lift a hold themselves. Extraction never knows the reason for a hold.",
 ]
 
 DATA_MODEL = {
@@ -553,7 +553,7 @@ SCHEMA_RULES = [
 JOURNEYS = [
     journey(
         "Watch a document being read", "Someone who has just uploaded an invoice",
-        "The app starts extraction after the upload.", ["SVC-V1-E3-01", "SVC-V1-E3-02", "SVC-V1-E3-04"],
+        "The app starts extraction after the upload.", ["EXTRACTION-V1-E3-01", "EXTRACTION-V1-E3-02", "EXTRACTION-V1-E3-04"],
         [
             ("Sees 'Reading your document' with four steps: getting the file, reading it, checking the numbers, saving.", "Extraction records the job as `queued` and starts it in the background."),
             ("Watches each step tick off, without the page reloading.", "The page asks for the job's status every 2 seconds; each step is marked `done` as it ends."),
@@ -563,7 +563,7 @@ JOURNEYS = [
         "Every value on the invoice is on screen, with how sure the system is and where it came from. Typically under a minute for a short invoice.",
     ),
     journey(
-        "Check where a value came from", "Someone looking at an extracted value", "Taps a field.", ["SVC-V1-E3-04"],
+        "Check where a value came from", "Someone looking at an extracted value", "Taps a field.", ["EXTRACTION-V1-E3-04"],
         [
             ("Taps the Total field, marked red.", "The field's page, quote and reasons are already on the page from the fields request."),
             ("Sees 'TOTAL DUE $1,240.00, page 2' and the reason 'Total ≠ subtotal + tax (1,150.00 + 80.00 = 1,230.00)'.", "Nothing new is fetched."),
@@ -572,7 +572,7 @@ JOURNEYS = [
         "The person can judge the value themselves, with the evidence in front of them.",
     ),
     journey(
-        "Extraction fails, then a retry works", "Someone whose extraction hit a problem", "The model is overloaded.", ["SVC-V1-E3-01"],
+        "Extraction fails, then a retry works", "Someone whose extraction hit a problem", "The model is overloaded.", ["EXTRACTION-V1-E3-01"],
         [
             ("Sees the reading step take a little longer than usual.", "Claude reported overload. Extraction waits 2 seconds and tries again, then 8 seconds and tries once more."),
             ("Sees 'Reading this document is taking longer than usual. Try again in a few minutes.' and a Retry button.", "Both retries failed. The job is `failed` with `model_unavailable`, marked retryable. Nothing was charged twice."),
@@ -582,7 +582,7 @@ JOURNEYS = [
         "The person recovers with one tap. Each attempt is recorded with its cost.",
     ),
     journey(
-        "Look at cost and speed", "The owner (admin)", "Opens the jobs page.", ["SVC-V1-E3-05"],
+        "Look at cost and speed", "The owner (admin)", "Opens the jobs page.", ["EXTRACTION-V1-E3-05"],
         [
             ("Opens `/admin/jobs`.", "Extraction checks the caller is an admin; anyone else gets 'not found'."),
             ("Sees the last 100 jobs with model, prompt version, pages, tokens, cost and time, and the failure rate, average cost and slowest times at the top.", "The figures come from each job's record. No document content or file names are shown."),
@@ -700,9 +700,9 @@ SCOPE_IN = [
 ]
 
 SCOPE_OUT = [
-    "Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `SVC-V2-E9-02`",
-    "A second model judging the first: `SVC-V2-E10`",
-    "Enriching vendor details from the web: `SVC-V2-E11-01`",
+    "Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`",
+    "A second model judging the first: `EXTRACTION-V2-E10`",
+    "Enriching vendor details from the web: `EXTRACTION-V2-E11-01`",
     "Document types other than invoices: a later version, with a new schema and prompt",
     "Correcting values: that is the Human Review service",
 ]
@@ -754,7 +754,7 @@ ENV = [
 MODULE = {
     "slug": "extraction-with-claude",
     "docsPath": "docs/services/extraction/v1",
-    "extraDocs": [{"path": "docs/evals/EVALS.md", "label": "Eval plan: how extraction quality is measured"}],
+    "extraDocs": [{"path": "docs/services/extraction/v1/EVALS.md", "label": "Eval plan: how extraction quality is measured"}],
     "labels": {"flow": "How an extraction works", "hosted": "Pages provided by an outside service"},
     "notes": {
         "journey": "What a person sees and what the system does while a document is read, in version 1.",
@@ -765,7 +765,7 @@ MODULE = {
     "overview": {
         "name": "LLM Extraction", "version": "Version 1 · One Claude call per document", "status": "Designed, not built", "uiStatus": "UI components built in `@01scale/ui-extraction` 0.3.0, against a stand-in client; the service is designed, not built", "base": BASE,
         "what": OVERVIEW_WHAT, "why": OVERVIEW_WHY, "scope_in": SCOPE_IN, "scope_out": SCOPE_OUT,
-        "stories": ["SVC-V1-E3-01", "SVC-V1-E3-02", "SVC-V1-E3-03", "SVC-V1-E3-04", "SVC-V1-E3-05", "SVC-V1-E3-08", "SVC-V1-E3-09"],
+        "stories": ["EXTRACTION-V1-E3-01", "EXTRACTION-V1-E3-02", "EXTRACTION-V1-E3-03", "EXTRACTION-V1-E3-04", "EXTRACTION-V1-E3-05", "EXTRACTION-V1-E3-08", "EXTRACTION-V1-E3-09"],
     },
     "flow": FLOW,
     "concepts": CONCEPTS,
@@ -785,12 +785,12 @@ MODULE = {
     "components": COMPONENTS,
     "queries": QUERIES,
     "noEndpoint": EVENTS_OUT + [
-        {"topic": "The Claude call (SVC-V1-E3-02)", "how": "Inside the job, not an endpoint. The document goes to Claude as a document or image input with the versioned prompt `prompts/extract-invoice/v1.md`. The answer is forced into the invoice v1 schema with a tool definition, then validated with zod. A failure triggers one repair attempt; if that fails too, the job fails with `output_invalid` and nothing is stored."},
-        {"topic": "Final confidence (SVC-V1-E3-03)", "how": "Each field's final confidence is the lower of the model's own confidence and its rule result: a failed check sets 0.3. A field under the threshold (0.85 by default, set in configuration) or failing a check is `flagged`, with each reason stored."},
+        {"topic": "The Claude call (EXTRACTION-V1-E3-02)", "how": "Inside the job, not an endpoint. The document goes to Claude as a document or image input with the versioned prompt `prompts/extract-invoice/v1.md`. The answer is forced into the invoice v1 schema with a tool definition, then validated with zod. A failure triggers one repair attempt; if that fails too, the job fails with `output_invalid` and nothing is stored."},
+        {"topic": "Final confidence (EXTRACTION-V1-E3-03)", "how": "Each field's final confidence is the lower of the model's own confidence and its rule result: a failed check sets 0.3. A field under the threshold (0.85 by default, set in configuration) or failing a check is `flagged`, with each reason stored."},
         {"topic": "Where the job runs", "how": "In the Extraction service itself, continuing after the `202` response. A sweep every minute picks up any job left `queued` for over a minute, so a lost background task is not a lost job."},
         {"topic": "DocFlow's retry endpoint", "how": "`POST /api/docflow/v1/documents/{documentId}/retry-extraction` belongs to the DocFlow app. It calls `POST /jobs` again; a failed job is never restarted, a new one is created."},
         {"topic": "AI agents", "how": "Each endpoint a person can call is also a tool on Extraction's MCP server, `POST /api/extraction/mcp`, with the same inputs and errors; an agent checks `getUsage` before starting a job. The service-only `POST /jobs/{jobId}/release` has no tool: only the holding app releases."},
-        {"topic": "Health and contract", "how": "Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`CORE-V1-E0-05`)."},
+        {"topic": "Health and contract", "how": "Like every service, Extraction also serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."},
     ],
     "rules": [
         {"level": "API level: checked on every request before anything is stored", "items": [

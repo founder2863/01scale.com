@@ -3,8 +3,8 @@
 Data only: scripts/site/render.py turns MODULE into docs/apps/docflow/v1/*.md and
 app/products/docflow.ts (shown on the "JSON and CSV output" product page, the part
 of the journey DocFlow itself owns). Run `npm run site:data` after any change.
-Stories: DOCFLOW-V1-E0-09 (app shell) and DocFlow's parts of SVC-V1-E1-05, SVC-V1-E2-02, SVC-V1-E2-03,
-DOCFLOW-V1-E2-05, SVC-V1-E3-01, SVC-V1-E4-03, DOCFLOW-V1-E5-01 to DOCFLOW-V1-E5-05, SVC-V1-E6-01, DOCFLOW-V1-E7-01 and DOCFLOW-V1-E7-02.
+Stories: DOCFLOW-V1-E0-09 (app shell) and DocFlow's parts of IDENTITY-V1-E1-05, UPLOAD-V1-E2-02, UPLOAD-V1-E2-03,
+DOCFLOW-V1-E2-05, EXTRACTION-V1-E3-01, REVIEW-V1-E4-03, DOCFLOW-V1-E5-01 to DOCFLOW-V1-E5-05, PAYMENT-V1-E6-01, DOCFLOW-V1-E7-01 and DOCFLOW-V1-E7-02.
 """
 import json
 
@@ -35,7 +35,7 @@ ID = [param("documentId", "path", "uuid", "Yes", "A document of the caller's.", 
 H = "Host: 01scale.com\nAuthorization: Bearer <access token>"
 
 ENDPOINTS = [
-    doc_endpoint("create-document", "POST", "/documents", "SVC-V1-E2-02", "Start a document",
+    doc_endpoint("create-document", "POST", "/documents", "UPLOAD-V1-E2-02", "Start a document",
         "Starts the DocFlow process for one invoice: creates the document and its upload in the Upload service with DocFlow's limits.",
         [param("file_name", "body", "string", "Yes", "As Upload's.", "The invoice's name."), param("mime", "body", "string", "Yes", "`application/pdf`, `image/png` or `image/jpeg`.", "Its type."),
          param("size", "body", "integer", "Yes", "1 to 10 MB.", "Its size."), param("Idempotency-Key", "header", "string", "No", "1 to 255 characters.", "Makes a retry safe.")],
@@ -44,7 +44,7 @@ ENDPOINTS = [
         [error("413", "file_too_large", "Passed on from Upload."), error("415", "unsupported_file_type", "Passed on from Upload."), error("422", "validation_failed", "An input is malformed."), DEP, NOT_AUTH],
         f"POST {BASE}/documents HTTP/1.1\n{H}\nContent-Type: application/json\n\n" + json.dumps({"file_name": "acme-invoice-0042.pdf", "mime": "application/pdf", "size": 248913}, indent=2),
         json.dumps({"document": {**DOC_PAID, "status": "pending_upload", "next_action": "upload", "job_id": None, "review_task_id": None, "order_id": None}, "upload": {"url": "https://01scale-uploads.s3.us-east-1.amazonaws.com/users/…/original.pdf?X-Amz-Signature=…", "method": "PUT", "headers": {"Content-Type": "application/pdf", "Content-Length": "248913"}, "expires_at": "2026-11-17T09:19:07Z"}}, indent=2)),
-    doc_endpoint("upload-complete", "POST", "/documents/{documentId}/upload-complete", "SVC-V1-E2-03", "Confirm the upload and start extraction",
+    doc_endpoint("upload-complete", "POST", "/documents/{documentId}/upload-complete", "UPLOAD-V1-E2-03", "Confirm the upload and start extraction",
         "Called by the upload component when the bytes are sent.", ID,
         ["Calls Upload `POST /files/{fileId}/complete`. If the file is rejected, the document is `rejected` with Upload's reason.", "If ready, calls Extraction `POST /jobs` with `reference: docflow:{documentId}` and sets the document `extracting`. It asks with `hold: true` and a delegated token for the owner (`act: service:docflow`), so DocFlow holds the results until the order is paid (`DOCFLOW-V1-E5-05`).", "Idempotent: a document already past this step is returned unchanged."],
         [response("200", "The upload was checked", "`document` with status `extracting` or `rejected`.")],
@@ -60,12 +60,12 @@ ENDPOINTS = [
         "A document, its status, and the IDs of its parts in each service.", ID, ["Read only."],
         [response("200", "The document is the caller's", "`document`.")], [NOT_FOUND, NOT_AUTH],
         f"GET {BASE}/documents/{D1} HTTP/1.1\n{H}", json.dumps({"document": DOC_PAID}, indent=2)),
-    doc_endpoint("retry-extraction", "POST", "/documents/{documentId}/retry-extraction", "SVC-V1-E3-01", "Retry a failed extraction",
+    doc_endpoint("retry-extraction", "POST", "/documents/{documentId}/retry-extraction", "EXTRACTION-V1-E3-01", "Retry a failed extraction",
         "Starts a new extraction job after the last one failed.", ID,
         ["Calls Extraction `POST /jobs` for the same file, again with `hold: true` and a delegated token (`DOCFLOW-V1-E5-05`); stores the new job's ID; the document is `extracting` again."],
         [response("202", "A new job started", "`document`.")], [NOT_FOUND, error("409", "not_failed", "The last extraction did not fail."), DEP, NOT_AUTH],
         f"POST {BASE}/documents/{D1}/retry-extraction HTTP/1.1\n{H}", json.dumps({"document": {**DOC_PAID, "status": "extracting", "next_action": "extract", "review_task_id": None, "order_id": None}}, indent=2)),
-    doc_endpoint("complete-review", "POST", "/documents/{documentId}/complete-review", "SVC-V1-E4-03", "Finish review",
+    doc_endpoint("complete-review", "POST", "/documents/{documentId}/complete-review", "REVIEW-V1-E4-03", "Finish review",
         "Re-checks the corrected values and completes the review. The results are built from Review's values whenever they are looked at; nothing is stored.",
         ID + [param("confirm_failed_checks", "body", "boolean", "No", "Default false.", "The person confirmed values that still fail a check are as printed.")],
         ["Reads the review task, then calls Extraction `POST /validations` with its values and the job's ID.", "If a check fails and `confirm_failed_checks` is false, answers `409` with the failed checks; nothing changes.", "Otherwise calls Review `POST /tasks/{taskId}/complete` (with `checks_overridden`) and sets the document `reviewed`.",
@@ -95,13 +95,13 @@ ENDPOINTS = [
         [response("200", "Paid", "The file, with `Content-Disposition: attachment; filename=\"acme-invoice-0042-result.csv\"` and `Cache-Control: no-store`.")],
         [NOT_FOUND, error("402", "payment_required", "The order is not paid."), error("409", "outputs_not_ready", "The review is not complete."), DEP, NOT_AUTH],
         f"GET {BASE}/documents/{D1}/outputs/csv/download HTTP/1.1\n{H}", "HTTP/1.1 200 OK\nContent-Type: text/csv; charset=utf-8\nContent-Disposition: attachment; filename=\"acme-invoice-0042-result.csv\"\nCache-Control: no-store\n\n\ufeffdocument_id,vendor_name,…"),
-    doc_endpoint("checkout", "POST", "/documents/{documentId}/checkout", "SVC-V1-E6-01", "Start payment",
+    doc_endpoint("checkout", "POST", "/documents/{documentId}/checkout", "PAYMENT-V1-E6-01", "Start payment",
         "Sets the price and asks Payment for a checkout page.", ID,
         ["Requires status `reviewed`.", "Calls Payment `POST /orders` from DocFlow's server with a delegated token for the person (Payment accepts no other kind), the price, $5.00 (500 cents, from configuration), `reference: docflow:{documentId}`, and success and cancel addresses; stores the order's ID."],
         [response("201", "Order ready", "`order_id` and `checkout_url`.")],
         [NOT_FOUND, error("409", "already_paid", "Go straight to success."), error("409", "not_reviewed", "The review is not complete."), DEP, NOT_AUTH],
         f"POST {BASE}/documents/{D1}/checkout HTTP/1.1\n{H}", json.dumps({"order_id": O1, "checkout_url": "https://checkout.stripe.com/c/pay/cs_test_…"}, indent=2)),
-    doc_endpoint("stats", "GET", "/stats", "SVC-V1-E1-05", "My DocFlow totals",
+    doc_endpoint("stats", "GET", "/stats", "IDENTITY-V1-E1-05", "My DocFlow totals",
         "For the account page.", [], ["Read only."], [response("200", "Always", "`documents_processed`: documents that reached `reviewed` or `paid`.")], [NOT_AUTH],
         f"GET {BASE}/stats HTTP/1.1\n{H}", json.dumps({"documents_processed": 4}, indent=2)),
     doc_endpoint("webhooks", "POST", "/webhooks/{service}", "DOCFLOW-V1-E0-09", "Receive service events",
@@ -202,13 +202,13 @@ JOURNEYS = [
         ("Watches the steps, then sees 'Review 3 flagged fields' and the three fields; the fields read with high confidence stay hidden until payment.", "Extraction tells DocFlow it finished; DocFlow sends the fields to Review."),
         ("Checks the flagged fields and taps Complete review.", "DocFlow re-checks the values with Extraction and completes the review."),
     ], "The results can be previewed, built from Review's values; downloads are locked until payment."),
-    journey("Preview, pay and download", "Someone with reviewed results", "Opens the results.", ["DOCFLOW-V1-E5-01", "DOCFLOW-V1-E5-03", "SVC-V1-E6-01", "DOCFLOW-V1-E7-01", "DOCFLOW-V1-E7-02"], [
+    journey("Preview, pay and download", "Someone with reviewed results", "Opens the results.", ["DOCFLOW-V1-E5-01", "DOCFLOW-V1-E5-03", "PAYMENT-V1-E6-01", "DOCFLOW-V1-E7-01", "DOCFLOW-V1-E7-02"], [
         ("Sees a preview of the JSON and the CSV: four fields, and how many more unlock after payment; download buttons say 'Pay to download'.", "DocFlow builds a limited preview from Review's latest values; downloads answer 402 until paid."),
         ("Taps Pay $5.00 and pays on Stripe's page.", "DocFlow's server asks Payment for an order at $5.00."),
         ("Lands on the success page: 'Confirming payment…', then the buttons work.", "The success page polls the order; Payment's event tells DocFlow it is paid; DocFlow asks Delivery to email."),
         ("Taps Download CSV; opens it in Excel with correct characters.", "DocFlow checks the order is paid, builds the CSV from Review's latest values and returns it. The CSV is UTF-8 with a BOM."),
     ], "The person has their files and an email with a link back."),
-    journey("Correct a value on the results page", "Someone with results, before or after paying", "Spots a wrong value in the preview.", ["DOCFLOW-V1-E5-04", "SVC-V1-E4-02"], [
+    journey("Correct a value on the results page", "Someone with results, before or after paying", "Spots a wrong value in the preview.", ["DOCFLOW-V1-E5-04", "REVIEW-V1-E4-02"], [
         ("Taps Edit beside the value, types the right one and saves.", "Review's field component saves the correction in Review, with its history (Review allows corrections after completion)."),
         ("Sees the preview update, and a warning if the new value breaks a rule, such as the total no longer adding up.", "DocFlow rebuilds the results from Review's latest values and re-runs Extraction's checks."),
         ("Downloads again.", "The download is built from the corrected values. No new payment is asked for."),
@@ -259,7 +259,7 @@ MODULE = {
             {"title": "Results people can trust", "text": "The JSON is validated against a published schema and carries what was corrected and how sure the system was; the CSV opens cleanly in Excel and cannot run formulas."},
         ],
         "scope_in": ["The documents list with status and next action", "Starting each service at the right moment, and reacting to their events", "Building `result.json` (with metadata) and `result.csv` on demand from Review's latest values, nothing stored", "Locked preview; downloads only after payment, checked on the server", "Correcting values on the results page, before or after paying", "Checkout at $5.00 and the success page", "Asking Delivery to email when paid"],
-        "scope_out": ["Batches of documents: `SVC-V2-E9`, `DOCFLOW-V2-E12`", "Paying with a saved card: `SVC-V2-E13`", "Anything a service does: it is designed in that service"],
+        "scope_out": ["Batches of documents: `EXTRACTION-V2-E9`, `DOCFLOW-V2-E12`", "Paying with a saved card: `PAYMENT-V2-E13`", "Anything a service does: it is designed in that service"],
         "stories": ["DOCFLOW-V1-E0-09", "DOCFLOW-V1-E2-05", "DOCFLOW-V1-E5-01", "DOCFLOW-V1-E5-02", "DOCFLOW-V1-E5-03", "DOCFLOW-V1-E5-04", "DOCFLOW-V1-E5-05", "DOCFLOW-V1-E7-01", "DOCFLOW-V1-E7-02"],
     },
     "flow": [

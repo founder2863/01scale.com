@@ -1,6 +1,6 @@
 # Payment service — UI components
 
-> **Version 1 · Stripe Checkout, test mode.** Status: UI components built in `@01scale/ui-payment` 0.2.1, against a stand-in client; the service is designed, not built. Stories: `SVC-V1-E6-01`, `SVC-V1-E6-02`, `SVC-V1-E6-03`.
+> **Version 1 · Stripe Checkout, test mode.** Status: UI components built in `@01scale/ui-payment` 0.2.1, against a stand-in client; the service is designed, not built. Stories: `PAYMENT-V1-E6-01`, `PAYMENT-V1-E6-02`, `PAYMENT-V1-E6-03`.
 
 What the Payment service ships for apps to use, as the package `packages/ui-payment`. Built: every component is shown live, in each of its states, on the module's UI Components page.
 

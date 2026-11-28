@@ -40,8 +40,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E1",
-      "name": "SVC-V1-E1 · Login design (Identity, version 1)",
+      "key": "IDENTITY-V1-E1",
+      "name": "IDENTITY-V1-E1 · Login design (Identity, version 1)",
       "requests": 6,
       "buildTokens": 5197416,
       "reworkTokens": 8445956,
@@ -52,8 +52,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E1-01",
-      "name": "SVC-V1-E1-01 · Cognito setup guidance",
+      "key": "IDENTITY-V1-E1-01",
+      "name": "IDENTITY-V1-E1-01 · Cognito setup guidance",
       "requests": 4,
       "buildTokens": 3170067,
       "reworkTokens": 0,
@@ -112,8 +112,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E2",
-      "name": "SVC-V1-E2 · Upload design",
+      "key": "UPLOAD-V1-E2",
+      "name": "UPLOAD-V1-E2 · Upload design",
       "requests": 4,
       "buildTokens": 20858627,
       "reworkTokens": 12646959,
@@ -124,8 +124,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E3",
-      "name": "SVC-V1-E3 · Extraction design",
+      "key": "EXTRACTION-V1-E3",
+      "name": "EXTRACTION-V1-E3 · Extraction design",
       "requests": 1,
       "buildTokens": 15653506,
       "reworkTokens": 0,
@@ -136,8 +136,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E4",
-      "name": "SVC-V1-E4 · Human Review design",
+      "key": "REVIEW-V1-E4",
+      "name": "REVIEW-V1-E4 · Human Review design",
       "requests": 6,
       "buildTokens": 5810683,
       "reworkTokens": 14935667,
@@ -160,8 +160,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E6",
-      "name": "SVC-V1-E6 · Payment design",
+      "key": "PAYMENT-V1-E6",
+      "name": "PAYMENT-V1-E6 · Payment design",
       "requests": 2,
       "buildTokens": 5154747,
       "reworkTokens": 4541588,
@@ -172,8 +172,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E7",
-      "name": "SVC-V1-E7 · Delivery design",
+      "key": "DELIVERY-V1-E7",
+      "name": "DELIVERY-V1-E7 · Delivery design",
       "requests": 3,
       "buildTokens": 3491642,
       "reworkTokens": 11194252,
@@ -184,8 +184,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E1-05",
-      "name": "SVC-V1-E1-05, CORE-V1-E0-06 · Account management design",
+      "key": "IDENTITY-V1-E1-05",
+      "name": "IDENTITY-V1-E1-05, CORE-V1-E0-06 · Account management design",
       "requests": 3,
       "buildTokens": 1892303,
       "reworkTokens": 7148317,
@@ -196,8 +196,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "CORE-V1-E0-07",
-      "name": "CORE-V1-E0-07, CORE-V1-E0-08 · Service template and gateway design",
+      "key": "SERVICEKIT-V1-E0-07",
+      "name": "SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 · Service template and gateway design",
       "requests": 1,
       "buildTokens": 1391192,
       "reworkTokens": 0,
@@ -256,8 +256,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E3-06",
-      "name": "SVC-V1-E3-06 · Ask questions about my documents, RAG (story)",
+      "key": "EXTRACTION-V1-E3-06",
+      "name": "EXTRACTION-V1-E3-06 · Ask questions about my documents, RAG (story)",
       "requests": 1,
       "buildTokens": 4213259,
       "reworkTokens": 0,
@@ -427,13 +427,13 @@ export const costs = {
       "key": "CORE-V1-E0-44",
       "name": "CORE-V1-E0-44 · Product names and versions (story)",
       "requests": 10,
-      "buildTokens": 58315543,
+      "buildTokens": 63440665,
       "reworkTokens": 289300,
-      "buildCost": 18.18,
+      "buildCost": 39.52,
       "reworkCost": 0.08,
-      "totalCost": 18.26,
+      "totalCost": 39.59,
       "yield": 100,
-      "pending": true
+      "pending": false
     },
     {
       "key": "01SCALE-V1-E0-47",
@@ -521,7 +521,7 @@ export const costs = {
     },
     {
       "key": "CORE-V1-E0-19",
-      "name": "CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (CORE-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow)",
+      "name": "CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (SERVICEKIT-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow)",
       "requests": 6,
       "buildTokens": 36887681,
       "reworkTokens": 24193311,
@@ -532,8 +532,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E1-09-E4-05",
-      "name": "SVC-V1-E1-09, SVC-V1-E3-07, SVC-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
+      "key": "IDENTITY-V1-E1-09-E4-05",
+      "name": "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
       "requests": 1,
       "buildTokens": 16678321,
       "reworkTokens": 0,
@@ -580,8 +580,8 @@ export const costs = {
       "pending": true
     },
     {
-      "key": "SVC-V1-E3-08-E5-05",
-      "name": "SVC-V1-E3-08, SVC-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design)",
+      "key": "EXTRACTION-V1-E3-08-E5-05",
+      "name": "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design)",
       "requests": 1,
       "buildTokens": 30132017,
       "reworkTokens": 0,
@@ -592,8 +592,8 @@ export const costs = {
       "pending": false
     },
     {
-      "key": "SVC-V1-E3-09",
-      "name": "SVC-V1-E3-09 · A free daily quota for jobs a person starts (design)",
+      "key": "EXTRACTION-V1-E3-09",
+      "name": "EXTRACTION-V1-E3-09 · A free daily quota for jobs a person starts (design)",
       "requests": 1,
       "buildTokens": 13541286,
       "reworkTokens": 0,
@@ -710,15 +710,39 @@ export const costs = {
       "totalCost": 1.93,
       "yield": 100,
       "pending": false
+    },
+    {
+      "key": "01SCALE-V1-E0-56",
+      "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
+      "requests": 2,
+      "buildTokens": 8910399,
+      "reworkTokens": 4834688,
+      "buildCost": 1.61,
+      "reworkCost": 0.8,
+      "totalCost": 2.4,
+      "yield": 65,
+      "pending": false
+    },
+    {
+      "key": "CORE-V1-E0-57",
+      "name": "CORE-V1-E0-57 · One product folder per service and core component",
+      "requests": 3,
+      "buildTokens": 20190310,
+      "reworkTokens": 0,
+      "buildCost": 0.29,
+      "reworkCost": 0,
+      "totalCost": 0.29,
+      "yield": 100,
+      "pending": true
     }
   ],
   "storyTotals": {
-    "requests": 189,
-    "tokens": 879457089,
-    "buildCost": 218.71,
-    "reworkCost": 149.01,
-    "cost": 367.71,
-    "yield": 64,
+    "requests": 194,
+    "tokens": 918517608,
+    "buildCost": 241.94,
+    "reworkCost": 149.8,
+    "cost": 391.74,
+    "yield": 65,
     "pending": true
   },
   "scaffolding": [
@@ -765,16 +789,16 @@ export const costs = {
     "cost": 104.37
   },
   "totals": {
-    "requests": 303,
-    "tokens": 1105952531,
-    "cost": 472.08,
-    "buildCost": 218.71,
-    "reworkCost": 149.01,
+    "requests": 308,
+    "tokens": 1145013050,
+    "cost": 496.11,
+    "buildCost": 241.94,
+    "reworkCost": 149.8,
     "scaffoldingCost": 104.37,
-    "storyYield": 64,
-    "overallYield": 51,
+    "storyYield": 65,
+    "overallYield": 52,
     "pendingRequests": 23,
-    "pendingEstimate": 24.89,
+    "pendingEstimate": 17.6,
     "pendingEstimated": 17
   },
   "byKind": {
@@ -801,10 +825,10 @@ export const costs = {
     "reloads": {
       "requests": 14,
       "cost": 105.4,
-      "share": 22,
+      "share": 21,
       "median": 8.2,
-      "typical": 0.67,
-      "extra": 96.09
+      "typical": 0.68,
+      "extra": 95.87
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -818,43 +842,26 @@ export const costs = {
         "name": "CORE-V1-E0 · Foundation",
         "product": {
           "actual": {
-            "tokens": 110314230,
-            "build": 20.56,
+            "tokens": 121928552,
+            "build": 30.66,
             "rework": 26.32,
-            "total": 46.88
+            "total": 56.98
           },
           "projected": 16.56
         },
         "engineering": {
           "actual": {
-            "tokens": 147640720,
-            "build": 50.76,
+            "tokens": 159950638,
+            "build": 61.34,
             "rework": 19.63,
-            "total": 70.39
+            "total": 80.97
           },
-          "projected": 211.91
+          "projected": 79.47
         },
         "grand": {
-          "actual": 117.27,
-          "projected": 228.47,
-          "total": 345.74
-        }
-      },
-      {
-        "key": "CORE-V1-E1",
-        "name": "CORE-V1-E1 · Route protection",
-        "product": {
-          "actual": null,
-          "projected": null
-        },
-        "engineering": {
-          "actual": null,
-          "projected": 9.93
-        },
-        "grand": {
-          "actual": null,
-          "projected": 9.93,
-          "total": 9.93
+          "actual": 137.95,
+          "projected": 96.03,
+          "total": 233.98
         }
       },
       {
@@ -880,8 +887,8 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E0",
-        "name": "SVC-V1-E0 · Eval harness (Extraction)",
+        "key": "GATEWAY-V1-E0",
+        "name": "GATEWAY-V1-E0 · Foundation",
         "product": {
           "actual": null,
           "projected": null
@@ -897,8 +904,52 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E1",
-        "name": "SVC-V1-E1 · Accounts with AWS Cognito",
+        "key": "GATEWAY-V1-E1",
+        "name": "GATEWAY-V1-E1 · Route protection",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 9.93
+        },
+        "grand": {
+          "actual": null,
+          "projected": 9.93,
+          "total": 9.93
+        }
+      },
+      {
+        "key": "SERVICEKIT-V1-E0",
+        "name": "SERVICEKIT-V1-E0 · Foundation",
+        "product": {
+          "actual": {
+            "tokens": 1043394,
+            "build": 0.71,
+            "rework": 0.0,
+            "total": 0.71
+          },
+          "projected": null
+        },
+        "engineering": {
+          "actual": {
+            "tokens": 347798,
+            "build": 0.24,
+            "rework": 0.0,
+            "total": 0.24
+          },
+          "projected": 105.95
+        },
+        "grand": {
+          "actual": 0.95,
+          "projected": 105.95,
+          "total": 106.9
+        }
+      },
+      {
+        "key": "IDENTITY-V1-E1",
+        "name": "IDENTITY-V1-E1 · Accounts with AWS Cognito",
         "product": {
           "actual": {
             "tokens": 17012994,
@@ -924,8 +975,8 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E2",
-        "name": "SVC-V1-E2 · Document upload to S3",
+        "key": "UPLOAD-V1-E2",
+        "name": "UPLOAD-V1-E2 · Document upload to S3",
         "product": {
           "actual": {
             "tokens": 25129190,
@@ -951,8 +1002,25 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E3",
-        "name": "SVC-V1-E3 · Extraction with Claude",
+        "key": "EXTRACTION-V1-E0",
+        "name": "EXTRACTION-V1-E0 · Eval harness (Extraction)",
+        "product": {
+          "actual": null,
+          "projected": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": 26.49
+        },
+        "grand": {
+          "actual": null,
+          "projected": 26.49,
+          "total": 26.49
+        }
+      },
+      {
+        "key": "EXTRACTION-V1-E3",
+        "name": "EXTRACTION-V1-E3 · Extraction with Claude",
         "product": {
           "actual": {
             "tokens": 48708366,
@@ -978,8 +1046,8 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E4",
-        "name": "SVC-V1-E4 · Human review of low-confidence fields",
+        "key": "REVIEW-V1-E4",
+        "name": "REVIEW-V1-E4 · Human review of low-confidence fields",
         "product": {
           "actual": {
             "tokens": 15559762,
@@ -1005,8 +1073,8 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E6",
-        "name": "SVC-V1-E6 · Payment",
+        "key": "PAYMENT-V1-E6",
+        "name": "PAYMENT-V1-E6 · Payment",
         "product": {
           "actual": {
             "tokens": 7272251,
@@ -1032,8 +1100,8 @@ export const costs = {
         }
       },
       {
-        "key": "SVC-V1-E7",
-        "name": "SVC-V1-E7 · Success, download and email",
+        "key": "DELIVERY-V1-E7",
+        "name": "DELIVERY-V1-E7 · Success, download and email",
         "product": {
           "actual": {
             "tokens": 11014420,
@@ -1277,10 +1345,10 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 63524254,
-            "build": 13.81,
-            "rework": 7.58,
-            "total": 21.4
+            "tokens": 77269341,
+            "build": 15.42,
+            "rework": 8.38,
+            "total": 23.8
           },
           "projected": 41.94
         },
@@ -1294,9 +1362,9 @@ export const costs = {
           "projected": 122.51
         },
         "grand": {
-          "actual": 87.32,
+          "actual": 89.72,
           "projected": 164.45,
-          "total": 251.77
+          "total": 254.17
         }
       },
       {
@@ -1403,26 +1471,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 633001253,
-          "build": 121.55,
-          "rework": 83.52,
-          "total": 269.95
+          "tokens": 659404056,
+          "build": 133.98,
+          "rework": 84.32,
+          "total": 283.17
         },
         "projected": 408.37
       },
       "engineering": {
         "actual": {
-          "tokens": 472951279,
-          "build": 97.15,
+          "tokens": 485608995,
+          "build": 107.97,
           "rework": 65.5,
-          "total": 202.13
+          "total": 212.95
         },
         "projected": 1314.47
       },
       "grand": {
-        "actual": 472.08,
+        "actual": 496.12,
         "projected": 1722.84,
-        "total": 2194.92
+        "total": 2218.96
       }
     },
     "roadmap": {
@@ -1434,6 +1502,12 @@ export const costs = {
     "tokensWhy": "Projected token cost when working with Claude Code: each remaining story's size in person-days times the measured cost per person-day of the stories built so far (from the token ledger), times 3 for engineering stories (code, tests and fixes cost more than the design and site work measured so far) and 1 for product stories, plus 25% for questions and process, the measured share of scaffolding (Nikhil, 27 Nov 2026: x3 for engineering)."
   },
   "mostExpensive": [
+    {
+      "summary": "Build E0-44: freeze roadmap v6, rename IDs and move documents by script, split epics and decision logs, fix generators and cost scripts, draft three PRDs, link check, retitle 191 GitHub issues and attach sub-issues",
+      "cost": 19.37,
+      "tokens": 52402397,
+      "outputTokens": 284450
+    },
     {
       "summary": "One skill per design document: recommendation",
       "cost": 9.29,
@@ -1457,12 +1531,6 @@ export const costs = {
       "cost": 8.96,
       "tokens": 5041623,
       "outputTokens": 8900
-    },
-    {
-      "summary": "Explain a merge conflict (after a long break)",
-      "cost": 8.96,
-      "tokens": 2663343,
-      "outputTokens": 1369
     }
   ]
 };

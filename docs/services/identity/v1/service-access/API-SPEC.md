@@ -1,8 +1,8 @@
 # Service access service — API specification
 
-> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `SVC-V1-E1-03`, `CORE-V1-E0-07`, `DOCFLOW-V1-E0-09`.
+> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-03`, `SERVICEKIT-V1-E0-07`, `DOCFLOW-V1-E0-09`.
 
-Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../../../architecture/API-DESIGN.md).
+Base address: `https://01scale.com/api/identity/v1`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../../platform/architecture/API-DESIGN.md).
 
 ## Errors
 
@@ -36,7 +36,7 @@ Claims added to Login's access token by this part.
 
 **Sign in as a service.** A service or app proves who it is with its client ID and secret, and gets a 5-minute service token.
 
-Access: **Public (client credentials)** · Scope: None: the client secret · Story: `SVC-V1-E1-03`
+Access: **Public (client credentials)** · Scope: None: the client secret · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 
@@ -97,7 +97,7 @@ Content-Type: application/json
 
 **Act for a user.** A service that may act for users exchanges its service token for a 5-minute token for one user, so the work it does with no person present is still that user's.
 
-Access: **Service** · Scope: A service token from a client with `act_scopes`; grants a subset of them · Story: `SVC-V1-E1-03`
+Access: **Service** · Scope: A service token from a client with `act_scopes`; grants a subset of them · Story: `IDENTITY-V1-E1-03`
 
 **Inputs**
 

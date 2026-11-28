@@ -1,12 +1,12 @@
 # Service template service — user journeys
 
-> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `CORE-V1-E0-01`, `CORE-V1-E0-02`, `CORE-V1-E0-03`, `CORE-V1-E0-05`, `CORE-V1-E0-07`.
+> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `SERVICEKIT-V1-E0-01`, `SERVICEKIT-V1-E0-02`, `SERVICEKIT-V1-E0-03`, `SERVICEKIT-V1-E0-05`, `SERVICEKIT-V1-E0-07`.
 
 Developer and agent journeys: the template has no screens.
 
 ## Start a new service
 
-**Who:** The owner, building a service · **Starts when:** A new service's story is picked up. · **Stories:** `CORE-V1-E0-07`
+**Who:** The owner, building a service · **Starts when:** A new service's story is picked up. · **Stories:** `SERVICEKIT-V1-E0-07`
 
 | Step | The person | The system |
 |---|---|---|
@@ -19,7 +19,7 @@ Developer and agent journeys: the template has no screens.
 
 ## An agent discovers and uses a service
 
-**Who:** An AI agent with a user's API key · **Starts when:** Is pointed at 01scale.com. · **Stories:** `CORE-V1-E0-05`, `CORE-V1-E0-06`
+**Who:** An AI agent with a user's API key · **Starts when:** Is pointed at 01scale.com. · **Stories:** `SERVICEKIT-V1-E0-05`, `CORE-V1-E0-06`
 
 | Step | The person | The system |
 |---|---|---|

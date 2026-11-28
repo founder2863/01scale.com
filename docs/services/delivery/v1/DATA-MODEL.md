@@ -1,8 +1,8 @@
 # Delivery service — data model
 
-> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `SVC-V1-E7-03`.
+> **Version 1 · Email through Resend.** Status: designed, not built. Stories: `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`, `DELIVERY-V1-E7-03`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 

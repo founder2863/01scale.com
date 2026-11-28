@@ -1,7 +1,7 @@
 # DocFlow V2 — Epics and stories
 
-Source: `docs/apps/docflow/v2/PRD.md`. Evals: `docs/evals/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/v1/EPICS.md`). Moved here from the former `MVP2-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
-Same conventions as MVP1: one issue per story, AC in Given / When / Then, sizes S / M / L. Every story names the **Service** that owns it and carries an **API design** and a **Database design**; see `docs/architecture/`.
+Source: `docs/apps/docflow/v2/PRD.md`. Evals: `docs/services/extraction/v1/EVALS.md`. Naming: `CORE-V1-E0-55` (in `docs/platform/core/shared/v1/EPICS.md`). Moved here from the former `MVP2-EPICS.md` by `CORE-V1-E0-44` (28 Nov 2026); content unchanged.
+Same conventions as MVP1: one issue per story, AC in Given / When / Then, sizes S / M / L. Every story names the **Service** that owns it and carries an **API design** and a **Database design**; see `docs/platform/architecture/`.
 
 ---
 

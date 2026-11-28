@@ -1,12 +1,12 @@
 # Service access service — user journeys
 
-> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `SVC-V1-E1-03`, `CORE-V1-E0-07`, `DOCFLOW-V1-E0-09`.
+> **Version 1 · Identity, third part.** Status: designed, not built. Stories: `IDENTITY-V1-E1-03`, `SERVICEKIT-V1-E0-07`, `DOCFLOW-V1-E0-09`.
 
 Service journeys: no person is on a screen.
 
 ## DocFlow moves a document on after extraction
 
-**Who:** DocFlow, with no person present · **Starts when:** Receives `extraction.job.completed`. · **Stories:** `DOCFLOW-V1-E0-09`, `SVC-V1-E1-03`
+**Who:** DocFlow, with no person present · **Starts when:** Receives `extraction.job.completed`. · **Stories:** `DOCFLOW-V1-E0-09`, `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -18,7 +18,7 @@ Service journeys: no person is on a screen.
 
 ## Delivery looks up an email
 
-**Who:** Delivery, sending a paid-order email · **Starts when:** Has a queued message for a user. · **Stories:** `DOCFLOW-V1-E7-01`, `SVC-V1-E1-03`
+**Who:** Delivery, sending a paid-order email · **Starts when:** Has a queued message for a user. · **Stories:** `DOCFLOW-V1-E7-01`, `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|

@@ -1,5 +1,5 @@
 {
-  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
+  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
   "person_days_per_size": {
     "S": 3,
     "M": 8,
@@ -20,14 +20,22 @@
   "default_role": "engineer",
   "scope": {
     "epics_files": [
-      "docs/platform/core/v1/EPICS.md",
-      "docs/services/v1/EPICS.md",
+      "docs/platform/core/shared/v1/EPICS.md",
+      "docs/platform/core/gateway/v1/EPICS.md",
+      "docs/platform/core/service-kit/v1/EPICS.md",
+      "docs/services/shared/v1/EPICS.md",
+      "docs/services/identity/v1/EPICS.md",
+      "docs/services/upload/v1/EPICS.md",
+      "docs/services/extraction/v1/EPICS.md",
+      "docs/services/review/v1/EPICS.md",
+      "docs/services/payment/v1/EPICS.md",
+      "docs/services/delivery/v1/EPICS.md",
       "docs/apps/docflow/v1/EPICS.md",
-      "docs/01scale/v1/EPICS.md",
-      "docs/apps/autorep/v1/EPICS.md"
+      "docs/apps/autorep/v1/EPICS.md",
+      "docs/01scale/v1/EPICS.md"
     ],
     "exclude_epics": [],
-    "why": "V1 of every product: Platform Core (with the cost work itself; Nikhil on PR #159), the platform services, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out."
+    "why": "V1 of every product (one epics file per product, docs/<product>/v1/EPICS.md): Platform Core (with the cost work itself; Nikhil on PR #159), the gateway and service kit, every platform service and what they share, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out."
   },
   "done": {
     "source": "Closed GitHub issues with state_reason completed, titled [ID] Title",
@@ -210,6 +218,11 @@
         "closed": "2026-11-28"
       },
       {
+        "id": "CORE-V1-E0-55",
+        "issue": 271,
+        "closed": "2026-11-28"
+      },
+      {
         "id": "CORE-V1-E8-09",
         "issue": 156,
         "closed": "2026-11-22"
@@ -240,17 +253,17 @@
         "closed": "2026-11-27"
       },
       {
-        "id": "SVC-V1-E1-09",
-        "issue": 164,
-        "closed": "2026-11-22"
-      },
-      {
-        "id": "SVC-V1-E3-07",
+        "id": "EXTRACTION-V1-E3-07",
         "issue": 165,
         "closed": "2026-11-22"
       },
       {
-        "id": "SVC-V1-E4-05",
+        "id": "IDENTITY-V1-E1-09",
+        "issue": 164,
+        "closed": "2026-11-22"
+      },
+      {
+        "id": "REVIEW-V1-E4-05",
         "issue": 166,
         "closed": "2026-11-22"
       }

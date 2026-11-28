@@ -1,6 +1,6 @@
 # Service template service — developer guide
 
-> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `CORE-V1-E0-01`, `CORE-V1-E0-02`, `CORE-V1-E0-03`, `CORE-V1-E0-05`, `CORE-V1-E0-07`.
+> **Version 1 · `packages/service-kit` and `services/_template`.** Status: designed, not built. Stories: `SERVICEKIT-V1-E0-01`, `SERVICEKIT-V1-E0-02`, `SERVICEKIT-V1-E0-03`, `SERVICEKIT-V1-E0-05`, `SERVICEKIT-V1-E0-07`.
 
 The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md).
 
@@ -26,13 +26,13 @@ It gives a service its health check, its contract and MCP tools, access-token ch
 - Health, OpenAPI and MCP endpoints
 - Audit, idempotency, outbox and inbox tables in every schema
 - Token checks, errors, paging, request IDs, logs, service calls
-- Per-service pipelines and the boundary check (CORE-V1-E0-03, CORE-V1-E0-07)
+- Per-service pipelines and the boundary check (SERVICEKIT-V1-E0-03, SERVICEKIT-V1-E0-07)
 
 **Not in this version**
 
 - A message queue (SQS): MVP2, where a second consumer needs one
 - OAuth for agents: later
-- The eval harness: Extraction's (SVC-V1-E0-04)
+- The eval harness: Extraction's (EXTRACTION-V1-E0-04)
 
 ## How it works
 

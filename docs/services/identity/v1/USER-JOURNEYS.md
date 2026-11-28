@@ -6,7 +6,7 @@ What a person sees and what the system does, for login in version 1.
 
 ## Create an account
 
-**Who:** A new visitor · **Starts when:** Taps Create account on any 01scale page. · **Stories:** `SVC-V1-E1-02`, `SVC-V1-E1-03`
+**Who:** A new visitor · **Starts when:** Taps Create account on any 01scale page. · **Stories:** `IDENTITY-V1-E1-02`, `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -19,7 +19,7 @@ What a person sees and what the system does, for login in version 1.
 
 ## Sign in
 
-**Who:** A returning user · **Starts when:** Taps Sign in. · **Stories:** `SVC-V1-E1-03`
+**Who:** A returning user · **Starts when:** Taps Sign in. · **Stories:** `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|
@@ -31,7 +31,7 @@ What a person sees and what the system does, for login in version 1.
 
 ## Open a protected page while signed out
 
-**Who:** Anyone following a link · **Starts when:** Opens a page such as `/documents` without being signed in. · **Stories:** `CORE-V1-E1-06`
+**Who:** Anyone following a link · **Starts when:** Opens a page such as `/documents` without being signed in. · **Stories:** `GATEWAY-V1-E1-06`
 
 | Step | The person | The system |
 |---|---|---|
@@ -43,7 +43,7 @@ What a person sees and what the system does, for login in version 1.
 
 ## Forgot password
 
-**Who:** A user who cannot sign in · **Starts when:** Taps Forgot your password? on the sign-in page. · **Stories:** `SVC-V1-E1-04`
+**Who:** A user who cannot sign in · **Starts when:** Taps Forgot your password? on the sign-in page. · **Stories:** `IDENTITY-V1-E1-04`
 
 | Step | The person | The system |
 |---|---|---|
@@ -55,7 +55,7 @@ What a person sees and what the system does, for login in version 1.
 
 ## Sign out
 
-**Who:** A signed-in user · **Starts when:** Opens the user menu and taps Sign out. · **Stories:** `SVC-V1-E1-03`
+**Who:** A signed-in user · **Starts when:** Opens the user menu and taps Sign out. · **Stories:** `IDENTITY-V1-E1-03`
 
 | Step | The person | The system |
 |---|---|---|

@@ -121,7 +121,7 @@ EXTRA_ROWS = {"AUTOREP": "AutoRep V1", "MVP2": "V2 stories"}
 
 
 def epic_of(area, classes):
-    """The Token Costs row of a story area: the first epic its key names (CORE-V1-E0-07 -> CORE-V1-E0;
+    """The Token Costs row of a story area: the first epic its key names (SERVICEKIT-V1-E0-07 -> CORE-V1-E0;
     AutoRep's stories share one row), else the 'epics' map."""
     epic = products.epic_of(area)
     if epic:
@@ -388,7 +388,7 @@ def main():
         return "—" if x is None else f"{x / 1e6:.1f}M"
 
     lines += ["", "## By epic: Product and Engineering", "",
-              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
+              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
               "| Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in grid["rows"] + [grid["prereq"], grid["total"]]:

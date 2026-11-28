@@ -14,13 +14,13 @@ export const totalCost = {
   },
   "productShare": 0.1,
   "soFar": {
-    "tokensSpent": 468.32,
+    "tokensSpent": 492.35,
     "tokensPending": 23,
-    "stories": 44,
-    "productDays": 50.25,
-    "devDays": 220.75,
-    "humanCost": 271000,
-    "storyTokenCost": 205.93,
+    "stories": 45,
+    "productDays": 50.5,
+    "devDays": 223.75,
+    "humanCost": 274250,
+    "storyTokenCost": 227.26,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -404,8 +404,19 @@ export const totalCost = {
         "productDays": 15.0,
         "devDays": 3.75,
         "cost": 18750,
-        "tokenCost": 18.26,
+        "tokenCost": 39.59,
         "basis": "roadmap v6"
+      },
+      {
+        "id": "CORE-V1-E0-55",
+        "title": "Naming conventions: products, versions, IDs, documents and issues",
+        "size": "S",
+        "issue": 271,
+        "productDays": 0.25,
+        "devDays": 3.0,
+        "cost": 3250,
+        "tokenCost": null,
+        "basis": "engineering, size plus sprint product work"
       },
       {
         "id": "CORE-V1-E8-09",
@@ -474,18 +485,7 @@ export const totalCost = {
         "basis": "engineering, size plus sprint product work"
       },
       {
-        "id": "SVC-V1-E1-09",
-        "title": "Account screens as UI components (`ui-identity`)",
-        "size": "S",
-        "issue": 164,
-        "productDays": 0.25,
-        "devDays": 3.0,
-        "cost": 3250,
-        "tokenCost": 1.49,
-        "basis": "engineering, size plus sprint product work"
-      },
-      {
-        "id": "SVC-V1-E3-07",
+        "id": "EXTRACTION-V1-E3-07",
         "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
         "size": "S",
         "issue": 165,
@@ -496,7 +496,18 @@ export const totalCost = {
         "basis": "engineering, size plus sprint product work"
       },
       {
-        "id": "SVC-V1-E4-05",
+        "id": "IDENTITY-V1-E1-09",
+        "title": "Account screens as UI components (`ui-identity`)",
+        "size": "S",
+        "issue": 164,
+        "productDays": 0.25,
+        "devDays": 3.0,
+        "cost": 3250,
+        "tokenCost": 1.49,
+        "basis": "engineering, size plus sprint product work"
+      },
+      {
+        "id": "REVIEW-V1-E4-05",
         "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
         "size": "S",
         "issue": 166,
@@ -560,18 +571,10 @@ export const totalCost = {
       {
         "epic": "CORE-V1-E0",
         "name": "Foundation",
-        "stories": 10,
-        "without": 88750,
-        "with": 36227,
-        "tokens": 228.47
-      },
-      {
-        "epic": "CORE-V1-E1",
-        "name": "Route protection",
-        "stories": 1,
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93
+        "stories": 4,
+        "without": 45000,
+        "with": 18095,
+        "tokens": 96.03
       },
       {
         "epic": "CORE-V1-E8",
@@ -582,15 +585,31 @@ export const totalCost = {
         "tokens": 76.16
       },
       {
-        "epic": "SVC-V1-E0",
-        "name": "Eval harness (Extraction)",
+        "epic": "GATEWAY-V1-E0",
+        "name": "Foundation",
         "stories": 1,
         "without": 8750,
         "with": 3526,
         "tokens": 26.49
       },
       {
-        "epic": "SVC-V1-E1",
+        "epic": "GATEWAY-V1-E1",
+        "name": "Route protection",
+        "stories": 1,
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93
+      },
+      {
+        "epic": "SERVICEKIT-V1-E0",
+        "name": "Foundation",
+        "stories": 5,
+        "without": 35000,
+        "with": 14606,
+        "tokens": 105.95
+      },
+      {
+        "epic": "IDENTITY-V1-E1",
         "name": "Accounts with AWS Cognito",
         "stories": 7,
         "without": 44750,
@@ -598,7 +617,7 @@ export const totalCost = {
         "tokens": 135.75
       },
       {
-        "epic": "SVC-V1-E2",
+        "epic": "UPLOAD-V1-E2",
         "name": "Document upload to S3",
         "stories": 4,
         "without": 24000,
@@ -606,7 +625,15 @@ export const totalCost = {
         "tokens": 72.84
       },
       {
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E0",
+        "name": "Eval harness (Extraction)",
+        "stories": 1,
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49
+      },
+      {
+        "epic": "EXTRACTION-V1-E3",
         "name": "Extraction with Claude",
         "stories": 9,
         "without": 77750,
@@ -614,7 +641,7 @@ export const totalCost = {
         "tokens": 235.09
       },
       {
-        "epic": "SVC-V1-E4",
+        "epic": "REVIEW-V1-E4",
         "name": "Human review of low-confidence fields",
         "stories": 5,
         "without": 27250,
@@ -622,7 +649,7 @@ export const totalCost = {
         "tokens": 82.77
       },
       {
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "name": "Payment",
         "stories": 5,
         "without": 27250,
@@ -630,7 +657,7 @@ export const totalCost = {
         "tokens": 82.77
       },
       {
-        "epic": "SVC-V1-E7",
+        "epic": "DELIVERY-V1-E7",
         "name": "Success, download and email",
         "stories": 1,
         "without": 8750,
@@ -887,88 +914,10 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "CORE-V1-E0-01",
-        "title": "Database and migrations",
-        "size": "S",
-        "issue": 14,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "CORE-V1-E0-02",
-        "title": "Audit log",
-        "size": "S",
-        "issue": 16,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "CORE-V1-E0-03",
-        "title": "CI",
-        "size": "S",
-        "issue": 17,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "CORE-V1-E0-05",
-        "title": "API contract in every service",
-        "size": "M",
-        "issue": 15,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
         "id": "CORE-V1-E0-06",
         "title": "Agent access: API keys and MCP",
         "size": "M",
         "issue": 18,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "CORE-V1-E0-07",
-        "title": "Service template",
-        "size": "L",
-        "issue": 13,
-        "epic": "CORE-V1-E0",
-        "owner": "engineering",
-        "without": 16500,
-        "with": 6550,
-        "tokens": 49.67,
-        "daysWithout": 16.5,
-        "daysWith": 6.5
-      },
-      {
-        "id": "CORE-V1-E0-08",
-        "title": "Gateway",
-        "size": "M",
-        "issue": 21,
         "epic": "CORE-V1-E0",
         "owner": "engineering",
         "without": 8750,
@@ -1015,19 +964,6 @@ export const totalCost = {
         "tokens": 16.56,
         "daysWithout": 18.75,
         "daysWith": 7.5
-      },
-      {
-        "id": "CORE-V1-E1-06",
-        "title": "Route protection",
-        "size": "S",
-        "issue": 27,
-        "epic": "CORE-V1-E1",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
       },
       {
         "id": "CORE-V1-E8-02",
@@ -1145,6 +1081,19 @@ export const totalCost = {
         "tokens": 8.83,
         "daysWithout": 10.0,
         "daysWith": 4.0
+      },
+      {
+        "id": "DELIVERY-V1-E7-03",
+        "title": "Email delivery",
+        "size": "M",
+        "issue": 51,
+        "epic": "DELIVERY-V1-E7",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
       },
       {
         "id": "DOCFLOW-V1-E0-09",
@@ -1888,11 +1837,11 @@ export const totalCost = {
         "daysWith": 1.25
       },
       {
-        "id": "SVC-V1-E0-04",
+        "id": "EXTRACTION-V1-E0-04",
         "title": "Eval harness skeleton",
         "size": "M",
         "issue": 20,
-        "epic": "SVC-V1-E0",
+        "epic": "EXTRACTION-V1-E0",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -1901,154 +1850,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E1-01",
-        "title": "Cognito user pool setup",
-        "size": "S",
-        "issue": 22,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "SVC-V1-E1-02",
-        "title": "Sign up with email verification",
-        "size": "M",
-        "issue": 23,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E1-03",
-        "title": "Sign in and sign out",
-        "size": "M",
-        "issue": 24,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E1-04",
-        "title": "Forgot and reset password",
-        "size": "S",
-        "issue": 25,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "SVC-V1-E1-05",
-        "title": "Account page",
-        "size": "M",
-        "issue": 26,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E1-07",
-        "title": "Branded sign-in page and address",
-        "size": "S",
-        "issue": 53,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "SVC-V1-E1-08",
-        "title": "Sign in with Google",
-        "size": "M",
-        "issue": 54,
-        "epic": "SVC-V1-E1",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E2-01",
-        "title": "S3 bucket and IAM",
-        "size": "S",
-        "issue": 28,
-        "epic": "SVC-V1-E2",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "SVC-V1-E2-02",
-        "title": "Presigned upload URL",
-        "size": "M",
-        "issue": 29,
-        "epic": "SVC-V1-E2",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E2-03",
-        "title": "Upload confirmation and checks",
-        "size": "S",
-        "issue": 30,
-        "epic": "SVC-V1-E2",
-        "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
-      },
-      {
-        "id": "SVC-V1-E2-04",
-        "title": "Upload page UI",
-        "size": "M",
-        "issue": 31,
-        "epic": "SVC-V1-E2",
-        "owner": "engineering",
-        "without": 8750,
-        "with": 3526,
-        "tokens": 26.49,
-        "daysWithout": 8.75,
-        "daysWith": 3.5
-      },
-      {
-        "id": "SVC-V1-E3-01",
+        "id": "EXTRACTION-V1-E3-01",
         "title": "Extraction job lifecycle",
         "size": "M",
         "issue": 33,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2057,11 +1863,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E3-02",
+        "id": "EXTRACTION-V1-E3-02",
         "title": "Claude extraction call",
         "size": "L",
         "issue": 34,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 16500,
         "with": 6550,
@@ -2070,11 +1876,11 @@ export const totalCost = {
         "daysWith": 6.5
       },
       {
-        "id": "SVC-V1-E3-03",
+        "id": "EXTRACTION-V1-E3-03",
         "title": "Rule checks and final confidence",
         "size": "M",
         "issue": 35,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2083,11 +1889,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E3-04",
+        "id": "EXTRACTION-V1-E3-04",
         "title": "Extraction page",
         "size": "M",
         "issue": 36,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2096,11 +1902,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E3-05",
+        "id": "EXTRACTION-V1-E3-05",
         "title": "Cost and latency logging",
         "size": "S",
         "issue": 37,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2109,11 +1915,11 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E3-06",
+        "id": "EXTRACTION-V1-E3-06",
         "title": "Ask questions about my documents (RAG)",
         "size": "L",
         "issue": 88,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 16500,
         "with": 6550,
@@ -2122,11 +1928,11 @@ export const totalCost = {
         "daysWith": 6.5
       },
       {
-        "id": "SVC-V1-E3-08",
+        "id": "EXTRACTION-V1-E3-08",
         "title": "Hold a job's fields for the app that started it",
         "size": "S",
         "issue": 177,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2135,11 +1941,11 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E3-09",
+        "id": "EXTRACTION-V1-E3-09",
         "title": "A free daily quota for jobs a person starts",
         "size": "S",
         "issue": 181,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2148,11 +1954,11 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E3-10",
+        "id": "EXTRACTION-V1-E3-10",
         "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
         "size": "M",
         "issue": 190,
-        "epic": "SVC-V1-E3",
+        "epic": "EXTRACTION-V1-E3",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2161,11 +1967,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E4-01",
-        "title": "Review queue",
+        "id": "GATEWAY-V1-E0-08",
+        "title": "Gateway",
         "size": "M",
-        "issue": 38,
-        "epic": "SVC-V1-E4",
+        "issue": 21,
+        "epic": "GATEWAY-V1-E0",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2174,11 +1980,37 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E4-02",
-        "title": "Accept, edit or mark not present",
+        "id": "GATEWAY-V1-E1-06",
+        "title": "Route protection",
+        "size": "S",
+        "issue": 27,
+        "epic": "GATEWAY-V1-E1",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "IDENTITY-V1-E1-01",
+        "title": "Cognito user pool setup",
+        "size": "S",
+        "issue": 22,
+        "epic": "IDENTITY-V1-E1",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "IDENTITY-V1-E1-02",
+        "title": "Sign up with email verification",
         "size": "M",
-        "issue": 39,
-        "epic": "SVC-V1-E4",
+        "issue": 23,
+        "epic": "IDENTITY-V1-E1",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2187,11 +2019,24 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E4-03",
-        "title": "Complete review",
+        "id": "IDENTITY-V1-E1-03",
+        "title": "Sign in and sign out",
+        "size": "M",
+        "issue": 24,
+        "epic": "IDENTITY-V1-E1",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "IDENTITY-V1-E1-04",
+        "title": "Forgot and reset password",
         "size": "S",
-        "issue": 40,
-        "epic": "SVC-V1-E4",
+        "issue": 25,
+        "epic": "IDENTITY-V1-E1",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2200,11 +2045,24 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E4-04",
-        "title": "Corrections feed the eval set",
+        "id": "IDENTITY-V1-E1-05",
+        "title": "Account page",
+        "size": "M",
+        "issue": 26,
+        "epic": "IDENTITY-V1-E1",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "IDENTITY-V1-E1-07",
+        "title": "Branded sign-in page and address",
         "size": "S",
-        "issue": 41,
-        "epic": "SVC-V1-E4",
+        "issue": 53,
+        "epic": "IDENTITY-V1-E1",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2213,24 +2071,24 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E4-06",
-        "title": "Hold a review task's fields for the app that started it",
-        "size": "S",
-        "issue": 178,
-        "epic": "SVC-V1-E4",
+        "id": "IDENTITY-V1-E1-08",
+        "title": "Sign in with Google",
+        "size": "M",
+        "issue": 54,
+        "epic": "IDENTITY-V1-E1",
         "owner": "engineering",
-        "without": 3250,
-        "with": 1510,
-        "tokens": 9.93,
-        "daysWithout": 3.25,
-        "daysWith": 1.5
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E6-01",
+        "id": "PAYMENT-V1-E6-01",
         "title": "Checkout session",
         "size": "M",
         "issue": 46,
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2239,11 +2097,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E6-02",
+        "id": "PAYMENT-V1-E6-02",
         "title": "Webhook",
         "size": "M",
         "issue": 47,
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2252,11 +2110,11 @@ export const totalCost = {
         "daysWith": 3.5
       },
       {
-        "id": "SVC-V1-E6-03",
+        "id": "PAYMENT-V1-E6-03",
         "title": "Payment page and states",
         "size": "S",
         "issue": 48,
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2265,11 +2123,11 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E6-04",
+        "id": "PAYMENT-V1-E6-04",
         "title": "Refunds",
         "size": "S",
         "issue": 92,
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2278,11 +2136,11 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E6-05",
+        "id": "PAYMENT-V1-E6-05",
         "title": "Spike: Stripe Billing APIs",
         "size": "S",
         "issue": 191,
-        "epic": "SVC-V1-E6",
+        "epic": "PAYMENT-V1-E6",
         "owner": "engineering",
         "without": 3250,
         "with": 1510,
@@ -2291,11 +2149,180 @@ export const totalCost = {
         "daysWith": 1.5
       },
       {
-        "id": "SVC-V1-E7-03",
-        "title": "Email delivery",
+        "id": "REVIEW-V1-E4-01",
+        "title": "Review queue",
         "size": "M",
-        "issue": 51,
-        "epic": "SVC-V1-E7",
+        "issue": 38,
+        "epic": "REVIEW-V1-E4",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "REVIEW-V1-E4-02",
+        "title": "Accept, edit or mark not present",
+        "size": "M",
+        "issue": 39,
+        "epic": "REVIEW-V1-E4",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "REVIEW-V1-E4-03",
+        "title": "Complete review",
+        "size": "S",
+        "issue": 40,
+        "epic": "REVIEW-V1-E4",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "REVIEW-V1-E4-04",
+        "title": "Corrections feed the eval set",
+        "size": "S",
+        "issue": 41,
+        "epic": "REVIEW-V1-E4",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "REVIEW-V1-E4-06",
+        "title": "Hold a review task's fields for the app that started it",
+        "size": "S",
+        "issue": 178,
+        "epic": "REVIEW-V1-E4",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-01",
+        "title": "Database and migrations",
+        "size": "S",
+        "issue": 14,
+        "epic": "SERVICEKIT-V1-E0",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-02",
+        "title": "Audit log",
+        "size": "S",
+        "issue": 16,
+        "epic": "SERVICEKIT-V1-E0",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-03",
+        "title": "CI",
+        "size": "S",
+        "issue": 17,
+        "epic": "SERVICEKIT-V1-E0",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-05",
+        "title": "API contract in every service",
+        "size": "M",
+        "issue": 15,
+        "epic": "SERVICEKIT-V1-E0",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-07",
+        "title": "Service template",
+        "size": "L",
+        "issue": 13,
+        "epic": "SERVICEKIT-V1-E0",
+        "owner": "engineering",
+        "without": 16500,
+        "with": 6550,
+        "tokens": 49.67,
+        "daysWithout": 16.5,
+        "daysWith": 6.5
+      },
+      {
+        "id": "UPLOAD-V1-E2-01",
+        "title": "S3 bucket and IAM",
+        "size": "S",
+        "issue": 28,
+        "epic": "UPLOAD-V1-E2",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "UPLOAD-V1-E2-02",
+        "title": "Presigned upload URL",
+        "size": "M",
+        "issue": 29,
+        "epic": "UPLOAD-V1-E2",
+        "owner": "engineering",
+        "without": 8750,
+        "with": 3526,
+        "tokens": 26.49,
+        "daysWithout": 8.75,
+        "daysWith": 3.5
+      },
+      {
+        "id": "UPLOAD-V1-E2-03",
+        "title": "Upload confirmation and checks",
+        "size": "S",
+        "issue": 30,
+        "epic": "UPLOAD-V1-E2",
+        "owner": "engineering",
+        "without": 3250,
+        "with": 1510,
+        "tokens": 9.93,
+        "daysWithout": 3.25,
+        "daysWith": 1.5
+      },
+      {
+        "id": "UPLOAD-V1-E2-04",
+        "title": "Upload page UI",
+        "size": "M",
+        "issue": 31,
+        "epic": "UPLOAD-V1-E2",
         "owner": "engineering",
         "without": 8750,
         "with": 3526,
@@ -2312,10 +2339,10 @@ export const totalCost = {
     },
     "notPlanned": [
       {
-        "id": "CORE-V1-E0-55",
-        "title": "Naming conventions: products, versions, IDs, documents and issues",
-        "size": "S",
-        "personDays": 3,
+        "id": "CORE-V1-E0-57",
+        "title": "One product folder per service and core component, each with v1 and v2",
+        "size": "M",
+        "personDays": 8,
         "issue": null
       },
       {
@@ -2333,17 +2360,17 @@ export const totalCost = {
         "issue": null
       },
       {
-        "id": "SVC-V1-E1-10",
-        "title": "API keys for agents",
-        "size": "S",
-        "personDays": 3,
-        "issue": null
-      },
-      {
         "id": "SVC-V1-E9-01",
         "title": "Go-live and business-readiness epics for SVC and AutoRep",
         "size": "TBD",
         "personDays": null,
+        "issue": null
+      },
+      {
+        "id": "IDENTITY-V1-E1-10",
+        "title": "API keys for agents",
+        "size": "S",
+        "personDays": 3,
         "issue": null
       },
       {
@@ -2487,6 +2514,6 @@ export const totalCost = {
         "issue": null
       }
     ],
-    "notPlannedDays": 139
+    "notPlannedDays": 144
   }
 } as const;

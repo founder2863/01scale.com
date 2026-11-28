@@ -27,7 +27,7 @@ for (const unit of units.sort()) {
   const db = new PGlite();
   const schema = readFileSync(schemaFile, "utf8");
   const name = (schema.match(/create schema if not exists (\w+)/) ?? [])[1] ?? service;
-  // Stand-ins for what the service template (CORE-V1-E0-07) provides, so the grants run.
+  // Stand-ins for what the service template (SERVICEKIT-V1-E0-07) provides, so the grants run.
   const ownsAudit = new RegExp(`create table ${name}\\.audit_events`).test(schema);
   await db.exec(`
     create schema if not exists ${name};

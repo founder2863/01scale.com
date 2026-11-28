@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const DOC_URL =
-  "https://github.com/founder2863/01scale.com/blob/main/docs/architecture/ARCHITECTURE.md";
+  "https://github.com/founder2863/01scale.com/blob/main/docs/platform/architecture/ARCHITECTURE.md";
 
 const apps = [
   { name: APPS.docflow.name, note: "First app" },

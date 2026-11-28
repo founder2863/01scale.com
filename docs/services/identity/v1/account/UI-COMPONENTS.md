@@ -1,6 +1,6 @@
 # Account management service — UI components
 
-> **Version 1 · Identity, second part.** Status: UI components built in `@01scale/ui-identity` 0.3.0 (SVC-V1-E1-09), against a stand-in client; the service is designed, not built. Stories: `SVC-V1-E1-05`, `SVC-V1-E1-10`, `CORE-V1-E0-06`.
+> **Version 1 · Identity, second part.** Status: UI components built in `@01scale/ui-identity` 0.3.0 (IDENTITY-V1-E1-09), against a stand-in client; the service is designed, not built. Stories: `IDENTITY-V1-E1-05`, `IDENTITY-V1-E1-10`, `CORE-V1-E0-06`.
 
 Identity's account components, in the package `packages/ui-identity` with Login's. Any app can place them on its account page. Built: every component is shown live, in each of its states, on the module's UI Components page.
 

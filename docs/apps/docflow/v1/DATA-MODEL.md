@@ -2,7 +2,7 @@
 
 > **Version 1 · The app that connects the services.** Status: designed, not built. Stories: `DOCFLOW-V1-E0-09`, `DOCFLOW-V1-E2-05`, `DOCFLOW-V1-E5-01`, `DOCFLOW-V1-E5-02`, `DOCFLOW-V1-E5-03`, `DOCFLOW-V1-E5-04`, `DOCFLOW-V1-E5-05`, `DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`.
 
-What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../../architecture/DATABASE-DESIGN.md).
+What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).
 
 ## Entities
 

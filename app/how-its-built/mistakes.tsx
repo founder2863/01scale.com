@@ -71,7 +71,7 @@ export const mistakes: Mistake[] = [
       },
     ],
     links: [
-      { label: "Architecture decision", href: `${REPO}/blob/main/docs/architecture/ARCHITECTURE.md` },
+      { label: "Architecture decision", href: `${REPO}/blob/main/docs/platform/architecture/ARCHITECTURE.md` },
       { label: "Token cost ledger", href: `${REPO}/blob/main/docs/process/TOKEN-COSTS.md` },
     ],
   },
