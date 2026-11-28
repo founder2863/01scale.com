@@ -142,8 +142,8 @@
       "why": "Cost work: epic and stories"
     },
     "CORE-V1-E0-44": {
-      "product": 1.0,
-      "why": "Product names and versions"
+      "product": 0.5,
+      "why": "Story writing, naming rules and PRD drafts (product) with rename scripts, site and cost-script changes and the GitHub retitle (engineering); was 1.0 before the build, changed on its PR"
     },
     "01SCALE-V1-E0-47": {
       "product": 1.0,
@@ -236,6 +236,10 @@
     "CORE-V1-E8-18": {
       "product": 1.0,
       "why": "Cost and roadmap work"
+    },
+    "CORE-V1-E0-55": {
+      "product": 1.0,
+      "why": "Naming conventions: a requirement"
     }
   },
   "prerequisiteDefaults": {

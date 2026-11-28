@@ -59,7 +59,8 @@
     "CORE-V1-E8-14": "CORE-V1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",
     "CORE-V1-E8-15": "CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected",
     "CORE-V1-E8-16": "CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected",
-    "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)"
+    "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
+    "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)"
   },
   "sessions": [
     {
@@ -242,6 +243,19 @@
         }
       },
       "id": "bca467e6-6c9f-5e93-b12b-7c5143f68008",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 1.8856,
+      "rates_usd_per_million": {},
+      "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
       "splits": []
     }
   ],
@@ -4445,6 +4459,64 @@
       "tokens": 1169927,
       "output_tokens": 4323,
       "cost_usd": 0.3652
+    },
+    {
+      "session": "3837e261",
+      "n": 1,
+      "ts": "2026-11-28T14:33:24.618Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Plan the ID rename for E0-44: recount issues, references and paths; propose the old-to-new mapping, epic issues and folder tree",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1817704,
+      "output_tokens": 20819,
+      "cost_usd": 0.2454
+    },
+    {
+      "session": "3837e261",
+      "n": 2,
+      "ts": "2026-11-28T15:17:18.926Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Answer Nikhil's layering and PRD decisions; ask the open questions (agent access split, cost tooling, epic issues, labels)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 351144,
+      "output_tokens": 7433,
+      "cost_usd": 0.0455
+    },
+    {
+      "session": "3837e261",
+      "n": 3,
+      "ts": "2026-11-28T15:30:16.284Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Write the naming-conventions story (E0-55) and update E0-44 with Nikhil's answers; recount stories per epic",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1125351,
+      "output_tokens": 9981,
+      "cost_usd": null,
+      "estimated_usd": 0.5126
+    },
+    {
+      "session": "3837e261",
+      "n": 4,
+      "ts": "2026-11-28T15:37:07.021Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Build E0-44: freeze roadmap v6, rename IDs and move documents by script, split epics and decision logs, fix generators and cost scripts, draft three PRDs, link check, retitle 191 GitHub issues and attach sub-issues",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 47277275,
+      "output_tokens": 274505,
+      "cost_usd": null,
+      "estimated_usd": 11.7838
     }
   ]
 }

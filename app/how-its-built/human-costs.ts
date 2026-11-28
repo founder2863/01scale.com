@@ -25,7 +25,7 @@ export const humanCosts = {
     "stories": 186,
     "personDays": 1119,
     "cost": 1119000,
-    "tokenCost": 244.31,
+    "tokenCost": 244.6,
     "tbd": [
       "SVC-V1-E9-01"
     ]
@@ -52,7 +52,7 @@ export const humanCosts = {
         "stories": 14,
         "personDays": 101,
         "cost": 101000,
-        "tokenCost": 85.81,
+        "tokenCost": 86.1,
         "tbd": []
       },
       "soFar": {
@@ -798,9 +798,9 @@ export const humanCosts = {
       "done": false,
       "issue": null,
       "closed": null,
-      "tokenCost": 17.97,
+      "tokenCost": 18.26,
       "tokenCostShared": false,
-      "tokenCostPending": false
+      "tokenCostPending": true
     },
     {
       "id": "CORE-V1-E0-55",
