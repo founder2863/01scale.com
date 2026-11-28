@@ -152,7 +152,7 @@ As the owner, I want every platform service and core component treated as a prod
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #276. **Status: in progress** (PR #275).
+Issue #276. **Status: built (PR #275), 28 Nov 2026,** by script (`scripts/repo/restructure_e0_57.py`): 108 stories and 20 epics renamed, folders per service and core component with `v1` and `v2`, 54 GitHub issues updated (#277 and #278 created).
 
 ---
 

@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,123.5 million tokens.
+Updated 2026-11-28. 308 requests across 11 session(s). Total **$496.11** for 1,145.0 million tokens.
 
 ## Per story
 
@@ -43,7 +43,7 @@ Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,1
 | 01SCALE-V1-E0-43 · Platform Architecture diagram | 2 | 5.29M | $0.95 | $0.00 | $0.95 | 100% |
 | AUTOREP-V1-E6-03 · AutoRep overview diagram | 2 | 8.59M | $1.75 | $0.00 | $1.75 | 100% |
 | CORE-V1-E8 · Total projected cost (tab and stories) | 4 | 20.03M | $10.38 | $8.96 | $19.34 (part pending) | 75% |
-| CORE-V1-E0-44 · Product names and versions (story) | 10 | 63.73M | $41.32 | $0.08 | $41.39 | 100% |
+| CORE-V1-E0-44 · Product names and versions (story) | 10 | 63.73M | $39.52 | $0.08 | $39.59 | 100% |
 | 01SCALE-V1-E0-47 · Payments article on Expensive Mistakes | 7 | 8.83M | $1.51 | $0.00 | $1.51 (part pending) | 75% |
 | 01SCALE-V1-E0-45 · Total tokens so far on the Token Costs tab | 2 | 2.84M | $0.48 | $0.23 | $0.71 | 68% |
 | 01SCALE-V1-E0-46 · Expensive Mistakes tab and four lessons | 2 | 3.44M | $1.27 | $0.00 | $1.27 | 100% |
@@ -67,8 +67,9 @@ Updated 2026-11-28. 305 requests across 11 session(s). Total **$495.22** for 1,1
 | CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected | 3 | 35.44M | $3.41 | $5.49 | $8.90 | 37% |
 | CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected | 4 | 17.61M | $4.34 | $2.26 | $6.60 | 62% |
 | CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 5 | 6.72M | $1.93 | $0.00 | $1.93 | 100% |
-| 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 2 | 12.42M | $0.00 | $0.00 | $0.00 (part pending) | 72% |
-| **Total** | **191** | **897.00M** | **$241.84** | **$149.01** | **$390.85** (part pending) | **64%** |
+| 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 2 | 13.75M | $1.61 | $0.80 | $2.40 | 65% |
+| CORE-V1-E0-57 · One product folder per service and core component | 3 | 20.19M | $0.29 | $0.00 | $0.29 (part pending) | 100% |
+| **Total** | **194** | **918.52M** | **$241.94** | **$149.80** | **$391.74** (part pending) | **65%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -88,7 +89,7 @@ Each ledger row counts toward Product, Engineering or both (`docs/process/token-
 
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CORE-V1-E0 · Foundation | 111.8M | $31.41 | $26.32 | $57.73 | $16.56 | 149.9M | $62.10 | $19.63 | $81.72 | $79.47 | $139.45 | $96.03 | $235.48 |
+| CORE-V1-E0 · Foundation | 121.9M | $30.66 | $26.32 | $56.98 | $16.56 | 160.0M | $61.34 | $19.63 | $80.97 | $79.47 | $137.95 | $96.03 | $233.98 |
 | CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 169.7M | $45.97 | $18.52 | $64.50 | $76.16 | — | — | — | — | — | $64.50 | $76.16 | $140.66 |
 | GATEWAY-V1-E0 · Foundation | — | — | — | — | — | — | — | — | — | $26.49 | — | $26.49 | $26.49 |
 | GATEWAY-V1-E1 · Route protection | — | — | — | — | — | — | — | — | — | $9.93 | — | $9.93 | $9.93 |
@@ -112,19 +113,19 @@ Each ledger row counts toward Product, Engineering or both (`docs/process/token-
 | DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success | — | — | — | — | $41.94 | — | — | — | — | — | — | $41.94 | $41.94 |
 | DOCFLOW-V1-E15 · Chief Security Officer function: security requirements | — | — | — | — | $29.80 | — | — | — | — | — | — | $29.80 | $29.80 |
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $8.83 | — | — | — | — | — | — | $8.83 | $8.83 |
-| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 75.9M | $13.81 | $7.58 | $21.40 | $41.94 | 159.9M | $30.12 | $35.80 | $65.92 | $122.51 | $87.32 | $164.45 | $251.77 |
+| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 77.3M | $15.42 | $8.38 | $23.80 | $41.94 | 159.9M | $30.12 | $35.80 | $65.92 | $122.51 | $89.72 | $164.45 | $254.17 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 19.1M | $3.68 | $0.00 | $3.68 | — | — | — | — | — | — | $3.68 | — | $3.68 |
 | AutoRep V1 | 7.6M | $1.60 | $0.92 | $2.52 | — | 8.6M | $1.75 | $0.00 | $1.75 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 130.4M | — | — | $64.85 | — | 96.1M | — | — | $39.52 | — | $104.37 | — | $104.37 |
-| **Total** | 648.0M | $133.12 | $83.52 | $281.51 | $408.37 | 475.5M | $108.72 | $65.50 | $213.71 | $1,314.47 | $495.22 | $1,722.84 | $2,218.06 |
+| Pre-requisites | 130.4M | — | — | $64.86 | — | 96.1M | — | — | $39.51 | — | $104.37 | — | $104.37 |
+| **Total** | 659.4M | $133.98 | $84.32 | $283.17 | $408.37 | 485.6M | $107.97 | $65.50 | $212.95 | $1,314.47 | $496.12 | $1,722.84 | $2,218.96 |
 
 ## Totals
 
-- Build $241.84, rework $149.01, scaffolding $104.37.
-- Token yield across stories (build ÷ build + rework): 64%.
-- 17 pending request(s) were never priced by the tool; estimated at about $15.77 from their measured tokens at list prices (an upper bound), not included in the totals above.
-- Share of all tokens that went into kept story work: 51%.
+- Build $241.94, rework $149.80, scaffolding $104.37.
+- Token yield across stories (build ÷ build + rework): 65%.
+- 17 pending request(s) were never priced by the tool; estimated at about $17.60 from their measured tokens at list prices (an upper bound), not included in the totals above.
+- Share of all tokens that went into kept story work: 52%.
 
 ## Definitions
 

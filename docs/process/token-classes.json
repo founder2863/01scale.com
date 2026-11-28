@@ -244,6 +244,10 @@
     "01SCALE-V1-E0-56": {
       "product": 1.0,
       "why": "Non-technical documents (lessons), like 01SCALE-V1-E0-46"
+    },
+    "CORE-V1-E0-57": {
+      "product": 0.5,
+      "why": "Naming rules and PRD drafts (product) with rename scripts, generator changes and the GitHub update (engineering), like CORE-V1-E0-44"
     }
   },
   "prerequisiteDefaults": {

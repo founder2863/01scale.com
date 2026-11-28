@@ -14,13 +14,13 @@ export const totalCost = {
   },
   "productShare": 0.1,
   "soFar": {
-    "tokensSpent": 491.46,
+    "tokensSpent": 492.35,
     "tokensPending": 23,
     "stories": 45,
     "productDays": 50.5,
     "devDays": 223.75,
     "humanCost": 274250,
-    "storyTokenCost": 229.06,
+    "storyTokenCost": 227.26,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -404,7 +404,7 @@ export const totalCost = {
         "productDays": 15.0,
         "devDays": 3.75,
         "cost": 18750,
-        "tokenCost": 41.39,
+        "tokenCost": 39.59,
         "basis": "roadmap v6"
       },
       {

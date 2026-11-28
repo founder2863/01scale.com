@@ -18,14 +18,14 @@ export const humanCosts = {
     "stories": 45,
     "personDays": 247,
     "cost": 247000,
-    "tokenCost": 229.06,
+    "tokenCost": 227.26,
     "tbd": []
   },
   "projected": {
     "stories": 187,
     "personDays": 1127,
     "cost": 1127000,
-    "tokenCost": 267.73,
+    "tokenCost": 266.22,
     "tbd": [
       "SVC-V1-E9-01"
     ]
@@ -52,14 +52,14 @@ export const humanCosts = {
         "stories": 9,
         "personDays": 69,
         "cost": 69000,
-        "tokenCost": 108.28,
+        "tokenCost": 106.77,
         "tbd": []
       },
       "soFar": {
         "stories": 5,
         "personDays": 37,
         "cost": 37000,
-        "tokenCost": 98.59,
+        "tokenCost": 96.79,
         "tbd": []
       }
     },
@@ -744,7 +744,7 @@ export const humanCosts = {
       "done": true,
       "issue": 133,
       "closed": "2026-11-28",
-      "tokenCost": 41.39,
+      "tokenCost": 39.59,
       "tokenCostShared": false,
       "tokenCostPending": false
     },
@@ -774,9 +774,9 @@ export const humanCosts = {
       "done": false,
       "issue": null,
       "closed": null,
-      "tokenCost": null,
+      "tokenCost": 0.29,
       "tokenCostShared": false,
-      "tokenCostPending": false
+      "tokenCostPending": true
     },
     {
       "id": "CORE-V1-E8-02",
@@ -3550,8 +3550,8 @@ export const humanCosts = {
     {
       "key": "01SCALE-V1-E0-56",
       "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-      "cost": null,
-      "pending": true
+      "cost": 2.4,
+      "pending": false
     }
   ]
 } as const;

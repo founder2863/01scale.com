@@ -61,7 +61,8 @@
     "CORE-V1-E8-16": "CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected",
     "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
     "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
-    "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product"
+    "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
+    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component"
   },
   "sessions": [
     {
@@ -254,7 +255,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 23.4275,
+      "tool_total_usd": 27.638,
       "rates_usd_per_million": {},
       "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
       "splits": []
@@ -4473,7 +4474,7 @@
       ],
       "tokens": 1817704,
       "output_tokens": 20819,
-      "cost_usd": 1.6494
+      "cost_usd": 1.5225
     },
     {
       "session": "3837e261",
@@ -4487,7 +4488,7 @@
       ],
       "tokens": 351144,
       "output_tokens": 7433,
-      "cost_usd": 0.3061
+      "cost_usd": 0.2825
     },
     {
       "session": "3837e261",
@@ -4501,7 +4502,7 @@
       ],
       "tokens": 1125351,
       "output_tokens": 9981,
-      "cost_usd": 0.4902
+      "cost_usd": 0.4525
     },
     {
       "session": "3837e261",
@@ -4515,7 +4516,7 @@
       ],
       "tokens": 52402397,
       "output_tokens": 284450,
-      "cost_usd": 20.9818
+      "cost_usd": 19.3682
     },
     {
       "session": "3837e261",
@@ -4529,8 +4530,7 @@
       ],
       "tokens": 8910399,
       "output_tokens": 14312,
-      "cost_usd": null,
-      "estimated_usd": 2.3134
+      "cost_usd": 1.6057
     },
     {
       "session": "3837e261",
@@ -4542,10 +4542,53 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 3504676,
-      "output_tokens": 5312,
+      "tokens": 4834688,
+      "output_tokens": 7503,
+      "cost_usd": 0.7971
+    },
+    {
+      "session": "3837e261",
+      "n": 7,
+      "ts": "2026-11-28T16:57:14.419Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Read Nikhil's review on PR #275 (folders per product, v1 and v2, evals, architecture); ask about service PRDs, IDs, Core, evals",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1343757,
+      "output_tokens": 4220,
+      "cost_usd": 0.2927
+    },
+    {
+      "session": "3837e261",
+      "n": 8,
+      "ts": "2026-11-28T17:21:53.416Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Propose the final prefixes, folders, evals split and story mapping; list the discrepancies to confirm",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 916735,
+      "output_tokens": 6286,
       "cost_usd": null,
-      "estimated_usd": 0.8577
+      "estimated_usd": 0.3378
+    },
+    {
+      "session": "3837e261",
+      "n": 9,
+      "ts": "2026-11-28T17:27:53.973Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Build CORE-V1-E0-57: amend the naming rules, rename 108 stories and 20 epics by script, folders per service and core component with v1 and v2, PRD drafts, evals and decisions split, 54 GitHub issues updated",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 17929818,
+      "output_tokens": 102864,
+      "cost_usd": null,
+      "estimated_usd": 4.6652
     }
   ]
 }
