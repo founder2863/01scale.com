@@ -60,7 +60,8 @@
     "CORE-V1-E8-15": "CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected",
     "CORE-V1-E8-16": "CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected",
     "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-    "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)"
+    "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
+    "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product"
   },
   "sessions": [
     {
@@ -253,7 +254,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 1.8856,
+      "tool_total_usd": 23.4275,
       "rates_usd_per_million": {},
       "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
       "splits": []
@@ -4472,7 +4473,7 @@
       ],
       "tokens": 1817704,
       "output_tokens": 20819,
-      "cost_usd": 0.2454
+      "cost_usd": 1.6494
     },
     {
       "session": "3837e261",
@@ -4486,7 +4487,7 @@
       ],
       "tokens": 351144,
       "output_tokens": 7433,
-      "cost_usd": 0.0455
+      "cost_usd": 0.3061
     },
     {
       "session": "3837e261",
@@ -4500,8 +4501,7 @@
       ],
       "tokens": 1125351,
       "output_tokens": 9981,
-      "cost_usd": null,
-      "estimated_usd": 0.5126
+      "cost_usd": 0.4902
     },
     {
       "session": "3837e261",
@@ -4513,10 +4513,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 47277275,
-      "output_tokens": 274505,
-      "cost_usd": null,
-      "estimated_usd": 11.7838
+      "tokens": 52402397,
+      "output_tokens": 284450,
+      "cost_usd": 20.9818
+    },
+    {
+      "session": "3837e261",
+      "n": 5,
+      "ts": "2026-11-28T16:15:31.363Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "build",
+      "summary": "Write the Expensive Mistakes article on the ID rename, with its story",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5029045,
+      "output_tokens": 9874,
+      "cost_usd": null
     }
   ]
 }

@@ -240,6 +240,10 @@
     "CORE-V1-E0-55": {
       "product": 1.0,
       "why": "Naming conventions: a requirement"
+    },
+    "01SCALE-V1-E0-56": {
+      "product": 1.0,
+      "why": "Non-technical documents (lessons), like 01SCALE-V1-E0-46"
     }
   },
   "prerequisiteDefaults": {

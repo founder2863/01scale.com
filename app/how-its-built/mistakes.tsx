@@ -6,6 +6,7 @@ import { costs } from "./costs";
 
 const REPO = "https://github.com/founder2863/01scale.com";
 const m = costs.mistakes;
+const n = m.namedByPhase;
 const usd = (value: number | null) => (value === null ? "pending" : `$${value.toFixed(2)}`);
 
 export type Mistake = {
@@ -232,6 +233,69 @@ export const mistakes: Mistake[] = [
     links: [
       { label: "Pull request #119", href: `${REPO}/pull/119` },
       { label: "Pull request #121", href: `${REPO}/pull/121` },
+    ],
+  },
+  {
+    slug: "named-by-phase",
+    title: "Named by phase, not by product",
+    oneLine: "Every story was numbered by its release phase; once the products were clear, 229 IDs, 92 documents and 180 issues had to be renamed.",
+    cost: `${usd(n.total)} to decide and rename`,
+    sections: [
+      {
+        heading: "What happened",
+        body: (
+          <p>
+            From the first day, stories were named after the release they belonged to: MVP1-E3-02,
+            MVP2-E8-01. But 01scale is built as products: Platform Core, the platform services, DocFlow,
+            AutoRep and the site itself, each with its own versions. A phase ID says when, not what. On
+            22 November I decided to put the product and version in every ID and folder, and wrote it up
+            as a story. When I built it on 28 November, it touched 229 stories, 32 epics, 92 documents
+            moved, 206 files rewritten and all 180 GitHub issues, which became two levels: an issue per
+            epic, with its stories as sub-issues.
+          </p>
+        ),
+      },
+      {
+        heading: "What it cost",
+        body: (
+          <p>
+            Deciding the new names cost {usd(n.decide)}, and {usd(n.decideAfterBreak)} of that came from
+            two requests sent after a long break (see <em>The cold-cache tax</em>). Doing it cost{" "}
+            {usd(n.build)}, by script and with four agents updating GitHub side by side: {usd(n.total)} in
+            all. Waiting cost too: between the decision and the build, the issues grew from 85 to 180
+            and the references from 2,359 to 3,010, and the estimate rose from $12–25 to $25–45. And it
+            leaves a seam: about 5,300 old IDs stay in frozen roadmap versions and merged pull requests,
+            linked to the new ones by a map file.
+          </p>
+        ),
+      },
+      {
+        heading: "Why it happened",
+        body: (
+          <p>
+            I named the work after the plan&apos;s timeline before deciding what the products were.
+            Phases were the first structure I had; the layers (Core, then services, then apps) and the
+            site as a product of its own came later. An ID is repeated by every document, issue, script
+            and page that mentions the work, so changing it later means changing all of them.
+          </p>
+        ),
+      },
+      {
+        heading: "What I do now",
+        body: (
+          <ul className="plain-list">
+            <li>Decide the products and their layers first, then name the work after them: an ID says which product and version, never when it ships.</li>
+            <li>Write the naming rules down as a requirement, once, in the lowest layer, so every product follows the same rules.</li>
+            <li>Once a rename is decided, do it straight away: every day of new work adds references to change.</li>
+            <li>Rename by script, with a map from old to new, and leave history as it was written.</li>
+          </ul>
+        ),
+      },
+    ],
+    links: [
+      { label: "Naming conventions (Platform Core PRD §4)", href: `${REPO}/blob/main/docs/platform/core/v1/PRD.md` },
+      { label: "Pull request #273", href: `${REPO}/pull/273` },
+      { label: "Old to new IDs", href: `${REPO}/blob/main/docs/process/id-map.json` },
     ],
   },
 ];

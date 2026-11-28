@@ -427,13 +427,13 @@ export const costs = {
       "key": "CORE-V1-E0-44",
       "name": "CORE-V1-E0-44 · Product names and versions (story)",
       "requests": 10,
-      "buildTokens": 58315543,
+      "buildTokens": 63440665,
       "reworkTokens": 289300,
-      "buildCost": 18.18,
+      "buildCost": 41.32,
       "reworkCost": 0.08,
-      "totalCost": 18.26,
+      "totalCost": 41.39,
       "yield": 100,
-      "pending": true
+      "pending": false
     },
     {
       "key": "01SCALE-V1-E0-47",
@@ -710,14 +710,26 @@ export const costs = {
       "totalCost": 1.93,
       "yield": 100,
       "pending": false
+    },
+    {
+      "key": "01SCALE-V1-E0-56",
+      "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
+      "requests": 1,
+      "buildTokens": 5029045,
+      "reworkTokens": 0,
+      "buildCost": 0,
+      "reworkCost": 0,
+      "totalCost": 0,
+      "yield": 100,
+      "pending": true
     }
   ],
   "storyTotals": {
-    "requests": 189,
-    "tokens": 879457089,
-    "buildCost": 218.71,
+    "requests": 190,
+    "tokens": 889611256,
+    "buildCost": 241.84,
     "reworkCost": 149.01,
-    "cost": 367.71,
+    "cost": 390.85,
     "yield": 64,
     "pending": true
   },
@@ -765,17 +777,17 @@ export const costs = {
     "cost": 104.37
   },
   "totals": {
-    "requests": 303,
-    "tokens": 1105952531,
-    "cost": 472.08,
-    "buildCost": 218.71,
+    "requests": 304,
+    "tokens": 1116106698,
+    "cost": 495.22,
+    "buildCost": 241.84,
     "reworkCost": 149.01,
     "scaffoldingCost": 104.37,
     "storyYield": 64,
     "overallYield": 51,
-    "pendingRequests": 23,
-    "pendingEstimate": 24.89,
-    "pendingEstimated": 17
+    "pendingRequests": 22,
+    "pendingEstimate": 12.59,
+    "pendingEstimated": 15
   },
   "byKind": {
     "input": 0.2,
@@ -801,14 +813,22 @@ export const costs = {
     "reloads": {
       "requests": 14,
       "cost": 105.4,
-      "share": 22,
+      "share": 21,
       "median": 8.2,
-      "typical": 0.67,
-      "extra": 96.09
+      "typical": 0.68,
+      "extra": 95.87
     },
     "mergedTooSoon": {
       "requests": 1,
       "cost": 0.46
+    },
+    "namedByPhase": {
+      "decide": 17.97,
+      "decideAfterBreak": 16.61,
+      "build": 23.43,
+      "total": 41.39,
+      "tokens": 63729965,
+      "pending": false
     }
   },
   "split": {
@@ -818,26 +838,26 @@ export const costs = {
         "name": "CORE-V1-E0 · Foundation",
         "product": {
           "actual": {
-            "tokens": 110314230,
-            "build": 20.56,
+            "tokens": 112876790,
+            "build": 32.12,
             "rework": 26.32,
-            "total": 46.88
+            "total": 58.44
           },
           "projected": 16.56
         },
         "engineering": {
           "actual": {
-            "tokens": 147640720,
-            "build": 50.76,
+            "tokens": 150203280,
+            "build": 62.33,
             "rework": 19.63,
-            "total": 70.39
+            "total": 81.96
           },
           "projected": 211.91
         },
         "grand": {
-          "actual": 117.27,
+          "actual": 140.4,
           "projected": 228.47,
-          "total": 345.74
+          "total": 368.87
         }
       },
       {
@@ -1277,7 +1297,7 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 63524254,
+            "tokens": 68553299,
             "build": 13.81,
             "rework": 7.58,
             "total": 21.4
@@ -1379,7 +1399,7 @@ export const costs = {
           "tokens": 130353053,
           "build": null,
           "rework": null,
-          "total": 64.86
+          "total": 64.85
         },
         "projected": null
       },
@@ -1388,7 +1408,7 @@ export const costs = {
           "tokens": 96142389,
           "build": null,
           "rework": null,
-          "total": 39.51
+          "total": 39.52
         },
         "projected": null
       },
@@ -1403,26 +1423,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 633001253,
-          "build": 121.55,
+          "tokens": 640592858,
+          "build": 133.12,
           "rework": 83.52,
-          "total": 269.95
+          "total": 281.51
         },
         "projected": 408.37
       },
       "engineering": {
         "actual": {
-          "tokens": 472951279,
-          "build": 97.15,
+          "tokens": 475513839,
+          "build": 108.72,
           "rework": 65.5,
-          "total": 202.13
+          "total": 213.71
         },
         "projected": 1314.47
       },
       "grand": {
-        "actual": 472.08,
+        "actual": 495.22,
         "projected": 1722.84,
-        "total": 2194.92
+        "total": 2218.06
       }
     },
     "roadmap": {
@@ -1434,6 +1454,12 @@ export const costs = {
     "tokensWhy": "Projected token cost when working with Claude Code: each remaining story's size in person-days times the measured cost per person-day of the stories built so far (from the token ledger), times 3 for engineering stories (code, tests and fixes cost more than the design and site work measured so far) and 1 for product stories, plus 25% for questions and process, the measured share of scaffolding (Nikhil, 27 Nov 2026: x3 for engineering)."
   },
   "mostExpensive": [
+    {
+      "summary": "Build E0-44: freeze roadmap v6, rename IDs and move documents by script, split epics and decision logs, fix generators and cost scripts, draft three PRDs, link check, retitle 191 GitHub issues and attach sub-issues",
+      "cost": 20.98,
+      "tokens": 52402397,
+      "outputTokens": 284450
+    },
     {
       "summary": "One skill per design document: recommendation",
       "cost": 9.29,
@@ -1457,12 +1483,6 @@ export const costs = {
       "cost": 8.96,
       "tokens": 5041623,
       "outputTokens": 8900
-    },
-    {
-      "summary": "Explain a merge conflict (after a long break)",
-      "cost": 8.96,
-      "tokens": 2663343,
-      "outputTokens": 1369
     }
   ]
 };

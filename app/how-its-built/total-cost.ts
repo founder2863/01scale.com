@@ -14,13 +14,13 @@ export const totalCost = {
   },
   "productShare": 0.1,
   "soFar": {
-    "tokensSpent": 468.32,
-    "tokensPending": 23,
-    "stories": 44,
-    "productDays": 50.25,
-    "devDays": 220.75,
-    "humanCost": 271000,
-    "storyTokenCost": 205.93,
+    "tokensSpent": 491.46,
+    "tokensPending": 22,
+    "stories": 45,
+    "productDays": 50.5,
+    "devDays": 223.75,
+    "humanCost": 274250,
+    "storyTokenCost": 229.06,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -404,8 +404,19 @@ export const totalCost = {
         "productDays": 15.0,
         "devDays": 3.75,
         "cost": 18750,
-        "tokenCost": 18.26,
+        "tokenCost": 41.39,
         "basis": "roadmap v6"
+      },
+      {
+        "id": "CORE-V1-E0-55",
+        "title": "Naming conventions: products, versions, IDs, documents and issues",
+        "size": "S",
+        "issue": 271,
+        "productDays": 0.25,
+        "devDays": 3.0,
+        "cost": 3250,
+        "tokenCost": null,
+        "basis": "engineering, size plus sprint product work"
       },
       {
         "id": "CORE-V1-E8-09",
@@ -2312,13 +2323,6 @@ export const totalCost = {
     },
     "notPlanned": [
       {
-        "id": "CORE-V1-E0-55",
-        "title": "Naming conventions: products, versions, IDs, documents and issues",
-        "size": "S",
-        "personDays": 3,
-        "issue": null
-      },
-      {
         "id": "CORE-V1-E8-17",
         "title": "Pre-requisite work as an epic with stories and a projection",
         "size": "M",
@@ -2344,6 +2348,13 @@ export const totalCost = {
         "title": "Go-live and business-readiness epics for SVC and AutoRep",
         "size": "TBD",
         "personDays": null,
+        "issue": null
+      },
+      {
+        "id": "01SCALE-V1-E0-56",
+        "title": "Expensive mistake: named by phase, not by product",
+        "size": "S",
+        "personDays": 3,
         "issue": null
       },
       {
