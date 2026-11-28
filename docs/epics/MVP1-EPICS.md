@@ -507,31 +507,29 @@ As a visitor on Platform Architecture, I want the diagram to show every business
 
 
 ### MVP1-E0-44 · Product names and versions in folders, documents and story IDs — L
-As the owner, I want every product's documents and stories named by product and version, in the same structure as the website, so anyone can tell which product and version a file or story belongs to (Nikhil's decisions, 22 Nov 2026; to be built later).
-- **AC1:** Documents follow the website's structure: product, then version, then fixed file names (`PRD.md`, `EPICS.md`, `DECISIONS.md`). A light scheme: one PRD for Platform Core, one for all platform services, one per app.
-  ```
-  docs/platform/core/v1/      PRD.md EPICS.md DECISIONS.md   (Platform Core)
-  docs/services/v1/           PRD.md EPICS.md DECISIONS.md   (all services, one release)
-  docs/services/<service>/v1/ the service's design documents  (versioned per service, as on the site)
-  docs/apps/docflow/v1/       PRD.md EPICS.md DECISIONS.md
-  docs/apps/autorep/v1/       PRD.md EPICS.md DECISIONS.md
-  docs/site-01scale/v1/       PRD.md EPICS.md DECISIONS.md   (the website itself)
-  ```
-  The website is not an app: it uses no platform service and is not listed under Products, so its documents sit outside `docs/apps/` (Nikhil's decision, 22 Nov 2026).
-  Architecture, process, evals and infrastructure documents stay where they are: they belong to no single product.
-- **AC2:** Today's documents are split into that structure: `MVP1-PRD.md` into Platform Core, services and DocFlow V1; `MVP1-EPICS.md` by each story's owner; `AUTOREP-PRD.md` and `AUTOREP-EPICS.md` into `apps/autorep/v1/`; the decision logs beside their product. Epic E0's stories about the site itself (home page, menus, product pages, How It's Built) go to `site-01scale/v1/`. Content is not changed, only moved.
-- **AC3:** Story IDs take the product and version, keeping the epic and story numbers: `CORE-V1-E0-07`, `SVC-V1-E1-02`, `DOCFLOW-V1-E5-01`, `AUTOREP-V1-E2-03`, `SITE-V1-E0-14`. The 85 GitHub issues are retitled, each body gains "Previously `MVP1-E1-02`", and labels move from `mvp1`/`epic:E#` to the product and version. Merged pull requests, commit messages and dated reviews keep the old IDs: history is not rewritten.
+As the owner, I want every product's documents and stories named by product and version, in the same structure as the website, so anyone can tell which product and version a file or story belongs to (Nikhil's decisions, 22 and 28 Nov 2026). This story applies the naming conventions of `MVP1-E0-55` to the repository and to GitHub; the rules themselves live there.
+- **AC1:** Documents follow `MVP1-E0-55` AC5: one folder per product version, with `PRD.md`, `EPICS.md`, `DECISIONS.md` and the product's design documents. DocFlow's design documents move up to `docs/apps/docflow/v1/` (specific to DocFlow); the gateway and service-kit design documents move down to `docs/platform/core/<component>/v1/` (generic); every service's design documents move to `docs/services/<service>/v1/`.
+- **AC2:** Today's documents are moved into that structure, by product as decided by Nikhil on 28 Nov 2026:
+  - `MVP1-PRD.md` and `MVP2-PRD.md` are DocFlow's PRDs (V1 and V2) and move whole; `AUTOREP-PRD.md` and `AUTOREP-EPICS.md` move to `docs/apps/autorep/v1/`.
+  - The 01scale, Core and Services PRDs are new. Claude drafts them only from what already exists (`ARCHITECTURE.md`, `scripts/site/platform_core.py`, the stories, CLAUDE.md), invents nothing, marks them as drafts, and Nikhil reviews them in the PR. PRDs refer downward only (`MVP1-E0-55` AC6).
+  - `MVP1-EPICS.md` and `MVP2-EPICS.md` are split by each story's product: the site's own stories to 01scale; the foundation, repository structure, naming, design skills and cost tooling to Core (E0-12, E0-13, E0-44, E0-55, E8-02 to E8-09, E8-12 to E8-18); the pages that show them to 01scale (E0-17, E0-31, E0-45 to E0-47, E0-54, E8-01, E8-10, E8-11); the eval harness (E0-04) to the Extraction service; route protection (E1-06) to Core; the services' stories to Services; DocFlow's to DocFlow.
+  - The decision logs move by entry: MVP1-E0's gateway and events entries to Core, its Products-menu entries to 01scale; MVP1-E1 and MVP1-E5 to Services; MVP1-E8 to Core; AUTOREP-E1 to AutoRep.
+  - Content is not changed, only moved, except where this story says otherwise.
+- **AC3:** Story IDs follow `MVP1-E0-55` AC4, keeping the epic and story numbers. The full old → new mapping is written once, by the rename script, to `docs/process/id-map.json`. Every story issue is retitled, its body gains "Previously `MVP1-E1-02`", and its labels move from `mvp1`/`epic:E#` to the product, version and epic (`MVP1-E0-55` AC7). Merged pull requests, commit messages, dated reviews and frozen roadmap versions keep the old IDs: history is not rewritten. Short references such as "E8-02" in current documents are written out in full under the new IDs, so they cannot be confused with the V2 epics that reuse the numbers E8 to E16.
 - **AC4:** Every rename is a move (`git mv`), so history follows the file. Website addresses do not change (`/products/docflow`, `/products/docflow/v2`; decided on PR #118); any repository link that changes is updated in the same PR, and a check finds no broken link.
 - **AC5:** Everything that names a path or an ID is updated in the same PR:
-  - `CLAUDE.md`: "Where things live", "Issue IDs", the workflow steps that name paths (4, 6, 8) and "Current status";
-  - `docs/process/DESIGN-RULES.md` and the 10 skills in `.claude/skills/`;
+  - `CLAUDE.md`: "Where things live", "Issue IDs" (an epic issue first, then its stories as sub-issues), the workflow steps that name paths (4, 6, 8) and "Current status";
+  - `docs/process/DESIGN-RULES.md`, `docs/process/STATUS.md` and the skills in `.claude/skills/`;
   - the generators and checks: `scripts/site/build_products.py`, `render.py`, the `*_design.py` files, `platform_core.py`, `review_architecture.py` and `check_schema.mjs`;
-  - token costs: the story keys in `docs/process/token-ledger.json`, `scripts/costs/` and `TOKEN-COSTS.md`;
-  - the site's links to GitHub documents (`app/products/sections.tsx`, `apps.ts`, the app pages) and its Requirement EPIC section;
+  - token costs: the story keys in `docs/process/token-ledger.json`, `docs/process/token-classes.json`, `docs/process/cost-model.json`, `scripts/costs/` and `TOKEN-COSTS.md`; the scripts that read frozen roadmap data translate it through `docs/process/id-map.json`;
+  - the site's links to GitHub documents (`app/products/sections.tsx`, `apps.ts`, the app pages), its Requirement EPIC section and `app/apis/endpoints.ts`;
   - story references in `ARCHITECTURE.md`, `API-DESIGN.md`, `DATABASE-DESIGN.md`, `EVALS.md`, the PRDs, decision logs and `README.md`.
-- **AC6:** `npm run site:data`, `npm run schema:check`, `npm run costs` and the build pass, and the site shows the same content as before.
-- **Estimate (22 Nov 2026, before the work):** about 20M tokens, mostly re-read context (cache reads), about **$12–25** at Claude Opus 5.5 API prices ($4/$20 per million in and out, $0.20 cache reads). Basis: 2,359 ID references in 174 files and 148 document paths, changed by script rather than by hand (about 40–60 tool calls, about $5–10); 85 issues retitled one call each (about $3–5); checks and fixes (about $4–10). Compared with the measured "API and database design for every story" ($11.17) and "design skills" ($20.66). Measured afterwards with `npm run costs`.
-- **Service:** Site (`apps/web`), docs, design tooling and GitHub issues
+- **AC6:** `npm run site:data`, `npm run schema:check`, `npm run costs` and the build pass, and the site shows the same content as before, except: the eval harness moves from the Platform Core page to the Extraction service page (Nikhil, 28 Nov 2026), and the Token Costs table has a row per new epic. Roadmap v1 to v6 stay frozen with the old IDs (v6 frozen in its own commit first); roadmap v7 (`MVP1-E8-18`) uses the new IDs.
+- **AC7 · Two-level GitHub issues (Nikhil, 28 Nov 2026):** every epic has one issue under the new naming (for example `[DOCFLOW-V1-E5] <epic title>`) with the epic's goal and scope, and each of its story issues is attached as a GitHub sub-issue. The 16 existing epic issues (#5 to #12, #194, #209 to #214, #241) are retitled and reused; new epic issues are created only where an epic is split between products. An epic issue is closed when all its stories are closed. V2 and AutoRep get no epic issues while their stories have none (AutoRep's stories stay in the file only, per CLAUDE.md, unless Nikhil says otherwise).
+- **AC8 · Go-live and business epics (Nikhil, 28 Nov 2026):** every customer-facing product (DocFlow, AutoRep, SVC for developers) has its own go-live, operations and business-readiness epics; CORE and 01scale have none. Today's E9 to E16 were written for the DocFlow launch and move unchanged to `DOCFLOW-V1-E9` to `E16`. Writing those epics for SVC and AutoRep is `MVP1-E9-15` (#261), which becomes `SVC-V1-E9-01` under a new `SVC-V1-E9` epic issue and is added to the epics file; it is not written in this story.
+- **AC9 · Agent access split (Nikhil, 28 Nov 2026):** `MVP1-E0-06` holds two layers. The API keys (created, listed and revoked in Identity, stored as hashes in `identity.api_keys`, endpoints `/api/identity/v1/api-keys`) become a new Identity story, `SVC-V1-E1-10`; `CORE-V1-E0-06` keeps the gateway accepting keys with scopes, the audit entries and the MCP server in every service.
+- **Estimate (28 Nov 2026, recounted before the work):** about 40M tokens, mostly re-read context, about **$25–45** at Claude Opus 5.5 API prices ($4/$20 per million in and out, $0.20 cache reads). Basis: 3,010 full ID references in 202 current files plus 305 short references in 35 files (about 5,300 more in frozen roadmap versions and the dated review stay unchanged; about 850 in generated files are regenerated), 258 document path references in 103 files and 92 files moved, all changed by script (about $8–15); 180 GitHub issues (164 stories, 16 epics): each story issue read, updated and attached as a sub-issue, 16 epic issues retitled, 9 epic issues and 2 story issues (`MVP1-E0-55`, `SVC-V1-E1-10`) created, about 530 calls batched about 20 a step (about $10–18); checks and fixes (about $6–12). The 22 Nov estimate (2,359 references in 174 files, 148 paths, 85 issues, $12–25) is replaced. Measured afterwards with `npm run costs`.
+- **Service:** Platform Core (repository structure and naming); docs, design tooling, the site's data and GitHub issues
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
@@ -658,6 +656,32 @@ As a hiring manager, I want to see what is left to build and in what order, with
 - **Database design:** No tables.
 
 **Status: built (#188). `npm run roadmap` (`scripts/site/roadmap.py`, now `roadmap:v1` and `scripts/site/roadmap_v1.py`) reads ROADMAP.md (now `docs/process/roadmap/v1/`), the epics files and the done list in `docs/process/cost-model.json` into `app/how-its-built/roadmap.ts`, and stops if a day count typed in ROADMAP.md does not match the sizes. Issue numbers come from GitHub when online and are kept from the last run when offline.**
+
+### MVP1-E0-55 · Naming conventions: products, versions, IDs, documents and issues — S
+As the owner, I want one written set of naming rules for every product, version, story, document and GitHub issue, so everything else in 01scale is built on the same names and anyone can tell where a file or story belongs (Nikhil, 28 Nov 2026). This is a platform requirement: it lives in Platform Core, and every other product follows it.
+- **AC1 · Products.** Each product has one prefix, in capitals: `01SCALE` (the portfolio site, 01scale.com), `CORE` (Platform Core: what the services are built on), `SVC` (the platform services, as one release), `DOCFLOW` and `AUTOREP` (the apps). A new app gets its own prefix when its PRD is written.
+- **AC2 · Layers: generic goes down, specific goes up.** Work that more than one product could use belongs to the lowest layer it is generic for (CORE, then SVC); work specific to one app or to the site belongs to that product. Repository structure, naming conventions, design skills and cost tooling are generic and belong to CORE; the pages that show them on 01scale.com belong to 01SCALE. A capability stays with the product that needs it (for example the eval harness with Extraction) until a second product needs it, and only then moves down.
+- **AC3 · Versions.** Each product has its own versions, `V1`, `V2`, …. The phases MVP1 and MVP2 are no longer part of any ID: MVP1 work is V1 of its product and MVP2 work is V2. An app version names the service and core versions it is built on.
+- **AC4 · IDs.** An epic is `<PRODUCT>-V<N>-E<epic>` and a story is `<PRODUCT>-V<N>-E<epic>-<NN>`, for example `CORE-V1-E0-07`, `SVC-V1-E1-02`, `DOCFLOW-V1-E5-01`, `AUTOREP-V1-E2-03`, `01SCALE-V1-E0-14`. Epic and story numbers are kept when work moves between products and are never reused. Story number `00` in every epic is reserved for that epic's product-only "PRD and epic" story (MVP1-E8-18). Every story keeps one ID and one issue; phases (product, engineering) are never in the ID.
+- **AC5 · Documents.** Each product version has one folder holding fixed file names: `PRD.md`, `EPICS.md`, `DECISIONS.md`, and the product's design documents beside them.
+  ```
+  docs/01scale/v1/                  the portfolio site
+  docs/platform/core/v1/            Platform Core (+ gateway/, service-kit/ design documents)
+  docs/services/v1/                 all platform services, one release
+  docs/services/<service>/v1/       each service's design documents (versioned per service)
+  docs/apps/docflow/v1/  …/v2/      DocFlow (+ its design documents)
+  docs/apps/autorep/v1/             AutoRep
+  ```
+  Architecture, process, evals and infrastructure documents belong to no single product and stay where they are.
+- **AC6 · PRDs refer downward only.** There are five PRDs: 01scale, Core, Services, DocFlow and AutoRep. The Services PRD may refer to the Core PRD; the DocFlow and AutoRep PRDs may refer to the Services or Core PRD; no PRD repeats what a lower one says, and none refers upward.
+- **AC7 · GitHub issues, two levels.** Every epic has one issue, titled `[<EPIC-ID>] <epic title>`, holding the epic's goal and scope; each of its stories has one issue, titled `[<STORY-ID>] <story title>`, attached as a GitHub sub-issue of the epic issue. The epic issue is created first. It is closed when all its stories are closed. Labels: `product:<01scale|core|svc|docflow|autorep>`, the version (`v1`), `epic:<EPIC-ID>`, plus `service:<name>` and `llm` where they apply; epic issues also carry `epic`. AutoRep keeps its stories in its file only, with no issues, unless Nikhil says otherwise.
+- **AC8 · History is not rewritten.** Merged pull requests, commit messages, dated reviews and frozen roadmap versions keep the IDs they were written with. One map file, `docs/process/id-map.json` (old ID → new ID), links them to today's IDs, and the scripts that read frozen data use it.
+- **AC9 · Where the rules live.** These rules are written once, in the Core PRD, and CLAUDE.md ("Issue IDs", "Where things live") points to them; skills and scripts follow them. A change to a rule is a change to this story first.
+- **Service:** Platform Core (docs and process); applied to the repository by `MVP1-E0-44`
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: written 28 Nov 2026, for Nikhil's review before `MVP1-E0-44` applies it.**
 
 ## E1 · Accounts with AWS Cognito (MVP1 "a")
 **Goal:** users can create and manage an account securely, through OIDC so the provider can be swapped in MVP2.
