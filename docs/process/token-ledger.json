@@ -259,6 +259,19 @@
       "rates_usd_per_million": {},
       "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "310b4d6f-a6fa-5448-ac05-d8e845794bdd",
+      "splits": []
     }
   ],
   "requests": [
@@ -4631,6 +4644,21 @@
       "output_tokens": 2473,
       "cost_usd": null,
       "estimated_usd": 0.418
+    },
+    {
+      "session": "310b4d6f",
+      "n": 1,
+      "ts": "2026-11-28T18:11:30.172Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Check for conflicts, read the story and decisions, ask about the designed stories, and propose two-phase sizes for every V1 story in a CSV (PR 1 of 3)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2182754,
+      "output_tokens": 19392,
+      "cost_usd": null,
+      "estimated_usd": 1.6211
     }
   ]
 }
