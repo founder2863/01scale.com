@@ -4767,9 +4767,37 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 656484,
-      "output_tokens": 1635,
-      "cost_usd": 0.1771
+      "tokens": 1323781,
+      "output_tokens": 5112,
+      "cost_usd": 0.4113
+    },
+    {
+      "session": "310b4d6f",
+      "n": 10,
+      "ts": "2026-11-28T19:55:45.464Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Start the README update (interrupted to say which README)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 223841,
+      "output_tokens": 277,
+      "cost_usd": 0.0505
+    },
+    {
+      "session": "310b4d6f",
+      "n": 11,
+      "ts": "2026-11-28T19:56:12.763Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Bring the repository README and STATUS.md up to date with PRs #273, #275, #279 and this PR",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1173661,
+      "output_tokens": 4761,
+      "cost_usd": 0.3879
     }
   ]
 }

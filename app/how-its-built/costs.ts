@@ -703,12 +703,12 @@ export const costs = {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
       "requests": 11,
-      "buildTokens": 13351494,
+      "buildTokens": 14018791,
       "reworkTokens": 3739528,
-      "buildCost": 4.84,
+      "buildCost": 5.07,
       "reworkCost": 1.47,
-      "totalCost": 6.31,
-      "yield": 78,
+      "totalCost": 6.54,
+      "yield": 79,
       "pending": false
     },
     {
@@ -738,10 +738,10 @@ export const costs = {
   ],
   "storyTotals": {
     "requests": 202,
-    "tokens": 943838532,
-    "buildCost": 257.09,
+    "tokens": 944505829,
+    "buildCost": 257.33,
     "reworkCost": 153.02,
-    "cost": 410.11,
+    "cost": 410.35,
     "yield": 64,
     "pending": true
   },
@@ -772,9 +772,9 @@ export const costs = {
     },
     {
       "name": "Process",
-      "requests": 64,
-      "tokens": 192660292,
-      "cost": 60.54
+      "requests": 66,
+      "tokens": 194057794,
+      "cost": 60.98
     },
     {
       "name": "Tool overhead (background calls)",
@@ -784,17 +784,17 @@ export const costs = {
     }
   ],
   "scaffoldingTotals": {
-    "requests": 118,
-    "tokens": 228713860,
-    "cost": 104.48
+    "requests": 120,
+    "tokens": 230111362,
+    "cost": 104.92
   },
   "totals": {
-    "requests": 320,
-    "tokens": 1172552392,
-    "cost": 514.59,
-    "buildCost": 257.09,
+    "requests": 322,
+    "tokens": 1174617191,
+    "cost": 515.27,
+    "buildCost": 257.33,
     "reworkCost": 153.02,
-    "scaffoldingCost": 104.48,
+    "scaffoldingCost": 104.92,
     "storyYield": 64,
     "overallYield": 52,
     "pendingRequests": 23,
@@ -827,8 +827,8 @@ export const costs = {
       "cost": 105.4,
       "share": 20,
       "median": 8.2,
-      "typical": 0.66,
-      "extra": 96.17
+      "typical": 0.63,
+      "extra": 96.59
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -878,10 +878,10 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 180122471,
-            "build": 48.88,
+            "tokens": 180789768,
+            "build": 49.12,
             "rework": 20.0,
-            "total": 68.88
+            "total": 69.11
           },
           "projected": 76.16
         },
@@ -890,9 +890,9 @@ export const costs = {
           "projected": null
         },
         "grand": {
-          "actual": 68.88,
+          "actual": 69.11,
           "projected": 76.16,
-          "total": 145.04
+          "total": 145.27
         }
       },
       {
@@ -1453,10 +1453,10 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 131713423,
+          "tokens": 133110925,
           "build": null,
           "rework": null,
-          "total": 64.99
+          "total": 65.43
         },
         "projected": null
       },
@@ -1470,9 +1470,9 @@ export const costs = {
         "projected": null
       },
       "grand": {
-        "actual": 104.48,
+        "actual": 104.92,
         "projected": null,
-        "total": 104.48
+        "total": 104.92
       }
     },
     "total": {
@@ -1480,10 +1480,10 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 684755941,
-          "build": 143.12,
+          "tokens": 686820740,
+          "build": 143.35,
           "rework": 87.53,
-          "total": 295.66
+          "total": 296.33
         },
         "projected": 408.37
       },
@@ -1497,9 +1497,9 @@ export const costs = {
         "projected": 1314.47
       },
       "grand": {
-        "actual": 514.59,
+        "actual": 515.26,
         "projected": 1722.84,
-        "total": 2237.43
+        "total": 2238.1
       }
     },
     "roadmap": {

@@ -648,6 +648,14 @@
     "310b4d6f#4": {
       "product": 1.0,
       "why": "Questions on the two-phase size proposal (cost work)"
+    },
+    "310b4d6f#10": {
+      "product": 1.0,
+      "why": "README and STATUS.md: non-technical documents"
+    },
+    "310b4d6f#11": {
+      "product": 1.0,
+      "why": "README and STATUS.md: non-technical documents"
     }
   },
   "epics": {
