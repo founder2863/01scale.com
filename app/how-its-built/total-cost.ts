@@ -16,11 +16,11 @@ export const totalCost = {
   "soFar": {
     "tokensSpent": 504.2,
     "tokensPending": 22,
-    "stories": 46,
-    "productDays": 51.25,
-    "devDays": 231.75,
-    "humanCost": 283000,
-    "storyTokenCost": 239.08,
+    "stories": 47,
+    "productDays": 51.5,
+    "devDays": 234.75,
+    "humanCost": 286250,
+    "storyTokenCost": 241.81,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -329,6 +329,17 @@ export const totalCost = {
         "cost": 8750,
         "tokenCost": 9.61,
         "basis": "roadmap v6"
+      },
+      {
+        "id": "01SCALE-V1-E0-56",
+        "title": "Expensive mistake: named by phase, not by product",
+        "size": "S",
+        "issue": 274,
+        "productDays": 0.25,
+        "devDays": 3.0,
+        "cost": 3250,
+        "tokenCost": 2.73,
+        "basis": "engineering, size plus sprint product work"
       },
       {
         "id": "01SCALE-V1-E8-01",
@@ -2516,15 +2527,8 @@ export const totalCost = {
         "size": "S",
         "personDays": 3,
         "issue": null
-      },
-      {
-        "id": "01SCALE-V1-E0-56",
-        "title": "Expensive mistake: named by phase, not by product",
-        "size": "S",
-        "personDays": 3,
-        "issue": null
       }
     ],
-    "notPlannedDays": 139
+    "notPlannedDays": 136
   }
 } as const;
