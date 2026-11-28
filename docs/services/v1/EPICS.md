@@ -134,7 +134,7 @@ As a person who uses an AI agent, I want to create, list and revoke API keys for
   - `DELETE /api/identity/v1/api-keys/{keyId}` (signed in) — Revoke an API key immediately. → `204`. Errors: `404`.
 - **Database design:** `identity.api_keys` (id, user_id → users, name, prefix, key_hash unique, scopes text[], last_used_at, expires_at, revoked_at, created_at). Only the SHA-256 hash of the secret is stored; `prefix` (first 8 characters) is kept for display.
 
-**Status: designed.** Split from `CORE-V1-E0-06` (28 Nov 2026); size S is a proposal, reviewed with the two-phase sizes of `CORE-V1-E8-18`.
+Issue #272. **Status: designed.** Split from `CORE-V1-E0-06` (28 Nov 2026); size S is a proposal, reviewed with the two-phase sizes of `CORE-V1-E8-18`.
 
 ---
 

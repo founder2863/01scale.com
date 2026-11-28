@@ -183,6 +183,8 @@ As the owner, I want every product's documents and stories named by product and 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
+**Status: built (#133), 28 Nov 2026,** by script (`scripts/repo/restructure_e0_44.py`): 229 stories and 32 epics mapped (`docs/process/id-map.json`), documents moved with `git mv` into `docs/<product>/v<N>/`, epics files and decision logs split by product; 180 GitHub issues retitled (16 epic issues reused, 9 epic and 2 story issues created, #262 to #272) and every story attached to its epic issue. `npm run links:check` added.
+
 ### CORE-V1-E0-55 · Naming conventions: products, versions, IDs, documents and issues — S
 As the owner, I want one written set of naming rules for every product, version, story, document and GitHub issue, so everything else in 01scale is built on the same names and anyone can tell where a file or story belongs (Nikhil, 28 Nov 2026). This is a platform requirement: it lives in Platform Core, and every other product follows it.
 - **AC1:** *Products.* Each product has one prefix, in capitals: `01SCALE` (the portfolio site, 01scale.com), `CORE` (Platform Core: what the services are built on), `SVC` (the platform services, as one release), `DOCFLOW` and `AUTOREP` (the apps). A new app gets its own prefix when its PRD is written.
@@ -207,7 +209,7 @@ As the owner, I want one written set of naming rules for every product, version,
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: approved by Nikhil, 28 Nov 2026; applied to the repository by `CORE-V1-E0-44`.**
+Issue #271. **Status: approved by Nikhil, 28 Nov 2026; applied to the repository by `CORE-V1-E0-44`.**
 
 ---
 
