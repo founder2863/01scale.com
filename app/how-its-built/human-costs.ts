@@ -15,17 +15,17 @@ export const humanCosts = {
   },
   "scope": "V1 of every product (one epics file per product, docs/<product>/v1/EPICS.md): Platform Core (with the cost work itself; Nikhil on PR #159), the gateway and service kit, every platform service and what they share, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
   "soFar": {
-    "stories": 45,
-    "personDays": 247,
-    "cost": 247000,
-    "tokenCost": 227.26,
+    "stories": 46,
+    "personDays": 255,
+    "cost": 255000,
+    "tokenCost": 239.08,
     "tbd": []
   },
   "projected": {
-    "stories": 187,
-    "personDays": 1127,
-    "cost": 1127000,
-    "tokenCost": 266.22,
+    "stories": 188,
+    "personDays": 1130,
+    "cost": 1130000,
+    "tokenCost": 280.48,
     "tbd": [
       "SVC-V1-E9-01"
     ]
@@ -52,14 +52,14 @@ export const humanCosts = {
         "stories": 9,
         "personDays": 69,
         "cost": 69000,
-        "tokenCost": 106.77,
+        "tokenCost": 118.3,
         "tbd": []
       },
       "soFar": {
-        "stories": 5,
-        "personDays": 37,
-        "cost": 37000,
-        "tokenCost": 96.79,
+        "stories": 6,
+        "personDays": 45,
+        "cost": 45000,
+        "tokenCost": 108.61,
         "tbd": []
       }
     },
@@ -609,10 +609,10 @@ export const humanCosts = {
       "epic": "01SCALE-V1-E0",
       "inScope": true,
       "projected": {
-        "stories": 39,
-        "personDays": 214,
-        "cost": 214000,
-        "tokenCost": 82.09,
+        "stories": 40,
+        "personDays": 217,
+        "cost": 217000,
+        "tokenCost": 84.82,
         "tbd": []
       },
       "soFar": {
@@ -744,7 +744,7 @@ export const humanCosts = {
       "done": true,
       "issue": 133,
       "closed": "2026-11-28",
-      "tokenCost": 39.59,
+      "tokenCost": 42.51,
       "tokenCostShared": false,
       "tokenCostPending": false
     },
@@ -771,12 +771,12 @@ export const humanCosts = {
       "size": "M",
       "personDays": 8,
       "cost": 8000,
-      "done": false,
-      "issue": null,
-      "closed": null,
-      "tokenCost": 0.29,
+      "done": true,
+      "issue": 276,
+      "closed": "2026-11-28",
+      "tokenCost": 8.9,
       "tokenCostShared": false,
-      "tokenCostPending": true
+      "tokenCostPending": false
     },
     {
       "id": "CORE-V1-E8-02",
@@ -3404,6 +3404,21 @@ export const humanCosts = {
       "tokenCostPending": false
     },
     {
+      "id": "01SCALE-V1-E0-56",
+      "title": "Expensive mistake: named by phase, not by product",
+      "product": "01SCALE",
+      "epic": "01SCALE-V1-E0",
+      "size": "S",
+      "personDays": 3,
+      "cost": 3000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 2.73,
+      "tokenCostShared": false,
+      "tokenCostPending": true
+    },
+    {
       "id": "01SCALE-V1-E8-01",
       "title": "Rename Costs to Total Projected Cost, and split out Constraints",
       "product": "01SCALE",
@@ -3546,12 +3561,6 @@ export const humanCosts = {
       "name": "CORE-V1-E8 · Total projected cost (tab and stories)",
       "cost": 19.34,
       "pending": true
-    },
-    {
-      "key": "01SCALE-V1-E0-56",
-      "name": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-      "cost": 2.4,
-      "pending": false
     }
   ]
 } as const;

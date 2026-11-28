@@ -14,13 +14,13 @@ export const totalCost = {
   },
   "productShare": 0.1,
   "soFar": {
-    "tokensSpent": 492.35,
-    "tokensPending": 23,
-    "stories": 45,
-    "productDays": 50.5,
-    "devDays": 223.75,
-    "humanCost": 274250,
-    "storyTokenCost": 227.26,
+    "tokensSpent": 504.2,
+    "tokensPending": 22,
+    "stories": 46,
+    "productDays": 51.25,
+    "devDays": 231.75,
+    "humanCost": 283000,
+    "storyTokenCost": 239.08,
     "built": [
       {
         "id": "01SCALE-V1-E0-10",
@@ -404,7 +404,7 @@ export const totalCost = {
         "productDays": 15.0,
         "devDays": 3.75,
         "cost": 18750,
-        "tokenCost": 39.59,
+        "tokenCost": 42.51,
         "basis": "roadmap v6"
       },
       {
@@ -416,6 +416,17 @@ export const totalCost = {
         "devDays": 3.0,
         "cost": 3250,
         "tokenCost": null,
+        "basis": "engineering, size plus sprint product work"
+      },
+      {
+        "id": "CORE-V1-E0-57",
+        "title": "One product folder per service and core component, each with v1 and v2",
+        "size": "M",
+        "issue": 276,
+        "productDays": 0.75,
+        "devDays": 8.0,
+        "cost": 8750,
+        "tokenCost": 8.9,
         "basis": "engineering, size plus sprint product work"
       },
       {
@@ -2339,13 +2350,6 @@ export const totalCost = {
     },
     "notPlanned": [
       {
-        "id": "CORE-V1-E0-57",
-        "title": "One product folder per service and core component, each with v1 and v2",
-        "size": "M",
-        "personDays": 8,
-        "issue": null
-      },
-      {
         "id": "CORE-V1-E8-17",
         "title": "Pre-requisite work as an epic with stories and a projection",
         "size": "M",
@@ -2512,8 +2516,15 @@ export const totalCost = {
         "size": "S",
         "personDays": 3,
         "issue": null
+      },
+      {
+        "id": "01SCALE-V1-E0-56",
+        "title": "Expensive mistake: named by phase, not by product",
+        "size": "S",
+        "personDays": 3,
+        "issue": null
       }
     ],
-    "notPlannedDays": 144
+    "notPlannedDays": 139
   }
 } as const;

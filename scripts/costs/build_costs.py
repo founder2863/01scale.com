@@ -309,6 +309,20 @@ def main():
                 "reworkRequests": sum(1 for r in mine if r["kind"] == "rework"),
                 "yield": round(100 * build / (build + rework)) if build + rework else None}
 
+    def renaming():
+        """Both renames (article 01SCALE-V1-E0-56): deciding the first (CORE-V1-E0-44, 22 Nov 2026), doing it
+        (28 Nov, morning), and the second, which made every service and core component a product
+        (CORE-V1-E0-57, 28 Nov, afternoon). Measured cost only; requests not priced yet are counted in 'pending'."""
+        first = [r for r in rows if r["area"] == "CORE-V1-E0-44"]
+        second = [r for r in rows if r["area"] == "CORE-V1-E0-57"]
+        decide = [r for r in first if r["ts"] < "2026-11-28"]
+        build = [r for r in first if r["ts"] >= "2026-11-28"]
+        cost = lambda rs: money(sum(r["cost_usd"] or 0 for r in rs))
+        both = first + second
+        return {"decide": cost(decide), "decideAfterBreak": cost([r for r in decide if "after a long break" in r["summary"]]),
+                "first": cost(build), "second": cost(second), "total": cost(both),
+                "tokens": sum(r["tokens"] or 0 for r in both), "pending": sum(1 for r in both if r["cost_usd"] is None)}
+
     priced = [r for r in rows if r["cost_usd"] is not None]
     after_break = [r["cost_usd"] for r in priced if "after a long break" in r["summary"]]
     others = sorted(r["cost_usd"] for r in priced if "after a long break" not in r["summary"])
@@ -326,6 +340,7 @@ def main():
             "extra": money(sum(after_break) - typical * len(after_break)),
         },
         "mergedTooSoon": {"requests": len(late), "cost": money(sum(r["cost_usd"] or 0 for r in late))},
+        "namedByPhase": renaming(),
     }
 
     # Product and Engineering, so far and projected (CORE-V1-E8-16).

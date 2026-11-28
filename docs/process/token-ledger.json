@@ -255,7 +255,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 27.638,
+      "tool_total_usd": 36.1666,
       "rates_usd_per_million": {},
       "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
       "splits": []
@@ -4474,7 +4474,7 @@
       ],
       "tokens": 1817704,
       "output_tokens": 20819,
-      "cost_usd": 1.5225
+      "cost_usd": 1.728
     },
     {
       "session": "3837e261",
@@ -4488,7 +4488,7 @@
       ],
       "tokens": 351144,
       "output_tokens": 7433,
-      "cost_usd": 0.2825
+      "cost_usd": 0.3207
     },
     {
       "session": "3837e261",
@@ -4502,7 +4502,7 @@
       ],
       "tokens": 1125351,
       "output_tokens": 9981,
-      "cost_usd": 0.4525
+      "cost_usd": 0.5136
     },
     {
       "session": "3837e261",
@@ -4516,7 +4516,7 @@
       ],
       "tokens": 52402397,
       "output_tokens": 284450,
-      "cost_usd": 19.3682
+      "cost_usd": 21.9821
     },
     {
       "session": "3837e261",
@@ -4530,7 +4530,7 @@
       ],
       "tokens": 8910399,
       "output_tokens": 14312,
-      "cost_usd": 1.6057
+      "cost_usd": 1.8224
     },
     {
       "session": "3837e261",
@@ -4544,7 +4544,7 @@
       ],
       "tokens": 4834688,
       "output_tokens": 7503,
-      "cost_usd": 0.7971
+      "cost_usd": 0.9046
     },
     {
       "session": "3837e261",
@@ -4558,7 +4558,7 @@
       ],
       "tokens": 1343757,
       "output_tokens": 4220,
-      "cost_usd": 0.2927
+      "cost_usd": 0.3322
     },
     {
       "session": "3837e261",
@@ -4572,8 +4572,7 @@
       ],
       "tokens": 916735,
       "output_tokens": 6286,
-      "cost_usd": null,
-      "estimated_usd": 0.3378
+      "cost_usd": 0.3156
     },
     {
       "session": "3837e261",
@@ -4585,10 +4584,24 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 17929818,
-      "output_tokens": 102864,
+      "tokens": 20588635,
+      "output_tokens": 108483,
+      "cost_usd": 8.2474
+    },
+    {
+      "session": "3837e261",
+      "n": 10,
+      "ts": "2026-11-28T17:56:55.134Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "rework",
+      "summary": "Rewrite the article after both renames: recalculate across CORE-V1-E0-44 and CORE-V1-E0-57, and name the decisions that caused the rework",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5502428,
+      "output_tokens": 9971,
       "cost_usd": null,
-      "estimated_usd": 4.6652
+      "estimated_usd": 1.4871
     }
   ]
 }
