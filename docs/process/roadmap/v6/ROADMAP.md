@@ -1,6 +1,6 @@
 # Roadmap v6: product work ready two sprints ahead, and no idle months
 
-Started on 27 Nov 2026 from roadmap v5 (`docs/process/roadmap/v5/`, frozen), after reviewing it with Nikhil. Same stories, team, estimate rules, sprint rules and rates as v5, plus the changes below. v6 has its own model (`model.json`), script (`scripts/site/roadmap_v6.py`, `npm run roadmap:v6`) and page (How It's Built › Roadmap › v6).
+Started on 27 Nov 2026 from roadmap v5 (`docs/process/roadmap/v5/`, frozen), after reviewing it with Nikhil. Same stories, team, estimate rules, sprint rules and rates as v5, plus the changes below. v6 has its own model (`model.json`), script (`scripts/site/roadmap_v6.py`, `npm run roadmap:v6`) and page (How It's Built › Roadmap › v6). **Frozen on 28 Nov 2026** (Nikhil), before story `MVP1-E0-44` gave every story a product and version in its ID: v6 keeps the old IDs as history (`docs/process/id-map.json` links them to the new ones), and v7 (`MVP1-E8-18`) continues from it with the new IDs.
 
 ## What this version adds
 
