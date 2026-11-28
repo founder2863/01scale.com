@@ -1,4 +1,4 @@
-// Synthetic data for the live component galleries (MVP1-E0-19 AC5). Made-up names, example.com
+// Synthetic data for the live component galleries (CORE-V1-E0-19 AC5). Made-up names, example.com
 // addresses and invented numbers only (Nikhil's privacy rule).
 
 import { STEP_NAMES, type ExtractedField, type Job, type StepName } from "@01scale/ui-extraction";
@@ -132,7 +132,7 @@ export const DOCS: DocflowDocument[] = [
   { id: "doc-3", file_name: "statement.pdf", file_id: "file-3", job_id: null, review_task_id: null, order_id: null, message_id: null, status: "rejected", created_at: "2026-11-17T16:05:00Z", is_sample: false },
 ];
 
-// ---- Identity: account (MVP1-E1-09)
+// ---- Identity: account (SVC-V1-E1-09)
 
 export const ME: Me = { id: "usr-demo", email: "you@example.com", created_at: "2026-10-04T09:12:00Z" };
 
@@ -143,7 +143,7 @@ export const API_KEYS: ApiKey[] = [
 
 export const NEW_SECRET = "sk_01s_Ab3dEx4mPl3S3cr3tN0tR3alXyZ0123456789abcdefgh";
 
-// ---- Extraction: admin (MVP1-E3-07)
+// ---- Extraction: admin (SVC-V1-E3-07)
 
 export const ADMIN_JOBS: { data: AdminJob[]; summary: AdminJobsSummary } = {
   data: [
@@ -154,7 +154,7 @@ export const ADMIN_JOBS: { data: AdminJob[]; summary: AdminJobsSummary } = {
   summary: { jobs: 100, failure_rate: 0.02, avg_cost_usd: "0.0412", p95_duration_ms: 41200 },
 };
 
-// ---- Review: admin (MVP1-E4-05). Made-up values, as every fixture here.
+// ---- Review: admin (SVC-V1-E4-05). Made-up values, as every fixture here.
 
 export const CANDIDATES: EvalCandidate[] = [
   { id: "cand-1", reference: "docflow:doc-1", field_name: "total", line_index: null, model_value: "1240.00", human_value: "1230.00", status: "candidate", created_at: "2026-11-21T09:15:30Z" },

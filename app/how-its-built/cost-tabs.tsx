@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { costTabs, type CostTab } from "./tabs";
 
-// The tabs of Total Cost (MVP1-E8-15: So Far and Projected; four tabs in MVP1-E8-10). On a desktop, one row. On a phone or tablet,
-// the site's pattern for many tabs (MVP1-E0-49): one button showing where you are, which opens the
+// The tabs of Total Cost (CORE-V1-E8-15: So Far and Projected; four tabs in 01SCALE-V1-E8-10). On a desktop, one row. On a phone or tablet,
+// the site's pattern for many tabs (01SCALE-V1-E0-49): one button showing where you are, which opens the
 // list. Built on <details>, so it works without JavaScript.
 export function CostTabs({ current }: { current: CostTab }) {
   const tab = costTabs.find((item) => item.slug === current);
@@ -33,7 +33,7 @@ export function CostTabs({ current }: { current: CostTab }) {
   );
 }
 
-// Previous / Next at the end of each tab, as on module pages (MVP1-E0-49).
+// Previous / Next at the end of each tab, as on module pages (01SCALE-V1-E0-49).
 export function CostPager({ current }: { current: CostTab }) {
   const index = costTabs.findIndex((item) => item.slug === current);
   const previous = index > 0 ? costTabs[index - 1] : null;

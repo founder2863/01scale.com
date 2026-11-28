@@ -78,7 +78,7 @@ export const roadmapVersions: Version[] = [
     slug: "v6",
     label: "v6",
     title: "Product work ready two sprints ahead, and no idle months",
-    status: "Current",
+    status: "Frozen 28 Nov 2026",
     adds: v6.version.adds,
     gaps: v6.version.gaps,
     View: RoadmapV6View,

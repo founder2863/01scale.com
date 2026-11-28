@@ -34,7 +34,7 @@ Last updated 23 Nov 2026. The live state of every story is in [STATUS.md](docs/p
 - **Every MVP1 service is designed**: each has its stories, API spec, data model, schema, user journeys and UI components, published on its product page.
 - **Each service's UI components are built** as their own package (`packages/ui-<service>`) on a shared design system (`packages/ui-core`). They are shown live, in every state, on each module page and on the [design system page](https://01scale.com/platform/core/design-system). Today they run against an in-browser stand-in for each service's API.
 - **DocFlow V1 has a clickable prototype** at [/products/docflow/try](https://01scale.com/products/docflow/try), built from those packages.
-- **No platform service runs yet.** Next is the service template (`MVP1-E0-07`), then the gateway (`MVP1-E0-08`), then Identity with AWS Cognito (E1).
+- **No platform service runs yet.** Next is the service template (`CORE-V1-E0-07`), then the gateway (`CORE-V1-E0-08`), then Identity with AWS Cognito (E1).
 - **Costs are measured as I go**: tokens per story on the [Token Costs](https://01scale.com/how-its-built/token-costs) tab, and what a human team would have cost on the [Total Cost](https://01scale.com/how-its-built/total-projected-cost) tab.
 
 ## Apps
@@ -45,24 +45,31 @@ Last updated 23 Nov 2026. The live state of every story is in [STATUS.md](docs/p
 | **AutoRep** | AI-drafted replies to Google reviews, checked by a critic and approved by the owner when it matters | ✏️ In design | Coming soon |
 | **P2PFlow** | Procure-to-pay: purchase orders, invoices and payments, from the same services | Coming soon | Coming soon |
 
-DocFlow details: [MVP1 PRD](docs/prd/MVP1-PRD.md) · [MVP2 PRD](docs/prd/MVP2-PRD.md) · [Evals](docs/evals/EVALS.md). AutoRep: [PRD](docs/prd/AUTOREP-PRD.md) · [epics](docs/epics/AUTOREP-EPICS.md).
+PRDs: [01scale](docs/01scale/v1/PRD.md) · [Platform Core](docs/platform/core/v1/PRD.md) · [Platform services](docs/services/v1/PRD.md) · DocFlow [V1](docs/apps/docflow/v1/PRD.md) and [V2](docs/apps/docflow/v2/PRD.md) · [Evals](docs/evals/EVALS.md). AutoRep: [PRD](docs/apps/autorep/v1/PRD.md) · [epics](docs/apps/autorep/v1/EPICS.md).
 
 ## Roadmap
 
 ✅ Done · 🟡 In progress · 📐 Designed (stories, API, tables and UI components designed; UI components built) · 📝 Stories written · ⚪ Later
 
-| Phase | Epic | Service | Status |
+| Product | Epic | Service | Status |
 |---|---|---|---|
-| MVP1 | [E0](docs/epics/MVP1-EPICS.md) · Foundation: the site and product pages, design system and service UI packages; then the service template, gateway, database, audit log, CI, eval harness and agent access (API keys + MCP) | Platform, site | 🟡 Site, product pages and design system done; service template next |
-| | E1 · Accounts with AWS Cognito (sign-up, sign-in, recovery, account page) | Identity | 📐 Designed |
-| | E2 · Document upload to S3 | Upload | 📐 Designed |
-| | E3 · Extraction with Claude | LLM Extraction | 📐 Designed |
-| | E4 · Human review of low-confidence fields | Human Review | 📐 Designed |
-| | E5 · JSON review, metadata and CSV | DocFlow app | 📐 Designed |
-| | E6 · Payment (Stripe Checkout) | Payment | 📐 Designed |
-| | E7 · Success, download and email | Delivery, DocFlow app | 📐 Designed |
-| | E8 · Total projected cost: a human team versus Claude Code | Site | 🟡 Cost scripts and Total Cost page done; cost model next |
-| MVP2 | [E8](docs/epics/MVP2-EPICS.md) · Passwordless identity built by hand (magic link, passkeys) | Identity | 📝 Stories written |
+| [01scale V1](docs/01scale/v1/EPICS.md) | 01SCALE-V1-E0 · The site: home page, menus, product pages, How It's Built | Site | 🟡 Site and product pages done; module sections (Market Outlook, Metrics, …) to come |
+| | 01SCALE-V1-E8 · Total Cost pages on How It's Built | Site | ✅ Done |
+| [Platform Core V1](docs/platform/core/v1/EPICS.md) | CORE-V1-E0 · Foundation: service template, gateway, database, audit log, CI, agent access, design system, security baseline; repository structure, naming and design skills | Platform Core | 🟡 Design system, skills and naming done; service template next |
+| | CORE-V1-E1 · Route protection | Gateway, service template | 📐 Designed |
+| | CORE-V1-E8 · Total projected cost: a human team versus Claude Code (cost tooling) | Platform Core | 🟡 Cost scripts done; cost model and two-phase stories next |
+| [Platform services V1](docs/services/v1/EPICS.md) | SVC-V1-E0 · Eval harness | LLM Extraction | 📐 Designed |
+| | SVC-V1-E1 · Accounts with AWS Cognito (sign-up, sign-in, recovery, account page, API keys) | Identity | 📐 Designed |
+| | SVC-V1-E2 · Document upload to S3 | Upload | 📐 Designed |
+| | SVC-V1-E3 · Extraction with Claude | LLM Extraction | 📐 Designed |
+| | SVC-V1-E4 · Human review of low-confidence fields | Human Review | 📐 Designed |
+| | SVC-V1-E6 · Payment (Stripe Checkout) | Payment | 📐 Designed |
+| | SVC-V1-E7 · Email delivery | Delivery | 📐 Designed |
+| | SVC-V1-E9 · Go-live and operations for developers | Platform services | 📝 Its epics are written by SVC-V1-E9-01 |
+| [DocFlow V1](docs/apps/docflow/v1/EPICS.md) | DOCFLOW-V1-E0, E2, E5, E7 · App shell, documents list, JSON, metadata and CSV, success page and downloads | DocFlow app | 📐 Designed |
+| | DOCFLOW-V1-E9 to E16 · Go-live and operations; sales, marketing, operations and support, finance, customer success, security, legal | DocFlow and its services | 📝 Stories written |
+| [AutoRep V1](docs/apps/autorep/v1/EPICS.md) | AUTOREP-V1-E1 to E6 | AutoRep app | 📝 Stories written (in the file only) |
+| [V2](docs/services/v2/EPICS.md) (services; [DocFlow](docs/apps/docflow/v2/EPICS.md), [Core](docs/platform/core/v2/EPICS.md)) | SVC-V2-E8 · Passwordless identity built by hand (magic link, passkeys) | Identity | 📝 Stories written |
 | | E9 · Multi-document pipeline (LangGraph on Lambda) | LLM Extraction, DocFlow app | 📝 Stories written |
 | | E10 · LLM as judge | LLM Extraction, Human Review | 📝 Stories written |
 | | E11 · Web enrichment and chat correction | LLM Extraction, Human Review | 📝 Stories written |
@@ -73,7 +80,7 @@ DocFlow details: [MVP1 PRD](docs/prd/MVP1-PRD.md) · [MVP2 PRD](docs/prd/MVP2-PR
 | | E16 · Agents: their own identities, roles, groups and permissions | Identity, every service | 📝 Stories written |
 | Later | More apps; Identity as a provider (OIDC SSO, SCIM, organizations, RBAC → ABAC); visual builder for assembling apps | Platform | ⚪ Backlog |
 
-Story IDs read `MVP1-E3-02`: phase, epic, story. MVP1 and MVP2 number their epics separately.
+Story IDs read `SVC-V1-E3-02`: product, version, epic, story (rules: [Platform Core PRD §4](docs/platform/core/v1/PRD.md)). Work done before 28 Nov 2026 used `MVP1-E3-02`; [id-map.json](docs/process/id-map.json) links the two.
 
 ## Stack
 
@@ -108,9 +115,9 @@ The [How It's Built](https://01scale.com/how-its-built) pages show the skills, t
 
 Now:
 
-- A story naming its service, with acceptance criteria, API design and database design ([MVP1 epics](docs/epics/MVP1-EPICS.md), [MVP2 epics](docs/epics/MVP2-EPICS.md))
-- Design documents in `docs/services/<service>/`: read me, API spec, data model, schema, user journeys and UI components
-- A decision log per epic in `docs/decisions/<epic>.md`: options considered and why
+- A story naming its service, with acceptance criteria, API design and database design (one `EPICS.md` per product version in `docs/<product>/v<N>/`)
+- Design documents in `docs/services/<service>/v<N>/` (an app's in `docs/apps/<app>/v<N>/`): read me, API spec, data model, schema, user journeys and UI components
+- A decision log per product version in `docs/<product>/v<N>/DECISIONS.md`: options considered and why
 - A product page at `/products/<module>` with fifteen sections, from market outlook to schema; sections not designed yet say "Coming Soon..."
 - Its UI components in the service's package, shown live in each state on the product page
 

@@ -1,7 +1,7 @@
 import type { AppOverviewData } from "../app-overview";
 import { AutorepDiagram } from "../autorep-diagram";
 
-// AutoRep V1's Overview content (MVP1-E0-50), from docs/prd/AUTOREP-PRD.md. Its diagram is AUTOREP-E6-03.
+// AutoRep V1's Overview content (01SCALE-V1-E0-50), from docs/apps/autorep/v1/PRD.md. Its diagram is AUTOREP-V1-E6-03.
 export const autorepOverview: AppOverviewData = {
   tryItComingSoon:
     "Demo mode will run AutoRep on recorded reviews, with each agent's output, the critic's revisions and the approval step shown as it happens.",

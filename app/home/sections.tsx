@@ -1,6 +1,6 @@
 import { academics, certifications, contact, linkedin, numbers, recommendations, snapshot } from "./profile";
 
-// The home page's static sections (MVP1-E0-36 to E0-42). Content lives in profile.ts.
+// The home page's static sections (01SCALE-V1-E0-36 to 01SCALE-V1-E0-42). Content lives in profile.ts.
 
 export function Snapshot() {
   return (

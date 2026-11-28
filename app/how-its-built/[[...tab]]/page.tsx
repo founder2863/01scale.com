@@ -19,7 +19,7 @@ function usd(value: number | null) {
   return value === null ? "pending" : `$${value.toFixed(2)}`;
 }
 
-// Days with at most one decimal (MVP1-E8-15).
+// Days with at most one decimal (CORE-V1-E8-15).
 function num(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
@@ -41,11 +41,11 @@ const RATES = [
 ];
 
 // One address per tab (Skills, the default, is /how-its-built), plus one per expensive mistake
-// and one per published article (MVP1-E0-47).
+// and one per published article (01SCALE-V1-E0-47).
 export const dynamicParams = false;
 
 // Each expensive mistake also has its own article page: /how-its-built/expensive-mistakes/<slug>.
-// Total Cost has four tabs; the first is the tab's own address (MVP1-E8-10; label from MVP1-E8-11).
+// Total Cost has four tabs; the first is the tab's own address (01SCALE-V1-E8-10; label from 01SCALE-V1-E8-11).
 export function generateStaticParams(): Params[] {
   return [
     { tab: [] },
@@ -863,7 +863,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
   );
 }
 
-// Cost by epic, without and with Claude Code (MVP1-E8-15; Nikhil on PR #253). Horizontal bars on
+// Cost by epic, without and with Claude Code (CORE-V1-E8-15; Nikhil on PR #253). Horizontal bars on
 // one scale, blue for without and orange for with (the dataviz palette's first two slots,
 // validated against this site's surfaces); every bar carries its value, a hover title, and the
 // story table above is the table view.

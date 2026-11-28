@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-payment: Payment's components (docs/services/payment/UI-COMPONENTS.md). Version 1 takes
+// @01scale/ui-payment: Payment's components (docs/services/payment/v1/UI-COMPONENTS.md). Version 1 takes
 // payment on Stripe Checkout in test mode; that page is Stripe's, not a component here.
 
 import { useCallback, useEffect, useRef, useState } from "react";

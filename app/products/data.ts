@@ -1,4 +1,4 @@
-// Generated from docs/epics/*.md. One entry per product module. Design only: nothing here is built yet.
+// Generated from the EPICS.md file of every product version (docs/<product>/v<N>/). One entry per product module. Design only: nothing here is built yet.
 export const products = [
   {
     "slug": "login-using-aws",
@@ -14,9 +14,13 @@ export const products = [
       "title": "Accounts with AWS Cognito",
       "goal": "users can create and manage an account securely, through OIDC so the provider can be swapped in MVP2."
     },
+    "epicsPaths": [
+      "docs/platform/core/v1/EPICS.md",
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E1-01",
+        "id": "SVC-V1-E1-01",
         "title": "Cognito user pool setup",
         "size": "S",
         "pending": "",
@@ -39,7 +43,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP1-E1-02",
+        "id": "SVC-V1-E1-02",
         "title": "Sign up with email verification",
         "size": "M",
         "pending": "",
@@ -66,7 +70,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP1-E1-03",
+        "id": "SVC-V1-E1-03",
         "title": "Sign in and sign out",
         "size": "M",
         "pending": "",
@@ -90,14 +94,14 @@ export const products = [
           },
           {
             "label": "AC5",
-            "text": "A registered service or app can sign in as itself with a client secret, and a service allowed to act for users can exchange its token for a 5-minute token for one user, carrying `act` (decision on #24, `docs/decisions/MVP1-E1.md`). Delegated tokens never carry Identity scopes."
+            "text": "A registered service or app can sign in as itself with a client secret, and a service allowed to act for users can exchange its token for a 5-minute token for one user, carrying `act` (decision on #24, `docs/services/v1/DECISIONS.md`). Delegated tokens never carry Identity scopes."
           }
         ],
         "evals": "",
         "service": "Identity"
       },
       {
-        "id": "MVP1-E1-04",
+        "id": "SVC-V1-E1-04",
         "title": "Forgot and reset password",
         "size": "S",
         "pending": "",
@@ -116,7 +120,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP1-E1-06",
+        "id": "CORE-V1-E1-06",
         "title": "Route protection",
         "size": "S",
         "pending": "",
@@ -135,10 +139,10 @@ export const products = [
         "service": "Gateway and service template"
       },
       {
-        "id": "MVP1-E1-07",
+        "id": "SVC-V1-E1-07",
         "title": "Branded sign-in page and address",
         "size": "S",
-        "pending": "Not needed for the first working login; build after `MVP1-E1-03`.",
+        "pending": "Not needed for the first working login; build after `SVC-V1-E1-03`.",
         "story": "As a visitor, I want the sign-in page to look like 01scale and live on a 01scale address, so I trust it with my password.",
         "acs": [
           {
@@ -166,10 +170,10 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP1-E1-08",
+        "id": "SVC-V1-E1-08",
         "title": "Sign in with Google",
         "size": "M",
-        "pending": "Not in the first version of login; build after `MVP1-E1-03`.",
+        "pending": "Not in the first version of login; build after `SVC-V1-E1-03`.",
         "story": "As a user, I want to sign in with my Google account so I don't need another password.",
         "acs": [
           {
@@ -212,7 +216,7 @@ export const products = [
         "access": "Public",
         "summary": "Start sign-in or sign-up: redirects to the identity provider (OIDC + PKCE).",
         "detail": "Query `mode=signin|signup`, `return_to` (same-origin path only) → `302` to Cognito managed login. Stores `state`, `nonce` and the PKCE verifier in a short-lived HttpOnly cookie.",
-        "story": "MVP1-E1-02"
+        "story": "SVC-V1-E1-02"
       },
       {
         "method": "GET",
@@ -220,7 +224,7 @@ export const products = [
         "access": "Public",
         "summary": "OIDC redirect target: exchanges the code and creates the session.",
         "detail": "Query `code`, `state` → `302` to `return_to` with the session cookie set. Errors: `400` on `state`/`nonce` mismatch or unverified email.",
-        "story": "MVP1-E1-03"
+        "story": "SVC-V1-E1-03"
       },
       {
         "method": "POST",
@@ -228,7 +232,7 @@ export const products = [
         "access": "Signed in",
         "summary": "End the current session and sign out of the identity provider.",
         "detail": "→ `200 {logout_url}` (the client follows it to clear the provider session).",
-        "story": "MVP1-E1-03"
+        "story": "SVC-V1-E1-03"
       },
       {
         "method": "GET",
@@ -236,7 +240,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Who am I: the current session and user, or 401.",
         "detail": "→ `200 {user: {id, email}, session: {expires_at}, auth: \"session\"|\"api_key\", scopes[]}`. Errors: `401`.",
-        "story": "MVP1-E1-03"
+        "story": "SVC-V1-E1-03"
       },
       {
         "method": "POST",
@@ -244,7 +248,7 @@ export const products = [
         "access": "Service",
         "summary": "Exchange a session cookie or API key for a short-lived access token (called by the gateway).",
         "detail": "→ `200 {access_token, expires_in: 300}`. The token is a signed JWT with `sub`, `scopes`, `is_admin`, `aud` and `auth` (`session`, `api_key`, `service` or `delegated`). Also: `grant_type: client_credentials` (`client_id`, `client_secret`) → a service token with `app`; and `grant_type: urn:ietf:params:oauth:grant-type:token-exchange` with a service token and `on_behalf_of` → a delegated token with `act`. Errors: `401`, `403 delegation_not_allowed`, `404 user_not_found`.",
-        "story": "MVP1-E1-03"
+        "story": "SVC-V1-E1-03"
       },
       {
         "method": "GET",
@@ -252,7 +256,7 @@ export const products = [
         "access": "Public",
         "summary": "The public keys services use to verify access tokens.",
         "detail": "→ `200` JWKS. Cacheable; keys rotate with overlap so old tokens stay valid until they expire.",
-        "story": "MVP1-E1-03"
+        "story": "SVC-V1-E1-03"
       },
       {
         "method": "GET",
@@ -260,68 +264,68 @@ export const products = [
         "access": "Public",
         "summary": "gains an optional query parameter `provider=google`, which sends the browser straight to Google instead of showing the sign-in page first.",
         "detail": "Any other value returns `422 invalid_provider`. Omitted means the sign-in page, as today.",
-        "story": "MVP1-E1-08"
+        "story": "SVC-V1-E1-08"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E1-01",
+        "story": "SVC-V1-E1-01",
         "text": "No endpoints; infrastructure only."
       },
       {
-        "story": "MVP1-E1-02",
-        "text": "Sign-up shares the callback in E1-03."
+        "story": "SVC-V1-E1-02",
+        "text": "Sign-up shares the callback in SVC-V1-E1-03."
       },
       {
-        "story": "MVP1-E1-04",
+        "story": "SVC-V1-E1-04",
         "text": "No endpoint of ours: Cognito managed login hosts the forgot-password screens. On the next `GET /api/identity/v1/auth/callback`, sessions created before the token's `auth_time` are revoked."
       },
       {
-        "story": "MVP1-E1-06",
+        "story": "CORE-V1-E1-06",
         "text": "No new endpoints. The gateway turns a session cookie or API key into an access token (`POST /api/identity/v1/token`) and forwards it. Every service verifies the token itself against `GET /api/identity/v1/jwks`, returns `401` without one and `404` for other users' resources."
       },
       {
-        "story": "MVP1-E1-07",
+        "story": "SVC-V1-E1-07",
         "text": "No new endpoints and no contract change. The `Location` returned by `GET /api/identity/v1/auth/login` and the `logout_url` from `POST /api/identity/v1/auth/logout` now point at `auth.01scale.com`."
       },
       {
-        "story": "MVP1-E1-08",
+        "story": "SVC-V1-E1-08",
         "text": "`GET /api/identity/v1/auth/callback` is unchanged for callers. Internally it now accepts ID tokens for federated users and applies the linking rule in AC3."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E1-01",
+        "story": "SVC-V1-E1-01",
         "title": "Cognito user pool setup",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E1-02",
+        "story": "SVC-V1-E1-02",
         "title": "Sign up with email verification",
         "text": "`identity.users` (id, cognito_sub unique, email unique (case-insensitive), email_verified_at, is_admin boolean default false, created_at)."
       },
       {
-        "story": "MVP1-E1-03",
+        "story": "SVC-V1-E1-03",
         "title": "Sign in and sign out",
         "text": "`identity.sessions` (id, user_id → users, token_hash unique, created_at, expires_at, revoked_at). `identity.signing_keys` (kid, public_jwk, private_key_encrypted, created_at, retired_at) for access tokens. The cookie holds a random token; only its SHA-256 hash is stored. Cognito tokens are not stored. `identity.service_clients` (id, secret_hash unique, scopes, act_scopes, created_at, rotated_at, revoked_at): registered services and apps, added only by migrations."
       },
       {
-        "story": "MVP1-E1-04",
+        "story": "SVC-V1-E1-04",
         "title": "Forgot and reset password",
         "text": "No schema change; sets `identity.sessions.revoked_at`."
       },
       {
-        "story": "MVP1-E1-06",
+        "story": "CORE-V1-E1-06",
         "title": "Route protection",
         "text": "No schema change. Every query on a user-owned table filters by `owner_id` in the data-access layer, not in the route."
       },
       {
-        "story": "MVP1-E1-07",
+        "story": "SVC-V1-E1-07",
         "title": "Branded sign-in page and address",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E1-08",
+        "story": "SVC-V1-E1-08",
         "title": "Sign in with Google",
         "text": "`identity.user_logins` (id, user_id → users on delete cascade, provider `cognito|google`, subject, created_at; unique (`provider`, `subject`)). Cognito gives a federated user a different ID from the same person's password account, so one user can now have several logins. Sign-in looks up `user_logins` by provider and subject; if none matches, it links by verified email or creates a user. `identity.users.cognito_sub` is migrated into `user_logins` and dropped."
       }
@@ -341,9 +345,13 @@ export const products = [
       "title": "Accounts with AWS Cognito",
       "goal": "users can create and manage an account securely, through OIDC so the provider can be swapped in MVP2."
     },
+    "epicsPaths": [
+      "docs/platform/core/v1/EPICS.md",
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E1-05",
+        "id": "SVC-V1-E1-05",
         "title": "Account page",
         "size": "M",
         "pending": "",
@@ -366,7 +374,26 @@ export const products = [
         "service": "Identity; the account page is composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E0-06",
+        "id": "SVC-V1-E1-10",
+        "title": "API keys for agents",
+        "size": "S",
+        "pending": "",
+        "story": "As a person who uses an AI agent, I want to create, list and revoke API keys for it, so it can act for me without a browser (split from `CORE-V1-E0-06` on 28 Nov 2026, Nikhil: the key store belongs to Identity; the gateway, audit and MCP stay in Platform Core). Issue #272. **Status: designed.** Split from `CORE-V1-E0-06` (28 Nov 2026); size S is a proposal, reviewed with the two-phase sizes of `CORE-V1-E8-18`.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "A signed-in user can create, list and revoke API keys on `/account/api-keys`. The secret (`sk_01s_…`) is shown once; only its hash is stored, in Identity."
+          },
+          {
+            "label": "AC2",
+            "text": "A key carries scopes (`upload:read`, `upload:write`, `extraction:read`, …) and can never manage keys, change the password or delete the account; the gateway enforces them (`CORE-V1-E0-06`)."
+          }
+        ],
+        "evals": "",
+        "service": "Identity"
+      },
+      {
+        "id": "CORE-V1-E0-06",
         "title": "Agent access: API keys and MCP",
         "size": "M",
         "pending": "",
@@ -374,7 +401,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "A signed-in user can create, list and revoke API keys on `/account/api-keys`. The secret (`sk_01s_…`) is shown once; only its hash is stored, in Identity."
+            "text": "An API key is created, listed and revoked in Identity (`SVC-V1-E1-10`). Split from this story on 28 Nov 2026 (Nikhil): the key store is Identity's; what every service relies on stays here."
           },
           {
             "label": "AC2",
@@ -394,18 +421,18 @@ export const products = [
           }
         ],
         "evals": "",
-        "service": "Identity, plus every service"
+        "service": "Platform Core (gateway and service template), with every service; the keys are Identity's (`SVC-V1-E1-10`)"
       },
       {
-        "id": "MVP1-E1-09",
+        "id": "SVC-V1-E1-09",
         "title": "Account screens as UI components (`ui-identity`)",
         "size": "S",
-        "pending": "**Status: built (#164), 23 Nov 2026,** in `ui-identity` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when MVP1-E0-19 AC5 marked these components \"Designed, not built yet\".",
+        "pending": "**Status: built (#164), 23 Nov 2026,** in `ui-identity` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked these components \"Designed, not built yet\".",
         "story": "As the owner, I want the account page's screens built as Identity's UI components, so any app can offer account management without building it again.",
         "acs": [
           {
             "label": "AC1",
-            "text": "`AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager` are built as designed in `docs/services/identity/account/UI-COMPONENTS.md`. `ApiKeysManager` shows a new key's secret once, with Copy, and never again. `DeleteAccountDialog` asks the person to type DELETE."
+            "text": "`AccountDetails`, `PasswordChangeButton`, `DeleteAccountDialog` and `ApiKeysManager` are built as designed in `docs/services/identity/v1/account/UI-COMPONENTS.md`. `ApiKeysManager` shows a new key's secret once, with Copy, and never again. `DeleteAccountDialog` asks the person to type DELETE."
           },
           {
             "label": "AC2",
@@ -413,7 +440,7 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (MVP1-E0-19 AC5)."
+            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (CORE-V1-E0-19 AC5)."
           },
           {
             "label": "AC4",
@@ -421,7 +448,7 @@ export const products = [
           }
         ],
         "evals": "",
-        "service": "Identity (`packages/ui-identity`); parent stories `MVP1-E1-05` (account page) and `MVP1-E0-06` (API keys)"
+        "service": "Identity (`packages/ui-identity`); parent stories `SVC-V1-E1-05` (account page) and `CORE-V1-E0-06` (API keys)"
       }
     ],
     "endpoints": [
@@ -431,7 +458,7 @@ export const products = [
         "access": "Signed in",
         "summary": "My account: email and joined date.",
         "detail": "→ `200 {id, email, created_at}`.",
-        "story": "MVP1-E1-05"
+        "story": "SVC-V1-E1-05"
       },
       {
         "method": "POST",
@@ -439,7 +466,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start a password change through the identity provider.",
         "detail": "→ `200 {redirect_url}`; the provider returns the user to `/account?password_changed=1`. Session only.",
-        "story": "MVP1-E1-05"
+        "story": "SVC-V1-E1-05"
       },
       {
         "method": "DELETE",
@@ -447,15 +474,15 @@ export const products = [
         "access": "Signed in",
         "summary": "Delete my account.",
         "detail": "Every service then deletes that user's data. Body `{confirm: \"DELETE\"}` → `202`, session cleared. Emits `identity.user.deleted`; each service deletes or anonymizes its own rows. Session only. Errors: `422`.",
-        "story": "MVP1-E1-05"
+        "story": "SVC-V1-E1-05"
       },
       {
         "method": "GET",
         "path": "/api/identity/v1/users/{userId}",
         "access": "Service only, scope `identity:users.read`",
-        "summary": "A user's verified email, for a service that writes to them (Delivery, `MVP1-E7-03`).",
+        "summary": "A user's verified email, for a service that writes to them (Delivery, `SVC-V1-E7-03`).",
         "detail": "→ `200 {id, email}`. Errors: `404 user_not_found`, including for a deleted user. Added on PR #70.",
-        "story": "MVP1-E1-05"
+        "story": "SVC-V1-E1-05"
       },
       {
         "method": "GET",
@@ -463,7 +490,7 @@ export const products = [
         "access": "Signed in",
         "summary": "My DocFlow totals for the account page.",
         "detail": "→ `200 {documents_processed}`.",
-        "story": "MVP1-E1-05"
+        "story": "SVC-V1-E1-05"
       },
       {
         "method": "GET",
@@ -471,7 +498,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my API keys (name, prefix, scopes, last used).",
         "detail": "Never returns the secret. → `200 {data: [ApiKey]}`.",
-        "story": "MVP1-E0-06"
+        "story": "SVC-V1-E1-10"
       },
       {
         "method": "POST",
@@ -479,7 +506,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Create an API key for an agent or script.",
         "detail": "The secret is shown once. Body `{name, scopes[], expires_at?}` → `201 {api_key, secret}`. Session only: a key cannot create keys. Errors: `422`.",
-        "story": "MVP1-E0-06"
+        "story": "SVC-V1-E1-10"
       },
       {
         "method": "DELETE",
@@ -487,7 +514,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Revoke an API key immediately.",
         "detail": "→ `204`. Errors: `404`.",
-        "story": "MVP1-E0-06"
+        "story": "SVC-V1-E1-10"
       },
       {
         "method": "POST",
@@ -495,32 +522,37 @@ export const products = [
         "access": "Signed in",
         "summary": "That service's MCP server: its operations exposed as tools for AI agents.",
         "detail": "Streamable HTTP. Tools map 1:1 to the service's OpenAPI `operationId`s and call the same service functions as the REST handlers.",
-        "story": "MVP1-E0-06"
+        "story": "CORE-V1-E0-06"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E1-05",
+        "story": "SVC-V1-E1-05",
         "text": "The account page is composed by the app: it reads `GET /api/identity/v1/me`, `GET /api/docflow/v1/stats` and `GET /api/payment/v1/orders`."
       },
       {
-        "story": "MVP1-E1-09",
-        "text": "No new endpoints. Uses those of `MVP1-E1-05` and `MVP1-E0-06`."
+        "story": "SVC-V1-E1-09",
+        "text": "No new endpoints. Uses those of `SVC-V1-E1-05` and `CORE-V1-E0-06`."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E1-05",
+        "story": "SVC-V1-E1-05",
         "title": "Account page",
         "text": "No new tables. Identity deletes the user's rows and emits `identity.user.deleted`; each service deletes its rows for that `owner_id`. Payment keeps orders with `owner_id` set to null."
       },
       {
-        "story": "MVP1-E0-06",
-        "title": "Agent access: API keys and MCP",
+        "story": "SVC-V1-E1-10",
+        "title": "API keys for agents",
         "text": "`identity.api_keys` (id, user_id → users, name, prefix, key_hash unique, scopes text[], last_used_at, expires_at, revoked_at, created_at). Only the SHA-256 hash of the secret is stored; `prefix` (first 8 characters) is kept for display."
       },
       {
-        "story": "MVP1-E1-09",
+        "story": "CORE-V1-E0-06",
+        "title": "Agent access: API keys and MCP",
+        "text": "No tables: the gateway verifies a key against Identity's `identity.api_keys` (`SVC-V1-E1-10`) through Identity's API."
+      },
+      {
+        "story": "SVC-V1-E1-09",
         "title": "Account screens as UI components (`ui-identity`)",
         "text": "No tables."
       }
@@ -540,9 +572,13 @@ export const products = [
       "title": "Document upload to S3",
       "goal": "files go from the browser straight to a private S3 bucket, safely."
     },
+    "epicsPaths": [
+      "docs/apps/docflow/v1/EPICS.md",
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E2-01",
+        "id": "SVC-V1-E2-01",
         "title": "S3 bucket and IAM",
         "size": "S",
         "pending": "",
@@ -565,7 +601,7 @@ export const products = [
         "service": "Upload"
       },
       {
-        "id": "MVP1-E2-02",
+        "id": "SVC-V1-E2-02",
         "title": "Presigned upload URL",
         "size": "M",
         "pending": "",
@@ -588,7 +624,7 @@ export const products = [
         "service": "Upload; composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E2-03",
+        "id": "SVC-V1-E2-03",
         "title": "Upload confirmation and checks",
         "size": "S",
         "pending": "",
@@ -611,7 +647,7 @@ export const products = [
         "service": "Upload; composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E2-04",
+        "id": "SVC-V1-E2-04",
         "title": "Upload page UI",
         "size": "M",
         "pending": "",
@@ -634,7 +670,7 @@ export const products = [
         "service": "Upload (UI component), used by the DocFlow app"
       },
       {
-        "id": "MVP1-E2-05",
+        "id": "DOCFLOW-V1-E2-05",
         "title": "Documents list",
         "size": "S",
         "pending": "",
@@ -660,7 +696,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Create a file record and get a presigned upload URL.",
         "detail": "Body `{file_name, mime, size, accept?: {mimes[], max_bytes, max_pages}}` → `201 {file, upload: {url, method: \"PUT\", headers, expires_at}}`. Supports `Idempotency-Key`. Errors: `415` wrong type, `413` too large, `422`.",
-        "story": "MVP1-E2-02"
+        "story": "SVC-V1-E2-02"
       },
       {
         "method": "GET",
@@ -668,7 +704,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Get one file's details and status.",
         "detail": "→ `200 {file: {id, file_name, mime, size_bytes, pages, status}}`. Errors: `404` (also for other users' files).",
-        "story": "MVP1-E2-02"
+        "story": "SVC-V1-E2-02"
       },
       {
         "method": "DELETE",
@@ -676,7 +712,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Delete a file and its stored object.",
         "detail": "→ `204`.",
-        "story": "MVP1-E2-02"
+        "story": "SVC-V1-E2-02"
       },
       {
         "method": "POST",
@@ -684,7 +720,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start the DocFlow process for one invoice: creates the document and its upload.",
         "detail": "Body `{file_name, mime, size}` → `201 {document, upload}`. Calls Upload `POST /files` with DocFlow's limits (PDF/PNG/JPG, 10 MB, 10 pages). Supports `Idempotency-Key`.",
-        "story": "MVP1-E2-02"
+        "story": "SVC-V1-E2-02"
       },
       {
         "method": "POST",
@@ -692,7 +728,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Confirm the upload; the service verifies the stored file.",
         "detail": "→ `200 {file}` with status `ready` or `rejected` (+ `rejection_reason`). Idempotent. Errors: `404`, `409` if the object is missing or the size differs.",
-        "story": "MVP1-E2-03"
+        "story": "SVC-V1-E2-03"
       },
       {
         "method": "GET",
@@ -700,7 +736,7 @@ export const products = [
         "access": "Signed in",
         "summary": "A short-lived link to read the file.",
         "detail": "Query `filename?`, `disposition=inline|attachment` → `200 {url, expires_at}` (presigned GET, 5 minutes).",
-        "story": "MVP1-E2-03"
+        "story": "SVC-V1-E2-03"
       },
       {
         "method": "POST",
@@ -708,7 +744,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Confirm the upload and start extraction.",
         "detail": "→ `200 {document}`. Calls Upload `complete`, then Extraction `POST /jobs`. Idempotent. Errors: `409` if the file was rejected.",
-        "story": "MVP1-E2-03"
+        "story": "SVC-V1-E2-03"
       },
       {
         "method": "GET",
@@ -716,7 +752,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my files.",
         "detail": "Query `status`, `cursor`, `limit` → `200 {data: [File], next_cursor}`.",
-        "story": "MVP1-E2-05"
+        "story": "DOCFLOW-V1-E2-05"
       },
       {
         "method": "GET",
@@ -724,7 +760,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my DocFlow documents with status and the next action.",
         "detail": "Query `status`, `cursor`, `limit` → `200 {data: [Document], next_cursor}`. `Document = {id, file_name, status, next_action: extract|review|results|pay|download, file_id, job_id?, review_task_id?, order_id?}`.",
-        "story": "MVP1-E2-05"
+        "story": "DOCFLOW-V1-E2-05"
       },
       {
         "method": "GET",
@@ -732,42 +768,42 @@ export const products = [
         "access": "Signed in",
         "summary": "Get one DocFlow document and the IDs of its parts in each service.",
         "detail": "→ `200 {document}`. Errors: `404`.",
-        "story": "MVP1-E2-05"
+        "story": "DOCFLOW-V1-E2-05"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E2-01",
+        "story": "SVC-V1-E2-01",
         "text": "No endpoints; infrastructure only."
       },
       {
-        "story": "MVP1-E2-04",
+        "story": "SVC-V1-E2-04",
         "text": "No new endpoints. The Upload UI component calls `POST /files`, PUTs the file to S3 and calls `complete`. Inside DocFlow it is pointed at DocFlow's `POST /documents` and `upload-complete` instead."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E2-01",
+        "story": "SVC-V1-E2-01",
         "title": "S3 bucket and IAM",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E2-02",
+        "story": "SVC-V1-E2-02",
         "title": "Presigned upload URL",
         "text": "`upload.files` (id, owner_id, s3_key, file_name, mime, size_bytes, pages, accept jsonb, status `pending_upload|ready|rejected|deleted`, rejection_reason, created_at). DocFlow: inserts `docflow.documents` with `file_id`."
       },
       {
-        "story": "MVP1-E2-03",
+        "story": "SVC-V1-E2-03",
         "title": "Upload confirmation and checks",
         "text": "No new tables; sets `upload.files.status`, `pages`, `rejection_reason` and `docflow.documents.status`, `job_id`."
       },
       {
-        "story": "MVP1-E2-04",
+        "story": "SVC-V1-E2-04",
         "title": "Upload page UI",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E2-05",
+        "story": "DOCFLOW-V1-E2-05",
         "title": "Documents list",
         "text": "No schema change; indexes `docflow.documents(owner_id, created_at desc)` and `upload.files(owner_id, created_at desc)` for cursor pagination."
       }
@@ -787,9 +823,12 @@ export const products = [
       "title": "Extraction with Claude",
       "goal": "accurate structured data, with confidence and evidence for every field."
     },
+    "epicsPaths": [
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E3-01",
+        "id": "SVC-V1-E3-01",
         "title": "Extraction job lifecycle",
         "size": "M",
         "pending": "",
@@ -812,7 +851,7 @@ export const products = [
         "service": "LLM Extraction; composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E3-02",
+        "id": "SVC-V1-E3-02",
         "title": "Claude extraction call",
         "size": "L",
         "pending": "",
@@ -844,7 +883,7 @@ export const products = [
           },
           {
             "label": "AC7",
-            "text": "**Demo budget (Nikhil's decision on PR #87):** each calendar month (UTC), jobs use `claude-opus-5-5` until $5 of Opus cost is used, then `claude-haiku-5-5` until $5 of Haiku cost is used. When both are used, a new job is refused with `503 demo_budget_reached` and `Retry-After` set to the start of next month. Spend is the sum of `cost_usd` on the month's jobs, per model and **per app**, found from each job's `reference` prefix: every app has its own budget of this size (Nikhil's decision, 21 Nov 2026), and AutoRep counts its own (`AUTOREP-E6-02`). The hard backstop is outside the code: prepaid API credit with auto-reload off and a $20 monthly spend limit on the Anthropic workspace (DocFlow's $10 and AutoRep's $10), so the bill can never exceed $20. Moving the budget into one platform component is `MVP2-E15-02`."
+            "text": "**Demo budget (Nikhil's decision on PR #87):** each calendar month (UTC), jobs use `claude-opus-5-5` until $5 of Opus cost is used, then `claude-haiku-5-5` until $5 of Haiku cost is used. When both are used, a new job is refused with `503 demo_budget_reached` and `Retry-After` set to the start of next month. Spend is the sum of `cost_usd` on the month's jobs, per model and **per app**, found from each job's `reference` prefix: every app has its own budget of this size (Nikhil's decision, 21 Nov 2026), and AutoRep counts its own (`AUTOREP-V1-E6-02`). The hard backstop is outside the code: prepaid API credit with auto-reload off and a $20 monthly spend limit on the Anthropic workspace (DocFlow's $10 and AutoRep's $10), so the bill can never exceed $20. Moving the budget into one platform component is `CORE-V2-E15-02`."
           },
           {
             "label": "AC8",
@@ -855,7 +894,7 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP1-E3-03",
+        "id": "SVC-V1-E3-03",
         "title": "Rule checks and final confidence",
         "size": "M",
         "pending": "",
@@ -886,7 +925,7 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP1-E3-04",
+        "id": "SVC-V1-E3-04",
         "title": "Extraction page",
         "size": "M",
         "pending": "",
@@ -917,7 +956,7 @@ export const products = [
         "service": "LLM Extraction (UI component), used by the DocFlow app"
       },
       {
-        "id": "MVP1-E3-05",
+        "id": "SVC-V1-E3-05",
         "title": "Cost and latency logging",
         "size": "S",
         "pending": "",
@@ -933,14 +972,14 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "The admin page also shows this month's spend per model against its $5 budget (`MVP1-E3-02` AC7)."
+            "text": "The admin page also shows this month's spend per model against its $5 budget (`SVC-V1-E3-02` AC7)."
           }
         ],
         "evals": "",
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP1-E3-06",
+        "id": "SVC-V1-E3-06",
         "title": "Ask questions about my documents (RAG)",
         "size": "L",
         "pending": "",
@@ -975,15 +1014,15 @@ export const products = [
         "service": "LLM Extraction (index and answers); DocFlow composes the \"Ask\" box on `/documents`"
       },
       {
-        "id": "MVP1-E3-07",
+        "id": "SVC-V1-E3-07",
         "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
         "size": "S",
-        "pending": "**Status: built (#165), 23 Nov 2026,** in `ui-extraction` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when MVP1-E0-19 AC5 marked this component \"Designed, not built yet\".",
+        "pending": "**Status: built (#165), 23 Nov 2026,** in `ui-extraction` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked this component \"Designed, not built yet\".",
         "story": "As the owner, I want the admin's jobs table built as Extraction's UI component, so I can watch cost, speed and failures in any app.",
         "acs": [
           {
             "label": "AC1",
-            "text": "`JobsTable` is built as designed in `docs/services/extraction/UI-COMPONENTS.md`: the last jobs with model, prompt version, pages, tokens, cost, time and outcome, with the failure rate, average cost and slowest time on top. To anyone who is not an admin it shows \"Not found\", as the API answers."
+            "text": "`JobsTable` is built as designed in `docs/services/extraction/v1/UI-COMPONENTS.md`: the last jobs with model, prompt version, pages, tokens, cost, time and outcome, with the failure rate, average cost and slowest time on top. To anyone who is not an admin it shows \"Not found\", as the API answers."
           },
           {
             "label": "AC2",
@@ -991,7 +1030,7 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (MVP1-E0-19 AC5)."
+            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (CORE-V1-E0-19 AC5)."
           },
           {
             "label": "AC4",
@@ -999,13 +1038,13 @@ export const products = [
           }
         ],
         "evals": "",
-        "service": "LLM Extraction (`packages/ui-extraction`); parent story `MVP1-E3-05`"
+        "service": "LLM Extraction (`packages/ui-extraction`); parent story `SVC-V1-E3-05`"
       },
       {
-        "id": "MVP1-E3-08",
+        "id": "SVC-V1-E3-08",
         "title": "Hold a job's fields for the app that started it",
         "size": "S",
-        "pending": "**Status: designed (#177), 23 Nov 2026 (Nikhil's decision; `docs/decisions/MVP1-E5.md`).**",
+        "pending": "**Status: designed (#177), 23 Nov 2026 (Nikhil's decision; `docs/services/v1/DECISIONS.md`).**",
         "story": "As an app (DocFlow), I want to hold an extraction's results until my own condition is met, so a person cannot read them around my paywall, while Extraction stays app-agnostic.",
         "acs": [
           {
@@ -1029,11 +1068,11 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP1-E3-09",
+        "id": "SVC-V1-E3-09",
         "title": "A free daily quota for jobs a person starts",
         "size": "S",
-        "pending": "**Status: designed (#181), 23 Nov 2026 (Nikhil's decision; `docs/decisions/MVP1-E5.md`).**",
-        "story": "As the owner, I want a person who calls Extraction directly, not through an app, to get a small free allowance, so the hold on an app's results (`MVP1-E3-08`) cannot be sidestepped for free by running their own job, and our Claude spend stays capped, while Extraction stays usable by people and their agents.",
+        "pending": "**Status: designed (#181), 23 Nov 2026 (Nikhil's decision; `docs/services/v1/DECISIONS.md`).**",
+        "story": "As the owner, I want a person who calls Extraction directly, not through an app, to get a small free allowance, so the hold on an app's results (`SVC-V1-E3-08`) cannot be sidestepped for free by running their own job, and our Claude spend stays capped, while Extraction stays usable by people and their agents.",
         "acs": [
           {
             "label": "AC1",
@@ -1053,11 +1092,38 @@ export const products = [
           },
           {
             "label": "AC5",
-            "text": "Until Extraction has a paid plan (`MVP1-E0-28` AC6), the quota is the limit."
+            "text": "Until Extraction has a paid plan (`01SCALE-V1-E0-28` AC6), the quota is the limit."
           }
         ],
         "evals": "",
         "service": "LLM Extraction"
+      },
+      {
+        "id": "SVC-V1-E3-10",
+        "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
+        "size": "M",
+        "pending": "",
+        "story": "As the owner, I want to compare the ways to extract structured data from invoices before building on one, so the choice of Claude for Extraction is measured, not assumed (Nikhil, PR #189).",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "A timeboxed spike (8 days at most) runs the same synthetic invoice set (`evals/datasets/invoices/dev`, no real user documents) through three options: **AWS** (Textract AnalyzeExpense, and a Claude model on Bedrock), **Claude** through the Anthropic API with the structured output planned in `SVC-V1-E3-02`, and **Microsoft** (Azure AI Document Intelligence, prebuilt invoice model)."
+          },
+          {
+            "label": "AC2",
+            "text": "It compares field accuracy against ground truth, per-field confidence, cost per document, latency, data-handling terms (retention, training, region) and how each fits the Extraction contract, using the metrics in `docs/evals/EVALS.md`."
+          },
+          {
+            "label": "AC3",
+            "text": "The result is a decision record in `docs/services/v1/DECISIONS.md`: options, measurements, recommendation and what would change it. Nikhil makes the decision; `SVC-V1-E3-02` is built on it."
+          },
+          {
+            "label": "AC4",
+            "text": "Spike code stays out of the services (a `spikes/` folder or a branch), and no keys or documents are committed."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (spike)"
       }
     ],
     "endpoints": [
@@ -1067,7 +1133,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start an extraction job for a file.",
         "detail": "Safe to call twice. Body `{file_id, schema: \"invoice-v1\", reference?}` → `202 {job}`; returns the existing job if one is active for that file and schema. Emits `extraction.job.completed|failed`. Errors: `404` unknown file, `422` unknown schema.",
-        "story": "MVP1-E3-01"
+        "story": "SVC-V1-E3-01"
       },
       {
         "method": "GET",
@@ -1075,7 +1141,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Extraction job status, for polling.",
         "detail": "→ `200 {job: {id, status: queued|processing|extracted|failed, steps[], error_message?, retryable}}`. Sends `Retry-After: 2` while running.",
-        "story": "MVP1-E3-01"
+        "story": "SVC-V1-E3-01"
       },
       {
         "method": "POST",
@@ -1083,7 +1149,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Retry a failed extraction for a document.",
         "detail": "→ `202 {document}`. Errors: `409` unless the last job failed.",
-        "story": "MVP1-E3-01"
+        "story": "SVC-V1-E3-01"
       },
       {
         "method": "GET",
@@ -1091,7 +1157,7 @@ export const products = [
         "access": "Signed in",
         "summary": "The extracted fields with value, confidence and evidence.",
         "detail": "Query `flagged=true` → `200 {data: [Field]}`; `Field = {id, name, line_index?, value, confidence, model_confidence, source_page, source_quote, flagged, flag_reasons[]}`.",
-        "story": "MVP1-E3-02"
+        "story": "SVC-V1-E3-02"
       },
       {
         "method": "POST",
@@ -1099,7 +1165,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Run the rule checks for a schema on a set of values.",
         "detail": "Body `{schema, values, job_id?}` → `200 {passed, checks: [{name, passed, fields[], message}]}`. Used after extraction and again on corrected data.",
-        "story": "MVP1-E3-03"
+        "story": "SVC-V1-E3-03"
       },
       {
         "method": "GET",
@@ -1107,7 +1173,7 @@ export const products = [
         "access": "Admin",
         "summary": "Last 100 jobs with tokens, cost, duration and failure rate.",
         "detail": "→ `200 {data: [Job], summary: {failure_rate, avg_cost_usd, p95_duration_ms}}`. Errors: `404` for non-admins.",
-        "story": "MVP1-E3-05"
+        "story": "SVC-V1-E3-05"
       },
       {
         "method": "POST",
@@ -1115,7 +1181,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Answer a question from my documents, with citations.",
         "detail": "Body `{question, file_ids?}` → `200 {answer, citations: [{file_id, page, quote}], found: boolean, model, prompt_version}`. Errors: `422 validation_failed`, `429 rate_limited`.",
-        "story": "MVP1-E3-06"
+        "story": "SVC-V1-E3-06"
       },
       {
         "method": "POST",
@@ -1123,7 +1189,7 @@ export const products = [
         "access": "Signed in",
         "summary": "adds body `hold?: boolean` (delegated token only).",
         "detail": "Errors add `422 hold_requires_app`.",
-        "story": "MVP1-E3-08"
+        "story": "SVC-V1-E3-08"
       },
       {
         "method": "GET",
@@ -1131,7 +1197,7 @@ export const products = [
         "access": "Signed in",
         "summary": "while held, flagged fields only for the owner, with `held`, `fields_hidden`.",
         "detail": "",
-        "story": "MVP1-E3-08"
+        "story": "SVC-V1-E3-08"
       },
       {
         "method": "POST",
@@ -1139,7 +1205,7 @@ export const products = [
         "access": "Service: delegated token of the holder",
         "summary": "Release held results.",
         "detail": "→ `200 {job}`. Errors: `403 not_holder`, `404 job_not_found`, `409 not_held`. No MCP tool: no agent releases for a person.",
-        "story": "MVP1-E3-08"
+        "story": "SVC-V1-E3-08"
       },
       {
         "method": "POST",
@@ -1147,7 +1213,7 @@ export const products = [
         "access": "Signed in",
         "summary": "counts toward the quota when started by the person.",
         "detail": "Errors add `429 quota_exceeded`.",
-        "story": "MVP1-E3-09"
+        "story": "SVC-V1-E3-09"
       },
       {
         "method": "GET",
@@ -1155,68 +1221,77 @@ export const products = [
         "access": "Signed in",
         "summary": "Today's free jobs.",
         "detail": "→ `200 {date, direct_jobs_used, direct_jobs_limit, resets_at, plan}`. MCP tool `getUsage`.",
-        "story": "MVP1-E3-09"
+        "story": "SVC-V1-E3-09"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E3-02",
-        "text": "Extraction itself has no endpoint: it runs inside the job started in E3-01. The job reads the file through Upload `GET /files/{fileId}/download-url` with a delegated token for the owner (decision on #24)."
+        "story": "SVC-V1-E3-02",
+        "text": "Extraction itself has no endpoint: it runs inside the job started in SVC-V1-E3-01. The job reads the file through Upload `GET /files/{fileId}/download-url` with a delegated token for the owner (decision on #24)."
       },
       {
-        "story": "MVP1-E3-04",
+        "story": "SVC-V1-E3-04",
         "text": "No new endpoints. The component polls `GET /jobs/{jobId}`, reads `GET /jobs/{jobId}/fields`, and shows the file through Upload `download-url`."
       },
       {
-        "story": "MVP1-E3-07",
-        "text": "No new endpoints. Uses `GET /api/extraction/v1/admin/jobs` (`MVP1-E3-05`)."
+        "story": "SVC-V1-E3-07",
+        "text": "No new endpoints. Uses `GET /api/extraction/v1/admin/jobs` (`SVC-V1-E3-05`)."
+      },
+      {
+        "story": "SVC-V1-E3-10",
+        "text": "No endpoints. The spike checks the options against the Extraction API already designed; any change to it is proposed in `SVC-V1-E3-02`."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E3-01",
+        "story": "SVC-V1-E3-01",
         "title": "Extraction job lifecycle",
         "text": "`extraction.jobs` (id, owner_id, file_id, schema, reference, status `queued|processing|extracted|failed`, attempt, error_code, error_message, started_at, finished_at, created_at). Partial unique index on `(file_id, schema)` where status in (`queued`, `processing`) makes a second active job impossible."
       },
       {
-        "story": "MVP1-E3-02",
+        "story": "SVC-V1-E3-02",
         "title": "Claude extraction call",
         "text": "`extraction.jobs` adds model, prompt_version. `extraction.fields` (id, job_id → jobs, name, line_index null, value jsonb, model_confidence numeric(3,2), source_page, source_quote, created_at); unique `(job_id, name, line_index)`. These rows are the model's output and are never edited; human changes live in Review."
       },
       {
-        "story": "MVP1-E3-03",
+        "story": "SVC-V1-E3-03",
         "title": "Rule checks and final confidence",
         "text": "`extraction.fields` adds confidence numeric(3,2), flagged boolean, flag_reasons text[]. Index `extraction.fields(job_id) where flagged`. `extraction.page_texts` (job_id → jobs, page, source `text_layer|ocr`, text, created_at): each page's text, for the quote check; deleted with the job."
       },
       {
-        "story": "MVP1-E3-04",
+        "story": "SVC-V1-E3-04",
         "title": "Extraction page",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E3-05",
+        "story": "SVC-V1-E3-05",
         "title": "Cost and latency logging",
         "text": "`extraction.jobs` adds tokens_in, tokens_out, cost_usd numeric(10,6), duration_ms."
       },
       {
-        "story": "MVP1-E3-06",
+        "story": "SVC-V1-E3-06",
         "title": "Ask questions about my documents (RAG)",
         "text": "`extraction.passages` (id, job_id → jobs on delete cascade, owner_id, page, text, embedding `vector`, created_at); an approximate-nearest-neighbour index on `embedding` (pgvector, HNSW) and an index on `owner_id`. `extraction.questions` (id, owner_id, model, prompt_version, tokens_in, tokens_out, cost_usd, duration_ms, found, created_at): no question or answer text is stored."
       },
       {
-        "story": "MVP1-E3-07",
+        "story": "SVC-V1-E3-07",
         "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
         "text": "No tables."
       },
       {
-        "story": "MVP1-E3-08",
+        "story": "SVC-V1-E3-08",
         "title": "Hold a job's fields for the app that started it",
         "text": "`extraction.jobs` adds `held_by` text null (like `service:docflow`, set only at creation) and `released_at` timestamptz null (only when `held_by` is set)."
       },
       {
-        "story": "MVP1-E3-09",
+        "story": "SVC-V1-E3-09",
         "title": "A free daily quota for jobs a person starts",
         "text": "`extraction.jobs` adds `started_by` text not null default `'person'` (`person`, or the app from the delegated token's `act` claim, like `service:docflow`). The existing index on (`owner_id`, `created_at`) serves the count."
+      },
+      {
+        "story": "SVC-V1-E3-10",
+        "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
+        "text": "No tables."
       }
     ]
   },
@@ -1234,9 +1309,12 @@ export const products = [
       "title": "Human review of low-confidence fields",
       "goal": "a person checks only what the system is unsure about, quickly, with evidence beside each field."
     },
+    "epicsPaths": [
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E4-01",
+        "id": "SVC-V1-E4-01",
         "title": "Review queue",
         "size": "M",
         "pending": "",
@@ -1255,7 +1333,7 @@ export const products = [
         "service": "Human Review"
       },
       {
-        "id": "MVP1-E4-02",
+        "id": "SVC-V1-E4-02",
         "title": "Accept, edit or mark not present",
         "size": "M",
         "pending": "",
@@ -1282,7 +1360,7 @@ export const products = [
         "service": "Human Review"
       },
       {
-        "id": "MVP1-E4-03",
+        "id": "SVC-V1-E4-03",
         "title": "Complete review",
         "size": "S",
         "pending": "",
@@ -1305,7 +1383,7 @@ export const products = [
         "service": "Human Review; composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E4-04",
+        "id": "SVC-V1-E4-04",
         "title": "Corrections feed the eval set",
         "size": "S",
         "pending": "",
@@ -1324,15 +1402,15 @@ export const products = [
         "service": "Human Review"
       },
       {
-        "id": "MVP1-E4-05",
+        "id": "SVC-V1-E4-05",
         "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
         "size": "S",
-        "pending": "**Status: built (#166), 23 Nov 2026,** in `ui-review` 0.2.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when MVP1-E0-19 AC5 marked these components \"Designed, not built yet\".",
+        "pending": "**Status: built (#166), 23 Nov 2026,** in `ui-review` 0.2.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked these components \"Designed, not built yet\".",
         "story": "As the owner, I want the admin's eval-candidate and accuracy screens built as Review's UI components, so I can approve real model mistakes as eval cases and see how accurate the fields are, inside the app.",
         "acs": [
           {
             "label": "AC1",
-            "text": "`EvalCandidatesTable` (corrections with both values, Approve and Reject) and `AccuracyReport` (per field, how often people corrected it and how well flagging caught it, as numbers only) are built as designed in `docs/services/review/UI-COMPONENTS.md`. Neither exports or copies user data (Nikhil's privacy rule; decision on #41)."
+            "text": "`EvalCandidatesTable` (corrections with both values, Approve and Reject) and `AccuracyReport` (per field, how often people corrected it and how well flagging caught it, as numbers only) are built as designed in `docs/services/review/v1/UI-COMPONENTS.md`. Neither exports or copies user data (Nikhil's privacy rule; decision on #41)."
           },
           {
             "label": "AC2",
@@ -1340,7 +1418,7 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (MVP1-E0-19 AC5)."
+            "text": "Each component is shown live, in each of its states, on its module's UI Components section, replacing \"Designed, not built yet\" (CORE-V1-E0-19 AC5)."
           },
           {
             "label": "AC4",
@@ -1348,13 +1426,13 @@ export const products = [
           }
         ],
         "evals": "",
-        "service": "Human Review (`packages/ui-review`); parent story `MVP1-E4-04`"
+        "service": "Human Review (`packages/ui-review`); parent story `SVC-V1-E4-04`"
       },
       {
-        "id": "MVP1-E4-06",
+        "id": "SVC-V1-E4-06",
         "title": "Hold a review task's fields for the app that started it",
         "size": "S",
-        "pending": "**Status: designed (#178), 23 Nov 2026 (Nikhil's decision; `docs/decisions/MVP1-E5.md`).**",
+        "pending": "**Status: designed (#178), 23 Nov 2026 (Nikhil's decision; `docs/services/v1/DECISIONS.md`).**",
         "story": "As an app (DocFlow), I want the person to review only the flagged fields until my own condition is met, so the values read with high confidence cannot be read around my paywall.",
         "acs": [
           {
@@ -1385,7 +1463,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Create a review task from a set of fields.",
         "detail": "Body `{reference, fields: [{name, line_index?, value, confidence, source_page, source_quote, flagged, flag_reasons[]}]}` → `201 {task}`. Supports `Idempotency-Key`.",
-        "story": "MVP1-E4-01"
+        "story": "SVC-V1-E4-01"
       },
       {
         "method": "GET",
@@ -1393,7 +1471,7 @@ export const products = [
         "access": "Signed in",
         "summary": "The review queue: flagged fields first, lowest confidence first.",
         "detail": "Query `all=true` → `200 {task: {id, status, resolved, total, can_complete}, fields: [Field]}`.",
-        "story": "MVP1-E4-01"
+        "story": "SVC-V1-E4-01"
       },
       {
         "method": "PATCH",
@@ -1401,7 +1479,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Accept, edit or mark a field as not on the document.",
         "detail": "Body `{action: accept|edit|not_present, value?}` → `200 {field}`. Errors: `422` invalid date, number or currency. Allowed after completion (decision on #45).",
-        "story": "MVP1-E4-02"
+        "story": "SVC-V1-E4-02"
       },
       {
         "method": "POST",
@@ -1409,7 +1487,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Complete the task once every flagged field is resolved.",
         "detail": "Body `{checks_overridden?: boolean}` → `200 {task, final_values}`. Emits `review.task.completed`. Errors: `409` with `unresolved_fields[]`.",
-        "story": "MVP1-E4-03"
+        "story": "SVC-V1-E4-03"
       },
       {
         "method": "POST",
@@ -1417,7 +1495,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Finish review for a document: re-checks the corrected data and completes the Review task; results are built on demand afterwards (ARCHITECTURE.md §12.8).",
         "detail": "Body `{confirm_failed_checks?: boolean}` → `200 {document}`. Calls Extraction `POST /validations`, then Review `complete`. Errors: `409` with `unresolved_fields[]` or `failed_checks[]`.",
-        "story": "MVP1-E4-03"
+        "story": "SVC-V1-E4-03"
       },
       {
         "method": "GET",
@@ -1425,7 +1503,7 @@ export const products = [
         "access": "Admin",
         "summary": "Human corrections waiting for approval as eval cases.",
         "detail": "Query `status`, `cursor` → `200 {data: [EvalCandidate], next_cursor}`.",
-        "story": "MVP1-E4-04"
+        "story": "SVC-V1-E4-04"
       },
       {
         "method": "GET",
@@ -1433,7 +1511,7 @@ export const products = [
         "access": "Admin",
         "summary": "How often people correct each field, as counts and rates only, seen by the admin alone (every count shown as it is, decided on #81).",
         "detail": "Query `since`, `source` → `200 {since, totals, fields[]}`. Replaces the export of corrections (decision on #41).",
-        "story": "MVP1-E4-04"
+        "story": "SVC-V1-E4-04"
       },
       {
         "method": "POST",
@@ -1441,7 +1519,7 @@ export const products = [
         "access": "Signed in",
         "summary": "adds body `hold?: boolean` (delegated token only).",
         "detail": "Errors add `422 hold_requires_app`.",
-        "story": "MVP1-E4-06"
+        "story": "SVC-V1-E4-06"
       },
       {
         "method": "POST",
@@ -1449,47 +1527,47 @@ export const products = [
         "access": "Service: delegated token of the holder",
         "summary": "Release held fields.",
         "detail": "→ `200 {task}`. Errors: `403 not_holder`, `404 task_not_found`, `409 not_held`. No MCP tool.",
-        "story": "MVP1-E4-06"
+        "story": "SVC-V1-E4-06"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E4-05",
-        "text": "No new endpoints. Uses `GET` and `PATCH /api/review/v1/admin/eval-candidates` and `GET /api/review/v1/admin/accuracy` (`MVP1-E4-04`)."
+        "story": "SVC-V1-E4-05",
+        "text": "No new endpoints. Uses `GET` and `PATCH /api/review/v1/admin/eval-candidates` and `GET /api/review/v1/admin/accuracy` (`SVC-V1-E4-04`)."
       },
       {
-        "story": "MVP1-E4-06",
+        "story": "SVC-V1-E4-06",
         "text": "`GET /api/review/v1/tasks/{taskId}` and `PATCH …/fields/{fieldId}` (signed in) — while held, flagged fields only for the owner."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E4-01",
+        "story": "SVC-V1-E4-01",
         "title": "Review queue",
         "text": "`review.tasks` (id, owner_id, reference, status `open|completed`, checks_overridden boolean, completed_at, completed_by, created_at). `review.fields` (id, task_id → tasks, kind `extracted`, name, line_index null, original_value jsonb, value jsonb, confidence, source_page, source_quote, flagged, flag_reasons text[], status `pending|accepted|edited|not_present`, updated_by, updated_at). Review holds its own copy of the fields, so it never reads Extraction's tables."
       },
       {
-        "story": "MVP1-E4-02",
+        "story": "SVC-V1-E4-02",
         "title": "Accept, edit or mark not present",
         "text": "`review.field_changes` (id, field_id → fields, old_value jsonb, new_value jsonb, action, source `review|chat`, changed_by, created_at) keeps the full history so any change can be traced or undone."
       },
       {
-        "story": "MVP1-E4-03",
+        "story": "SVC-V1-E4-03",
         "title": "Complete review",
         "text": "Sets `review.tasks.status`, `completed_at`, `completed_by`, `checks_overridden` and `docflow.documents.status`."
       },
       {
-        "story": "MVP1-E4-04",
+        "story": "SVC-V1-E4-04",
         "title": "Corrections feed the eval set",
         "text": "`review.eval_candidates` (id, task_id, reference, field_name, model_value jsonb, human_value jsonb, status `candidate|approved|rejected`, created_at). `task_id` references `review.tasks` with delete cascade, so candidates are deleted with the task and the account (decision on #41)."
       },
       {
-        "story": "MVP1-E4-05",
+        "story": "SVC-V1-E4-05",
         "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
         "text": "No tables."
       },
       {
-        "story": "MVP1-E4-06",
+        "story": "SVC-V1-E4-06",
         "title": "Hold a review task's fields for the app that started it",
         "text": "`review.tasks` adds `held_by` text null and `released_at` timestamptz null (only when `held_by` is set)."
       }
@@ -1509,9 +1587,12 @@ export const products = [
       "title": "JSON review, metadata and CSV",
       "goal": "clean, trustworthy outputs the user can preview before paying."
     },
+    "epicsPaths": [
+      "docs/apps/docflow/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E5-01",
+        "id": "DOCFLOW-V1-E5-01",
         "title": "Final JSON with metadata",
         "size": "M",
         "pending": "",
@@ -1534,7 +1615,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP1-E5-02",
+        "id": "DOCFLOW-V1-E5-02",
         "title": "CSV export",
         "size": "S",
         "pending": "",
@@ -1561,7 +1642,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP1-E5-03",
+        "id": "DOCFLOW-V1-E5-03",
         "title": "Locked preview",
         "size": "S",
         "pending": "",
@@ -1577,7 +1658,7 @@ export const products = [
           },
           {
             "label": "AC4",
-            "text": "Before payment, DocFlow's screens list only the flagged fields: after extraction, in the review and in the results page's Edit values. The fields read with high confidence stay hidden, with a line saying how many unlock after payment (Nikhil, 22 Nov 2026). The services enforce it too, through the hold in `MVP1-E5-05`."
+            "text": "Before payment, DocFlow's screens list only the flagged fields: after extraction, in the review and in the results page's Edit values. The fields read with high confidence stay hidden, with a line saying how many unlock after payment (Nikhil, 22 Nov 2026). The services enforce it too, through the hold in `DOCFLOW-V1-E5-05`."
           },
           {
             "label": "AC2",
@@ -1588,7 +1669,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP1-E5-04",
+        "id": "DOCFLOW-V1-E5-04",
         "title": "Build outputs on demand",
         "size": "S",
         "pending": "",
@@ -1607,19 +1688,19 @@ export const products = [
         "service": "DocFlow app (values from Human Review, metadata from LLM Extraction)"
       },
       {
-        "id": "MVP1-E5-05",
+        "id": "DOCFLOW-V1-E5-05",
         "title": "DocFlow holds results until payment",
         "size": "S",
-        "pending": "**Status: designed (#179), 23 Nov 2026 (Nikhil's decision; `docs/decisions/MVP1-E5.md`).**",
+        "pending": "**Status: designed (#179), 23 Nov 2026 (Nikhil's decision; `docs/services/v1/DECISIONS.md`).**",
         "story": "As the owner, I want the full results unreadable through any API until the person has paid, so the preview is the only thing given away (API first: preview, then payment, then full data).",
         "acs": [
           {
             "label": "AC1",
-            "text": "DocFlow starts every extraction job and review task with `hold: true` and a delegated token for the owner (`act: service:docflow`), so DocFlow is the holder (`MVP1-E3-08`, `MVP1-E4-06`)."
+            "text": "DocFlow starts every extraction job and review task with `hold: true` and a delegated token for the owner (`act: service:docflow`), so DocFlow is the holder (`SVC-V1-E3-08`, `SVC-V1-E4-06`)."
           },
           {
             "label": "AC2",
-            "text": "DocFlow reads results as the holder, with a delegated token, for the preview, the checks and the downloads; before payment its own API still returns only the four-field preview (`MVP1-E5-03` AC3)."
+            "text": "DocFlow reads results as the holder, with a delegated token, for the preview, the checks and the downloads; before payment its own API still returns only the four-field preview (`DOCFLOW-V1-E5-03` AC3)."
           },
           {
             "label": "AC3",
@@ -1641,15 +1722,15 @@ export const products = [
         "access": "Signed in",
         "summary": "Results status: whether download is unlocked and whether the current values pass every check.",
         "detail": "→ `200 {locked, formats: [\"json\", \"csv\"], checks: {passed, failed[]}, last_changed_at}`.",
-        "story": "MVP1-E5-01"
+        "story": "DOCFLOW-V1-E5-01"
       },
       {
         "method": "GET",
         "path": "/api/docflow/v1/documents/{documentId}/outputs/{format}/preview",
         "access": "Signed in",
         "summary": "Preview the JSON or CSV on screen.",
-        "detail": "`format = json|csv` → `200` with `application/json` (`{data, metadata}`) or `text/csv`, sent `Content-Disposition: inline`. Before payment, four fields only, with `preview: {limited, fields_hidden, line_items_hidden}` (`MVP1-E5-03`).",
-        "story": "MVP1-E5-01"
+        "detail": "`format = json|csv` → `200` with `application/json` (`{data, metadata}`) or `text/csv`, sent `Content-Disposition: inline`. Before payment, four fields only, with `preview: {limited, fields_hidden, line_items_hidden}` (`DOCFLOW-V1-E5-03`).",
+        "story": "DOCFLOW-V1-E5-01"
       },
       {
         "method": "GET",
@@ -1657,46 +1738,46 @@ export const products = [
         "access": "Signed in",
         "summary": "Download an output, built from Review's latest values.",
         "detail": "Locked until the order is paid. → `200` with the file as an attachment (`{document}-result.{format}`, `Cache-Control: no-store`). Errors: `402 payment_required`, `409 outputs_not_ready`.",
-        "story": "MVP1-E5-03"
+        "story": "DOCFLOW-V1-E5-03"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E5-02",
-        "text": "Served by `GET …/outputs/csv/preview` and `…/download` (E5-01, E5-03)."
+        "story": "DOCFLOW-V1-E5-02",
+        "text": "Served by `GET …/outputs/csv/preview` and `…/download` (DOCFLOW-V1-E5-01, DOCFLOW-V1-E5-03)."
       },
       {
-        "story": "MVP1-E5-04",
-        "text": "No new endpoints. Uses `GET …/outputs`, `…/preview` and `…/download` (E5-01, E5-03), which read Review `GET /tasks/{taskId}?all=true` and Extraction `GET /jobs/{jobId}`; corrections use Review `PATCH /tasks/{taskId}/fields/{fieldId}` through Review's component."
+        "story": "DOCFLOW-V1-E5-04",
+        "text": "No new endpoints. Uses `GET …/outputs`, `…/preview` and `…/download` (DOCFLOW-V1-E5-01, DOCFLOW-V1-E5-03), which read Review `GET /tasks/{taskId}?all=true` and Extraction `GET /jobs/{jobId}`; corrections use Review `PATCH /tasks/{taskId}/fields/{fieldId}` through Review's component."
       },
       {
-        "story": "MVP1-E5-05",
-        "text": "No new endpoints. Uses Extraction `POST /jobs` with `hold`, `POST /jobs/{jobId}/release`, Review `POST /tasks` with `hold` and `POST /tasks/{taskId}/release`. Changes which token each step uses (see `docs/services/docflow/README.md`)."
+        "story": "DOCFLOW-V1-E5-05",
+        "text": "No new endpoints. Uses Extraction `POST /jobs` with `hold`, `POST /jobs/{jobId}/release`, Review `POST /tasks` with `hold` and `POST /tasks/{taskId}/release`. Changes which token each step uses (see `docs/apps/docflow/v1/README.md`)."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E5-01",
+        "story": "DOCFLOW-V1-E5-01",
         "title": "Final JSON with metadata",
         "text": "No new tables; the JSON is built from the review task's final values and the job's metadata, both read through their APIs."
       },
       {
-        "story": "MVP1-E5-02",
+        "story": "DOCFLOW-V1-E5-02",
         "title": "CSV export",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E5-03",
+        "story": "DOCFLOW-V1-E5-03",
         "title": "Locked preview",
         "text": "No schema change; entitlement = the Payment order referenced by `docflow.documents.order_id` has status `paid`."
       },
       {
-        "story": "MVP1-E5-04",
+        "story": "DOCFLOW-V1-E5-04",
         "title": "Build outputs on demand",
         "text": "No tables: nothing is stored. The final values stay in `review.fields`, kept until the user deletes their account."
       },
       {
-        "story": "MVP1-E5-05",
+        "story": "DOCFLOW-V1-E5-05",
         "title": "DocFlow holds results until payment",
         "text": "No tables. The hold lives in Extraction and Review."
       }
@@ -1716,9 +1797,12 @@ export const products = [
       "title": "Payment",
       "goal": "a reliable, secure one-time payment per document."
     },
+    "epicsPaths": [
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E6-01",
+        "id": "SVC-V1-E6-01",
         "title": "Checkout session",
         "size": "M",
         "pending": "",
@@ -1741,7 +1825,7 @@ export const products = [
         "service": "Payment; composed by the DocFlow app"
       },
       {
-        "id": "MVP1-E6-02",
+        "id": "SVC-V1-E6-02",
         "title": "Webhook",
         "size": "M",
         "pending": "",
@@ -1768,7 +1852,7 @@ export const products = [
         "service": "Payment"
       },
       {
-        "id": "MVP1-E6-03",
+        "id": "SVC-V1-E6-03",
         "title": "Payment page and states",
         "size": "S",
         "pending": "",
@@ -1791,7 +1875,7 @@ export const products = [
         "service": "Payment (UI component), used by the DocFlow app"
       },
       {
-        "id": "MVP1-E6-04",
+        "id": "SVC-V1-E6-04",
         "title": "Refunds",
         "size": "S",
         "pending": "Decided on PR #67: refunds are not in the first version of Payment; this story adds them.",
@@ -1824,6 +1908,29 @@ export const products = [
         ],
         "evals": "",
         "service": "Payment; DocFlow reacts to the event; Delivery sends the email"
+      },
+      {
+        "id": "SVC-V1-E6-05",
+        "title": "Spike: Stripe Billing APIs",
+        "size": "S",
+        "pending": "",
+        "story": "As the owner, I want to know how Stripe Billing would carry a paid plan beyond the free quota, before Monetization (`01SCALE-V1-E0-28`) and the quota (`SVC-V1-E3-09`) commit to one, so pricing is built on what Stripe supports (Nikhil, PR #189).",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "A timeboxed spike (3 days at most), in Stripe test mode, tries the Billing pieces a paid plan would need: Products and Prices, Subscriptions, usage-based (metered) billing with meter events, the Customer Portal, and the webhooks they send."
+          },
+          {
+            "label": "AC2",
+            "text": "It states how each fits the Payment service's contract (Checkout today, `SVC-V1-E6-01` and `SVC-V1-E6-02`), what would change in Payment's API and tables, and the fees."
+          },
+          {
+            "label": "AC3",
+            "text": "The result is a decision record in `docs/services/v1/DECISIONS.md` with a recommendation for MVP1 and MVP2 (saved payment methods are MVP2). No keys are committed."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (spike)"
       }
     ],
     "endpoints": [
@@ -1833,7 +1940,7 @@ export const products = [
         "access": "Service",
         "summary": "Create an order and a Stripe Checkout session.",
         "detail": "Called by an app's server with a delegated token for the user who pays, never by the browser (decision on #24). Body `{reference, description, amount, currency, success_url, cancel_url}` → `201 {order, checkout_url}`; `200` with the open order for the same `reference`. Emits `payment.order.paid|expired|failed`.",
-        "story": "MVP1-E6-01"
+        "story": "SVC-V1-E6-01"
       },
       {
         "method": "POST",
@@ -1841,7 +1948,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start payment for a document.",
         "detail": "→ `201 {order_id, checkout_url}`. DocFlow sets the price and calls Payment `POST /orders`. Errors: `409` if already paid or not reviewed.",
-        "story": "MVP1-E6-01"
+        "story": "SVC-V1-E6-01"
       },
       {
         "method": "POST",
@@ -1849,7 +1956,7 @@ export const products = [
         "access": "Service",
         "summary": "Stripe webhook: marks orders paid, expired or failed.",
         "detail": "Verifies `Stripe-Signature` → `200`. Already-processed event IDs return `200` with no change. Errors: `400 invalid_stripe_signature`.",
-        "story": "MVP1-E6-02"
+        "story": "SVC-V1-E6-02"
       },
       {
         "method": "GET",
@@ -1857,7 +1964,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my orders.",
         "detail": "Query `reference`, `status`, `cursor` → `200 {data: [Order], next_cursor}`.",
-        "story": "MVP1-E6-03"
+        "story": "SVC-V1-E6-03"
       },
       {
         "method": "GET",
@@ -1865,7 +1972,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Get one order, for payment and success pages to poll.",
         "detail": "→ `200 {order: {id, reference, description, amount, currency, status: pending|paid|expired|failed}}`.",
-        "story": "MVP1-E6-03"
+        "story": "SVC-V1-E6-03"
       },
       {
         "method": "POST",
@@ -1873,43 +1980,52 @@ export const products = [
         "access": "Admin, session only",
         "summary": "Refund a paid order in full.",
         "detail": "Body `{reason}` + `Idempotency-Key` → `202 {order}` with status `refund_pending`. Errors: `409 not_paid`, `409 already_refunded`, `503 stripe_unavailable`.",
-        "story": "MVP1-E6-04"
+        "story": "SVC-V1-E6-04"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E6-03",
-        "text": "The page also calls DocFlow `POST …/checkout` (E6-01)."
+        "story": "SVC-V1-E6-03",
+        "text": "The page also calls DocFlow `POST …/checkout` (SVC-V1-E6-01)."
       },
       {
-        "story": "MVP1-E6-04",
-        "text": "The Stripe webhook (`MVP1-E6-02`) also handles `charge.refunded`."
+        "story": "SVC-V1-E6-04",
+        "text": "The Stripe webhook (`SVC-V1-E6-02`) also handles `charge.refunded`."
       },
       {
-        "story": "MVP1-E6-04",
+        "story": "SVC-V1-E6-04",
         "text": "DocFlow's webhook handles `payment.order.refunded`."
+      },
+      {
+        "story": "SVC-V1-E6-05",
+        "text": "No endpoints. Proposed changes go to the Payment stories that would build them."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E6-01",
+        "story": "SVC-V1-E6-01",
         "title": "Checkout session",
         "text": "`payment.orders` (id, owner_id null, app, reference, description, stripe_session_id unique, amount, currency, status `pending|paid|expired|failed`, paid_at, created_at). Partial unique index on `(app, reference)` where status = `pending` prevents duplicate open orders. DocFlow stores the returned ID in `docflow.documents.order_id`."
       },
       {
-        "story": "MVP1-E6-02",
+        "story": "SVC-V1-E6-02",
         "title": "Webhook",
         "text": "`payment.stripe_events` (event_id primary key, type, processed_at) gives idempotency: insert first, skip if it already exists."
       },
       {
-        "story": "MVP1-E6-03",
+        "story": "SVC-V1-E6-03",
         "title": "Payment page and states",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E6-04",
+        "story": "SVC-V1-E6-04",
         "title": "Refunds",
         "text": "`payment.orders.status` adds `refund_pending` and `refunded`; the order adds `refund_reason`, `stripe_refund_id` (unique) and `refunded_at`. `docflow.documents.status` adds `refunded`."
+      },
+      {
+        "story": "SVC-V1-E6-05",
+        "title": "Spike: Stripe Billing APIs",
+        "text": "No tables."
       }
     ]
   },
@@ -1927,9 +2043,13 @@ export const products = [
       "title": "Success, download and email",
       "goal": "the user gets their files immediately and has a record by email."
     },
+    "epicsPaths": [
+      "docs/apps/docflow/v1/EPICS.md",
+      "docs/services/v1/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP1-E7-01",
+        "id": "DOCFLOW-V1-E7-01",
         "title": "Success page",
         "size": "M",
         "pending": "",
@@ -1952,7 +2072,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP1-E7-02",
+        "id": "DOCFLOW-V1-E7-02",
         "title": "Secure downloads",
         "size": "S",
         "pending": "",
@@ -1971,7 +2091,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP1-E7-03",
+        "id": "SVC-V1-E7-03",
         "title": "Email delivery",
         "size": "M",
         "pending": "",
@@ -2001,7 +2121,7 @@ export const products = [
         "access": "Service",
         "summary": "Send a templated email to a user.",
         "detail": "Called by an app's server with a delegated token for the recipient (decision on #24). Body `{template, data, reference}` + `Idempotency-Key` → `202 {message}`. Retries 3 times with backoff. Emits `delivery.message.failed` on permanent failure.",
-        "story": "MVP1-E7-03"
+        "story": "SVC-V1-E7-03"
       },
       {
         "method": "GET",
@@ -2009,40 +2129,40 @@ export const products = [
         "access": "Signed in",
         "summary": "My messages and their delivery status.",
         "detail": "Query `reference`, `cursor` → `200 {data: [{id, channel, template, status: queued|sent|failed, attempts, sent_at}], next_cursor}`.",
-        "story": "MVP1-E7-03"
+        "story": "SVC-V1-E7-03"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP1-E7-01",
+        "story": "DOCFLOW-V1-E7-01",
         "text": "No new endpoints. The page polls `GET /api/payment/v1/orders/{orderId}` and then uses the DocFlow download endpoints."
       },
       {
-        "story": "MVP1-E7-02",
-        "text": "Uses DocFlow `GET …/outputs/{format}/download` (E5-03), which checks the Payment order and returns the file."
+        "story": "DOCFLOW-V1-E7-02",
+        "text": "Uses DocFlow `GET …/outputs/{format}/download` (DOCFLOW-V1-E5-03), which checks the Payment order and returns the file."
       },
       {
-        "story": "MVP1-E7-03",
-        "text": "DocFlow calls `POST /messages` when it receives `payment.order.paid` on its webhook (E0-09), so the email is triggered by the server, not the browser."
+        "story": "SVC-V1-E7-03",
+        "text": "DocFlow calls `POST /messages` when it receives `payment.order.paid` on its webhook (DOCFLOW-V1-E0-09), so the email is triggered by the server, not the browser."
       },
       {
-        "story": "MVP1-E7-03",
-        "text": "Delivery reads the recipient's verified address at send time with Identity `GET /api/identity/v1/users/{userId}` (service only, scope `identity:users.read`; designed with `MVP1-E1-05`). Decided by Nikhil on PR #68; the address is never passed in a request or an event."
+        "story": "SVC-V1-E7-03",
+        "text": "Delivery reads the recipient's verified address at send time with Identity `GET /api/identity/v1/users/{userId}` (service only, scope `identity:users.read`; designed with `SVC-V1-E1-05`). Decided by Nikhil on PR #68; the address is never passed in a request or an event."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP1-E7-01",
+        "story": "DOCFLOW-V1-E7-01",
         "title": "Success page",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E7-02",
+        "story": "DOCFLOW-V1-E7-02",
         "title": "Secure downloads",
         "text": "No schema change."
       },
       {
-        "story": "MVP1-E7-03",
+        "story": "SVC-V1-E7-03",
         "title": "Email delivery",
         "text": "`delivery.messages` (id, owner_id, app, reference, channel `email`, template, status `queued|sent|failed`, attempts, provider_message_id, last_error, sent_at, created_at). The recipient address is read from Identity at send time, not stored."
       }
@@ -2062,9 +2182,12 @@ export const products = [
       "title": "Passwordless identity, built by hand",
       "goal": "replace Cognito with our own provider. Libraries allowed: `@node-rs/argon2`, `jose`, `@simplewebauthn/*`, Node `crypto`, Resend. No auth vendors or auth frameworks."
     },
+    "epicsPaths": [
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E8-01",
+        "id": "SVC-V2-E8-01",
         "title": "Identity schema and session service",
         "size": "M",
         "pending": "",
@@ -2091,7 +2214,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-02",
+        "id": "SVC-V2-E8-02",
         "title": "Magic link sign-in and sign-up",
         "size": "M",
         "pending": "",
@@ -2122,7 +2245,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-03",
+        "id": "SVC-V2-E8-03",
         "title": "Email one-time code fallback",
         "size": "S",
         "pending": "",
@@ -2145,7 +2268,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-04",
+        "id": "SVC-V2-E8-04",
         "title": "Passkeys: register and sign in",
         "size": "L",
         "pending": "",
@@ -2176,7 +2299,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-05",
+        "id": "SVC-V2-E8-05",
         "title": "Recovery codes",
         "size": "S",
         "pending": "",
@@ -2199,7 +2322,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-06",
+        "id": "SVC-V2-E8-06",
         "title": "Session management page",
         "size": "S",
         "pending": "",
@@ -2218,7 +2341,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-07",
+        "id": "SVC-V2-E8-07",
         "title": "Re-authentication for sensitive actions",
         "size": "S",
         "pending": "",
@@ -2237,7 +2360,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-08",
+        "id": "SVC-V2-E8-08",
         "title": "Cognito migration and shutdown",
         "size": "M",
         "pending": "",
@@ -2253,14 +2376,14 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "After 30 days, Cognito sign-in is turned off, its environment variables are removed, and a decision record `docs/decisions/E8.md` explains the build-vs-buy and migration choices."
+            "text": "After 30 days, Cognito sign-in is turned off, its environment variables are removed, and a decision record `docs/services/v2/DECISIONS.md` explains the build-vs-buy and migration choices."
           }
         ],
         "evals": "",
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-09",
+        "id": "SVC-V2-E8-09",
         "title": "Auth security hardening",
         "size": "M",
         "pending": "",
@@ -2283,7 +2406,7 @@ export const products = [
         "service": "Identity and service template"
       },
       {
-        "id": "MVP2-E8-10",
+        "id": "SVC-V2-E8-10",
         "title": "Account security on our own screens",
         "size": "S",
         "pending": "",
@@ -2291,7 +2414,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "`/account/security` replaces MVP1's \"Change password\" button. MVP2 sign-in is passwordless, so there is no password to change: the page lists my sign-in methods (my email for magic links and codes, and my passkeys), and I can add a passkey, remove one (with re-authentication, `MVP2-E8-07`) or change my email."
+            "text": "`/account/security` replaces MVP1's \"Change password\" button. MVP2 sign-in is passwordless, so there is no password to change: the page lists my sign-in methods (my email for magic links and codes, and my passkeys), and I can add a passkey, remove one (with re-authentication, `SVC-V2-E8-07`) or change my email."
           },
           {
             "label": "AC2",
@@ -2306,7 +2429,7 @@ export const products = [
         "service": "Identity"
       },
       {
-        "id": "MVP2-E8-11",
+        "id": "SVC-V2-E8-11",
         "title": "Deactivate first, delete after 30 days",
         "size": "S",
         "pending": "",
@@ -2337,7 +2460,7 @@ export const products = [
         "service": "Identity only: other services need no change, because a deactivated user cannot sign in and their data is reachable only by them."
       },
       {
-        "id": "MVP2-E8-12",
+        "id": "SVC-V2-E8-12",
         "title": "Rotate service client secrets without downtime",
         "size": "S",
         "pending": "",
@@ -2375,7 +2498,7 @@ export const products = [
         "access": "Public",
         "summary": "Request a sign-in email.",
         "detail": "Always answers the same way. Body `{email, return_to?}` → `202 {message: \"Check your email\"}` whether or not the account exists, in constant time. Errors: `429` (generic).",
-        "story": "MVP2-E8-02"
+        "story": "SVC-V2-E8-02"
       },
       {
         "method": "POST",
@@ -2383,7 +2506,7 @@ export const products = [
         "access": "Public",
         "summary": "Exchange a magic-link token for a session (deliberate POST).",
         "detail": "Body `{token}` → `200 {user, return_to}` with the session cookie set. Errors: `400` invalid, expired or used token (one message for all three).",
-        "story": "MVP2-E8-02"
+        "story": "SVC-V2-E8-02"
       },
       {
         "method": "POST",
@@ -2391,7 +2514,7 @@ export const products = [
         "access": "Public",
         "summary": "Sign in with the 6-digit code from the same email.",
         "detail": "Body `{email, code}` → `200 {user}` with the session cookie set. Errors: `400` wrong or expired code, `429` after 5 tries.",
-        "story": "MVP2-E8-03"
+        "story": "SVC-V2-E8-03"
       },
       {
         "method": "POST",
@@ -2399,7 +2522,7 @@ export const products = [
         "access": "Signed in",
         "summary": "WebAuthn options to register a new passkey.",
         "detail": "→ `200` PublicKeyCredentialCreationOptions; the challenge is stored server-side for 5 minutes.",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "POST",
@@ -2407,7 +2530,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Verify the registration and save the passkey.",
         "detail": "Body `{name, response}` → `201 {passkey, recovery_codes?}` (codes only with the first passkey). Errors: `400` verification failed.",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "GET",
@@ -2415,7 +2538,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my passkeys.",
         "detail": "→ `200 {data: [{id, name, created_at, last_used_at, backed_up}]}`.",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "PATCH",
@@ -2423,7 +2546,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Rename a passkey.",
         "detail": "Body `{name}` → `200 {passkey}`.",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "DELETE",
@@ -2431,7 +2554,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Remove a passkey (needs recent re-authentication).",
         "detail": "→ `204`. Errors: `403` with `code: reauthentication_required`.",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "POST",
@@ -2439,7 +2562,7 @@ export const products = [
         "access": "Public",
         "summary": "WebAuthn options to sign in with a passkey (no email needed).",
         "detail": "→ `200` PublicKeyCredentialRequestOptions with an empty allow-list (discoverable credentials).",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "POST",
@@ -2447,7 +2570,7 @@ export const products = [
         "access": "Public",
         "summary": "Verify a passkey assertion and create a session.",
         "detail": "Body `{response}` → `200 {user}` with the session cookie set. Errors: `400` invalid or replayed assertion (audited).",
-        "story": "MVP2-E8-04"
+        "story": "SVC-V2-E8-04"
       },
       {
         "method": "POST",
@@ -2455,7 +2578,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Regenerate recovery codes; the old set stops working.",
         "detail": "→ `201 {codes[10]}`, shown once. Needs recent re-authentication.",
-        "story": "MVP2-E8-05"
+        "story": "SVC-V2-E8-05"
       },
       {
         "method": "POST",
@@ -2463,7 +2586,7 @@ export const products = [
         "access": "Public",
         "summary": "Sign in with a single-use recovery code.",
         "detail": "Body `{email, code}` → `200 {user, prompt: \"add_passkey\"}`. Errors: `400`, `429`.",
-        "story": "MVP2-E8-05"
+        "story": "SVC-V2-E8-05"
       },
       {
         "method": "GET",
@@ -2471,7 +2594,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my active sessions with device and last active time.",
         "detail": "→ `200 {data: [{id, device, approx_location?, last_seen_at, current}]}`.",
-        "story": "MVP2-E8-06"
+        "story": "SVC-V2-E8-06"
       },
       {
         "method": "DELETE",
@@ -2479,7 +2602,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Revoke one session.",
         "detail": "→ `204`.",
-        "story": "MVP2-E8-06"
+        "story": "SVC-V2-E8-06"
       },
       {
         "method": "DELETE",
@@ -2487,7 +2610,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Sign out everywhere else.",
         "detail": "→ `200 {revoked}`; the current session is kept.",
-        "story": "MVP2-E8-06"
+        "story": "SVC-V2-E8-06"
       },
       {
         "method": "POST",
@@ -2495,7 +2618,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start re-authentication for a sensitive action.",
         "detail": "Body `{method: passkey|email_code}` → `200` WebAuthn options, or `202` after sending a code.",
-        "story": "MVP2-E8-07"
+        "story": "SVC-V2-E8-07"
       },
       {
         "method": "POST",
@@ -2503,7 +2626,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Finish re-authentication; valid for 5 minutes.",
         "detail": "Body `{response}` or `{code}` → `200 {reauthenticated_until}`. The next access token carries `reauth_at`, which other services check.",
-        "story": "MVP2-E8-07"
+        "story": "SVC-V2-E8-07"
       },
       {
         "method": "POST",
@@ -2511,7 +2634,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Ask to change my email (confirmation goes to the new address).",
         "detail": "Body `{new_email}` → `202`. Needs recent re-authentication. A notice goes to the old address.",
-        "story": "MVP2-E8-07"
+        "story": "SVC-V2-E8-07"
       },
       {
         "method": "POST",
@@ -2519,7 +2642,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Confirm the new email address.",
         "detail": "Body `{token}` → `200 {user}`.",
-        "story": "MVP2-E8-07"
+        "story": "SVC-V2-E8-07"
       },
       {
         "method": "GET",
@@ -2527,7 +2650,7 @@ export const products = [
         "access": "Admin",
         "summary": "Users migrated from Cognito vs not yet migrated.",
         "detail": "→ `200 {migrated, pending, cutoff_at}`.",
-        "story": "MVP2-E8-08"
+        "story": "SVC-V2-E8-08"
       },
       {
         "method": "POST",
@@ -2535,7 +2658,7 @@ export const products = [
         "access": "Signed in during the 30 days",
         "summary": "Restore my account.",
         "detail": "→ `200 {user}`. Errors: `409 not_deactivated`.",
-        "story": "MVP2-E8-11"
+        "story": "SVC-V2-E8-11"
       },
       {
         "method": "POST",
@@ -2543,7 +2666,7 @@ export const products = [
         "access": "Admin, session only",
         "summary": "Add a secret.",
         "detail": "→ `201 {secret_id, secret}`, the secret shown once. Errors: `409 too_many_secrets` when two are already active.",
-        "story": "MVP2-E8-12"
+        "story": "SVC-V2-E8-12"
       },
       {
         "method": "DELETE",
@@ -2551,7 +2674,7 @@ export const products = [
         "access": "Admin, session only",
         "summary": "Retire a secret.",
         "detail": "→ `204`. Errors: `409 last_secret` unless `?emergency=true`.",
-        "story": "MVP2-E8-12"
+        "story": "SVC-V2-E8-12"
       },
       {
         "method": "GET",
@@ -2559,85 +2682,85 @@ export const products = [
         "access": "Admin",
         "summary": "Clients with their secrets' created and last-used dates.",
         "detail": "Never returns a secret.",
-        "story": "MVP2-E8-12"
+        "story": "SVC-V2-E8-12"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP2-E8-01",
-        "text": "No new endpoints. `GET /session`, `POST /token` and `GET /jwks` keep their contract, so no other service or app changes. `GET /auth/login` and `/auth/callback` are removed in E8-08."
+        "story": "SVC-V2-E8-01",
+        "text": "No new endpoints. `GET /session`, `POST /token` and `GET /jwks` keep their contract, so no other service or app changes. `GET /auth/login` and `/auth/callback` are removed in SVC-V2-E8-08."
       },
       {
-        "story": "MVP2-E8-09",
+        "story": "SVC-V2-E8-09",
         "text": "No new endpoints. The gateway checks the `Origin` header on cookie-authenticated writes; API-key requests are exempt from CSRF checks because they carry no ambient credentials."
       },
       {
-        "story": "MVP2-E8-10",
-        "text": "No new endpoints: composes `GET /api/identity/v1/passkeys` and `DELETE …/passkeys/{passkeyId}` (`MVP2-E8-04`), `POST /api/identity/v1/me/email-change` (`MVP2-E8-07`) and `GET /api/identity/v1/sessions` (`MVP2-E8-06`). Removes `POST /api/identity/v1/me/password-change` (MVP1), with a deprecation note in the changelog."
+        "story": "SVC-V2-E8-10",
+        "text": "No new endpoints: composes `GET /api/identity/v1/passkeys` and `DELETE …/passkeys/{passkeyId}` (`SVC-V2-E8-04`), `POST /api/identity/v1/me/email-change` (`SVC-V2-E8-07`) and `GET /api/identity/v1/sessions` (`SVC-V2-E8-06`). Removes `POST /api/identity/v1/me/password-change` (MVP1), with a deprecation note in the changelog."
       },
       {
-        "story": "MVP2-E8-11",
+        "story": "SVC-V2-E8-11",
         "text": "`DELETE /api/identity/v1/me` (signed in, session only) now deactivates. Body `{confirm: \"DELETE\"}` → `202 {deletes_at}`. With `{confirm: \"DELETE\", now: true}` it deletes at once, as in MVP1."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP2-E8-01",
+        "story": "SVC-V2-E8-01",
         "title": "Identity schema and session service",
-        "text": "New in `identity`: `auth_identities`, `login_tokens`, `passkeys`, `recovery_codes` as listed in AC1. `identity.sessions` (from MVP1-E1-03) gains last_seen_at, absolute_expires_at, ip_hash, user_agent, reauthenticated_at. `identity.users.cognito_sub` becomes nullable."
+        "text": "New in `identity`: `auth_identities`, `login_tokens`, `passkeys`, `recovery_codes` as listed in AC1. `identity.sessions` (from SVC-V1-E1-03) gains last_seen_at, absolute_expires_at, ip_hash, user_agent, reauthenticated_at. `identity.users.cognito_sub` becomes nullable."
       },
       {
-        "story": "MVP2-E8-02",
+        "story": "SVC-V2-E8-02",
         "title": "Magic link sign-in and sign-up",
         "text": "Uses `identity.login_tokens` (purpose `magic_link`). `identity.rate_limits` (key, window_start, count; primary key (key, window_start)) backs the per-email and per-IP limits."
       },
       {
-        "story": "MVP2-E8-03",
+        "story": "SVC-V2-E8-03",
         "title": "Email one-time code fallback",
         "text": "`identity.login_tokens` adds code_hash, attempts (purpose `email_code`)."
       },
       {
-        "story": "MVP2-E8-04",
+        "story": "SVC-V2-E8-04",
         "title": "Passkeys: register and sign in",
         "text": "Uses `identity.passkeys`; adds backed_up boolean, backup_eligible boolean. `identity.webauthn_challenges` (id, user_id null, challenge, purpose, expires_at)."
       },
       {
-        "story": "MVP2-E8-05",
+        "story": "SVC-V2-E8-05",
         "title": "Recovery codes",
         "text": "Uses `identity.recovery_codes`; a regenerate deletes the user's old rows in the same transaction."
       },
       {
-        "story": "MVP2-E8-06",
+        "story": "SVC-V2-E8-06",
         "title": "Session management page",
         "text": "No schema change; reads `identity.sessions`."
       },
       {
-        "story": "MVP2-E8-07",
+        "story": "SVC-V2-E8-07",
         "title": "Re-authentication for sensitive actions",
         "text": "`identity.sessions.reauthenticated_at`. `identity.email_changes` (id, user_id, new_email, token_hash, expires_at, confirmed_at)."
       },
       {
-        "story": "MVP2-E8-08",
+        "story": "SVC-V2-E8-08",
         "title": "Cognito migration and shutdown",
         "text": "`identity.users` adds migrated_at. After cutoff, a migration drops `cognito_sub`."
       },
       {
-        "story": "MVP2-E8-09",
+        "story": "SVC-V2-E8-09",
         "title": "Auth security hardening",
         "text": "No schema change."
       },
       {
-        "story": "MVP2-E8-10",
+        "story": "SVC-V2-E8-10",
         "title": "Account security on our own screens",
         "text": "No schema change."
       },
       {
-        "story": "MVP2-E8-11",
+        "story": "SVC-V2-E8-11",
         "title": "Deactivate first, delete after 30 days",
         "text": "`identity.users` adds `deactivated_at` and `deletes_at` (both empty unless deactivated). A partial index on `deletes_at` serves the daily job."
       },
       {
-        "story": "MVP2-E8-12",
+        "story": "SVC-V2-E8-12",
         "title": "Rotate service client secrets without downtime",
         "text": "`identity.service_client_secrets` (id, client_id → service_clients, secret_hash unique, created_at, last_used_at, retired_at), replacing `service_clients.secret_hash`. A partial unique rule allows at most two active secrets per client."
       }
@@ -2657,9 +2780,13 @@ export const products = [
       "title": "Multi-document support",
       "goal": "process batches in parallel with a visible, recoverable pipeline."
     },
+    "epicsPaths": [
+      "docs/apps/docflow/v2/EPICS.md",
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E9-01",
+        "id": "DOCFLOW-V2-E9-01",
         "title": "Batch upload",
         "size": "M",
         "pending": "",
@@ -2678,7 +2805,7 @@ export const products = [
         "service": "DocFlow app (files through Upload)"
       },
       {
-        "id": "MVP2-E9-02",
+        "id": "SVC-V2-E9-02",
         "title": "LangGraph orchestrator on Lambda",
         "size": "L",
         "pending": "",
@@ -2709,7 +2836,7 @@ export const products = [
         "service": "LLM Extraction (Python on AWS Lambda)"
       },
       {
-        "id": "MVP2-E9-03",
+        "id": "DOCFLOW-V2-E9-03",
         "title": "Batch status page",
         "size": "S",
         "pending": "",
@@ -2728,7 +2855,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP2-E9-04",
+        "id": "SVC-V2-E9-04",
         "title": "Keep original documents beyond 30 days",
         "size": "S",
         "pending": "",
@@ -2762,7 +2889,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Create a batch of up to 10 documents; each file is checked on its own.",
         "detail": "Body `{files: [{file_name, mime, size}]}` → `201 {batch, documents: [{document, upload} | {file_name, rejected_reason}]}`. Supports `Idempotency-Key`.",
-        "story": "MVP2-E9-01"
+        "story": "DOCFLOW-V2-E9-01"
       },
       {
         "method": "POST",
@@ -2770,7 +2897,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start extraction for the batch once the uploads are confirmed.",
         "detail": "→ `202 {batch}`. Calls Extraction `POST /job-groups`. Idempotent. Errors: `409` if no file is ready.",
-        "story": "MVP2-E9-01"
+        "story": "DOCFLOW-V2-E9-01"
       },
       {
         "method": "POST",
@@ -2778,7 +2905,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Run several extraction jobs as one group with a concurrency limit.",
         "detail": "Body `{jobs: [{file_id, schema, reference?}], max_concurrency: 3}` → `202 {group, jobs[]}`. One job failing does not fail the group.",
-        "story": "MVP2-E9-02"
+        "story": "SVC-V2-E9-02"
       },
       {
         "method": "GET",
@@ -2786,7 +2913,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Group status with each job's current step.",
         "detail": "→ `200 {group, jobs: [{id, file_id, node, status}], summary: {extracted, failed, running}}`.",
-        "story": "MVP2-E9-02"
+        "story": "SVC-V2-E9-02"
       },
       {
         "method": "GET",
@@ -2794,7 +2921,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my batches.",
         "detail": "Query `cursor`, `limit` → `200 {data: [Batch], next_cursor}`.",
-        "story": "MVP2-E9-03"
+        "story": "DOCFLOW-V2-E9-03"
       },
       {
         "method": "GET",
@@ -2802,7 +2929,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Batch status with each document's step and status.",
         "detail": "→ `200 {batch, documents: [{id, file_name, step, status}], summary: {extracted, needs_review, failed}}`.",
-        "story": "MVP2-E9-03"
+        "story": "DOCFLOW-V2-E9-03"
       },
       {
         "method": "PATCH",
@@ -2810,33 +2937,33 @@ export const products = [
         "access": "Signed in",
         "summary": "change a file's retention.",
         "detail": "Body `{retention: \"30_days\"|\"until_deleted\"}` → `200 {file}`.",
-        "story": "MVP2-E9-04"
+        "story": "SVC-V2-E9-04"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP2-E9-02",
+        "story": "SVC-V2-E9-02",
         "text": "The Lambda pipeline is part of the Extraction service and writes to Extraction's own schema. DocFlow follows progress through `GET /job-groups/{groupId}` and the `extraction.job.*` events."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP2-E9-01",
+        "story": "DOCFLOW-V2-E9-01",
         "title": "Batch upload",
         "text": "`docflow.batches` (id, owner_id, job_group_id, status `uploading|processing|needs_review|reviewed|paid|failed`, created_at). `docflow.documents` adds batch_id → batches null, excluded boolean default false."
       },
       {
-        "story": "MVP2-E9-02",
+        "story": "SVC-V2-E9-02",
         "title": "LangGraph orchestrator on Lambda",
         "text": "`extraction.job_groups` (id, owner_id, max_concurrency, status, created_at); `extraction.jobs` adds group_id. `extraction.pipeline_runs` (id, job_id, node, status, state jsonb, attempt, updated_at) stores per-node checkpoints so a retry resumes."
       },
       {
-        "story": "MVP2-E9-03",
+        "story": "DOCFLOW-V2-E9-03",
         "title": "Batch status page",
         "text": "No schema change."
       },
       {
-        "story": "MVP2-E9-04",
+        "story": "SVC-V2-E9-04",
         "title": "Keep original documents beyond 30 days",
         "text": "`upload.files.expires_at` becomes nullable: empty means kept until deleted."
       }
@@ -2856,9 +2983,12 @@ export const products = [
       "title": "LLM as judge on extraction",
       "goal": "a second, independent check that catches the extractor's mistakes."
     },
+    "epicsPaths": [
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E10-01",
+        "id": "SVC-V2-E10-01",
         "title": "Judge node",
         "size": "L",
         "pending": "",
@@ -2881,7 +3011,7 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP2-E10-02",
+        "id": "SVC-V2-E10-02",
         "title": "Combined confidence and routing",
         "size": "M",
         "pending": "",
@@ -2900,7 +3030,7 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP2-E10-03",
+        "id": "SVC-V2-E10-03",
         "title": "Judge vs human dashboard",
         "size": "S",
         "pending": "",
@@ -2908,18 +3038,18 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "`/admin/quality` shows, for the last 30 days, **numbers only**: judge agreement with human decisions, the confusion matrix and the fields the judge most often gets wrong. No field value, document or user appears (Nikhil's rule on #41; small-group rules in `MVP2-E10-04`)."
+            "text": "`/admin/quality` shows, for the last 30 days, **numbers only**: judge agreement with human decisions, the confusion matrix and the fields the judge most often gets wrong. No field value, document or user appears (Nikhil's rule on #41; small-group rules in `SVC-V2-E10-04`)."
           },
           {
             "label": "AC2",
-            "text": "The admin can add the cases where the judge and the human disagree to Review's eval candidates, **inside Review's database**, for the admin to approve as in `MVP1-E4-04`. Nothing is exported to files or to the repository, and the candidates are deleted with their owner's account (decisions on #41)."
+            "text": "The admin can add the cases where the judge and the human disagree to Review's eval candidates, **inside Review's database**, for the admin to approve as in `SVC-V1-E4-04`. Nothing is exported to files or to the repository, and the candidates are deleted with their owner's account (decisions on #41)."
           }
         ],
         "evals": "",
         "service": "Human Review"
       },
       {
-        "id": "MVP2-E10-04",
+        "id": "SVC-V2-E10-04",
         "title": "Privacy rules for small groups in reports",
         "size": "S",
         "pending": "",
@@ -2927,7 +3057,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "In every admin report built from users' data (the accuracy report of `MVP1-E4-04` and the judge vs human dashboard of `MVP2-E10-03`), a row whose numbers come from **fewer than 2 different people** is hidden or merged into \"Other\". The threshold is configuration."
+            "text": "In every admin report built from users' data (the accuracy report of `SVC-V1-E4-04` and the judge vs human dashboard of `SVC-V2-E10-03`), a row whose numbers come from **fewer than 2 different people** is hidden or merged into \"Other\". The threshold is configuration."
           },
           {
             "label": "AC2",
@@ -2953,7 +3083,7 @@ export const products = [
         "access": "Admin",
         "summary": "Judge vs human: agreement, confusion matrix, weakest fields (30 days).",
         "detail": "Query `days` → `200 {agreement_rate, confusion_matrix, worst_fields[]}`.",
-        "story": "MVP2-E10-03"
+        "story": "SVC-V2-E10-03"
       },
       {
         "method": "POST",
@@ -2961,45 +3091,45 @@ export const products = [
         "access": "Admin, session only",
         "summary": "Add judge/human disagreements to `review.eval_candidates`, inside Review's database.",
         "detail": "→ `201 {created}`: a count only, no values. Nothing leaves the service.",
-        "story": "MVP2-E10-03"
+        "story": "SVC-V2-E10-03"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP2-E10-01",
+        "story": "SVC-V2-E10-01",
         "text": "No new endpoints; the judge is a pipeline node inside Extraction."
       },
       {
-        "story": "MVP2-E10-02",
+        "story": "SVC-V2-E10-02",
         "text": "No new endpoints. `Field` gains `judge: {verdict, reason, evidence_quote}` and `confidence_version`; DocFlow passes them on when it creates the review task."
       },
       {
-        "story": "MVP2-E10-03",
+        "story": "SVC-V2-E10-03",
         "text": "Review can compare judge and human because each review field stores the judge verdict it was created with."
       },
       {
-        "story": "MVP2-E10-04",
+        "story": "SVC-V2-E10-04",
         "text": "No new endpoints. `GET /api/review/v1/admin/accuracy` and the judge vs human report add `hidden_rows` and apply the rule."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP2-E10-01",
+        "story": "SVC-V2-E10-01",
         "title": "Judge node",
         "text": "`extraction.field_judgements` (id, field_id → fields, verdict `correct|incorrect|unsure`, reason, evidence_quote, model, prompt_version, created_at)."
       },
       {
-        "story": "MVP2-E10-02",
+        "story": "SVC-V2-E10-02",
         "title": "Combined confidence and routing",
         "text": "`extraction.fields` adds confidence_version; `confidence` now holds the combined score. `review.fields` adds judge_verdict, judge_reason (copied in when the task is created)."
       },
       {
-        "story": "MVP2-E10-03",
+        "story": "SVC-V2-E10-03",
         "title": "Judge vs human dashboard",
         "text": "No new tables; aggregates `review.fields.judge_verdict` against `review.field_changes`."
       },
       {
-        "story": "MVP2-E10-04",
+        "story": "SVC-V2-E10-04",
         "title": "Privacy rules for small groups in reports",
         "text": "No schema change; the rule counts distinct `review.tasks.owner_id` per row."
       }
@@ -3019,9 +3149,12 @@ export const products = [
       "title": "Metadata enrichment and chat correction",
       "goal": "add useful, cited context from the web and let users fix data in plain language, safely."
     },
+    "epicsPaths": [
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E11-01",
+        "id": "SVC-V2-E11-01",
         "title": "Research agent",
         "size": "L",
         "pending": "",
@@ -3044,7 +3177,7 @@ export const products = [
         "service": "LLM Extraction"
       },
       {
-        "id": "MVP2-E11-02",
+        "id": "SVC-V2-E11-02",
         "title": "Enrichment review UI",
         "size": "S",
         "pending": "",
@@ -3063,7 +3196,7 @@ export const products = [
         "service": "Human Review"
       },
       {
-        "id": "MVP2-E11-03",
+        "id": "SVC-V2-E11-03",
         "title": "Chat correction agent",
         "size": "L",
         "pending": "",
@@ -3097,7 +3230,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Web-sourced vendor metadata with citations for a job.",
         "detail": "→ `200 {data: [{name, value, source_urls[], retrieved_at}]}`.",
-        "story": "MVP2-E11-01"
+        "story": "SVC-V2-E11-01"
       },
       {
         "method": "GET",
@@ -3105,7 +3238,7 @@ export const products = [
         "access": "Signed in",
         "summary": "The correction chat history for a task.",
         "detail": "→ `200 {data: [Message]}`.",
-        "story": "MVP2-E11-03"
+        "story": "SVC-V2-E11-03"
       },
       {
         "method": "POST",
@@ -3113,7 +3246,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Ask the correction agent to fix data in plain language.",
         "detail": "Body `{text}` → `201 {message, proposals: [{id, field, old_value, new_value, reason}]}`. Nothing changes until a proposal is applied.",
-        "story": "MVP2-E11-03"
+        "story": "SVC-V2-E11-03"
       },
       {
         "method": "POST",
@@ -3121,7 +3254,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Apply a proposed change.",
         "detail": "→ `200 {field}`; audited with `source: chat`. Errors: `409` if the field changed since the proposal.",
-        "story": "MVP2-E11-03"
+        "story": "SVC-V2-E11-03"
       },
       {
         "method": "POST",
@@ -3129,7 +3262,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Reject a proposed change.",
         "detail": "→ `200 {proposal}`.",
-        "story": "MVP2-E11-03"
+        "story": "SVC-V2-E11-03"
       },
       {
         "method": "POST",
@@ -3137,28 +3270,28 @@ export const products = [
         "access": "Signed in",
         "summary": "Undo an applied change.",
         "detail": "→ `200 {field}`. Errors: `409` if the field was edited again afterwards.",
-        "story": "MVP2-E11-03"
+        "story": "SVC-V2-E11-03"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP2-E11-02",
-        "text": "No new endpoints. DocFlow adds enrichment values to the review task as fields of `kind: enrichment` (with `source_urls`); accept or reject uses `PATCH /api/review/v1/tasks/{taskId}/fields/{fieldId}` (MVP1-E4-02)."
+        "story": "SVC-V2-E11-02",
+        "text": "No new endpoints. DocFlow adds enrichment values to the review task as fields of `kind: enrichment` (with `source_urls`); accept or reject uses `PATCH /api/review/v1/tasks/{taskId}/fields/{fieldId}` (SVC-V1-E4-02)."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP2-E11-01",
+        "story": "SVC-V2-E11-01",
         "title": "Research agent",
         "text": "`extraction.enrichments` (id, job_id → jobs, name, value jsonb, source_urls text[] not empty, retrieved_at)."
       },
       {
-        "story": "MVP2-E11-02",
+        "story": "SVC-V2-E11-02",
         "title": "Enrichment review UI",
         "text": "`review.fields.kind` gains `enrichment`; adds source_urls text[]. An accepted enrichment has status `accepted`."
       },
       {
-        "story": "MVP2-E11-03",
+        "story": "SVC-V2-E11-03",
         "title": "Chat correction agent",
         "text": "`review.chat_messages` (id, task_id, owner_id, role `user|assistant`, text, created_at). `review.field_proposals` (id, task_id, message_id, field_id, old_value jsonb, new_value jsonb, reason, status `proposed|applied|rejected|undone`, applied_change_id → field_changes)."
       }
@@ -3178,9 +3311,12 @@ export const products = [
       "title": "Multi-document review and outputs",
       "goal": ""
     },
+    "epicsPaths": [
+      "docs/apps/docflow/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E12-01",
+        "id": "DOCFLOW-V2-E12-01",
         "title": "Tabbed review",
         "size": "M",
         "pending": "",
@@ -3199,7 +3335,7 @@ export const products = [
         "service": "DocFlow app"
       },
       {
-        "id": "MVP2-E12-02",
+        "id": "DOCFLOW-V2-E12-02",
         "title": "Batch outputs",
         "size": "M",
         "pending": "",
@@ -3215,7 +3351,7 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "CSV injection protection and the encoding rules from MVP1-E5-02 also apply here."
+            "text": "CSV injection protection and the encoding rules from DOCFLOW-V1-E5-02 also apply here."
           }
         ],
         "evals": "",
@@ -3229,7 +3365,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Review state across a batch: flagged fields left per document.",
         "detail": "→ `200 {documents: [{id, file_name, review_task_id, flagged_remaining, excluded}], next_flagged: {document_id, field_id}?, can_complete}`.",
-        "story": "MVP2-E12-01"
+        "story": "DOCFLOW-V2-E12-01"
       },
       {
         "method": "PATCH",
@@ -3237,7 +3373,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Leave a document out of the batch (or put it back).",
         "detail": "Body `{excluded: boolean}` → `200 {document}`.",
-        "story": "MVP2-E12-01"
+        "story": "DOCFLOW-V2-E12-01"
       },
       {
         "method": "POST",
@@ -3245,7 +3381,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Complete the batch review and build the batch outputs.",
         "detail": "→ `200 {batch}`. Errors: `409` with `unresolved_documents[]`.",
-        "story": "MVP2-E12-01"
+        "story": "DOCFLOW-V2-E12-01"
       },
       {
         "method": "GET",
@@ -3253,7 +3389,7 @@ export const products = [
         "access": "Signed in",
         "summary": "The outputs available for a batch.",
         "detail": "→ `200 {version, locked, formats: [\"json\", \"csv\", \"zip\"]}`.",
-        "story": "MVP2-E12-02"
+        "story": "DOCFLOW-V2-E12-02"
       },
       {
         "method": "GET",
@@ -3261,7 +3397,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Preview the combined JSON or CSV.",
         "detail": "`format = json|csv` → `200` inline content.",
-        "story": "MVP2-E12-02"
+        "story": "DOCFLOW-V2-E12-02"
       },
       {
         "method": "GET",
@@ -3269,18 +3405,18 @@ export const products = [
         "access": "Signed in",
         "summary": "Download batch.json, batch.csv or batch.zip.",
         "detail": "→ `302` to an Upload `download-url`. Errors: `402` until paid.",
-        "story": "MVP2-E12-02"
+        "story": "DOCFLOW-V2-E12-02"
       }
     ],
     "apiNotes": [],
     "dbNotes": [
       {
-        "story": "MVP2-E12-01",
+        "story": "DOCFLOW-V2-E12-01",
         "title": "Tabbed review",
         "text": "No new tables; uses `docflow.documents.excluded` and `docflow.batches.status`."
       },
       {
-        "story": "MVP2-E12-02",
+        "story": "DOCFLOW-V2-E12-02",
         "title": "Batch outputs",
         "text": "No tables: like single documents, batch results (JSON, CSV and the zip) are built on demand from each document's Review values and never stored (ARCHITECTURE.md §12.8)."
       }
@@ -3300,9 +3436,12 @@ export const products = [
       "title": "Payments v2",
       "goal": "saved cards, default method and history, without card data touching our servers."
     },
+    "epicsPaths": [
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E13-01",
+        "id": "SVC-V2-E13-01",
         "title": "Stripe Customer per user",
         "size": "S",
         "pending": "",
@@ -3317,7 +3456,7 @@ export const products = [
         "service": "Payment"
       },
       {
-        "id": "MVP2-E13-02",
+        "id": "SVC-V2-E13-02",
         "title": "Save a card",
         "size": "M",
         "pending": "",
@@ -3340,7 +3479,7 @@ export const products = [
         "service": "Payment"
       },
       {
-        "id": "MVP2-E13-03",
+        "id": "SVC-V2-E13-03",
         "title": "Manage payment methods",
         "size": "M",
         "pending": "",
@@ -3348,7 +3487,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "I can list cards (brand, last 4, expiry), set the default and remove a card. Removal requires re-authentication (E8-07)."
+            "text": "I can list cards (brand, last 4, expiry), set the default and remove a card. Removal requires re-authentication (SVC-V2-E8-07)."
           },
           {
             "label": "AC2",
@@ -3359,7 +3498,7 @@ export const products = [
         "service": "Payment"
       },
       {
-        "id": "MVP2-E13-04",
+        "id": "SVC-V2-E13-04",
         "title": "One-tap pay with default card",
         "size": "M",
         "pending": "",
@@ -3382,7 +3521,7 @@ export const products = [
         "service": "Payment; composed by the DocFlow app"
       },
       {
-        "id": "MVP2-E13-05",
+        "id": "SVC-V2-E13-05",
         "title": "Payment history",
         "size": "S",
         "pending": "",
@@ -3401,7 +3540,7 @@ export const products = [
         "service": "Payment"
       },
       {
-        "id": "MVP2-E13-06",
+        "id": "SVC-V2-E13-06",
         "title": "Free plan and upgrade to paid",
         "size": "M",
         "pending": "",
@@ -3432,7 +3571,7 @@ export const products = [
         "service": "Payment (subscriptions), Identity (plan in the token), Gateway (limits per plan)"
       },
       {
-        "id": "MVP2-E13-07",
+        "id": "SVC-V2-E13-07",
         "title": "Scheduled payments",
         "size": "M",
         "pending": "",
@@ -3440,11 +3579,11 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "Instead of paying now, I can choose a date up to 90 days ahead, in my own time zone, and which saved card to use (my default card unless I pick another, `MVP2-E13-03`). I see the amount, the date and the card before I confirm."
+            "text": "Instead of paying now, I can choose a date up to 90 days ahead, in my own time zone, and which saved card to use (my default card unless I pick another, `SVC-V2-E13-03`). I see the amount, the date and the card before I confirm."
           },
           {
             "label": "AC2",
-            "text": "The day before, I am reminded by my notification settings (`MVP2-E14`), with a link to change the date, the card, or cancel."
+            "text": "The day before, I am reminded by my notification settings (`SVC-V2-E14`), with a link to change the date, the card, or cancel."
           },
           {
             "label": "AC3",
@@ -3460,7 +3599,7 @@ export const products = [
           },
           {
             "label": "AC6",
-            "text": "The amount is set by the app's server when the schedule is created and cannot change afterwards; a different amount needs a new schedule. A person always sets up, changes and confirms a schedule: an agent can only propose one, through an approval (`MVP2-E16-05`)."
+            "text": "The amount is set by the app's server when the schedule is created and cannot change afterwards; a different amount needs a new schedule. A person always sets up, changes and confirms a schedule: an agent can only propose one, through an approval (`SVC-V2-E16-05`)."
           },
           {
             "label": "AC7",
@@ -3478,7 +3617,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Start saving a card (Stripe SetupIntent).",
         "detail": "→ `201 {client_secret}` for Stripe Elements; the card number never reaches our servers.",
-        "story": "MVP2-E13-02"
+        "story": "SVC-V2-E13-02"
       },
       {
         "method": "GET",
@@ -3486,7 +3625,7 @@ export const products = [
         "access": "Signed in",
         "summary": "List my saved cards.",
         "detail": "→ `200 {data: [{id, brand, last4, exp_month, exp_year, is_default, expired}]}`.",
-        "story": "MVP2-E13-03"
+        "story": "SVC-V2-E13-03"
       },
       {
         "method": "PATCH",
@@ -3494,7 +3633,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Make a card the default.",
         "detail": "Body `{is_default: true}` → `200 {payment_method}`. Errors: `409` if the card is expired.",
-        "story": "MVP2-E13-03"
+        "story": "SVC-V2-E13-03"
       },
       {
         "method": "DELETE",
@@ -3502,7 +3641,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Remove a saved card (needs recent re-authentication).",
         "detail": "→ `204`. Errors: `403` with `code: reauthentication_required` unless the token's `reauth_at` is within 5 minutes.",
-        "story": "MVP2-E13-03"
+        "story": "SVC-V2-E13-03"
       },
       {
         "method": "POST",
@@ -3510,7 +3649,7 @@ export const products = [
         "access": "Service",
         "summary": "Charge a saved card.",
         "detail": "Called by an app's server, which sets the amount. Body `{user_id, reference, description, amount, currency, payment_method_id?}` + `Idempotency-Key` → `201 {payment, requires_action, client_secret?}`. Emits `payment.payment.succeeded|failed`.",
-        "story": "MVP2-E13-04"
+        "story": "SVC-V2-E13-04"
       },
       {
         "method": "POST",
@@ -3518,7 +3657,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Pay for a batch with my default card in one tap.",
         "detail": "→ `201 {payment_id, requires_action, client_secret?}`. DocFlow computes documents × unit price and calls Payment `POST /payments`.",
-        "story": "MVP2-E13-04"
+        "story": "SVC-V2-E13-04"
       },
       {
         "method": "GET",
@@ -3526,7 +3665,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Payment history, newest first.",
         "detail": "Query `cursor`, `limit` → `200 {data: [{id, created_at, reference, description, amount, currency, status, receipt_url}], next_cursor}`.",
-        "story": "MVP2-E13-05"
+        "story": "SVC-V2-E13-05"
       },
       {
         "method": "GET",
@@ -3534,7 +3673,7 @@ export const products = [
         "access": "Public",
         "summary": "The plans with prices and limits.",
         "detail": "→ `200 {data: [Plan]}`.",
-        "story": "MVP2-E13-06"
+        "story": "SVC-V2-E13-06"
       },
       {
         "method": "GET",
@@ -3542,7 +3681,7 @@ export const products = [
         "access": "Signed in",
         "summary": "My plan, status and period end.",
         "detail": "→ `200 {subscription}`.",
-        "story": "MVP2-E13-06"
+        "story": "SVC-V2-E13-06"
       },
       {
         "method": "POST",
@@ -3550,7 +3689,7 @@ export const products = [
         "access": "Signed in, session only",
         "summary": "Start an upgrade.",
         "detail": "Body `{plan}` → `201 {checkout_url}`. A person always completes payment.",
-        "story": "MVP2-E13-06"
+        "story": "SVC-V2-E13-06"
       },
       {
         "method": "POST",
@@ -3558,7 +3697,7 @@ export const products = [
         "access": "Signed in, session only",
         "summary": "Cancel at the end of the period.",
         "detail": "→ `200 {subscription}`.",
-        "story": "MVP2-E13-06"
+        "story": "SVC-V2-E13-06"
       },
       {
         "method": "POST",
@@ -3566,7 +3705,7 @@ export const products = [
         "access": "Service, delegated token",
         "summary": "Schedule a charge for a user.",
         "detail": "The app's server sets the amount. Body `{reference, description, amount, currency, charge_on, time_zone, payment_method_id?}` + `Idempotency-Key` → `201 {schedule}`. Errors: `422 charge_date_out_of_range` (past, or more than 90 days ahead), `409 already_paid`, `422 no_saved_card`.",
-        "story": "MVP2-E13-07"
+        "story": "SVC-V2-E13-07"
       },
       {
         "method": "GET",
@@ -3574,7 +3713,7 @@ export const products = [
         "access": "Signed in",
         "summary": "My scheduled payments, soonest first.",
         "detail": "Query `status`, `cursor`, `limit` → `200 {data: [Schedule], next_cursor}`.",
-        "story": "MVP2-E13-07"
+        "story": "SVC-V2-E13-07"
       },
       {
         "method": "PATCH",
@@ -3582,7 +3721,7 @@ export const products = [
         "access": "Signed in, session only",
         "summary": "Change the date or card.",
         "detail": "Body `{charge_on?, payment_method_id?}` → `200 {schedule}`. Errors: `409 schedule_started`.",
-        "story": "MVP2-E13-07"
+        "story": "SVC-V2-E13-07"
       },
       {
         "method": "DELETE",
@@ -3590,7 +3729,7 @@ export const products = [
         "access": "Signed in, session only",
         "summary": "Cancel.",
         "detail": "→ `200 {schedule}` with status `cancelled`. Errors: `409 schedule_started`.",
-        "story": "MVP2-E13-07"
+        "story": "SVC-V2-E13-07"
       },
       {
         "method": "POST",
@@ -3598,60 +3737,60 @@ export const products = [
         "access": "Signed in",
         "summary": "Pay for a batch on a date.",
         "detail": "Body `{charge_on, payment_method_id?}` → `201 {schedule}`. DocFlow computes the amount and calls Payment.",
-        "story": "MVP2-E13-07"
+        "story": "SVC-V2-E13-07"
       }
     ],
     "apiNotes": [
       {
-        "story": "MVP2-E13-01",
+        "story": "SVC-V2-E13-01",
         "text": "No endpoints."
       },
       {
-        "story": "MVP2-E13-02",
-        "text": "`payment_method.attached` and `detached` arrive on `POST /api/payment/v1/webhooks/stripe` (MVP1-E6-02)."
+        "story": "SVC-V2-E13-02",
+        "text": "`payment_method.attached` and `detached` arrive on `POST /api/payment/v1/webhooks/stripe` (SVC-V1-E6-02)."
       },
       {
-        "story": "MVP2-E13-06",
+        "story": "SVC-V2-E13-06",
         "text": "Payment announces `payment.subscription.changed`; Identity puts `plan` in the user's access tokens."
       },
       {
-        "story": "MVP2-E13-07",
+        "story": "SVC-V2-E13-07",
         "text": "Payment announces `payment.schedule.charged`, `.failed` and `.requires_action` to the app that created the schedule (routed by reference, decision on #13)."
       }
     ],
     "dbNotes": [
       {
-        "story": "MVP2-E13-01",
+        "story": "SVC-V2-E13-01",
         "title": "Stripe Customer per user",
         "text": "`payment.customers` (owner_id primary key, stripe_customer_id unique, created_at). The Stripe customer lives in Payment's schema, not on Identity's user."
       },
       {
-        "story": "MVP2-E13-02",
+        "story": "SVC-V2-E13-02",
         "title": "Save a card",
         "text": "`payment.payment_methods` (id, owner_id, stripe_payment_method_id unique, brand, last4, exp_month, exp_year, is_default, created_at). No card number or CVC is ever stored."
       },
       {
-        "story": "MVP2-E13-03",
+        "story": "SVC-V2-E13-03",
         "title": "Manage payment methods",
         "text": "Partial unique index on `payment.payment_methods(owner_id)` where is_default allows one default per user."
       },
       {
-        "story": "MVP2-E13-04",
+        "story": "SVC-V2-E13-04",
         "title": "One-tap pay with default card",
         "text": "`payment.payments` (id, owner_id, app, reference, description, stripe_payment_intent_id unique, payment_method_id, amount, currency, status `requires_action|processing|succeeded|failed|refunded`, receipt_url, created_at). MVP1 `payment.orders` remain for Checkout. `docflow.batches` adds payment_id."
       },
       {
-        "story": "MVP2-E13-05",
+        "story": "SVC-V2-E13-05",
         "title": "Payment history",
         "text": "No schema change; index `payment.payments(owner_id, created_at desc)`."
       },
       {
-        "story": "MVP2-E13-06",
+        "story": "SVC-V2-E13-06",
         "title": "Free plan and upgrade to paid",
         "text": "`payment.subscriptions` (id, owner_id unique, plan, status `active|past_due|cancelled`, stripe_subscription_id unique, current_period_end, created_at). `identity.users` adds `plan`, kept in step from the event."
       },
       {
-        "story": "MVP2-E13-07",
+        "story": "SVC-V2-E13-07",
         "title": "Scheduled payments",
         "text": "`payment.schedules` (id, owner_id, app, reference, description, amount, currency, payment_method_id, charge_on date, time_zone, status `scheduled|processing|charged|requires_action|failed|cancelled`, payment_id → payments, attempts, reminded_at, created_at, cancelled_at). A partial unique index allows one open schedule per app and reference. A daily job picks schedules due today (in their time zone) with `for update skip locked`, so two runs never charge the same schedule."
       }
@@ -3671,9 +3810,12 @@ export const products = [
       "title": "Notifications: email, SMS, push",
       "goal": ""
     },
+    "epicsPaths": [
+      "docs/services/v2/EPICS.md"
+    ],
     "stories": [
       {
-        "id": "MVP2-E14-01",
+        "id": "SVC-V2-E14-01",
         "title": "Notification preferences",
         "size": "S",
         "pending": "",
@@ -3688,7 +3830,7 @@ export const products = [
         "service": "Delivery"
       },
       {
-        "id": "MVP2-E14-02",
+        "id": "SVC-V2-E14-02",
         "title": "Phone verification and SMS",
         "size": "M",
         "pending": "",
@@ -3696,7 +3838,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "Adding a phone number sends a 6-digit code using the hand-built code service from E8-03. The number is saved only after verification, in E.164 format."
+            "text": "Adding a phone number sends a 6-digit code using the hand-built code service from SVC-V2-E8-03. The number is saved only after verification, in E.164 format."
           },
           {
             "label": "AC2",
@@ -3715,7 +3857,7 @@ export const products = [
         "service": "Identity (phone) and Delivery (SMS)"
       },
       {
-        "id": "MVP2-E14-03",
+        "id": "SVC-V2-E14-03",
         "title": "Web push",
         "size": "M",
         "pending": "",
@@ -3738,7 +3880,7 @@ export const products = [
         "service": "Delivery"
       },
       {
-        "id": "MVP2-E14-04",
+        "id": "SVC-V2-E14-04",
         "title": "Notification dispatcher and log",
         "size": "M",
         "pending": "",
@@ -3768,7 +3910,7 @@ export const products = [
         "access": "Signed in",
         "summary": "My notification settings per channel and event.",
         "detail": "→ `200 {channels: {email, sms, push}, events: {…}}`.",
-        "story": "MVP2-E14-01"
+        "story": "SVC-V2-E14-01"
       },
       {
         "method": "PUT",
@@ -3776,7 +3918,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Replace my notification settings.",
         "detail": "Body as above → `200`. Errors: `409` enabling SMS without a verified phone (read from the access token's `phone_verified` claim).",
-        "story": "MVP2-E14-01"
+        "story": "SVC-V2-E14-01"
       },
       {
         "method": "POST",
@@ -3784,7 +3926,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Add a phone number; sends a 6-digit code.",
         "detail": "Body `{phone}` (E.164) → `202`. The code is sent through Delivery `POST /notifications`. Errors: `422`, `429`.",
-        "story": "MVP2-E14-02"
+        "story": "SVC-V2-E14-02"
       },
       {
         "method": "POST",
@@ -3792,7 +3934,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Verify the phone number.",
         "detail": "Body `{code}` → `200 {phone, verified_at}`. Errors: `400`, `429` after 5 tries.",
-        "story": "MVP2-E14-02"
+        "story": "SVC-V2-E14-02"
       },
       {
         "method": "DELETE",
@@ -3800,7 +3942,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Remove my phone number.",
         "detail": "→ `204`. Emits `identity.user.phone_removed`; Delivery turns SMS off.",
-        "story": "MVP2-E14-02"
+        "story": "SVC-V2-E14-02"
       },
       {
         "method": "POST",
@@ -3808,7 +3950,7 @@ export const products = [
         "access": "Service",
         "summary": "Inbound SMS webhook: handles STOP opt-outs.",
         "detail": "Verifies the provider signature → `200`.",
-        "story": "MVP2-E14-02"
+        "story": "SVC-V2-E14-02"
       },
       {
         "method": "GET",
@@ -3816,7 +3958,7 @@ export const products = [
         "access": "Public",
         "summary": "The VAPID public key for web push.",
         "detail": "→ `200 {public_key}`.",
-        "story": "MVP2-E14-03"
+        "story": "SVC-V2-E14-03"
       },
       {
         "method": "POST",
@@ -3824,7 +3966,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Register this device for push notifications.",
         "detail": "Body `{endpoint, keys: {p256dh, auth}, device_name?}` → `201 {subscription}`. Idempotent on `endpoint`.",
-        "story": "MVP2-E14-03"
+        "story": "SVC-V2-E14-03"
       },
       {
         "method": "DELETE",
@@ -3832,7 +3974,7 @@ export const products = [
         "access": "Signed in",
         "summary": "Remove a device.",
         "detail": "→ `204`.",
-        "story": "MVP2-E14-03"
+        "story": "SVC-V2-E14-03"
       },
       {
         "method": "POST",
@@ -3840,7 +3982,7 @@ export const products = [
         "access": "Service",
         "summary": "Notify a user about an event on every channel they have enabled.",
         "detail": "Called by an app's server. Body `{user_id, event, payload, reference}` + `Idempotency-Key` → `202 {notification}`. Replaces direct use of `POST /messages` by apps.",
-        "story": "MVP2-E14-04"
+        "story": "SVC-V2-E14-04"
       },
       {
         "method": "GET",
@@ -3848,28 +3990,28 @@ export const products = [
         "access": "Signed in",
         "summary": "My notification log: each attempt per channel.",
         "detail": "Query `cursor`, `limit` → `200 {data: [{event, channel, status: sent|failed|skipped, attempts, created_at}], next_cursor}`.",
-        "story": "MVP2-E14-04"
+        "story": "SVC-V2-E14-04"
       }
     ],
     "apiNotes": [],
     "dbNotes": [
       {
-        "story": "MVP2-E14-01",
+        "story": "SVC-V2-E14-01",
         "title": "Notification preferences",
         "text": "`delivery.notification_preferences` (owner_id primary key, email boolean default true, sms boolean default false, push boolean default false, events jsonb, updated_at)."
       },
       {
-        "story": "MVP2-E14-02",
+        "story": "SVC-V2-E14-02",
         "title": "Phone verification and SMS",
         "text": "`identity.users` adds phone_e164, phone_verified_at. Codes reuse `identity.login_tokens` (purpose `phone_verify`). `delivery.notification_preferences` adds sms_opted_out_at."
       },
       {
-        "story": "MVP2-E14-03",
+        "story": "SVC-V2-E14-03",
         "title": "Web push",
         "text": "`delivery.push_subscriptions` (id, owner_id, endpoint unique, p256dh, auth, device_name, created_at, last_success_at)."
       },
       {
-        "story": "MVP2-E14-04",
+        "story": "SVC-V2-E14-04",
         "title": "Notification dispatcher and log",
         "text": "`delivery.notifications` (id, owner_id, app, reference, event, channel `email|sms|push`, status `sent|failed|skipped`, attempts, last_error, created_at). MVP1 `delivery.messages` rows are migrated into it."
       }

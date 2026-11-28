@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// The section menu of module and app pages (MVP1-E0-49). On a desktop, a side menu with a heading
+// The section menu of module and app pages (01SCALE-V1-E0-49). On a desktop, a side menu with a heading
 // per group. On a phone or tablet, one "Sections" button showing where you are, which opens the
 // whole grouped list: any section in two taps, no sideways swiping. Built on <details>, so it
 // works without JavaScript. Previous / Next links close each section.

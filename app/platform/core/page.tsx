@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "The shared components every 01scale service is built on, so no service rebuilds what the platform already gives it.",
 };
 
-// The Platform Core catalogue (MVP1-E0-22): one card per shared component.
+// The Platform Core catalogue (01SCALE-V1-E0-22): one card per shared component.
 export default function PlatformCore() {
   return (
     <>

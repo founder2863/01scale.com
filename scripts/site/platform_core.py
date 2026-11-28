@@ -1,7 +1,7 @@
-"""Platform Core: the shared components every service and app uses (story MVP1-E0-22).
+"""Platform Core: the shared components every service and app uses (story 01SCALE-V1-E0-22).
 
 The design source for the Platform Core pages. Every fact here comes from a story in
-docs/epics/MVP1-EPICS.md or a document in docs/architecture/; nothing is invented to fill a gap.
+docs/platform/core/v1/EPICS.md or a document in docs/architecture/; nothing is invented to fill a gap.
 A component whose usage is not designed yet has `usage: None` and its page shows "Coming Soon...".
 
 Writes app/platform/core.ts. Run from the repo root as part of:  npm run site:data
@@ -25,8 +25,8 @@ COMPONENTS = [
         ],
         "usage": {"label": "Check the health of the platform", "lang": "bash",
                   "code": "curl https://01scale.com/api/health\n# 200 {\"status\": \"ok\", \"services\": {\"identity\": …, \"upload\": …}}"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-08"],
-        "docs": f"{TREE}/docs/services/gateway",
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-08"],
+        "docs": f"{TREE}/docs/platform/core/gateway/v1",
     },
     {
         "slug": "service-template",
@@ -42,8 +42,8 @@ COMPONENTS = [
             "A boundary check that fails if a service imports another's code or names another's schema",
         ],
         "usage": None,
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-07"],
-        "docs": f"{TREE}/docs/services/service-kit",
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-07"],
+        "docs": f"{TREE}/docs/platform/core/service-kit/v1",
     },
     {
         "slug": "design-system",
@@ -55,11 +55,11 @@ COMPONENTS = [
             "Keyboard access, visible focus and WCAG AA contrast built in",
             "No business logic and no service calls; each service pins the version it uses",
             "Used by the site and by the DocFlow V1 clickable prototype at /products/docflow/try",
-            "Shown live on this page in both themes, with a card for each service's component package (MVP1-E0-52)",
+            "Shown live on this page in both themes, with a card for each service's component package (01SCALE-V1-E0-52)",
         ],
         "usage": {"label": "Use it in any React app", "lang": "tsx",
                   "code": "import \"@01scale/ui-core/tokens.css\";\nimport \"@01scale/ui-core/styles.css\";\nimport { Button, Input, Badge } from \"@01scale/ui-core\";\n\n<Input label=\"Invoice date\" hint=\"YYYY-MM-DD\" error={error} />\n<Badge tone=\"warning\" icon=\"⚑\">Check 0.66</Badge>\n<Button loading={saving}>Save</Button>"},
-        "status": "Live", "version": "v1", "stories": ["MVP1-E0-19", "MVP1-E0-52"],
+        "status": "Live", "version": "v1", "stories": ["CORE-V1-E0-19", "01SCALE-V1-E0-52"],
         "docs": f"{TREE}/packages/ui-core",
     },
     {
@@ -75,7 +75,7 @@ COMPONENTS = [
         ],
         "usage": {"label": "Every error has the same shape", "lang": "json",
                   "code": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Too many requests\",\n  \"status\": 429,\n  \"detail\": \"Try again in a minute.\",\n  \"code\": \"rate_limited\",\n  \"request_id\": \"…\",\n  \"errors\": []\n}"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-05"],
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-05"],
         "docs": f"{REPO}/docs/architecture/API-DESIGN.md",
     },
     {
@@ -91,7 +91,7 @@ COMPONENTS = [
         ],
         "usage": {"label": "The conventions every table follows", "lang": "sql",
                   "code": "id          uuid primary key,             -- UUIDv7\nowner_id    uuid not null,                -- the user, from the access token\namount      integer not null,             -- money in minor units\ncurrency    char(3) not null,             -- ISO 4217\nstatus      text not null check (status in (…)),\ncreated_at  timestamptz not null default now()"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-01"],
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-01"],
         "docs": f"{REPO}/docs/architecture/DATABASE-DESIGN.md",
     },
     {
@@ -106,7 +106,7 @@ COMPONENTS = [
         ],
         "usage": {"label": "List every tool on the platform", "lang": "bash",
                   "code": "curl https://01scale.com/api/mcp \\\n  -H \"Authorization: Bearer $API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}'"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-06"],
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-06"],
         "docs": None,
     },
     {
@@ -121,7 +121,7 @@ COMPONENTS = [
         ],
         "usage": {"label": "Record an event", "lang": "ts",
                   "code": "await audit(actorId, \"auth.signin\", target, metadata);"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-02"],
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-02"],
         "docs": None,
     },
     {
@@ -135,7 +135,7 @@ COMPONENTS = [
             "Alerts when health checks fail, targets are missed or a budget is crossed",
         ],
         "usage": None,
-        "status": "Planned", "version": "v1", "stories": ["MVP1-E0-25"],
+        "status": "Planned", "version": "v1", "stories": ["CORE-V1-E0-25"],
         "docs": None,
     },
     {
@@ -149,21 +149,8 @@ COMPONENTS = [
             "One Vercel project per service, deployed on its own",
         ],
         "usage": None,
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-03", "MVP1-E0-07"],
+        "status": "Designed", "version": "v1", "stories": ["CORE-V1-E0-03", "CORE-V1-E0-07"],
         "docs": None,
-    },
-    {
-        "slug": "eval-harness",
-        "name": "Eval harness",
-        "purpose": "Measures the quality of every LLM output against labelled data, so a prompt or model change is judged by numbers, not impressions.",
-        "gives": [
-            "Every metric in EVALS.md with pass or fail against its threshold, plus cost and latency",
-            "A non-zero exit when a threshold fails or a metric drops from its baseline",
-            "Recorded model responses, so later runs need no API calls",
-        ],
-        "usage": {"label": "Run the evals", "lang": "bash", "code": "npm run eval -- --set dev"},
-        "status": "Designed", "version": "v1", "stories": ["MVP1-E0-04"],
-        "docs": f"{REPO}/docs/evals/EVALS.md",
     },
     {
         "slug": "security-baseline",
@@ -176,7 +163,7 @@ COMPONENTS = [
             "A daily cap of 20 extractions per user and fixed monthly budgets",
         ],
         "usage": None,
-        "status": "Planned", "version": "v1", "stories": ["MVP1-E0-26"],
+        "status": "Planned", "version": "v1", "stories": ["CORE-V1-E0-26"],
         "docs": None,
     },
     {
@@ -189,7 +176,7 @@ COMPONENTS = [
             "The design skills that write each document the same way every time",
         ],
         "usage": {"label": "Regenerate the documents and page data", "lang": "bash", "code": "npm run site:data"},
-        "status": "Live", "version": "v1", "stories": ["MVP1-E0-10", "MVP1-E0-12", "MVP1-E0-18", "MVP1-E0-21"],
+        "status": "Live", "version": "v1", "stories": ["01SCALE-V1-E0-10", "CORE-V1-E0-12", "01SCALE-V1-E0-18", "01SCALE-V1-E0-21"],
         "docs": f"{REPO}/docs/process/DESIGN-RULES.md",
     },
 ]
@@ -200,7 +187,7 @@ assert all(c["status"] in ("Live", "Designed", "Planned") for c in COMPONENTS)
 
 with open("app/platform/core.ts", "w") as f:
     f.write("// Generated by scripts/site/platform_core.py. Do not edit by hand.\n")
-    f.write(f'export const EPICS_URL = "{REPO}/docs/epics/MVP1-EPICS.md";\n\n')
+    f.write(f'export const EPICS_URL = "{REPO}/docs/platform/core/v1/EPICS.md";\n\n')
     f.write("export const coreComponents = ")
     f.write(json.dumps(COMPONENTS, indent=2, ensure_ascii=False))
     f.write(" as const;\n\nexport type CoreComponent = (typeof coreComponents)[number];\n")

@@ -4,7 +4,7 @@ v6 = v5 (scripts/site/roadmap_v5.py, frozen) plus Nikhil's review of v5 (27 Nov 
 manager work runs in sprints and is ready ten working days before the engineering work that
 needs it; product manager stories can roll over without a limit; the environments and staging
 are planned with the foundation (Early platform work); and each plan's cost adds the projected
-token cost of working with Claude Code. Once v7 starts, v6 is frozen too.
+token cost of working with Claude Code. Frozen on 28 Nov 2026, before MVP1-E0-44 renamed the story IDs: never re-run it; v7 continues.
 
 Reads:
 - docs/process/roadmap/v6/ROADMAP.md  the waves, side tracks and later groups: their stories in

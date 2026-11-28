@@ -81,8 +81,8 @@ const docflowSteps: readonly FlowStep[] = [
   },
 ];
 
-// AutoRep's flow, from docs/prd/AUTOREP-PRD.md (MVP1-E0-35). Steps the app does itself have no module page.
-// `later` maps the PRD's V2 list (its non-goals for V1) to the step it changes (MVP1-E0-50).
+// AutoRep's flow, from docs/apps/autorep/v1/PRD.md (01SCALE-V1-E0-35). Steps the app does itself have no module page.
+// `later` maps the PRD's V2 list (its non-goals for V1) to the step it changes (01SCALE-V1-E0-50).
 const autorepSteps: readonly FlowStep[] = [
   {
     key: "sign-in",
@@ -149,7 +149,7 @@ export const flows: Partial<Record<AppKey, readonly FlowStep[]>> = {
 // Kept for the DocFlow V1 page, which lists what each step adds over time.
 export const flowSteps = docflowSteps;
 
-// The app versions that use a module (MVP1-E0-35 AC2): the module is in the app's flow, and that
+// The app versions that use a module (01SCALE-V1-E0-35 AC2): the module is in the app's flow, and that
 // app version is built on the module's service at the module's version.
 export function appsUsing(module: string): { app: AppKey; version: Version }[] {
   const product = products.find((item) => item.slug === module);

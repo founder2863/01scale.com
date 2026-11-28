@@ -1,6 +1,6 @@
 import { costs } from "./costs";
 
-// Token Costs by epic (MVP1-E8-16, Nikhil's layout of 27 Nov 2026): one row per epic, then the
+// Token Costs by epic (CORE-V1-E8-16, Nikhil's layout of 27 Nov 2026): one row per epic, then the
 // pre-requisites and the total. Product and Engineering each have Actuals and Projected, each with
 // Tokens, Build cost, Rework cost and Total; a grand total closes the row. A cell with no data shows
 // "—" (the roadmap projects one figure per story, so projected tokens, build and rework are always

@@ -9,7 +9,7 @@ Each service ships its own components as the package `packages/ui-<service>`, us
 
 ## Read first
 
-`docs/process/DESIGN-RULES.md`, the module's user journeys and API specification, and `docs/services/identity/UI-COMPONENTS.md` as the example.
+`docs/process/DESIGN-RULES.md`, the module's user journeys and API specification, and `docs/services/identity/v1/UI-COMPONENTS.md` as the example.
 
 ## For every component, write
 
@@ -23,7 +23,7 @@ Open with the **rules** all the module's components follow, and close with any *
 
 ## Rules that are easy to get wrong
 
-- Build on `@01scale/ui-core` (`MVP1-E0-19`, DESIGN-RULES rule 12): name the base components a component uses (Button, Input, Badge…) and never design a restyled copy of one.
+- Build on `@01scale/ui-core` (`CORE-V1-E0-19`, DESIGN-RULES rule 12): name the base components a component uses (Button, Input, Badge…) and never design a restyled copy of one.
 - A component calls only its own service's API. It never calls another service or reads another component's internals.
 - No tokens or secrets in browser JavaScript. Session cookies are HttpOnly.
 - Design the loading state so the page does not jump when data arrives.

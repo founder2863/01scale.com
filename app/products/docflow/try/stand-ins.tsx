@@ -2,7 +2,7 @@
 
 // Stand-ins for the outside pages DocFlow V1 sends people to: AWS Cognito's hosted sign-in and
 // Stripe Checkout. They are not ours and not part of any service package; each is clearly
-// labelled as a stand-in (MVP1-E0-18 AC5).
+// labelled as a stand-in (01SCALE-V1-E0-18 AC5).
 
 import { useState } from "react";
 import { Alert, Button, Input, problemMessage } from "@01scale/ui-core";

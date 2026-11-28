@@ -1,6 +1,6 @@
 "use client";
 
-// The design system's base components, live from @01scale/ui-core, in their states (MVP1-E0-52
+// The design system's base components, live from @01scale/ui-core, in their states (01SCALE-V1-E0-52
 // AC1). A theme switch sets data-theme on this block only, so a visitor can see both themes
 // whatever their own system uses. Nothing opens by itself: the dialog and the toast wait for a
 // click (AC4).

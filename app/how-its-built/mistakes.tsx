@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { costs } from "./costs";
 
-// Expensive Mistakes (MVP1-E0-46): one short article per mistake, each no longer than one A4 page.
+// Expensive Mistakes (01SCALE-V1-E0-46): one short article per mistake, each no longer than one A4 page.
 // Every figure comes from costs.mistakes, which `npm run costs` works out from the token ledger.
 
 const REPO = "https://github.com/founder2863/01scale.com";
@@ -125,7 +125,7 @@ export const mistakes: Mistake[] = [
         ),
       },
     ],
-    links: [{ label: "Home page stories (MVP1-E0-36 to E0-42)", href: `${REPO}/blob/main/docs/epics/MVP1-EPICS.md` }],
+    links: [{ label: "Home page stories (01SCALE-V1-E0-36 to 01SCALE-V1-E0-42)", href: `${REPO}/blob/main/docs/01scale/v1/EPICS.md` }],
   },
   {
     slug: "the-cold-cache-tax",

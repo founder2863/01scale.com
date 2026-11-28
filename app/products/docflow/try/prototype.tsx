@@ -1,7 +1,7 @@
 "use client";
 
-// The DocFlow V1 clickable prototype (MVP1-E0-18 "Try it", for the DocFlow app), built from the
-// design system (MVP1-E0-19) and from each service's designed components.
+// The DocFlow V1 clickable prototype (01SCALE-V1-E0-18 "Try it", for the DocFlow app), built from the
+// design system (CORE-V1-E0-19) and from each service's designed components.
 //
 // The shell plays the part of DocFlow's pages: it places the services' components side by side and
 // passes values between them, and calls only DocFlow's own API for its process. The services
@@ -62,7 +62,7 @@ function Prototype() {
   const [generation, setGeneration] = useState(0);
   settings.current.onFailureUsed = () => setFailNext(false);
   const onLog = useCallback((entry: LogEntry) => setLog((all) => [entry, ...all].slice(0, 80)), []);
-  // A new platform on every Reset: nothing is kept between runs or visits (E0-18 AC4).
+  // A new platform on every Reset: nothing is kept between runs or visits (01SCALE-V1-E0-18 AC4).
   const platform = useMemo(() => createPlatform(settings.current, onLog), [generation, onLog]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [screen, setScreen] = useState<Screen>("welcome");
@@ -155,7 +155,7 @@ function Prototype() {
           </div>
         </div>
 
-        {/* The written journey, one line: where you are, which service answers, what happens (E0-18 AC1). */}
+        {/* The written journey, one line: where you are, which service answers, what happens (01SCALE-V1-E0-18 AC1). */}
         <nav className="df-stepper" aria-label="The journey">
           <ol className="df-stepper-dots">
             {JOURNEY.map((step, i) => (
@@ -408,7 +408,7 @@ function ReviewScreen({ doc, file, setDoc, go }: ScreenProps & { file: PickedFil
               setFailed(null);
             }}
             onFocusEvidence={setQuote}
-            // Before payment, only the flagged fields (MVP1-E5-03 AC4).
+            // Before payment, only the flagged fields (DOCFLOW-V1-E5-03 AC4).
             allowShowAll={doc.status === "paid"}
           />
           {failed ? (

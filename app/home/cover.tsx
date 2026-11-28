@@ -1,6 +1,6 @@
 import { cover, nameStrip } from "./profile";
 
-// The arc that links one area's functional expertise to the previous area's (MVP1-E0-36 AC2).
+// The arc that links one area's functional expertise to the previous area's (01SCALE-V1-E0-36 AC2).
 function Arc() {
   return (
     <svg className="cover-arc" viewBox="0 0 64 28" aria-hidden="true" focusable="false">

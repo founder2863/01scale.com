@@ -86,7 +86,7 @@ function VersionTabs({ label, versions, current, href }: {
   );
 }
 
-// ---------------------------------------------------------------- apps (MVP1-E0-33)
+// ---------------------------------------------------------------- apps (01SCALE-V1-E0-33)
 
 // Which version of each service an app version is built on, each linking to that service version.
 function BuiltOn({ app, version }: { app: AppKey; version: Version }) {
@@ -191,29 +191,30 @@ function SimpleVersionBody({ app, version }: { app: AppKey; version: Version }) 
   );
 }
 
-// ---------------------------------------------------------------- the app side menu (MVP1-E0-48)
+// ---------------------------------------------------------------- the app side menu (01SCALE-V1-E0-48)
 
 // The app versions with a side menu: the designed V1s (Nikhil's decision, 22 Nov 2026).
 const SIDE_MENU: readonly `${AppKey}-${Version}`[] = ["docflow-V1", "autorep-V1"];
 const hasSideMenu = (app: AppKey, version: Version) => SIDE_MENU.includes(`${app}-${version}`);
 
-// Where each app's requirements live, until each app has its own folder (MVP1-E0-44).
+// Where each app's requirements live: its own folder, docs/apps/<app>/v<N>/ (CORE-V1-E0-44).
 const REQUIREMENTS: Partial<Record<AppKey, { prd: string; stories: readonly { id: string; title: string }[]; storiesHref: string; decisions?: string }>> = {
   docflow: {
-    prd: `${GITHUB}/docs/prd/MVP1-PRD.md`,
-    storiesHref: `${GITHUB}/docs/epics/MVP1-EPICS.md`,
+    prd: `${GITHUB}/docs/apps/docflow/v1/PRD.md`,
+    storiesHref: `${GITHUB}/docs/apps/docflow/v1/EPICS.md`,
+    decisions: `${GITHUB}/docs/apps/docflow/v1/DECISIONS.md`,
     stories: [
-      { id: "MVP1-E0-09", title: "DocFlow app shell" },
-      { id: "MVP1-E2-05", title: "Documents list" },
-      { id: "MVP1-E5-01", title: "Final JSON with metadata" },
-      { id: "MVP1-E5-02", title: "CSV export" },
-      { id: "MVP1-E5-03", title: "Locked preview" },
+      { id: "DOCFLOW-V1-E0-09", title: "DocFlow app shell" },
+      { id: "DOCFLOW-V1-E2-05", title: "Documents list" },
+      { id: "DOCFLOW-V1-E5-01", title: "Final JSON with metadata" },
+      { id: "DOCFLOW-V1-E5-02", title: "CSV export" },
+      { id: "DOCFLOW-V1-E5-03", title: "Locked preview" },
     ],
   },
   autorep: {
-    prd: `${GITHUB}/docs/prd/AUTOREP-PRD.md`,
-    storiesHref: `${GITHUB}/docs/epics/AUTOREP-EPICS.md`,
-    decisions: `${GITHUB}/docs/decisions/AUTOREP-E1.md`,
+    prd: `${GITHUB}/docs/apps/autorep/v1/PRD.md`,
+    storiesHref: `${GITHUB}/docs/apps/autorep/v1/EPICS.md`,
+    decisions: `${GITHUB}/docs/apps/autorep/v1/DECISIONS.md`,
     stories: [],
   },
 };
@@ -227,7 +228,7 @@ function AppSection({ app, version, tab }: { app: AppKey; version: Version; tab:
   const req = REQUIREMENTS[app];
   switch (tab.slug) {
     case "overview": {
-      // Every app's Overview comes from one template (MVP1-E0-50).
+      // Every app's Overview comes from one template (01SCALE-V1-E0-50).
       const overview = OVERVIEWS[app];
       if (!overview) break;
       return <AppOverview app={app} version={version} data={overview} />;
@@ -310,7 +311,7 @@ function SideMenuBody({ app, version, tab }: { app: AppKey; version: Version; ta
   );
 }
 
-// Addresses (MVP1-E0-48): "/x" is V1's Overview, "/x/<section>" a V1 section and "/x/v2" is V2.
+// Addresses (01SCALE-V1-E0-48): "/x" is V1's Overview, "/x/<section>" a V1 section and "/x/v2" is V2.
 // V1 keeps no "/v1" address, so every page has exactly one.
 function resolveApp(app: AppKey, params: VersionParams, available: readonly Version[]) {
   const parts = params.version ?? [];
@@ -371,7 +372,7 @@ export function appPage(app: AppKey) {
   };
 }
 
-// ---------------------------------------------------------------- services (MVP1-E0-34)
+// ---------------------------------------------------------------- services (01SCALE-V1-E0-34)
 
 export const serviceStaticParams = () =>
   SERVICE_ORDER.flatMap((service) =>
@@ -426,6 +427,30 @@ export async function ServicePage({ params }: { params: Promise<ServiceParams> }
           <h2 className="group-title">Modules in {serviceLabel(service, version)}</h2>
           <ModuleCards modules={serviceModules(service, version)} />
         </section>
+
+        {"parts" in info && (
+          <section id="parts">
+            <h2 className="group-title">Also in {info.name}</h2>
+            {info.parts.map((part) => (
+              <article key={part.name} className="card">
+                <h3>{part.name}</h3>
+                <p>{part.purpose}</p>
+                <ul className="plain-list">
+                  {part.gives.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <pre>
+                  <code>{part.usage}</code>
+                </pre>
+                <p className="note">
+                  Designed, not built · story {part.story} ·{" "}
+                  <a href={part.docs}>Eval plan on GitHub</a>
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
 
         <section id="used-by">
           <h2 className="group-title">Used by</h2>

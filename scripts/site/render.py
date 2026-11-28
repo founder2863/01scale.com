@@ -112,6 +112,12 @@ def is_json(text):
     return text.lstrip().startswith(("{", "["))
 
 
+
+def up(m):
+    """The relative path from a module's documents folder back to docs/ (folders by version, CORE-V1-E0-44)."""
+    return os.path.relpath("docs", m["docsPath"]) + "/"
+
+
 def render_readme(m):
     o = m["overview"]
     docs = ", ".join(f"[{label}]({f})" for f, label in [
@@ -147,7 +153,7 @@ def render_readme(m):
 def render_api(m):
     o = m["overview"]
     parts = [header(m, "API specification"),
-             f"Base address: `https://01scale.com{o['base']}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../architecture/API-DESIGN.md).\n"]
+             f"Base address: `https://01scale.com{o['base']}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`]({up(m)}architecture/API-DESIGN.md).\n"]
     if m["errorSample"]:
         parts.append("## Errors\n\nEvery error uses `application/problem+json` with a stable `code`. Branch on `code`, never on the text.\n\n```json\n" + m["errorSample"] + "\n```\n")
     if m["cookies"]:
@@ -177,7 +183,7 @@ def render_api(m):
 
 def render_data_model(m):
     parts = [header(m, "data model"),
-             "What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../architecture/DATABASE-DESIGN.md).\n"]
+             f"What the service keeps, how the pieces relate, and what every field means. The SQL is in [`SCHEMA.md`](SCHEMA.md); shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`]({up(m)}architecture/DATABASE-DESIGN.md).\n"]
     if m["entities"]:
         parts.append("## Entities\n\n" + table(["Entity", "Table", "What it is", "How it relates"], [(e["name"], e["table"], e["what"], e["relations"]) for e in m["entities"]]) + "\n")
     if m["lifecycles"]:
@@ -215,7 +221,7 @@ def render_journeys(m):
 
 
 def render_components(m):
-    # The UI components can be built before their service (MVP1-E0-19): then they carry their own status.
+    # The UI components can be built before their service (CORE-V1-E0-19): then they carry their own status.
     ui_status = m["overview"].get("uiStatus")
     note = "Built: every component is shown live, in each of its states, on the module's UI Components page." if ui_status else "Designed, not built."
     parts = [header(m, "UI components", ui_status), f"{m['notes']['ui']} {note}\n"]

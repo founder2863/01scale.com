@@ -1,12 +1,12 @@
 /*
- * 01scale design tokens (MVP1-E0-19 AC1).
+ * 01scale design tokens (CORE-V1-E0-19 AC1).
  * One source for the site and every service's UI package (AC4). Names are plain CSS custom
  * properties so any React app can use them without a build step. Text/background pairs are
  * chosen for WCAG AA contrast (4.5:1 for text) in both themes (AC2).
  *
  * Theme: follows the operating system by default; an app can force one with
  * data-theme="light" or data-theme="dark" on <html>, or on any element to theme only that part of
- * the page (the design system page shows its components in both themes this way, MVP1-E0-52).
+ * the page (the design system page shows its components in both themes this way, 01SCALE-V1-E0-52).
  */
 
 :root {
