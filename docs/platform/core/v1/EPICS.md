@@ -187,29 +187,47 @@ As the owner, I want every product's documents and stories named by product and 
 
 ### CORE-V1-E0-55 · Naming conventions: products, versions, IDs, documents and issues — S
 As the owner, I want one written set of naming rules for every product, version, story, document and GitHub issue, so everything else in 01scale is built on the same names and anyone can tell where a file or story belongs (Nikhil, 28 Nov 2026). This is a platform requirement: it lives in Platform Core, and every other product follows it.
-- **AC1:** *Products.* Each product has one prefix, in capitals: `01SCALE` (the portfolio site, 01scale.com), `CORE` (Platform Core: what the services are built on), `SVC` (the platform services, as one release), `DOCFLOW` and `AUTOREP` (the apps). A new app gets its own prefix when its PRD is written.
-- **AC2:** Layers: generic goes down, specific goes up.:Work that more than one product could use belongs to the lowest layer it is generic for (CORE, then SVC); work specific to one app or to the site belongs to that product. Repository structure, naming conventions, design skills and cost tooling are generic and belong to CORE; the pages that show them on 01scale.com belong to 01SCALE. A capability stays with the product that needs it (for example the eval harness with Extraction) until a second product needs it, and only then moves down.
+- **AC1:** *Products.* Each product has one prefix, in capitals (amended by `CORE-V1-E0-57`, Nikhil, 28 Nov 2026): `01SCALE` (the portfolio site, 01scale.com); the apps `DOCFLOW` and `AUTOREP`; each platform service as a product of its own, designed, built and released on its own: `IDENTITY`, `UPLOAD`, `EXTRACTION`, `REVIEW`, `PAYMENT`, `DELIVERY`, with `SVC` for what applies to all services; and Platform Core's components with a design of their own, `GATEWAY` and `SERVICEKIT`, with `CORE` for what applies to all of Platform Core. A new app, service or core component gets its own prefix when its PRD is written.
+- **AC2:** *Layers: generic goes down, specific goes up.* Work that more than one product could use belongs to the lowest layer it is generic for (Core shared, then the services' shared part); work specific to one service, core component, app or the site belongs to that product. Repository structure, naming conventions, design skills and cost tooling are generic and belong to `CORE`; the pages that show them on 01scale.com belong to `01SCALE`. A capability stays with the product that needs it (for example the eval harness with Extraction) until a second product needs it, and only then moves down.
 - **AC3:** *Versions.* Each product has its own versions, `V1`, `V2`, …. The phases MVP1 and MVP2 are no longer part of any ID: MVP1 work is V1 of its product and MVP2 work is V2. An app version names the service and core versions it is built on.
-- **AC4:** *IDs.* An epic is `<PRODUCT>-V<N>-E<epic>` and a story is `<PRODUCT>-V<N>-E<epic>-<NN>`, for example `CORE-V1-E0-07`, `SVC-V1-E1-02`, `DOCFLOW-V1-E5-01`, `AUTOREP-V1-E2-03`, `01SCALE-V1-E0-14`. Epic and story numbers are kept when work moves between products and are never reused. Story number `00` in every epic is reserved for that epic's product-only "PRD and epic" story (CORE-V1-E8-18). Every story keeps one ID and one issue; phases (product, engineering) are never in the ID.
-- **AC5:** *Documents.* Each product version has one folder holding fixed file names: `PRD.md`, `EPICS.md`, `DECISIONS.md`, and the product's design documents beside them.
+- **AC4:** *IDs.* An epic is `<PRODUCT>-V<N>-E<epic>` and a story is `<PRODUCT>-V<N>-E<epic>-<NN>`, for example `SERVICEKIT-V1-E0-07`, `CORE-V1-E0-55`, `IDENTITY-V1-E1-02`, `EXTRACTION-V1-E3-02`, `SVC-V1-E9-01`, `DOCFLOW-V1-E5-01`, `AUTOREP-V1-E2-03`, `01SCALE-V1-E0-14`. Epic and story numbers are kept when work moves between products and are never reused. Story number `00` in every epic is reserved for that epic's product-only "PRD and epic" story (CORE-V1-E8-18). Every story keeps one ID and one issue; phases (product, engineering) are never in the ID.
+- **AC5:** *Documents.* Every product has one folder with a folder per version, `v1/` and `v2/`; each version holds fixed file names, `PRD.md` (which links its `EPICS.md` and `DECISIONS.md`), `EPICS.md`, `DECISIONS.md`, the product's design documents and, where it has LLM outputs, `EVALS.md`. A version not designed yet holds only a `README.md` saying so (Amended by `CORE-V1-E0-57`.)
   ```
-  docs/01scale/v1/                  the portfolio site
-  docs/platform/core/v1/            Platform Core (+ gateway/, service-kit/ design documents)
-  docs/services/v1/                 all platform services, one release
-  docs/services/<service>/v1/       each service's design documents (versioned per service)
-  docs/apps/docflow/v1/  …/v2/      DocFlow (+ its design documents)
-  docs/apps/autorep/v1/             AutoRep
+  docs/01scale/v1/ v2/                     the portfolio site
+  docs/apps/docflow/v1/ v2/                DocFlow
+  docs/apps/autorep/v1/ v2/                AutoRep
+  docs/services/<service>/v1/ v2/          each platform service: identity, upload, extraction, review, payment, delivery
+  docs/services/shared/v1/ v2/             what applies to all services (the Services PRD)
+  docs/platform/core/<component>/v1/ v2/   each core component with a design: gateway, service-kit
+  docs/platform/core/shared/v1/ v2/        what applies to all of Platform Core (the Core PRD and these rules)
+  docs/platform/architecture/              the platform's architecture, API and database rules, and reviews
   ```
-  Architecture, process, evals and infrastructure documents belong to no single product and stay where they are.
-- **AC6:** *PRDs refer downward only.* There are five PRDs: 01scale, Core, Services, DocFlow and AutoRep. The Services PRD may refer to the Core PRD; the DocFlow and AutoRep PRDs may refer to the Services or Core PRD; no PRD repeats what a lower one says, and none refers upward.
-- **AC7:** *GitHub issues, two levels.* Every epic has one issue, titled `[<EPIC-ID>] <epic title>`, holding the epic's goal and scope; each of its stories has one issue, titled `[<STORY-ID>] <story title>`, attached as a GitHub sub-issue of the epic issue. The epic issue is created first. It is closed when all its stories are closed. Labels: `product:<01scale|core|svc|docflow|autorep>`, the version (`v1`), `epic:<EPIC-ID>`, plus `service:<name>` and `llm` where they apply; epic issues also carry `epic`. AutoRep keeps its stories in its file only, with no issues, unless Nikhil says otherwise.
+  Process and infrastructure documents belong to no single product and stay where they are.
+- **AC6:** *PRDs refer downward only.* Every product version has its PRD. A service's PRD may refer to the services' shared PRD and to Core; the services' shared PRD and a core component's PRD may refer to Core's shared PRD; the DocFlow and AutoRep PRDs may refer to any service or Core PRD; no PRD repeats what a lower one says, and none refers upward.
+- **AC7:** *GitHub issues, two levels.* Every epic has one issue, titled `[<EPIC-ID>] <epic title>`, holding the epic's goal and scope; each of its stories has one issue, titled `[<STORY-ID>] <story title>`, attached as a GitHub sub-issue of the epic issue. The epic issue is created first. It is closed when all its stories are closed. Labels: `product:<prefix in lower case>` (for example `product:extraction`, `product:servicekit`), the version (`v1`), `epic:<EPIC-ID>`, plus `service:<name>` and `llm` where they apply; epic issues also carry `epic`. AutoRep keeps its stories in its file only, with no issues, unless Nikhil says otherwise.
 - **AC8:** *History is not rewritten.* Merged pull requests, commit messages, dated reviews and frozen roadmap versions keep the IDs they were written with. One map file, `docs/process/id-map.json` (old ID → new ID), links them to today's IDs, and the scripts that read frozen data use it.
 - **AC9:** *Where the rules live.* These rules are written once, in the Core PRD, and CLAUDE.md ("Issue IDs", "Where things live") points to them; skills and scripts follow them. A change to a rule is a change to this story first.
-- **Service:** Platform Core (docs and process); applied to the repository by `CORE-V1-E0-44`
+- **Service:** Platform Core (docs and process); applied to the repository by `CORE-V1-E0-44`, amended and applied again by `CORE-V1-E0-57`
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
 Issue #271. **Status: approved by Nikhil, 28 Nov 2026; applied to the repository by `CORE-V1-E0-44`.**
+
+### CORE-V1-E0-57 · One product folder per service and core component, each with v1 and v2 — M
+As the owner, I want every platform service and core component treated as a product of its own, with its own ID prefix and its own `v1` and `v2` folders, so each one can be designed, built and released on its own, and the names never need to change again (Nikhil's review on PR #275, 28 Nov 2026).
+- **AC1:** `CORE-V1-E0-55` is amended first (AC1, AC2, AC4 to AC7): its rules say what this story builds.
+- **AC2:** Each service (`IDENTITY`, `UPLOAD`, `EXTRACTION`, `REVIEW`, `PAYMENT`, `DELIVERY`) and each core component with a design (`GATEWAY`, `SERVICEKIT`) gets its own prefix, and its stories are renamed by script, keeping epic and story numbers; what applies to all services stays `SVC` and what applies to all of Core stays `CORE`. A story goes to the service its **Service** line names first, except phone verification and SMS (V2 E14-02), which goes to Delivery with its notifications epic. `docs/process/id-map.json` maps every old ID (`MVP1-…` and the morning's `SVC-…`, `CORE-…`) to its final ID.
+- **AC3:** Folders follow the amended AC5: `docs/services/v1/` and `docs/services/v2/` are split into each service's `v1/` and `v2/` and `docs/services/shared/`; `docs/platform/core/v1/` and `v2/` into `docs/platform/core/shared/`, `gateway/` and `service-kit/`; `docs/architecture/` becomes `docs/platform/architecture/`; `01scale`, `autorep`, the shared folders and any product with nothing yet get a `v2/` holding a `README.md` saying it is not designed yet. Every move is a `git mv`.
+- **AC4:** Each service and core component gets a `PRD.md` per designed version, drafted only from its existing design documents (its README: what it is, why it exists, what is in and out of scope), marked as a draft for Nikhil's review; every PRD links its `EPICS.md` and `DECISIONS.md`.
+- **AC5:** `docs/evals/EVALS.md` is split by owner: the runner, datasets, matching rules and Extraction's metrics to Extraction (`v1/EVALS.md`, `v2/EVALS.md`), chat correction to Review (`v2/EVALS.md`), and a short `EVALS.md` in DocFlow V1 that points to the evals DocFlow relies on.
+- **AC6:** Decision logs are split by entry: delegated tokens to Identity, results held for the app to the services' shared log, the daily quota to Extraction, the gateway and event routing to Gateway, the cost entries to Core shared.
+- **AC7:** GitHub issues follow: every renamed story issue is retitled with "Previously `<ID>`" and its labels updated; epic issues are retitled or created so every story is a sub-issue of its own epic issue.
+- **AC8:** Everything that names a path or ID is updated (CLAUDE.md, README, STATUS, skills, generators and checks, cost scripts, site links); `npm run site:data`, `schema:check`, `costs`, `links:check` and the build pass, and the site shows the same content.
+- **Service:** Platform Core (repository structure and naming)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #276. **Status: in progress** (PR #275).
 
 ---
 
