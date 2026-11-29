@@ -35,6 +35,7 @@ LEDGER = "docs/process/token-ledger.json"
 OUT = "app/how-its-built/human-costs.ts"
 
 HEADING = re.compile(r"^### ([0-9A-Z]+-V\d+-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?\s*$")
+SIZES = re.compile(r"^- \*\*Sizes:\*\* product (XS|S|M|L|none) · engineering (XS|S|M|L|none)\s*$")
 ISSUE_TITLE = re.compile(r"^\[([0-9A-Z]+-V\d+-E\d+-\d+)\]")
 OLD_ISSUE_TITLE = re.compile(r"^\[((?:MVP\d|AUTOREP)-E\d+-\d+)\]")
 LEDGER_ID = re.compile(r"^(?:([0-9A-Z]+-V\d+)-)?E(\d+)-(\d+)$")
@@ -45,9 +46,14 @@ def money(x):
 
 
 def parse_epics(text):
-    """Every story heading in an epics file: ID, title, size (None when missing)."""
+    """Every story in an epics file: ID, title, size (None when missing) and, since CORE-V1-E8-18,
+    its two sizes from the line `- **Sizes:** product M · engineering S` (None when it has none)."""
     stories = []
     for line in text.splitlines():
+        s = SIZES.match(line)
+        if s and stories:
+            stories[-1]["sizes"] = {"product": s.group(1), "engineering": s.group(2)}
+            continue
         m = HEADING.match(line)
         if not m:
             continue
@@ -59,6 +65,7 @@ def parse_epics(text):
             "product": product,
             "epic": products.epic_of(sid),
             "size": size,
+            "sizes": None,
         })
     return stories
 
@@ -153,7 +160,12 @@ def build(model, stories, ledger):
     done = {d["id"]: d for d in model["done"]["stories"]}
 
     for s in stories:
-        s["personDays"] = days_per_size.get(s["size"]) if s["size"] else None
+        if s.get("sizes"):  # two sizes (CORE-V1-E8-18): both phases, "none" is 0 days
+            p, e = s["sizes"]["product"], s["sizes"]["engineering"]
+            s["personDays"] = sum(0 if x == "none" else days_per_size[x] for x in (p, e))
+            s["size"] = f"product {p} · engineering {e}"
+        else:
+            s["personDays"] = days_per_size.get(s["size"]) if s["size"] else None
     tokens, unassigned = measured_token_costs(ledger, stories) if ledger else ({}, [])
 
     rows = []

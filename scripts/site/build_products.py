@@ -282,7 +282,9 @@ open("docs/services/identity/v1/SCHEMA.md", "w").write(sm)
 # ------------------------------------------------------------------ parse the epics
 # Story IDs follow CORE-V1-E0-55: <PRODUCT>-V<N>-E<epic>-<NN>. Module pages still group stories by
 # version and epic number, as before the IDs carried a product (CORE-V1-E0-44), so no page changes.
-STORY_RE = re.compile(r"^### (([0-9A-Z]+)-(V\d)-E(\d+)-(\d+)) · (.+?) — ([SML])$")
+# The size is in the heading (V2) or, since CORE-V1-E8-18, on a Sizes line with a product and an engineering size (V1).
+STORY_RE = re.compile(r"^### (([0-9A-Z]+)-(V\d)-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?$")
+SIZES_RE = re.compile(r"^- \*\*Sizes:\*\* product (XS|S|M|L|none) · engineering (XS|S|M|L|none)$")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "costs"))
 import products as PRODUCTS  # noqa: E402  (prefixes and folders, CORE-V1-E0-55)
 ID_MAP = json.load(open("docs/process/id-map.json"))
@@ -321,6 +323,9 @@ def parse(path):
             m2 = re.match(r"^- \*\*(AC\d+):\*\* (.*)$", line)
             cur["acs"].append({"label": m2.group(1), "text": m2.group(2)})
             mode = None
+        elif SIZES_RE.match(line):
+            m2 = SIZES_RE.match(line)
+            cur["size"] = f"Product {m2.group(1)} · Engineering {m2.group(2)}"
         elif line.startswith("- **Evals:**"):
             cur["evals"] = line.replace("- **Evals:**", "").strip()
         elif line.startswith("- **Service:**"):

@@ -1,6 +1,7 @@
 {
   "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
   "person_days_per_size": {
+    "XS": 1,
     "S": 3,
     "M": 8,
     "L": 15
