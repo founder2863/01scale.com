@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #331. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### SVC-V1-E9-01 · Go-live and business-readiness epics for SVC and AutoRep
 As a product leader, I want every customer-facing product to have its own go-live, operations and business-readiness work, so each one is ready before it goes live with its customers (Nikhil, 28 Nov 2026).

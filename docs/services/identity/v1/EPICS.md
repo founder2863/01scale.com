@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #332. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-01 · Cognito user pool setup
 - **AC1:** The user pool uses email as the username, requires a verified email and has a password policy of at least 12 characters with a mix of character types.
@@ -148,7 +148,7 @@ As a product manager, I want Identity's API spec written before any of it is bui
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #282. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-12 · Design: Identity data model
 As a product manager, I want Identity's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -160,7 +160,7 @@ As a product manager, I want Identity's data model written before any of it is b
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #283. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-13 · Design: Identity schema
 As a product manager, I want Identity's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -172,7 +172,7 @@ As a product manager, I want Identity's schema written before any of it is built
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #284. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-14 · Design: Identity user journeys
 As a product manager, I want Identity's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -184,7 +184,7 @@ As a product manager, I want Identity's user journeys written before any of it i
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #285. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-15 · Design: Identity UI components
 As a product manager, I want Identity's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -196,7 +196,7 @@ As a product manager, I want Identity's UI components written before any of it i
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #286. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-16 · Design: Identity Read Me
 As a product manager, I want Identity's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -208,7 +208,7 @@ As a product manager, I want Identity's Read Me written before any of it is buil
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #287. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### IDENTITY-V1-E1-17 · Design: Identity MCP tools
 As someone building an AI agent, I want Identity's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -221,5 +221,5 @@ As someone building an AI agent, I want Identity's MCP tools designed before the
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #354. **Status: not started.**
 

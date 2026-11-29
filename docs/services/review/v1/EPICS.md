@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #336. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-01 · Review queue
 - **AC1:** `/documents/{id}/review` lists flagged fields first, ordered by lowest confidence, each with its reason, current value and source quote.
@@ -100,7 +100,7 @@ As a product manager, I want Human Review's API spec written before any of it is
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #300. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-08 · Design: Human Review data model
 As a product manager, I want Human Review's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -112,7 +112,7 @@ As a product manager, I want Human Review's data model written before any of it 
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #301. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-09 · Design: Human Review schema
 As a product manager, I want Human Review's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -124,7 +124,7 @@ As a product manager, I want Human Review's schema written before any of it is b
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #302. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-10 · Design: Human Review user journeys
 As a product manager, I want Human Review's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -136,7 +136,7 @@ As a product manager, I want Human Review's user journeys written before any of 
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #303. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-11 · Design: Human Review UI components
 As a product manager, I want Human Review's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -148,7 +148,7 @@ As a product manager, I want Human Review's UI components written before any of 
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #304. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-12 · Design: Human Review Read Me
 As a product manager, I want Human Review's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -160,7 +160,7 @@ As a product manager, I want Human Review's Read Me written before any of it is 
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #305. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### REVIEW-V1-E4-13 · Design: Human Review MCP tools
 As someone building an AI agent, I want Human Review's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -173,5 +173,5 @@ As someone building an AI agent, I want Human Review's MCP tools designed before
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #357. **Status: not started.**
 

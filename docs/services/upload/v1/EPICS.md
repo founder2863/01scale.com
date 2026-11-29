@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #333. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-01 · S3 bucket and IAM
 - **AC1:** The bucket has Block Public Access on, encryption on (SSE-S3), versioning off and a lifecycle rule that deletes objects after 30 days.
@@ -75,7 +75,7 @@ As a product manager, I want Upload's API spec written before any of it is built
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #288. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-07 · Design: Upload data model
 As a product manager, I want Upload's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -87,7 +87,7 @@ As a product manager, I want Upload's data model written before any of it is bui
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #289. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-08 · Design: Upload schema
 As a product manager, I want Upload's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -99,7 +99,7 @@ As a product manager, I want Upload's schema written before any of it is built, 
 - **Database design:** No tables: it documents them.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #290. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-09 · Design: Upload user journeys
 As a product manager, I want Upload's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -111,7 +111,7 @@ As a product manager, I want Upload's user journeys written before any of it is 
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #291. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-10 · Design: Upload UI components
 As a product manager, I want Upload's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -123,7 +123,7 @@ As a product manager, I want Upload's UI components written before any of it is 
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #292. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-11 · Design: Upload Read Me
 As a product manager, I want Upload's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -135,7 +135,7 @@ As a product manager, I want Upload's Read Me written before any of it is built,
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #293. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### UPLOAD-V1-E2-12 · Design: Upload MCP tools
 As someone building an AI agent, I want Upload's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -148,5 +148,5 @@ As someone building an AI agent, I want Upload's MCP tools designed before they 
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #355. **Status: not started.**
 

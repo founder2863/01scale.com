@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #337. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-01 · Checkout session
 - **AC1:** "Pay $5.00" creates a Stripe Checkout session in test mode with `metadata.order_id`, and success/cancel URLs back to the app.
@@ -90,7 +90,7 @@ As a product manager, I want Payment's API spec written before any of it is buil
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #306. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-07 · Design: Payment data model
 As a product manager, I want Payment's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -102,7 +102,7 @@ As a product manager, I want Payment's data model written before any of it is bu
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #307. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-08 · Design: Payment schema
 As a product manager, I want Payment's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -114,7 +114,7 @@ As a product manager, I want Payment's schema written before any of it is built,
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #308. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-09 · Design: Payment user journeys
 As a product manager, I want Payment's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -126,7 +126,7 @@ As a product manager, I want Payment's user journeys written before any of it is
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #309. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-10 · Design: Payment UI components
 As a product manager, I want Payment's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -138,7 +138,7 @@ As a product manager, I want Payment's UI components written before any of it is
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #310. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-11 · Design: Payment Read Me
 As a product manager, I want Payment's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -150,7 +150,7 @@ As a product manager, I want Payment's Read Me written before any of it is built
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #311. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### PAYMENT-V1-E6-12 · Design: Payment MCP tools
 As someone building an AI agent, I want Payment's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -163,5 +163,5 @@ As someone building an AI agent, I want Payment's MCP tools designed before they
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #358. **Status: not started.**
 

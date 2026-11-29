@@ -600,7 +600,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #333. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -623,7 +623,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #340. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -757,7 +757,7 @@ export const products = [
         "title": "Design: Upload API spec",
         "size": "Product M · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #288. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -780,7 +780,7 @@ export const products = [
         "title": "Design: Upload data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #289. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -803,7 +803,7 @@ export const products = [
         "title": "Design: Upload schema",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #290. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -826,7 +826,7 @@ export const products = [
         "title": "Design: Upload user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #291. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -849,7 +849,7 @@ export const products = [
         "title": "Design: Upload UI components",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #292. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -872,7 +872,7 @@ export const products = [
         "title": "Design: Upload Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Upload's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Upload's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #293. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -894,8 +894,8 @@ export const products = [
         "id": "UPLOAD-V1-E2-12",
         "title": "Design: Upload MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want Upload's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want Upload's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #355. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",
@@ -1145,7 +1145,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product M · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #335. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1466,7 +1466,7 @@ export const products = [
         "title": "Design: Extraction API spec",
         "size": "Product M · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #294. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1489,7 +1489,7 @@ export const products = [
         "title": "Design: Extraction data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #295. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1512,7 +1512,7 @@ export const products = [
         "title": "Design: Extraction schema",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #296. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1535,7 +1535,7 @@ export const products = [
         "title": "Design: Extraction user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #297. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1558,7 +1558,7 @@ export const products = [
         "title": "Design: Extraction UI components",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #298. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1581,7 +1581,7 @@ export const products = [
         "title": "Design: Extraction Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Extraction's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Extraction's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #299. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -1603,8 +1603,8 @@ export const products = [
         "id": "EXTRACTION-V1-E3-17",
         "title": "Design: Extraction MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want Extraction's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want Extraction's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #356. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",
@@ -1894,7 +1894,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #336. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2059,7 +2059,7 @@ export const products = [
         "title": "Design: Human Review API spec",
         "size": "Product M · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #300. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2082,7 +2082,7 @@ export const products = [
         "title": "Design: Human Review data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #301. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2105,7 +2105,7 @@ export const products = [
         "title": "Design: Human Review schema",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #302. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2128,7 +2128,7 @@ export const products = [
         "title": "Design: Human Review user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #303. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2151,7 +2151,7 @@ export const products = [
         "title": "Design: Human Review UI components",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #304. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2174,7 +2174,7 @@ export const products = [
         "title": "Design: Human Review Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Human Review's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Human Review's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #305. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2196,8 +2196,8 @@ export const products = [
         "id": "REVIEW-V1-E4-13",
         "title": "Design: Human Review MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want Human Review's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want Human Review's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #357. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",
@@ -2435,7 +2435,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #341. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2581,7 +2581,7 @@ export const products = [
         "title": "Design: DocFlow API spec",
         "size": "Product M · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #318. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2604,7 +2604,7 @@ export const products = [
         "title": "Design: DocFlow data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #319. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2627,7 +2627,7 @@ export const products = [
         "title": "Design: DocFlow schema",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #320. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2650,7 +2650,7 @@ export const products = [
         "title": "Design: DocFlow user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #321. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2673,7 +2673,7 @@ export const products = [
         "title": "Design: DocFlow UI components",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #322. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2696,7 +2696,7 @@ export const products = [
         "title": "Design: DocFlow Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want DocFlow's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want DocFlow's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #323. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -2718,8 +2718,8 @@ export const products = [
         "id": "DOCFLOW-V1-E5-12",
         "title": "Design: DocFlow MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want DocFlow's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want DocFlow's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #360. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",
@@ -2908,7 +2908,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #337. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3062,7 +3062,7 @@ export const products = [
         "title": "Design: Payment API spec",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #306. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3085,7 +3085,7 @@ export const products = [
         "title": "Design: Payment data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #307. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3108,7 +3108,7 @@ export const products = [
         "title": "Design: Payment schema",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #308. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3131,7 +3131,7 @@ export const products = [
         "title": "Design: Payment user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #309. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3154,7 +3154,7 @@ export const products = [
         "title": "Design: Payment UI components",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #310. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3177,7 +3177,7 @@ export const products = [
         "title": "Design: Payment Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Payment's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Payment's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #311. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3199,8 +3199,8 @@ export const products = [
         "id": "PAYMENT-V1-E6-12",
         "title": "Design: Payment MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want Payment's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want Payment's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #358. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",
@@ -3421,7 +3421,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #338. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3444,7 +3444,7 @@ export const products = [
         "title": "PRD and epic",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Issue #342. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3532,7 +3532,7 @@ export const products = [
         "title": "Design: Delivery API spec",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #312. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3555,7 +3555,7 @@ export const products = [
         "title": "Design: Delivery data model",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #313. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3578,7 +3578,7 @@ export const products = [
         "title": "Design: Delivery schema",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #314. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3601,7 +3601,7 @@ export const products = [
         "title": "Design: Delivery user journeys",
         "size": "Product S · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #315. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3624,7 +3624,7 @@ export const products = [
         "title": "Design: Delivery UI components",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #316. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3647,7 +3647,7 @@ export const products = [
         "title": "Design: Delivery Read Me",
         "size": "Product XS · Engineering none",
         "pending": "",
-        "story": "As a product manager, I want Delivery's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "story": "As a product manager, I want Delivery's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Issue #317. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
         "acs": [
           {
             "label": "AC1",
@@ -3669,8 +3669,8 @@ export const products = [
         "id": "DELIVERY-V1-E7-10",
         "title": "Design: Delivery MCP tools",
         "size": "Product S · Engineering S",
-        "pending": "**Status: not started.**",
-        "story": "As someone building an AI agent, I want Delivery's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "pending": "",
+        "story": "As someone building an AI agent, I want Delivery's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person. Issue #359. **Status: not started.**",
         "acs": [
           {
             "label": "AC1",

@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #334. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E0-04 · Eval harness skeleton
 As the owner, I want `npm run eval` so the quality of LLM output is measured, not guessed.
@@ -45,7 +45,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #335. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-01 · Extraction job lifecycle
 - **AC1:** A job moves through `queued → processing → extracted | failed`. Each change is stored and visible through `GET /api/extraction/v1/jobs/{jobId}`.
@@ -192,7 +192,7 @@ As a product manager, I want Extraction's API spec written before any of it is b
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #294. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-12 · Design: Extraction data model
 As a product manager, I want Extraction's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -204,7 +204,7 @@ As a product manager, I want Extraction's data model written before any of it is
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #295. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-13 · Design: Extraction schema
 As a product manager, I want Extraction's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -216,7 +216,7 @@ As a product manager, I want Extraction's schema written before any of it is bui
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #296. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-14 · Design: Extraction user journeys
 As a product manager, I want Extraction's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -228,7 +228,7 @@ As a product manager, I want Extraction's user journeys written before any of it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #297. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-15 · Design: Extraction UI components
 As a product manager, I want Extraction's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -240,7 +240,7 @@ As a product manager, I want Extraction's UI components written before any of it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #298. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-16 · Design: Extraction Read Me
 As a product manager, I want Extraction's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -252,7 +252,7 @@ As a product manager, I want Extraction's Read Me written before any of it is bu
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #299. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### EXTRACTION-V1-E3-17 · Design: Extraction MCP tools
 As someone building an AI agent, I want Extraction's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -265,5 +265,5 @@ As someone building an AI agent, I want Extraction's MCP tools designed before t
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #356. **Status: not started.**
 

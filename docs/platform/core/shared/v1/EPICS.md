@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #326. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### CORE-V1-E0-06 · Agent access: API keys and MCP
 As an AI agent acting for a user, I want to authenticate without a browser and discover what I can do.
@@ -185,7 +185,7 @@ As a product leader, I want every MVP1 story to carry its own API and database d
 - **Database design:** No tables: it designs them in the stories.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is the ledger's DESIGN-ALL rows. **Status: built (backfilled).**
+Issue #324. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is the ledger's DESIGN-ALL rows. **Status: built (backfilled).**
 
 ### CORE-V1-E0-59 · Architecture review of the whole design
 As a product leader, I want the whole design reviewed end to end by an architect before building, so the services, their contracts and the stories hang together.
@@ -197,7 +197,7 @@ As a product leader, I want the whole design reviewed end to end by an architect
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is the ledger's ARCH-REVIEW rows. **Status: built (backfilled).**
+Issue #325. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is the ledger's ARCH-REVIEW rows. **Status: built (backfilled).**
 
 ### CORE-V1-E0-60 · MCP fundamentals
 As a platform product leader, I want the rules for every MCP server on the platform designed once, so each product's tools are consistent, safe and testable before any of them is built.
@@ -213,7 +213,7 @@ As a platform product leader, I want the rules for every MCP server on the platf
 - **Database design:** No tables.
 - **Sizes:** product M · engineering M
 
-Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). **Status: not started.**
+Issue #353. Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). **Status: not started.**
 
 ---
 
@@ -232,7 +232,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product M · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #327. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### CORE-V1-E8-02 · The cost model's assumptions
 - **AC1:** One data file holds every assumption, each with its source and date:

@@ -4795,9 +4795,25 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 1173661,
-      "output_tokens": 4761,
-      "cost_usd": 0.3879
+      "tokens": 2638735,
+      "output_tokens": 12623,
+      "cost_usd": 0.9378
+    },
+    {
+      "session": "310b4d6f",
+      "n": 12,
+      "ts": "2026-11-29T22:45:35.267Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2a: ask how to split PR 2; two sizes into every V1 epics file, headings without the old size, 86 new stories, 79 issues as sub-issues (by a helper agent), parsers, decisions, STATUS and README",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 17061359,
+      "output_tokens": 102760,
+      "cost_usd": null,
+      "estimated_usd": 5.8192
     }
   ]
 }

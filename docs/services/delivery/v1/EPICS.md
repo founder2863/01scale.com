@@ -17,7 +17,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
+Issue #338. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-03 · Email delivery
 - **AC1:** When the order is paid (triggered by the webhook, not the browser), an email is sent via Resend within 60 seconds. It contains the document name, amount paid and a link to `/documents/{id}/success`, not a raw S3 link.
@@ -42,7 +42,7 @@ As a product manager, I want Delivery's API spec written before any of it is bui
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #312. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-05 · Design: Delivery data model
 As a product manager, I want Delivery's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -54,7 +54,7 @@ As a product manager, I want Delivery's data model written before any of it is b
 - **Database design:** No tables: it documents them.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #313. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-06 · Design: Delivery schema
 As a product manager, I want Delivery's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -66,7 +66,7 @@ As a product manager, I want Delivery's schema written before any of it is built
 - **Database design:** No tables: it documents them.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #314. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-07 · Design: Delivery user journeys
 As a product manager, I want Delivery's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -78,7 +78,7 @@ As a product manager, I want Delivery's user journeys written before any of it i
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #315. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-08 · Design: Delivery UI components
 As a product manager, I want Delivery's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -90,7 +90,7 @@ As a product manager, I want Delivery's UI components written before any of it i
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #316. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-09 · Design: Delivery Read Me
 As a product manager, I want Delivery's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop.
@@ -102,7 +102,7 @@ As a product manager, I want Delivery's Read Me written before any of it is buil
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
+Issue #317. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**
 
 ### DELIVERY-V1-E7-10 · Design: Delivery MCP tools
 As someone building an AI agent, I want Delivery's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.
@@ -115,5 +115,5 @@ As someone building an AI agent, I want Delivery's MCP tools designed before the
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-**Status: not started.**
+Issue #359. **Status: not started.**
 
