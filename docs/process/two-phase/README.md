@@ -1,4 +1,6 @@
-# Two-phase sizes: proposal for review (CORE-V1-E8-18, PR 1 of 3)
+# Two-phase sizes (CORE-V1-E8-18)
+
+**Approved:** PR #281 merged this proposal unchanged on 29 Nov 2026, and PR 2a put the sizes into the epics files (`scripts/repo/two_phase_sizes.py`). The epics files now hold the sizes; this file is the record of how they were set.
 
 `sizes-proposal.csv` proposes a **product size** and an **engineering size** for every V1 story in scope of `docs/process/cost-model.json`: the 188 stories written today (MVP1 and AutoRep, done stories included) and **86 new stories** proposed below, 274 in all. Nikhil reviews it; in PR 2 the approved sizes go into the epics files and the new stories are written with their issues, alongside roadmap v7. Story text and acceptance criteria already written stay as they are.
 

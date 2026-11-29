@@ -241,7 +241,7 @@ function Requirements({ product }: { product: Product }) {
             <code>{story.id}</code> {story.title}
           </h3>
           <p className="story-meta">
-            <span className="chip">Size {story.size}</span>
+            <span className="chip">{story.size.includes("·") ? story.size : `Size ${story.size}`}</span>
             <span className="chip">{story.service}</span>
             {story.pending && <span className="chip chip-pending">Pending</span>}
           </p>

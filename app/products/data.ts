@@ -28,7 +28,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-01",
         "title": "Cognito user pool setup",
-        "size": "S",
+        "size": "Product none · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -51,7 +51,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-02",
         "title": "Sign up with email verification",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "As a new user, I want to sign up with my email and password so I can use DocFlow.",
         "acs": [
@@ -78,7 +78,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-03",
         "title": "Sign in and sign out",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -109,7 +109,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-04",
         "title": "Forgot and reset password",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -128,7 +128,7 @@ export const products = [
       {
         "id": "GATEWAY-V1-E1-06",
         "title": "Route protection",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -147,7 +147,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-07",
         "title": "Branded sign-in page and address",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "Not needed for the first working login; build after `IDENTITY-V1-E1-03`.",
         "story": "As a visitor, I want the sign-in page to look like 01scale and live on a 01scale address, so I trust it with my password.",
         "acs": [
@@ -178,7 +178,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-08",
         "title": "Sign in with Google",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "Not in the first version of login; build after `IDENTITY-V1-E1-03`.",
         "story": "As a user, I want to sign in with my Google account so I don't need another password.",
         "acs": [
@@ -365,7 +365,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-05",
         "title": "Account page",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "As a user, I want to see and manage my account.",
         "acs": [
@@ -388,7 +388,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-10",
         "title": "API keys for agents",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "As a person who uses an AI agent, I want to create, list and revoke API keys for it, so it can act for me without a browser (split from `CORE-V1-E0-06` on 28 Nov 2026, Nikhil: the key store belongs to Identity; the gateway, audit and MCP stay in Platform Core). Issue #272. **Status: designed.** Split from `CORE-V1-E0-06` (28 Nov 2026); size S is a proposal, reviewed with the two-phase sizes of `CORE-V1-E8-18`.",
         "acs": [
@@ -407,7 +407,7 @@ export const products = [
       {
         "id": "CORE-V1-E0-06",
         "title": "Agent access: API keys and MCP",
-        "size": "M",
+        "size": "Product S · Engineering M",
         "pending": "",
         "story": "As an AI agent acting for a user, I want to authenticate without a browser and discover what I can do.",
         "acs": [
@@ -438,7 +438,7 @@ export const products = [
       {
         "id": "IDENTITY-V1-E1-09",
         "title": "Account screens as UI components (`ui-identity`)",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: built (#164), 23 Nov 2026,** in `ui-identity` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked these components \"Designed, not built yet\".",
         "story": "As the owner, I want the account page's screens built as Identity's UI components, so any app can offer account management without building it again.",
         "acs": [
@@ -596,9 +596,55 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "UPLOAD-V1-E2-00",
+        "title": "PRD and epic",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Document upload to S3\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E2-00",
+        "title": "PRD and epic",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Documents list\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "UPLOAD-V1-E2-01",
         "title": "S3 bucket and IAM",
-        "size": "S",
+        "size": "Product none · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -621,7 +667,7 @@ export const products = [
       {
         "id": "UPLOAD-V1-E2-02",
         "title": "Presigned upload URL",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -644,7 +690,7 @@ export const products = [
       {
         "id": "UPLOAD-V1-E2-03",
         "title": "Upload confirmation and checks",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -667,7 +713,7 @@ export const products = [
       {
         "id": "UPLOAD-V1-E2-04",
         "title": "Upload page UI",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "As Priya, I want to drag and drop or pick a file on my phone and see progress.",
         "acs": [
@@ -690,7 +736,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E2-05",
         "title": "Documents list",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -705,6 +751,171 @@ export const products = [
         ],
         "evals": "",
         "service": "DocFlow app, plus Upload"
+      },
+      {
+        "id": "UPLOAD-V1-E2-06",
+        "title": "Design: Upload API spec",
+        "size": "Product M · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-07",
+        "title": "Design: Upload data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-08",
+        "title": "Design: Upload schema",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-09",
+        "title": "Design: Upload user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-10",
+        "title": "Design: Upload UI components",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-11",
+        "title": "Design: Upload Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Upload's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Upload's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Upload (design document; no code)"
+      },
+      {
+        "id": "UPLOAD-V1-E2-12",
+        "title": "Design: Upload MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want Upload's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/services/upload/v1/MCP.md` lists every tool on Upload's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through Upload: reach another user's files, or skip the checks that make a file ready."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
+          }
+        ],
+        "evals": "",
+        "service": "Upload"
       }
     ],
     "endpoints": [
@@ -791,15 +1002,61 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "UPLOAD-V1-E2-00",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E2-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "UPLOAD-V1-E2-01",
         "text": "No endpoints; infrastructure only."
       },
       {
         "story": "UPLOAD-V1-E2-04",
         "text": "No new endpoints. The Upload UI component calls `POST /files`, PUTs the file to S3 and calls `complete`. Inside DocFlow it is pointed at DocFlow's `POST /documents` and `upload-complete` instead."
+      },
+      {
+        "story": "UPLOAD-V1-E2-06",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "UPLOAD-V1-E2-07",
+        "text": "No endpoints."
+      },
+      {
+        "story": "UPLOAD-V1-E2-08",
+        "text": "No endpoints."
+      },
+      {
+        "story": "UPLOAD-V1-E2-09",
+        "text": "No endpoints."
+      },
+      {
+        "story": "UPLOAD-V1-E2-10",
+        "text": "No endpoints."
+      },
+      {
+        "story": "UPLOAD-V1-E2-11",
+        "text": "No endpoints."
+      },
+      {
+        "story": "UPLOAD-V1-E2-12",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/upload/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "UPLOAD-V1-E2-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E2-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "UPLOAD-V1-E2-01",
         "title": "S3 bucket and IAM",
@@ -824,6 +1081,41 @@ export const products = [
         "story": "DOCFLOW-V1-E2-05",
         "title": "Documents list",
         "text": "No schema change; indexes `docflow.documents(owner_id, created_at desc)` and `upload.files(owner_id, created_at desc)` for cursor pagination."
+      },
+      {
+        "story": "UPLOAD-V1-E2-06",
+        "title": "Design: Upload API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "UPLOAD-V1-E2-07",
+        "title": "Design: Upload data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "UPLOAD-V1-E2-08",
+        "title": "Design: Upload schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "UPLOAD-V1-E2-09",
+        "title": "Design: Upload user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "UPLOAD-V1-E2-10",
+        "title": "Design: Upload UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "UPLOAD-V1-E2-11",
+        "title": "Design: Upload Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "UPLOAD-V1-E2-12",
+        "title": "Design: Upload MCP tools",
+        "text": "No tables."
       }
     ]
   },
@@ -849,9 +1141,32 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "EXTRACTION-V1-E3-00",
+        "title": "PRD and epic",
+        "size": "Product M · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Extraction with Claude\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "EXTRACTION-V1-E3-01",
         "title": "Extraction job lifecycle",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -874,7 +1189,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-02",
         "title": "Claude extraction call",
-        "size": "L",
+        "size": "Product XS · Engineering L",
         "pending": "",
         "story": "",
         "acs": [
@@ -917,7 +1232,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-03",
         "title": "Rule checks and final confidence",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -948,7 +1263,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-04",
         "title": "Extraction page",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -979,7 +1294,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-05",
         "title": "Cost and latency logging",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1002,7 +1317,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-06",
         "title": "Ask questions about my documents (RAG)",
-        "size": "L",
+        "size": "Product S · Engineering L",
         "pending": "",
         "story": "As a user, I want to ask a question in plain language across my processed invoices, such as \"How much did I pay Acme Supplies in October?\", and get an answer that shows the invoices it came from.",
         "acs": [
@@ -1037,7 +1352,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-07",
         "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: built (#165), 23 Nov 2026,** in `ui-extraction` 0.3.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked this component \"Designed, not built yet\".",
         "story": "As the owner, I want the admin's jobs table built as Extraction's UI component, so I can watch cost, speed and failures in any app.",
         "acs": [
@@ -1064,7 +1379,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-08",
         "title": "Hold a job's fields for the app that started it",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: designed (#177), 23 Nov 2026 (Nikhil's decision; `docs/services/shared/v1/DECISIONS.md`).**",
         "story": "As an app (DocFlow), I want to hold an extraction's results until my own condition is met, so a person cannot read them around my paywall, while Extraction stays app-agnostic.",
         "acs": [
@@ -1091,7 +1406,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-09",
         "title": "A free daily quota for jobs a person starts",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: designed (#181), 23 Nov 2026 (Nikhil's decision; `docs/services/shared/v1/DECISIONS.md`).**",
         "story": "As the owner, I want a person who calls Extraction directly, not through an app, to get a small free allowance, so the hold on an app's results (`EXTRACTION-V1-E3-08`) cannot be sidestepped for free by running their own job, and our Claude spend stays capped, while Extraction stays usable by people and their agents.",
         "acs": [
@@ -1122,7 +1437,7 @@ export const products = [
       {
         "id": "EXTRACTION-V1-E3-10",
         "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
-        "size": "M",
+        "size": "Product S · Engineering S",
         "pending": "",
         "story": "As the owner, I want to compare the ways to extract structured data from invoices before building on one, so the choice of Claude for Extraction is measured, not assumed (Nikhil, PR #189).",
         "acs": [
@@ -1145,6 +1460,171 @@ export const products = [
         ],
         "evals": "",
         "service": "Extraction (spike)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-11",
+        "title": "Design: Extraction API spec",
+        "size": "Product M · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-12",
+        "title": "Design: Extraction data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-13",
+        "title": "Design: Extraction schema",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-14",
+        "title": "Design: Extraction user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-15",
+        "title": "Design: Extraction UI components",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-16",
+        "title": "Design: Extraction Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Extraction's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Extraction's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction (design document; no code)"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-17",
+        "title": "Design: Extraction MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want Extraction's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/services/extraction/v1/MCP.md` lists every tool on Extraction's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through Extraction: read another user's jobs, or go past the person's quota and spend cap."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
+          }
+        ],
+        "evals": "",
+        "service": "Extraction"
       }
     ],
     "endpoints": [
@@ -1247,6 +1727,10 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "EXTRACTION-V1-E3-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "EXTRACTION-V1-E3-02",
         "text": "Extraction itself has no endpoint: it runs inside the job started in EXTRACTION-V1-E3-01. The job reads the file through Upload `GET /files/{fileId}/download-url` with a delegated token for the owner (decision on #24)."
       },
@@ -1261,9 +1745,42 @@ export const products = [
       {
         "story": "EXTRACTION-V1-E3-10",
         "text": "No endpoints. The spike checks the options against the Extraction API already designed; any change to it is proposed in `EXTRACTION-V1-E3-02`."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-11",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-12",
+        "text": "No endpoints."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-13",
+        "text": "No endpoints."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-14",
+        "text": "No endpoints."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-15",
+        "text": "No endpoints."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-16",
+        "text": "No endpoints."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-17",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/extraction/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "EXTRACTION-V1-E3-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "EXTRACTION-V1-E3-01",
         "title": "Extraction job lifecycle",
@@ -1313,6 +1830,41 @@ export const products = [
         "story": "EXTRACTION-V1-E3-10",
         "title": "Spike: LLM extraction options (AWS, Claude, Microsoft)",
         "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-11",
+        "title": "Design: Extraction API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-12",
+        "title": "Design: Extraction data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-13",
+        "title": "Design: Extraction schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-14",
+        "title": "Design: Extraction user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-15",
+        "title": "Design: Extraction UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-16",
+        "title": "Design: Extraction Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-17",
+        "title": "Design: Extraction MCP tools",
+        "text": "No tables."
       }
     ]
   },
@@ -1338,9 +1890,32 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "REVIEW-V1-E4-00",
+        "title": "PRD and epic",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Human review of low-confidence fields\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "REVIEW-V1-E4-01",
         "title": "Review queue",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -1359,7 +1934,7 @@ export const products = [
       {
         "id": "REVIEW-V1-E4-02",
         "title": "Accept, edit or mark not present",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -1386,7 +1961,7 @@ export const products = [
       {
         "id": "REVIEW-V1-E4-03",
         "title": "Complete review",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1409,7 +1984,7 @@ export const products = [
       {
         "id": "REVIEW-V1-E4-04",
         "title": "Corrections feed the eval set",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1428,7 +2003,7 @@ export const products = [
       {
         "id": "REVIEW-V1-E4-05",
         "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: built (#166), 23 Nov 2026,** in `ui-review` 0.2.0, against a stand-in client until the service is built; every state is live on the module's UI Components section. Added 22 Nov 2026 (Nikhil), when CORE-V1-E0-19 AC5 marked these components \"Designed, not built yet\".",
         "story": "As the owner, I want the admin's eval-candidate and accuracy screens built as Review's UI components, so I can approve real model mistakes as eval cases and see how accurate the fields are, inside the app.",
         "acs": [
@@ -1455,7 +2030,7 @@ export const products = [
       {
         "id": "REVIEW-V1-E4-06",
         "title": "Hold a review task's fields for the app that started it",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: designed (#178), 23 Nov 2026 (Nikhil's decision; `docs/services/shared/v1/DECISIONS.md`).**",
         "story": "As an app (DocFlow), I want the person to review only the flagged fields until my own condition is met, so the values read with high confidence cannot be read around my paywall.",
         "acs": [
@@ -1474,6 +2049,171 @@ export const products = [
           {
             "label": "AC4",
             "text": "Review never learns why a task is held. Review's UI components work unchanged: `ReviewQueue` shows what the API returns, and an app may also hide its \"Show all fields\" toggle with `allowShowAll`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review"
+      },
+      {
+        "id": "REVIEW-V1-E4-07",
+        "title": "Design: Human Review API spec",
+        "size": "Product M · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-08",
+        "title": "Design: Human Review data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-09",
+        "title": "Design: Human Review schema",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-10",
+        "title": "Design: Human Review user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-11",
+        "title": "Design: Human Review UI components",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-12",
+        "title": "Design: Human Review Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Human Review's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Human Review's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Human Review (design document; no code)"
+      },
+      {
+        "id": "REVIEW-V1-E4-13",
+        "title": "Design: Human Review MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want Human Review's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/services/review/v1/MCP.md` lists every tool on Human Review's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through Human Review: complete a review task for the person without their approval."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
           }
         ],
         "evals": "",
@@ -1556,15 +2296,52 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "REVIEW-V1-E4-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "REVIEW-V1-E4-05",
         "text": "No new endpoints. Uses `GET` and `PATCH /api/review/v1/admin/eval-candidates` and `GET /api/review/v1/admin/accuracy` (`REVIEW-V1-E4-04`)."
       },
       {
         "story": "REVIEW-V1-E4-06",
         "text": "`GET /api/review/v1/tasks/{taskId}` and `PATCH …/fields/{fieldId}` (signed in) — while held, flagged fields only for the owner."
+      },
+      {
+        "story": "REVIEW-V1-E4-07",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "REVIEW-V1-E4-08",
+        "text": "No endpoints."
+      },
+      {
+        "story": "REVIEW-V1-E4-09",
+        "text": "No endpoints."
+      },
+      {
+        "story": "REVIEW-V1-E4-10",
+        "text": "No endpoints."
+      },
+      {
+        "story": "REVIEW-V1-E4-11",
+        "text": "No endpoints."
+      },
+      {
+        "story": "REVIEW-V1-E4-12",
+        "text": "No endpoints."
+      },
+      {
+        "story": "REVIEW-V1-E4-13",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/review/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "REVIEW-V1-E4-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "REVIEW-V1-E4-01",
         "title": "Review queue",
@@ -1594,6 +2371,41 @@ export const products = [
         "story": "REVIEW-V1-E4-06",
         "title": "Hold a review task's fields for the app that started it",
         "text": "`review.tasks` adds `held_by` text null and `released_at` timestamptz null (only when `held_by` is set)."
+      },
+      {
+        "story": "REVIEW-V1-E4-07",
+        "title": "Design: Human Review API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "REVIEW-V1-E4-08",
+        "title": "Design: Human Review data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "REVIEW-V1-E4-09",
+        "title": "Design: Human Review schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "REVIEW-V1-E4-10",
+        "title": "Design: Human Review user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "REVIEW-V1-E4-11",
+        "title": "Design: Human Review UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "REVIEW-V1-E4-12",
+        "title": "Design: Human Review Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "REVIEW-V1-E4-13",
+        "title": "Design: Human Review MCP tools",
+        "text": "No tables."
       }
     ]
   },
@@ -1619,9 +2431,32 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "DOCFLOW-V1-E5-00",
+        "title": "PRD and epic",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"JSON review, metadata and CSV\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "DOCFLOW-V1-E5-01",
         "title": "Final JSON with metadata",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -1644,7 +2479,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E5-02",
         "title": "CSV export",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1671,7 +2506,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E5-03",
         "title": "Locked preview",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1698,7 +2533,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E5-04",
         "title": "Build outputs on demand",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1717,7 +2552,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E5-05",
         "title": "DocFlow holds results until payment",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "**Status: designed (#179), 23 Nov 2026 (Nikhil's decision; `docs/services/shared/v1/DECISIONS.md`).**",
         "story": "As the owner, I want the full results unreadable through any API until the person has paid, so the preview is the only thing given away (API first: preview, then payment, then full data).",
         "acs": [
@@ -1740,6 +2575,171 @@ export const products = [
         ],
         "evals": "",
         "service": "DocFlow app"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-06",
+        "title": "Design: DocFlow API spec",
+        "size": "Product M · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-07",
+        "title": "Design: DocFlow data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-08",
+        "title": "Design: DocFlow schema",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-09",
+        "title": "Design: DocFlow user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-10",
+        "title": "Design: DocFlow UI components",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-11",
+        "title": "Design: DocFlow Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want DocFlow's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on DocFlow's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow (design document; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-12",
+        "title": "Design: DocFlow MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want DocFlow's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/apps/docflow/v1/MCP.md` lists every tool on DocFlow's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through DocFlow: pay, or unlock results that are not paid for."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow"
       }
     ],
     "endpoints": [
@@ -1770,6 +2770,10 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "DOCFLOW-V1-E5-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "DOCFLOW-V1-E5-02",
         "text": "Served by `GET …/outputs/csv/preview` and `…/download` (DOCFLOW-V1-E5-01, DOCFLOW-V1-E5-03)."
       },
@@ -1780,9 +2784,42 @@ export const products = [
       {
         "story": "DOCFLOW-V1-E5-05",
         "text": "No new endpoints. Uses Extraction `POST /jobs` with `hold`, `POST /jobs/{jobId}/release`, Review `POST /tasks` with `hold` and `POST /tasks/{taskId}/release`. Changes which token each step uses (see `docs/apps/docflow/v1/README.md`)."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-06",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-07",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-08",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-09",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-10",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-11",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-12",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/docflow/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "DOCFLOW-V1-E5-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "DOCFLOW-V1-E5-01",
         "title": "Final JSON with metadata",
@@ -1807,6 +2844,41 @@ export const products = [
         "story": "DOCFLOW-V1-E5-05",
         "title": "DocFlow holds results until payment",
         "text": "No tables. The hold lives in Extraction and Review."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-06",
+        "title": "Design: DocFlow API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-07",
+        "title": "Design: DocFlow data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-08",
+        "title": "Design: DocFlow schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-09",
+        "title": "Design: DocFlow user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-10",
+        "title": "Design: DocFlow UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-11",
+        "title": "Design: DocFlow Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-12",
+        "title": "Design: DocFlow MCP tools",
+        "text": "No tables."
       }
     ]
   },
@@ -1832,9 +2904,32 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "PAYMENT-V1-E6-00",
+        "title": "PRD and epic",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Payment\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "PAYMENT-V1-E6-01",
         "title": "Checkout session",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -1857,7 +2952,7 @@ export const products = [
       {
         "id": "PAYMENT-V1-E6-02",
         "title": "Webhook",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -1884,7 +2979,7 @@ export const products = [
       {
         "id": "PAYMENT-V1-E6-03",
         "title": "Payment page and states",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -1907,7 +3002,7 @@ export const products = [
       {
         "id": "PAYMENT-V1-E6-04",
         "title": "Refunds",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "Decided on PR #67: refunds are not in the first version of Payment; this story adds them.",
         "story": "As the owner, I want to refund a paid order in full, so a demo user who was charged by mistake (in test mode) can be put right, and the platform shows how a refund flows through every service.",
         "acs": [
@@ -1942,7 +3037,7 @@ export const products = [
       {
         "id": "PAYMENT-V1-E6-05",
         "title": "Spike: Stripe Billing APIs",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "As the owner, I want to know how Stripe Billing would carry a paid plan beyond the free quota, before Monetization (`01SCALE-V1-E0-28`) and the quota (`EXTRACTION-V1-E3-09`) commit to one, so pricing is built on what Stripe supports (Nikhil, PR #189).",
         "acs": [
@@ -1961,6 +3056,171 @@ export const products = [
         ],
         "evals": "",
         "service": "Payment (spike)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-06",
+        "title": "Design: Payment API spec",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-07",
+        "title": "Design: Payment data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-08",
+        "title": "Design: Payment schema",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-09",
+        "title": "Design: Payment user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-10",
+        "title": "Design: Payment UI components",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-11",
+        "title": "Design: Payment Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Payment's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Payment's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Payment (design document; no code)"
+      },
+      {
+        "id": "PAYMENT-V1-E6-12",
+        "title": "Design: Payment MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want Payment's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/services/payment/v1/MCP.md` lists every tool on Payment's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through Payment: complete a payment or a refund: an agent only gets a checkout address to hand to the person."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
+          }
+        ],
+        "evals": "",
+        "service": "Payment"
       }
     ],
     "endpoints": [
@@ -2015,6 +3275,10 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "PAYMENT-V1-E6-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "PAYMENT-V1-E6-03",
         "text": "The page also calls DocFlow `POST …/checkout` (PAYMENT-V1-E6-01)."
       },
@@ -2029,9 +3293,42 @@ export const products = [
       {
         "story": "PAYMENT-V1-E6-05",
         "text": "No endpoints. Proposed changes go to the Payment stories that would build them."
+      },
+      {
+        "story": "PAYMENT-V1-E6-06",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "PAYMENT-V1-E6-07",
+        "text": "No endpoints."
+      },
+      {
+        "story": "PAYMENT-V1-E6-08",
+        "text": "No endpoints."
+      },
+      {
+        "story": "PAYMENT-V1-E6-09",
+        "text": "No endpoints."
+      },
+      {
+        "story": "PAYMENT-V1-E6-10",
+        "text": "No endpoints."
+      },
+      {
+        "story": "PAYMENT-V1-E6-11",
+        "text": "No endpoints."
+      },
+      {
+        "story": "PAYMENT-V1-E6-12",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/payment/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "PAYMENT-V1-E6-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "PAYMENT-V1-E6-01",
         "title": "Checkout session",
@@ -2055,6 +3352,41 @@ export const products = [
       {
         "story": "PAYMENT-V1-E6-05",
         "title": "Spike: Stripe Billing APIs",
+        "text": "No tables."
+      },
+      {
+        "story": "PAYMENT-V1-E6-06",
+        "title": "Design: Payment API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "PAYMENT-V1-E6-07",
+        "title": "Design: Payment data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "PAYMENT-V1-E6-08",
+        "title": "Design: Payment schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "PAYMENT-V1-E6-09",
+        "title": "Design: Payment user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "PAYMENT-V1-E6-10",
+        "title": "Design: Payment UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "PAYMENT-V1-E6-11",
+        "title": "Design: Payment Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "PAYMENT-V1-E6-12",
+        "title": "Design: Payment MCP tools",
         "text": "No tables."
       }
     ]
@@ -2085,9 +3417,55 @@ export const products = [
     ],
     "stories": [
       {
+        "id": "DELIVERY-V1-E7-00",
+        "title": "PRD and epic",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Success, download and email\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
+        "id": "DOCFLOW-V1-E7-00",
+        "title": "PRD and epic",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3). Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The epic \"Success page and secure downloads\" has a goal and a scope here and an epic issue whose body states them."
+          },
+          {
+            "label": "AC2",
+            "text": "Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only)."
+          },
+          {
+            "label": "AC3",
+            "text": "The product's PRD ([`PRD.md`](PRD.md)) covers the epic."
+          }
+        ],
+        "evals": "",
+        "service": "docs and GitHub issues (product only; no code)"
+      },
+      {
         "id": "DOCFLOW-V1-E7-01",
         "title": "Success page",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -2110,7 +3488,7 @@ export const products = [
       {
         "id": "DOCFLOW-V1-E7-02",
         "title": "Secure downloads",
-        "size": "S",
+        "size": "Product XS · Engineering S",
         "pending": "",
         "story": "",
         "acs": [
@@ -2129,7 +3507,7 @@ export const products = [
       {
         "id": "DELIVERY-V1-E7-03",
         "title": "Email delivery",
-        "size": "M",
+        "size": "Product XS · Engineering M",
         "pending": "",
         "story": "",
         "acs": [
@@ -2148,6 +3526,171 @@ export const products = [
         ],
         "evals": "",
         "service": "Delivery; triggered by the DocFlow app"
+      },
+      {
+        "id": "DELIVERY-V1-E7-04",
+        "title": "Design: Delivery API spec",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's API spec written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`API-SPEC.md`](API-SPEC.md) holds every endpoint with its inputs, constraints, behaviour, responses, error codes and a sample request and response, following `docs/process/DESIGN-RULES.md` and written with the `design-api-spec` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-05",
+        "title": "Design: Delivery data model",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's data model written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`DATA-MODEL.md`](DATA-MODEL.md) holds its entities, how they relate, the life of each record, what every field means and the business rules, following `docs/process/DESIGN-RULES.md` and written with the `design-data-model` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-06",
+        "title": "Design: Delivery schema",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's schema written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`SCHEMA.md`](SCHEMA.md) holds its tables, named constraints, indexes, grants, sample rows and common queries, matching the data model and checked with PGlite, following `docs/process/DESIGN-RULES.md` and written with the `design-schema` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-07",
+        "title": "Design: Delivery user journeys",
+        "size": "Product S · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's user journeys written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`USER-JOURNEYS.md`](USER-JOURNEYS.md) holds each journey step by step, what the person sees and what the system does, with what happens when something goes wrong, following `docs/process/DESIGN-RULES.md` and written with the `design-user-journey` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-08",
+        "title": "Design: Delivery UI components",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's UI components written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`UI-COMPONENTS.md`](UI-COMPONENTS.md) holds each component it ships for apps: its purpose, inputs, states and the endpoint it calls, following `docs/process/DESIGN-RULES.md` and written with the `design-ui-components` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It matches the stories' API and database designs and the platform rules in `docs/platform/architecture/`."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-09",
+        "title": "Design: Delivery Read Me",
+        "size": "Product XS · Engineering none",
+        "pending": "",
+        "story": "As a product manager, I want Delivery's Read Me written before any of it is built, so engineering starts from a design that is agreed and ready to develop. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Its token cost is its share of the epic's design rows in the ledger, by product size. **Status: built (backfilled).**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "[`README.md`](README.md) holds what it is, why it exists, what is in and out of this version, how it works, a quick start and its configuration, following `docs/process/DESIGN-RULES.md` and written with the `design-readme` skill."
+          },
+          {
+            "label": "AC2",
+            "text": "It is written last, from the other design documents, and links to them."
+          },
+          {
+            "label": "AC3",
+            "text": "It is published on Delivery's product page by `npm run site:data`."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery (design document; no code)"
+      },
+      {
+        "id": "DELIVERY-V1-E7-10",
+        "title": "Design: Delivery MCP tools",
+        "size": "Product S · Engineering S",
+        "pending": "**Status: not started.**",
+        "story": "As someone building an AI agent, I want Delivery's MCP tools designed before they are built, so an agent knows what it may do for a person and what always needs the person.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "`docs/services/delivery/v1/MCP.md` lists every tool on Delivery's MCP server: its name, the operation it maps to (`operationId`), its scope, its inputs and outputs (from the API spec), whether it needs the person's approval, and a sample call."
+          },
+          {
+            "label": "AC2",
+            "text": "It says what an agent may never do through Delivery: send an email: sending is never offered to agents."
+          },
+          {
+            "label": "AC3",
+            "text": "It follows the rules of `CORE-V1-E0-60` and is written with the `design-mcp` skill; the MCP section of the product page reads it (`01SCALE-V1-E0-16`)."
+          },
+          {
+            "label": "AC4",
+            "text": "Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). A change it needs to an endpoint is proposed in that endpoint's story."
+          }
+        ],
+        "evals": "",
+        "service": "Delivery"
       }
     ],
     "endpoints": [
@@ -2170,6 +3713,14 @@ export const products = [
     ],
     "apiNotes": [
       {
+        "story": "DELIVERY-V1-E7-00",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DOCFLOW-V1-E7-00",
+        "text": "No endpoints."
+      },
+      {
         "story": "DOCFLOW-V1-E7-01",
         "text": "No new endpoints. The page polls `GET /api/payment/v1/orders/{orderId}` and then uses the DocFlow download endpoints."
       },
@@ -2184,9 +3735,47 @@ export const products = [
       {
         "story": "DELIVERY-V1-E7-03",
         "text": "Delivery reads the recipient's verified address at send time with Identity `GET /api/identity/v1/users/{userId}` (service only, scope `identity:users.read`; designed with `IDENTITY-V1-E1-05`). Decided by Nikhil on PR #68; the address is never passed in a request or an event."
+      },
+      {
+        "story": "DELIVERY-V1-E7-04",
+        "text": "No endpoints: it documents them."
+      },
+      {
+        "story": "DELIVERY-V1-E7-05",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DELIVERY-V1-E7-06",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DELIVERY-V1-E7-07",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DELIVERY-V1-E7-08",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DELIVERY-V1-E7-09",
+        "text": "No endpoints."
+      },
+      {
+        "story": "DELIVERY-V1-E7-10",
+        "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/delivery/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
       }
     ],
     "dbNotes": [
+      {
+        "story": "DELIVERY-V1-E7-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E7-00",
+        "title": "PRD and epic",
+        "text": "No tables."
+      },
       {
         "story": "DOCFLOW-V1-E7-01",
         "title": "Success page",
@@ -2201,6 +3790,41 @@ export const products = [
         "story": "DELIVERY-V1-E7-03",
         "title": "Email delivery",
         "text": "`delivery.messages` (id, owner_id, app, reference, channel `email`, template, status `queued|sent|failed`, attempts, provider_message_id, last_error, sent_at, created_at). The recipient address is read from Identity at send time, not stored."
+      },
+      {
+        "story": "DELIVERY-V1-E7-04",
+        "title": "Design: Delivery API spec",
+        "text": "No tables."
+      },
+      {
+        "story": "DELIVERY-V1-E7-05",
+        "title": "Design: Delivery data model",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "DELIVERY-V1-E7-06",
+        "title": "Design: Delivery schema",
+        "text": "No tables: it documents them."
+      },
+      {
+        "story": "DELIVERY-V1-E7-07",
+        "title": "Design: Delivery user journeys",
+        "text": "No tables."
+      },
+      {
+        "story": "DELIVERY-V1-E7-08",
+        "title": "Design: Delivery UI components",
+        "text": "No tables."
+      },
+      {
+        "story": "DELIVERY-V1-E7-09",
+        "title": "Design: Delivery Read Me",
+        "text": "No tables."
+      },
+      {
+        "story": "DELIVERY-V1-E7-10",
+        "title": "Design: Delivery MCP tools",
+        "text": "No tables."
       }
     ]
   },

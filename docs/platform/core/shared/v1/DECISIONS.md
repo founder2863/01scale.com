@@ -99,3 +99,16 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Product Actual and Eng Actual | From the ledger's request timestamps: the gaps between requests in a session, each capped at 30 minutes, by story and phase, ÷ 8 hours; transcripts where they still exist. |
 | P&E Proj Token Cost on done stories | Kept (the projection from the story's sizes), so estimate and actual can be compared. |
 | MCP design | Missing so far: one Core story for the fundamentals (`CORE-V1-E0-60`, which also writes the `design-mcp` skill and adds it to `design-module`) and one `MCP.md` design story per service, DocFlow and AutoRep. MCP design is done by product and engineering together with equal effort, so each has the same product and engineering size (Core M, the others S). |
+
+### 2026-11-29 · PR 2 in three steps, and how the sizes go in (CORE-V1-E8-18)
+
+**Decided by:** Nikhil, after PR #281 merged.
+
+| Question | Decision |
+|---|---|
+| PR 2 | Three PRs, in this order: **2a** sizes into the epics files and the 86 new stories with their issues; **2b** roadmap v7; **2c** human cost and Total Cost on the two sizes, built once on v7 (Total Cost's Projected tab reads the latest roadmap). Then PR 3: phase tags in the ledger and the issue fields. |
+| Roadmap v6 | Already frozen on 28 Nov 2026 (commit `48cf35d`, before CORE-V1-E0-44 renamed the IDs), so no second freeze commit. |
+| The old single size in a story's heading | Removed: the Sizes line is the only size of a V1 story. V2 stories keep theirs until they are sized. |
+| Backfilled stories (42 design, 2 Core, 33 PRD and epic) | Written in 2a with open issues; closed in 2c, once human costs price product days at the product manager rate and engineering days at the engineer rate. |
+| Their token cost | Each epic's design rows in the ledger are shared over its document stories by product size; DESIGN-ALL and ARCH-REVIEW go whole to CORE-V1-E0-58 and -59. The 00 stories have no measured cost: the epics were never recorded apart. |
+| Roadmap v7 | Same team as v6 (2 product managers, 3 engineers). It also shows the work already done: the timeline starts at the first story, each done story in the week its issue closed, then the plan for the rest from the week of 30 Nov 2026. |

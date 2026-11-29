@@ -110,3 +110,25 @@ def test_ledger_names():
     assert hc.ledger_story_ids("AUTOREP-V1-E6-03 · x", known) == ["AUTOREP-V1-E6-03"]
     assert hc.ledger_story_ids("IDENTITY-V1-E1 · x", known) == []
     assert hc.ledger_story_ids("Design · x", known) == []
+
+
+TWO_PHASE = """## E0 · Foundation
+### SERVICEKIT-V1-E0-07 · Service template
+- **AC1:** something
+- **Service:** Platform
+- **Sizes:** product S · engineering L
+### SERVICEKIT-V1-E0-03 · CI
+- **Sizes:** product none · engineering S
+### CORE-V1-E0-00 · PRD and epic
+- **Sizes:** product XS · engineering none
+"""
+
+
+def test_two_sizes_counted_in_full():
+    """CORE-V1-E8-18: a story's days are both phases; none is 0 days."""
+    model = dict(MODEL, person_days_per_size={"XS": 1, "S": 3, "M": 8, "L": 15})
+    rows = {r["id"]: r for r in hc.build(model, hc.parse_epics(TWO_PHASE), None)["stories"]}
+    assert rows["SERVICEKIT-V1-E0-07"]["personDays"] == 18
+    assert rows["SERVICEKIT-V1-E0-07"]["size"] == "product S · engineering L"
+    assert rows["SERVICEKIT-V1-E0-03"]["personDays"] == 3
+    assert rows["CORE-V1-E0-00"]["personDays"] == 1
