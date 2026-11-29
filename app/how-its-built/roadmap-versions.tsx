@@ -12,6 +12,8 @@ import { roadmap as v5 } from "./roadmap-v5";
 import RoadmapV5View from "./roadmap-v5-view";
 import { roadmap as v6 } from "./roadmap-v6";
 import RoadmapV6View from "./roadmap-v6-view";
+import { roadmap as v7 } from "./roadmap-v7";
+import RoadmapV7View from "./roadmap-v7-view";
 
 // The roadmap's versions (Nikhil, 26 Nov 2026): each version is frozen once the next one starts,
 // with its own document, script, data and view, so the evolution from one to the next can be
@@ -82,6 +84,15 @@ export const roadmapVersions: Version[] = [
     adds: v6.version.adds,
     gaps: v6.version.gaps,
     View: RoadmapV6View,
+  },
+  {
+    slug: "v7",
+    label: "v7",
+    title: "Every story in two phases, and the work done so far",
+    status: "Current, started 29 Nov 2026",
+    adds: v7.version.adds,
+    gaps: v7.version.gaps,
+    View: RoadmapV7View,
   },
 ];
 

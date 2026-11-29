@@ -16,6 +16,7 @@
     "roadmap:v4": "python3 scripts/site/roadmap_v4.py",
     "roadmap:v5": "python3 scripts/site/roadmap_v5.py",
     "roadmap:v6": "python3 scripts/site/roadmap_v6.py",
+    "roadmap:v7": "python3 scripts/site/roadmap_v7.py",
     "test:costs": "python3 -m pytest -q scripts/costs",
     "schema:check": "node scripts/site/check_schema.mjs",
     "links:check": "python3 scripts/repo/check_links.py"
