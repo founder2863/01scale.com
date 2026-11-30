@@ -4910,9 +4910,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 10170761,
-      "output_tokens": 13246,
-      "cost_usd": 2.4529
+      "tokens": 12633312,
+      "output_tokens": 17891,
+      "cost_usd": 3.1019
+    },
+    {
+      "session": "310b4d6f",
+      "n": 20,
+      "ts": "2026-11-30T01:50:47.417Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "Check why combined rows still showed on the preview (an older deploy) and reword a share to name the stories it was built with (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3732716,
+      "output_tokens": 4598,
+      "cost_usd": 0.9026
     }
   ]
 }
