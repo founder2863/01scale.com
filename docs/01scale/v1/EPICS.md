@@ -599,3 +599,19 @@ As a visitor, I want How It's Built to open on the latest roadmap, with the tabs
 - **Database design:** No tables.
 
 Issue #371. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request.**
+
+### 01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections
+As a visitor, I want the Roadmap tab to show the latest version's decisions, the month-by-month roadmap and then the plan in short collapsed sections, so I can read the plan without scrolling through every detail (Nikhil, 30 Nov 2026).
+- **AC1:** The page opens with a **Versions** heading and the versions table, newest first. Only the version on screen (the latest, on `/how-its-built`) shows its decisions; every other version is one line that opens on a click. Right after the open version, a collapsed **Details** holds what this version adds and the gaps found by reviewing it, which no longer sit in cards below the table.
+- **AC2:** Next comes a **Roadmap** heading with the month-by-month roadmap and its Without / With Claude Code switch.
+- **AC3:** Then **The plan**, with its intro and stat cards, and six collapsed sections in this order: **Scope** (a short line and a link up to the Roadmap heading, so the roadmap is not shown twice); **Cost** (what each plan costs, the token note and tokens per story); **Timeline** (the milestone forecast first, with two sub-columns per plan, **Best Case** = the likely month, half of the simulated plans finish by it, and **Worst Case** = nine in ten finish by it, the no-rollover month dropped; then the two "Who does what" charts with their legend and note); **Done so far** (the weekly table, then each week's stories as linked names only); **How the plan was worked out** (the method, the sprint rules moved here, the assumptions and the estimates file); **Risks and notes**.
+- **AC4:** Hidden, kept in the code behind one switch: Not ready yet; Stories bigger than a sprint; the Main path waves, Side tracks and Later; Not planned.
+- **AC5:** Headings use the site's styles: page sections like the other How It's Built headings, the collapsed sections like Total Cost's collapsible headings (01SCALE-V1-E8-19 AC6).
+- **AC6:** Only the current version's view (v7) changes; the frozen v1 to v6 views keep their layout. The versions table and Details are shared, so they appear on every version's page.
+- **AC7:** The page works from 320 to 1920 pixels wide in light and dark mode.
+- **Sizes:** product XS · engineering S
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: in progress, 30 Nov 2026, at Nikhil's request.**

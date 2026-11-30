@@ -4226,6 +4226,66 @@ section[id] {
   box-shadow: inset 4px 0 0 var(--brand);
 }
 
+/* 01SCALE-V1-E8-21: other versions' decisions fold away; the open version's Details row. */
+.rm-version-fold > summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.rm-version-fold[open] > summary {
+  margin-bottom: 8px;
+}
+
+.rm-versions-table tr.rm-version-details td {
+  background: var(--chip-bg);
+  box-shadow: inset 4px 0 0 var(--brand);
+}
+
+.rm-versions-table tr.rm-version-details .cost-more {
+  margin: 0;
+}
+
+.rm-versions-table tr.rm-version-details .rm-version-grid {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .rm-versions-table thead {
+    display: none;
+  }
+
+  .rm-versions-table tr,
+  .rm-versions-table tbody th,
+  .rm-versions-table td {
+    display: block;
+    width: auto;
+  }
+
+  .rm-versions-table tbody th {
+    border-bottom: 0;
+  }
+}
+
+/* Done so far: each week's stories as linked names only. */
+.rm-done-names {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+  columns: 2 320px;
+  column-gap: 32px;
+}
+
+.rm-done-names li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+/* Timeline: two header rows (plan, then Best Case / Worst Case). */
+.rm-cases thead th[scope="colgroup"] {
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
 .rm-versions-table .rm-list {
   margin: 0;
 }

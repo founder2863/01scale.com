@@ -124,58 +124,84 @@ export function RoadmapVersion({ version }: { version: Version }) {
   const View = version.View;
   return (
     <>
-      <div className="rm-versions-table">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Version</th>
-              <th scope="col">Decisions and changes by Nikhil</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...roadmapVersions].reverse().map((v) => (
-              <tr key={v.slug} aria-current={v.slug === version.slug ? "page" : undefined}>
-                <th scope="row">
-                  <Link href={`/how-its-built/roadmap/${v.slug}`}>
-                    <span className="rm-version-label">{v.label}</span>
-                    <span className="rm-version-title">{v.title}</span>
-                  </Link>
-                  <span className="status">{v.status}</span>
-                </th>
-                <td>
+      {/* 01SCALE-V1-E8-21: only the version on screen is open; its Details follow it, collapsed. */}
+      <section className="rm-version" aria-labelledby="rm-versions-title">
+        <h2 className="group-title" id="rm-versions-title">
+          Versions
+        </h2>
+        <div className="rm-versions-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Decisions and changes by Nikhil</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...roadmapVersions].reverse().map((v) => {
+                const open = v.slug === version.slug;
+                const list = (
                   <ul className="rm-list">
                     {v.decisions.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <section className="rm-version" aria-labelledby="rm-version-title">
-        <h2 className="group-title" id="rm-version-title">
-          Roadmap {version.label}: {version.title} <span className="status">{version.status}</span>
-        </h2>
-        <div className="rm-version-grid">
-          <div className="card rm-version-card">
-            <h3 className="card-title">What this version adds</h3>
-            <ul className="rm-list">
-              {version.adds.map((item) => (
-                <li key={item}>{inline(item)}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="card rm-version-card rm-version-gaps">
-            <h3 className="card-title">Gaps found by reviewing it</h3>
-            <ul className="rm-list">
-              {version.gaps.map((item) => (
-                <li key={item}>{inline(item)}</li>
-              ))}
-            </ul>
-          </div>
+                );
+                return (
+                  <Fragment key={v.slug}>
+                    <tr aria-current={open ? "page" : undefined}>
+                      <th scope="row">
+                        <Link href={`/how-its-built/roadmap/${v.slug}`}>
+                          <span className="rm-version-label">{v.label}</span>
+                          <span className="rm-version-title">{v.title}</span>
+                        </Link>
+                        <span className="status">{v.status}</span>
+                      </th>
+                      <td>
+                        {open ? (
+                          list
+                        ) : (
+                          <details className="rm-version-fold">
+                            <summary>
+                              {v.decisions.length} decisions and changes
+                            </summary>
+                            {list}
+                          </details>
+                        )}
+                      </td>
+                    </tr>
+                    {open && (
+                      <tr className="rm-version-details">
+                        <td colSpan={2}>
+                          <details className="cost-more">
+                            <summary>Details</summary>
+                            <div className="rm-version-grid">
+                              <div className="card rm-version-card">
+                                <h3 className="card-title">What this version adds</h3>
+                                <ul className="rm-list">
+                                  {v.adds.map((item) => (
+                                    <li key={item}>{inline(item)}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div className="card rm-version-card rm-version-gaps">
+                                <h3 className="card-title">Gaps found by reviewing it</h3>
+                                <ul className="rm-list">
+                                  {v.gaps.map((item) => (
+                                    <li key={item}>{inline(item)}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </details>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
