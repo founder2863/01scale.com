@@ -135,3 +135,17 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Filling the six issue fields | A script (`npm run issue-fields`) computes the values into a data file; the `record-token-costs` skill has Claude apply the changed ones through the GitHub tools. No GitHub Action for now (it could not be tested from a cloud session and would need a token with issue-field access). |
 | Where PR 3 runs | A fresh session: this one had grown too long, and every step re-reads it. |
 
+
+### 2026-11-30 · PR 3a: a phase on every ledger request (CORE-V1-E8-18)
+
+**Decided by:** Nikhil (PR 3 split into 3a, 3b and 3c, 30 Nov 2026); the tagging rules are the story's AC2 and AC6, applied by Claude Code in PR 3a for his review.
+
+| Question | Decision |
+|---|---|
+| How PR 3 ships | Three PRs: **3a** a phase on every ledger request, read by `npm run costs` and the `record-token-costs` skill; **3b** projected tokens per phase at measured rates; **3c** the six issue fields (`npm run issue-fields`) and closing #259. |
+| The phase of a story request | `product` up to ready to develop (requirements, stories, questions, proposals, decisions, plans and roadmaps, articles, UX and the technical design, the architecture review included); `engineering` for the build, tests and release (code, pages, scripts, components, set-up); `mixed` for a request that did both, split evenly (`productShare: 0.5`) with what each part was in its `phaseNote`. |
+| Rework | Counts to the phase that does it: a change to a built page or script is engineering rework, even when a requirement changed; a change to a story, design or plan is product rework. |
+| Pre-requisites | Keep their classification by subject as it was in `token-classes.json` (1 product, 0 engineering, a share between is `mixed` with that share); still one row (`CORE-V1-E8-17` is for later). |
+| The 333 past requests | Tagged by `scripts/repo/ledger_phases.py` (one-off, never re-run): a default phase per story area and 54 requests overridden from their summaries. Story requests: 113 product, 74 engineering, 25 mixed. |
+| `token-classes.json` | Keeps only `epics` (areas that name no epic); its per-area and per-request shares are gone, replaced by the phases. This replaces the 27 Nov 2026 rule of 75% Product for API spec, data model and schema. |
+| Effect on so far | Product $319.17 → $343.77, Engineering $229.35 → $204.74 (total unchanged, $548.52). Design work moves wholly to Product and cost-tooling builds move to Engineering. |

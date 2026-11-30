@@ -12,8 +12,8 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
 | File | What it is |
 |---|---|
 | `scripts/costs/extract_session.py` | Measures tokens and cost per request from a session transcript |
-| `docs/process/token-ledger.json` | The ledger: one row per request, with the story and kind assigned by hand |
-| `docs/process/token-classes.json` | Each story area and pre-requisite row as Product, Engineering or both (CORE-V1-E8-16) |
+| `docs/process/token-ledger.json` | The ledger: one row per request, with the story, kind and phase assigned by hand |
+| `docs/process/token-classes.json` | The Token Costs row of each ledger area whose key names no epic (CORE-V1-E8-16) |
 | `scripts/costs/build_costs.py` (`npm run costs`) | Rolls the ledger up into `app/how-its-built/costs.ts` and `docs/process/TOKEN-COSTS.md` |
 
 ## Steps
@@ -25,11 +25,23 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
    - `area`: a story key from `stories` (add a new key with its name if needed), or a scaffolding area name;
    - `kind`: `build`, `rework` or `scaffolding`;
    - `summary`: a neutral one-line description of the request. Never copy the person's words.
-5. Classify each new row as Product, Engineering or both in `docs/process/token-classes.json` (Nikhil's rules, `docs/platform/core/shared/v1/DECISIONS.md`, CORE-V1-E8-16): a new story area under `stories`; a scaffolding row under `requests` as `"<session>#<n>"` unless its area has a default under `prerequisiteDefaults` (Process and Questions and explanations have none). `product` is the Product share: 1, 0, 0.75 for API spec, data model and schema work, or 0.5 for a request with no clear subject. A new story area whose key names no MVP1 epic also needs its row on the table under `epics`. `npm run costs` stops on a row or area that is not classified.
+   - `phase`: `product`, `engineering` or `mixed` (see "How to tag the phase" below). A `mixed` row also gets `productShare` and a `phaseNote` saying what each part was.
+5. A new story area whose key names no epic (for example `P0-SITE`) needs its row on the table under `epics` in `docs/process/token-classes.json`. `npm run costs` stops on a request with no phase, a mixed request with no share, or an area with no epic.
 6. Run `npm run costs`, then `npm run build`.
 7. In the pull request, state the totals, with Product and Engineering so far, and anything unusual (for example a large context reload).
 
-## How to classify
+## How to tag the phase
+
+Every request carries the phase of the work it did (CORE-V1-E8-18 AC2 and AC6; rules in `docs/platform/core/shared/v1/DECISIONS.md`, 30 Nov 2026). The phase, not the story, decides the side on the Token Costs table, so one story can count on both sides.
+
+- **`product`**: everything up to ready to develop. Requirements, stories and acceptance criteria, questions, proposals and recommendations, decisions, plans, estimates and roadmaps, articles and other non-technical writing, UX, and the technical design (API spec, data model, schema, architecture, sequence diagrams, architecture review).
+- **`engineering`**: the build, tests and release. Code, site pages and tabs, scripts and generators, components, cloud and tool set-up.
+- **`mixed`**: a request that did both. Split evenly: `"productShare": 0.5`, and a `phaseNote` such as `"wrote the story (product), built the tab (engineering)"`. Prefer splitting the request at a commit time (step 2) when the two parts are cleanly apart.
+- **Rework** counts to the phase that does it, with the cause in the summary: a change to a built page or script is engineering rework, even when a requirement changed; a change to a story, design or plan is product rework.
+- **Pre-requisites** (`kind: scaffolding`) are tagged by subject: product topics (PRDs, discovery, planning, product questions) `product`; scripts, tooling, access and site set-up `engineering`; a request with no clear subject `mixed` at 0.5. They stay one row on the table (`CORE-V1-E8-17` is for later).
+- The 333 requests up to 30 Nov 2026 were tagged once by `scripts/repo/ledger_phases.py`; never re-run it. To re-tag a past request, edit its row and say so in the pull request.
+
+## How to classify the kind
 
 - **Build**: the request produced something that was kept.
 - **Rework**: the request changed or fixed something already delivered for the same story, because a requirement changed or a mistake was found. A review finding is rework. A new requirement on a delivered story is rework.
@@ -41,6 +53,6 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
 - Never enter a cost by hand. If the extractor reports `null`, the tool had not priced it yet: leave it `null` and it shows as pending. Re-run at the next update; earlier rows are refreshed by timestamp, so pending rows fill in.
 - If the session is ending and some rows are still `null`, they will never be priced. Run `python3 scripts/costs/estimate_pending.py <transcript> <requests.json>` and put each result in that row's `estimated_usd`, never in `cost_usd`. It is an upper bound shown apart from the measured totals (Nikhil's request on PR #158).
 - Record the session's `overhead_usd` (what the tool charged beyond the recorded responses). It is shown under scaffolding, never spread over stories; on the Product and Engineering split it is shared in proportion to what each side measured.
-- Do not change past classifications without saying so in the pull request.
+- Do not change past classifications or phases without saying so in the pull request.
 - Tokens include context re-read from the cache. They are most of the volume but the cheapest part; the cost column is what matters for money.
 - A request sent after a break of more than an hour carries the cost of reloading the whole conversation. That is real cost and stays with that request.
