@@ -586,3 +586,37 @@ As a product leader reading the cost pages, I want every cost table rolled up to
 - **Database design:** No tables.
 
 Issue #364. **Status: built (PR #363), 30 Nov 2026, at Nikhil's request.**
+
+### 01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table
+As a visitor, I want How It's Built to open on the latest roadmap, with the tabs in the order Nikhil reads them and every roadmap version summarised in one table, so I see the plan and how it evolved first (Nikhil, 27 Nov 2026).
+- **AC1:** The header's How It's Built menu and the tab pills list Roadmap, Token Costs, Total Cost, Skills, Agents, Constraints and Expensive Mistakes, in that order, from one list (`app/how-its-built/tabs.ts`).
+- **AC2:** `/how-its-built` opens the Roadmap tab at the latest version; `/how-its-built/roadmap` and each version's address still work. Skills moves to `/how-its-built/skills`.
+- **AC3:** On the Roadmap tab, a table with two columns replaces the version pills: the versions, newest first, each linking to its page with its title and status, and a brief list of Nikhil's decisions and changes in that version. The version shown is highlighted. Frozen versions' own files do not change.
+- **AC4:** The page works from 320 to 1920 pixels wide in light and dark mode.
+- **Sizes:** product none · engineering XS
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #371. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request.**
+
+### 01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections
+As a visitor, I want the Roadmap tab to show the latest version's decisions, the month-by-month roadmap and then the plan in short collapsed sections, so I can read the plan without scrolling through every detail (Nikhil, 30 Nov 2026).
+- **AC1:** The page opens with a **Versions** heading and the versions table, newest first. Only the version on screen (the latest, on `/how-its-built`) shows its decisions; every other version is one line that opens on a click. Right after the open version, a collapsed **Details** holds what this version adds and the gaps found by reviewing it, which no longer sit in cards below the table.
+- **AC2:** Next comes a **Roadmap** heading with the month-by-month roadmap and its Without / With Claude Code switch.
+- **AC3:** Then **The plan**, with its intro and stat cards, and six collapsed sections in this order: **Scope** (a short line and a link up to the Roadmap heading, so the roadmap is not shown twice); **Cost** (what each plan costs, the token note and tokens per story); **Timeline** (the milestone forecast first, with two sub-columns per plan, **Best Case** = the likely month, half of the simulated plans finish by it, and **Worst Case** = nine in ten finish by it, the no-rollover month dropped; then the two "Who does what" charts with their legend and note); **Done so far** (the weekly table, then each week's stories as linked names only); **How the plan was worked out** (the method, the sprint rules moved here, the assumptions and the estimates file); **Risks and notes**.
+- **AC4:** Hidden, kept in the code behind one switch: Not ready yet; Stories bigger than a sprint; the Main path waves, Side tracks and Later; Not planned.
+- **AC5:** Headings use the site's styles: page sections like the other How It's Built headings, the collapsed sections like Total Cost's collapsible headings (01SCALE-V1-E8-19 AC6).
+- **AC6:** Only the current version's view (v7) changes; the frozen v1 to v6 views keep their layout. The versions table and Details are shared, so they appear on every version's page.
+- **AC7:** The page works from 320 to 1920 pixels wide in light and dark mode.
+- **AC8:** Each row of the versions table names its version on one line, "v1: Dependency, size and value, for a team", without the Frozen or Current line (Nikhil, 30 Nov 2026).
+- **AC9:** The month-by-month Roadmap shows every month of the plan, up to hypercare done, never combined into "and later". It wraps up to six months to a row, so it does not scroll sideways. It is the best case, the plan with no story rolling over; Timeline's **Best Case** and the stat cards use the same no-rollover month, and **Worst Case** stays the month nine in ten simulated plans finish by.
+- **AC10:** Every month shows a milestone achieved. Roadmap v7 adds five milestones so that no month is without one, approved by Nikhil: build pipeline ready (SERVICEKIT-V1-E0-01, -03), agent access groundwork (CORE-V1-E0-60), every module page has Market Outlook and Metrics (01SCALE-V1-E0-14, -27), support processes ready (DOCFLOW-V1-E12-02 to -04) and support and customer success teams trained (DOCFLOW-V1-E12-01, -05, DOCFLOW-V1-E14-02, -04).
+- **AC11:** In each month, the stories are folded under their wave's name, and each shows its name as a link instead of its ID.
+- **AC12:** With Claude Code comes first wherever both plans are shown: the month-by-month switch (open by default), the stat cards, the Cost table, the Timeline table, the "Who does what" charts and the notes.
+- **Sizes:** product XS · engineering S
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to AC12 added the same day.**
