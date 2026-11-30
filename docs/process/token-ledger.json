@@ -286,6 +286,19 @@
       "rates_usd_per_million": {},
       "id": "09150571-095e-52c2-8def-665bc7902165",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "af4e5f1e-be3d-5366-9a3e-5f119cc038a9",
+      "splits": []
     }
   ],
   "requests": [
@@ -5398,6 +5411,22 @@
       "cost_usd": null,
       "estimated_usd": 0.105,
       "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 1,
+      "ts": "2026-11-30T02:20:14.460Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: projected tokens per phase at measured product and engineering rates from done stories (roadmap v7, Total Cost), v6's x3 engineering multiplier dropped; test, skill step, roadmap method and STATUS",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4162057,
+      "output_tokens": 14090,
+      "cost_usd": null,
+      "estimated_usd": 1.8865,
+      "phase": "engineering"
     }
   ]
 }
