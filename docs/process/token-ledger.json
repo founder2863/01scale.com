@@ -5663,10 +5663,11 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 2005555,
-      "output_tokens": 5320,
+      "tokens": 5939610,
+      "output_tokens": 13735,
       "cost_usd": null,
-      "phase": "engineering"
+      "phase": "engineering",
+      "estimated_usd": 2.4983
     }
   ]
 }

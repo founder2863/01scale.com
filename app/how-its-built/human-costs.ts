@@ -20,12 +20,12 @@ export const humanCosts = {
   },
   "scope": "V1 of every product (one epics file per product, docs/<product>/v1/EPICS.md): Platform Core (with the cost work itself; Nikhil on PR #159), the gateway and service kit, every platform service and what they share, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
   "soFar": {
-    "stories": 119,
-    "personDays": 564,
+    "stories": 120,
+    "personDays": 565,
     "productDays": 363,
-    "engineeringDays": 201,
-    "cost": 564000,
-    "tokenCost": 322.52,
+    "engineeringDays": 202,
+    "cost": 565000,
+    "tokenCost": 324.05,
     "tbd": []
   },
   "projected": {
@@ -773,12 +773,12 @@ export const humanCosts = {
         "tbd": []
       },
       "soFar": {
-        "stories": 5,
-        "personDays": 24,
+        "stories": 6,
+        "personDays": 25,
         "productDays": 9,
-        "engineeringDays": 15,
-        "cost": 24000,
-        "tokenCost": 15.76,
+        "engineeringDays": 16,
+        "cost": 25000,
+        "tokenCost": 17.29,
         "tbd": []
       }
     }
@@ -5469,9 +5469,9 @@ export const humanCosts = {
       "productDays": 0,
       "engineeringDays": 1,
       "cost": 1000,
-      "done": false,
-      "issue": null,
-      "closed": null,
+      "done": true,
+      "issue": 371,
+      "closed": "2026-11-30",
       "tokenCost": 1.53,
       "tokenCostShared": false,
       "tokenCostPending": false
