@@ -163,3 +163,17 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | The 333 past requests | Tagged by `scripts/repo/ledger_phases.py` (one-off, never re-run): a default phase per story area and 54 requests overridden from their summaries. Story requests: 113 product, 74 engineering, 25 mixed. |
 | `token-classes.json` | Keeps only `epics` (areas that name no epic); its per-area and per-request shares are gone, replaced by the phases. This replaces the 27 Nov 2026 rule of 75% Product for API spec, data model and schema. |
 | Effect on so far | Product $319.17 → $343.77, Engineering $229.35 → $204.74 (total unchanged, $548.52). Design work moves wholly to Product and cost-tooling builds move to Engineering. |
+
+### 2026-11-30 · PR 3c: how the issue fields are measured (CORE-V1-E8-18)
+
+**Decided by:** Claude Code, within Nikhil's rules of 30 Nov 2026 (the PR 3 entry above); for his review on the PR.
+
+| Question | Decision |
+|---|---|
+| A request's active time | The gap to the next request of its session, at most 30 minutes; the last request of a session counts the median of all capped gaps (8 minutes on 30 Nov 2026), since its end is not recorded. |
+| Which requests count | Build and rework only, by phase (a mixed one by its productShare), shared over the stories of a combined entry as its cost is. Scaffolding is tied to no story. |
+| Days | Active minutes ÷ 60 ÷ 8 hours, to two decimals. It is Claude Code time with Nikhil, not a human team's days, so it is far below the estimates. |
+| P&E Actual Token Cost | The measured build + rework cost; requests not yet priced count 0 until they are. |
+| P&E Proj Token Cost | Every story, done ones included, at roadmap v7's averages by size and phase (PR 3b), plus 25%. |
+| Epic issues | The sum of their stories' values. |
+

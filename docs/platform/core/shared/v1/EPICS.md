@@ -414,5 +414,5 @@ As a product leader, I want every story estimated and costed the way the work re
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #259. **Status: not started.** It may be split when it is picked up (sizes and roadmap v7; ledger phases).
+Issue #259. Built in seven PRs: #281 (size proposal), #361 (sizes and new stories), #362 (roadmap v7), #363 (human cost and Total Cost on two sizes), #366 (a phase on every ledger request), #368 (projected tokens per story at API prices) and the PR that fills the six issue fields (`npm run issue-fields`). **Status: built.**
 
