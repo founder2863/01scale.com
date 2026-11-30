@@ -358,6 +358,18 @@ def main():
     projected = total_cost["projected"]["byStory"] if total_cost else []
     sides = by_side(rows, names, classes, overhead, projected)
     grid = by_epic(rows, classes, sides, projected, products.epic_names())
+    # Each story's Product and Engineering share, on the Total Cost tab's story table (Nikhil on
+    # PR #363): the same figures as the Token Costs table, by the classification in token-classes.json
+    # (per request phase tags from CORE-V1-E8-18's PR 3 on).
+    for s in stories:
+        for side in SIDES:
+            mine = next((x for x in sides[side]["stories"] if x["key"] == s["key"]), None)
+            s[f"{side}Tokens"] = mine["tokens"] if mine else 0
+            s[f"{side}Cost"] = mine["totalCost"] if mine else 0
+    side_scaffolding = {side: {"tokens": sides[side]["prereqTotals"]["tokens"], "cost": sides[side]["prereqTotals"]["cost"]}
+                        for side in SIDES}
+    side_totals = {side: {"tokens": sides[side]["storyTotals"]["tokens"] + sides[side]["prereqTotals"]["tokens"],
+                          "cost": sides[side]["soFar"]} for side in SIDES}
     split = {
         **grid,
         "roadmap": total_cost["version"] if total_cost else None,
@@ -372,6 +384,8 @@ def main():
         "scaffolding": areas,
         "scaffoldingTotals": scaffolding_totals,
         "totals": totals,
+        "scaffoldingBySide": side_scaffolding,
+        "totalsBySide": side_totals,
         "byKind": by_kind,
         "mistakes": mistakes,
         "split": split,

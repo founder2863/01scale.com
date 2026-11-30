@@ -13,7 +13,11 @@ export const costs = {
       "reworkCost": 0.7,
       "totalCost": 3.35,
       "yield": 78,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5086767,
+      "engineeringCost": 3.35
     },
     {
       "key": "DESIGN-ALL",
@@ -25,7 +29,11 @@ export const costs = {
       "reworkCost": 8.09,
       "totalCost": 11.17,
       "yield": 22,
-      "pending": false
+      "pending": false,
+      "productTokens": 7352046,
+      "productCost": 8.38,
+      "engineeringTokens": 2450682,
+      "engineeringCost": 2.79
     },
     {
       "key": "ARCH",
@@ -37,7 +45,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 3.07,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 6786941,
+      "engineeringCost": 3.07
     },
     {
       "key": "IDENTITY-V1-E1",
@@ -49,7 +61,11 @@ export const costs = {
       "reworkCost": 9.04,
       "totalCost": 18.94,
       "yield": 38,
-      "pending": false
+      "pending": false,
+      "productTokens": 10232529,
+      "productCost": 14.21,
+      "engineeringTokens": 3410843,
+      "engineeringCost": 4.74
     },
     {
       "key": "IDENTITY-V1-E1-01",
@@ -61,7 +77,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.0,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 3170067,
+      "engineeringCost": 1.0
     },
     {
       "key": "01SCALE-V1-E0-10",
@@ -73,7 +93,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 4.87,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 7750409,
+      "engineeringCost": 4.87
     },
     {
       "key": "01SCALE-V1-E0-11",
@@ -85,7 +109,11 @@ export const costs = {
       "reworkCost": 0.95,
       "totalCost": 3.4,
       "yield": 66,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 9077860,
+      "engineeringCost": 3.4
     },
     {
       "key": "CORE-V1-E0-12",
@@ -97,7 +125,11 @@ export const costs = {
       "reworkCost": 2.19,
       "totalCost": 22.85,
       "yield": 32,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 16062771,
+      "engineeringCost": 22.85
     },
     {
       "key": "CORE-V1-E0-13",
@@ -109,7 +141,11 @@ export const costs = {
       "reworkCost": 5.53,
       "totalCost": 13.97,
       "yield": 26,
-      "pending": false
+      "pending": false,
+      "productTokens": 36860904,
+      "productCost": 13.97,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "UPLOAD-V1-E2",
@@ -121,7 +157,11 @@ export const costs = {
       "reworkCost": 2.23,
       "totalCost": 7.24,
       "yield": 62,
-      "pending": false
+      "pending": false,
+      "productTokens": 25129190,
+      "productCost": 5.43,
+      "engineeringTokens": 8376396,
+      "engineeringCost": 1.81
     },
     {
       "key": "EXTRACTION-V1-E3",
@@ -133,7 +173,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 4.03,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 11740130,
+      "productCost": 3.02,
+      "engineeringTokens": 3913376,
+      "engineeringCost": 1.01
     },
     {
       "key": "REVIEW-V1-E4",
@@ -145,7 +189,11 @@ export const costs = {
       "reworkCost": 2.52,
       "totalCost": 4.25,
       "yield": 28,
-      "pending": false
+      "pending": false,
+      "productTokens": 15559762,
+      "productCost": 3.19,
+      "engineeringTokens": 5186588,
+      "engineeringCost": 1.06
     },
     {
       "key": "DOCFLOW-V1-E5",
@@ -157,7 +205,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.94,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 2001352,
+      "productCost": 0.71,
+      "engineeringTokens": 667118,
+      "engineeringCost": 0.24
     },
     {
       "key": "PAYMENT-V1-E6",
@@ -169,7 +221,11 @@ export const costs = {
       "reworkCost": 8.01,
       "totalCost": 9.52,
       "yield": 53,
-      "pending": false
+      "pending": false,
+      "productTokens": 7272251,
+      "productCost": 7.14,
+      "engineeringTokens": 2424084,
+      "engineeringCost": 2.38
     },
     {
       "key": "DELIVERY-V1-E7",
@@ -181,7 +237,11 @@ export const costs = {
       "reworkCost": 1.94,
       "totalCost": 2.81,
       "yield": 24,
-      "pending": false
+      "pending": false,
+      "productTokens": 11014420,
+      "productCost": 2.11,
+      "engineeringTokens": 3671474,
+      "engineeringCost": 0.7
     },
     {
       "key": "IDENTITY-V1-E1-05",
@@ -193,7 +253,11 @@ export const costs = {
       "reworkCost": 16.48,
       "totalCost": 18.25,
       "yield": 21,
-      "pending": false
+      "pending": false,
+      "productTokens": 6780465,
+      "productCost": 13.69,
+      "engineeringTokens": 2260155,
+      "engineeringCost": 4.56
     },
     {
       "key": "SERVICEKIT-V1-E0-07",
@@ -205,7 +269,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.95,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 1043394,
+      "productCost": 0.71,
+      "engineeringTokens": 347798,
+      "engineeringCost": 0.24
     },
     {
       "key": "ARCH-REVIEW",
@@ -217,7 +285,11 @@ export const costs = {
       "reworkCost": 4.09,
       "totalCost": 7.4,
       "yield": 29,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 19690626,
+      "engineeringCost": 7.4
     },
     {
       "key": "DECISIONS-1117",
@@ -229,7 +301,11 @@ export const costs = {
       "reworkCost": 19.59,
       "totalCost": 19.59,
       "yield": 0,
-      "pending": false
+      "pending": false,
+      "productTokens": 35755464,
+      "productCost": 14.69,
+      "engineeringTokens": 11918488,
+      "engineeringCost": 4.9
     },
     {
       "key": "01SCALE-V1-E0-14-16",
@@ -241,7 +317,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.91,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 4072016,
+      "productCost": 0.91,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-17",
@@ -253,7 +333,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 2.19,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 11774013,
+      "productCost": 2.19,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "EXTRACTION-V1-E3-06",
@@ -265,7 +349,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.84,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 4213259,
+      "productCost": 0.84,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "MVP2-STORIES",
@@ -277,7 +365,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 7.99,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 5614053,
+      "productCost": 7.99,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "SITE-ANALYTICS",
@@ -289,7 +381,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.94,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5814557,
+      "engineeringCost": 0.94
     },
     {
       "key": "01SCALE-V1-E0-18-21",
@@ -301,7 +397,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.55,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 4054132,
+      "productCost": 1.55,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-22-30",
@@ -313,7 +413,11 @@ export const costs = {
       "reworkCost": 0.87,
       "totalCost": 1.99,
       "yield": 67,
-      "pending": false
+      "pending": false,
+      "productTokens": 2574193,
+      "productCost": 1.99,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-31",
@@ -325,7 +429,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.66,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 5076346,
+      "productCost": 1.66,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-22-23",
@@ -337,7 +445,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 2.21,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 7335722,
+      "engineeringCost": 2.21
     },
     {
       "key": "01SCALE-V1-E0-21",
@@ -349,7 +461,11 @@ export const costs = {
       "reworkCost": 1.04,
       "totalCost": 2.23,
       "yield": 54,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 8789671,
+      "engineeringCost": 2.23
     },
     {
       "key": "APPS-AUTOREP",
@@ -361,7 +477,11 @@ export const costs = {
       "reworkCost": 0.92,
       "totalCost": 2.52,
       "yield": 54,
-      "pending": false
+      "pending": false,
+      "productTokens": 7630454,
+      "productCost": 2.52,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-32-35",
@@ -373,7 +493,11 @@ export const costs = {
       "reworkCost": 4.19,
       "totalCost": 6.77,
       "yield": 36,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 28980673,
+      "engineeringCost": 6.77
     },
     {
       "key": "01SCALE-V1-E0-36-42",
@@ -385,7 +509,11 @@ export const costs = {
       "reworkCost": 28.93,
       "totalCost": 33.3,
       "yield": 30,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 54130169,
+      "engineeringCost": 33.3
     },
     {
       "key": "01SCALE-V1-E0-43",
@@ -397,7 +525,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0.95,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5288446,
+      "engineeringCost": 0.95
     },
     {
       "key": "AUTOREP-V1-E6-03",
@@ -409,7 +541,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.75,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 8591095,
+      "engineeringCost": 1.75
     },
     {
       "key": "CORE-V1-E8",
@@ -421,7 +557,11 @@ export const costs = {
       "reworkCost": 8.96,
       "totalCost": 19.34,
       "yield": 75,
-      "pending": true
+      "pending": true,
+      "productTokens": 20034324,
+      "productCost": 19.34,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E0-44",
@@ -433,7 +573,11 @@ export const costs = {
       "reworkCost": 0.08,
       "totalCost": 42.86,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 31864982,
+      "productCost": 21.43,
+      "engineeringTokens": 31864982,
+      "engineeringCost": 21.43
     },
     {
       "key": "01SCALE-V1-E0-47",
@@ -445,7 +589,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.51,
       "yield": 75,
-      "pending": true
+      "pending": true,
+      "productTokens": 8834158,
+      "productCost": 1.51,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-45",
@@ -457,7 +605,11 @@ export const costs = {
       "reworkCost": 0.23,
       "totalCost": 0.71,
       "yield": 68,
-      "pending": false
+      "pending": false,
+      "productTokens": 2839788,
+      "productCost": 0.71,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-46",
@@ -469,7 +621,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.27,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 3443224,
+      "productCost": 1.27,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-48",
@@ -481,7 +637,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.29,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 3804863,
+      "engineeringCost": 1.29
     },
     {
       "key": "01SCALE-V1-E0-49",
@@ -493,7 +653,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 1.19,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 4572178,
+      "engineeringCost": 1.19
     },
     {
       "key": "CORE-V1-E8-09",
@@ -505,7 +669,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0,
       "yield": 73,
-      "pending": true
+      "pending": true,
+      "productTokens": 4910615,
+      "productCost": 0.0,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E8-10",
@@ -517,7 +685,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0,
       "yield": 100,
-      "pending": true
+      "pending": true,
+      "productTokens": 3386558,
+      "productCost": 0.0,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E0-19",
@@ -529,7 +701,11 @@ export const costs = {
       "reworkCost": 6.39,
       "totalCost": 20.02,
       "yield": 60,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 61080992,
+      "engineeringCost": 20.02
     },
     {
       "key": "IDENTITY-V1-E1-09-E4-05",
@@ -541,7 +717,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 4.46,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 16678321,
+      "engineeringCost": 4.46
     },
     {
       "key": "01SCALE-V1-E8-11",
@@ -553,7 +733,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 3.68,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 15732229,
+      "productCost": 3.68,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-50",
@@ -565,7 +749,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 2.47,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 4972444,
+      "engineeringCost": 2.47
     },
     {
       "key": "01SCALE-V1-E0-51",
@@ -577,7 +765,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0,
       "yield": 100,
-      "pending": true
+      "pending": true,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5368106,
+      "engineeringCost": 0.0
     },
     {
       "key": "EXTRACTION-V1-E3-08-E5-05",
@@ -589,7 +781,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 7.2,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 22599013,
+      "productCost": 5.4,
+      "engineeringTokens": 7533004,
+      "engineeringCost": 1.8
     },
     {
       "key": "EXTRACTION-V1-E3-09",
@@ -601,7 +797,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 3.2,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 10155964,
+      "productCost": 2.4,
+      "engineeringTokens": 3385322,
+      "engineeringCost": 0.8
     },
     {
       "key": "01SCALE-V1-E0-52",
@@ -613,7 +813,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 2.98,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 7202246,
+      "engineeringCost": 2.98
     },
     {
       "key": "01SCALE-V1-E0-53",
@@ -625,7 +829,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 0,
       "yield": 100,
-      "pending": true
+      "pending": true,
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 1726216,
+      "engineeringCost": 0.0
     },
     {
       "key": "01SCALE-V1-E0-54",
@@ -637,7 +845,11 @@ export const costs = {
       "reworkCost": 6.48,
       "totalCost": 9.61,
       "yield": 33,
-      "pending": false
+      "pending": false,
+      "productTokens": 20856384,
+      "productCost": 9.61,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-12",
@@ -649,7 +861,11 @@ export const costs = {
       "reworkCost": 1.81,
       "totalCost": 20.29,
       "yield": 91,
-      "pending": false
+      "pending": false,
+      "productTokens": 57824498,
+      "productCost": 20.29,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-13",
@@ -661,7 +877,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 3.72,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 13399399,
+      "productCost": 3.72,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-14",
@@ -673,7 +893,11 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 3.7,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 13820535,
+      "productCost": 3.7,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-15",
@@ -685,7 +909,11 @@ export const costs = {
       "reworkCost": 5.49,
       "totalCost": 8.9,
       "yield": 37,
-      "pending": false
+      "pending": false,
+      "productTokens": 35435960,
+      "productCost": 8.9,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-16",
@@ -697,19 +925,27 @@ export const costs = {
       "reworkCost": 2.26,
       "totalCost": 6.6,
       "yield": 62,
-      "pending": false
+      "pending": false,
+      "productTokens": 17606118,
+      "productCost": 6.6,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 15,
+      "requests": 16,
       "buildTokens": 75466579,
-      "reworkTokens": 6282962,
+      "reworkTokens": 12529294,
       "buildCost": 24.89,
-      "reworkCost": 2.18,
-      "totalCost": 27.07,
-      "yield": 92,
-      "pending": false
+      "reworkCost": 3.74,
+      "totalCost": 28.63,
+      "yield": 86,
+      "pending": false,
+      "productTokens": 87995873,
+      "productCost": 28.63,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-56",
@@ -721,7 +957,11 @@ export const costs = {
       "reworkCost": 2.54,
       "totalCost": 4.39,
       "yield": 34,
-      "pending": true
+      "pending": true,
+      "productTokens": 26032810,
+      "productCost": 4.39,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
     },
     {
       "key": "CORE-V1-E0-57",
@@ -733,15 +973,19 @@ export const costs = {
       "reworkCost": 0,
       "totalCost": 9.02,
       "yield": 100,
-      "pending": false
+      "pending": false,
+      "productTokens": 11424564,
+      "productCost": 4.51,
+      "engineeringTokens": 11424564,
+      "engineeringCost": 4.51
     }
   ],
   "storyTotals": {
-    "requests": 206,
-    "tokens": 1008497051,
+    "requests": 207,
+    "tokens": 1014743383,
     "buildCost": 277.14,
-    "reworkCost": 153.73,
-    "cost": 430.87,
+    "reworkCost": 155.29,
+    "cost": 432.43,
     "yield": 66,
     "pending": true
   },
@@ -789,17 +1033,37 @@ export const costs = {
     "cost": 105.47
   },
   "totals": {
-    "requests": 326,
-    "tokens": 1240073487,
-    "cost": 536.34,
+    "requests": 327,
+    "tokens": 1246319819,
+    "cost": 537.9,
     "buildCost": 277.14,
-    "reworkCost": 153.73,
+    "reworkCost": 155.29,
     "scaffoldingCost": 105.47,
     "storyYield": 66,
     "overallYield": 54,
     "pendingRequests": 23,
     "pendingEstimate": 14.03,
     "pendingEstimated": 17
+  },
+  "scaffoldingBySide": {
+    "product": {
+      "tokens": 134575999,
+      "cost": 66.04
+    },
+    "engineering": {
+      "tokens": 97000437,
+      "cost": 39.43
+    }
+  },
+  "totalsBySide": {
+    "product": {
+      "tokens": 758523368,
+      "cost": 319.04
+    },
+    "engineering": {
+      "tokens": 487796451,
+      "cost": 218.86
+    }
   },
   "byKind": {
     "input": 0.2,
@@ -827,8 +1091,8 @@ export const costs = {
       "cost": 105.4,
       "share": 20,
       "median": 8.2,
-      "typical": 0.68,
-      "extra": 95.87
+      "typical": 0.7,
+      "extra": 95.61
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -878,10 +1142,10 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 244780990,
+            "tokens": 251027322,
             "build": 68.93,
-            "rework": 20.71,
-            "total": 89.64
+            "rework": 22.27,
+            "total": 91.2
           },
           "projected": 47.69
         },
@@ -890,9 +1154,9 @@ export const costs = {
           "projected": 100.5
         },
         "grand": {
-          "actual": 89.64,
+          "actual": 91.2,
           "projected": 148.19,
-          "total": 237.83
+          "total": 239.39
         }
       },
       {
@@ -1497,10 +1761,10 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 752277036,
+          "tokens": 758523368,
           "build": 163.17,
-          "rework": 88.24,
-          "total": 317.47
+          "rework": 89.8,
+          "total": 319.04
         },
         "projected": 439.53
       },
@@ -1509,14 +1773,14 @@ export const costs = {
           "tokens": 487796451,
           "build": 113.96,
           "rework": 65.5,
-          "total": 218.87
+          "total": 218.86
         },
         "projected": 1498.28
       },
       "grand": {
-        "actual": 536.34,
+        "actual": 537.9,
         "projected": 1937.81,
-        "total": 2474.15
+        "total": 2475.71
       }
     },
     "roadmap": {

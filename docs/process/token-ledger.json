@@ -4853,9 +4853,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 2543434,
-      "output_tokens": 4246,
-      "cost_usd": 0.7113
+      "tokens": 3573868,
+      "output_tokens": 6545,
+      "cost_usd": 0.9872
+    },
+    {
+      "session": "310b4d6f",
+      "n": 16,
+      "ts": "2026-11-30T01:09:05.849Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "Total Cost, Each story built: Product and Engineering tokens and cost per story, from the Token Costs classification (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5215898,
+      "output_tokens": 7143,
+      "cost_usd": 1.285
     }
   ]
 }

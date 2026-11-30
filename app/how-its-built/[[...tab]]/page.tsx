@@ -527,7 +527,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <span className="stat-value">
                   {num(totalCost.soFar.productDays)} + {num(totalCost.soFar.devDays)}
                 </span>
-                <span className="stat-label">Product + development days they would take</span>
+                <span className="stat-label">Product + engineering days they would take</span>
               </div>
             </div>
             <p className="note">
@@ -542,36 +542,52 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             <details className="cost-more">
               <summary>Each story built</summary>
               <h4 className="cost-more-title">Tokens, by story</h4>
+              <p className="note">
+                Product and Engineering as on the <Link href="/how-its-built/token-costs">Token Costs</Link> table:
+                each story&apos;s share by the classification in <code>docs/process/token-classes.json</code>.
+              </p>
               <table className="cost-table cost-table-small">
                 <thead>
                   <tr>
                     <th scope="col">Story</th>
-                    <th scope="col">Tokens</th>
-                    <th scope="col">Cost</th>
+                    <th scope="col">Product tokens</th>
+                    <th scope="col">Product cost</th>
+                    <th scope="col">Engineering tokens</th>
+                    <th scope="col">Engineering cost</th>
+                    <th scope="col">Total cost</th>
                   </tr>
                 </thead>
                 <tbody>
                   {costs.stories.map((story) => (
                     <tr key={story.key}>
                       <th scope="row">{story.name}</th>
-                      <td data-label="Tokens">{mtok(story.buildTokens + story.reworkTokens)}</td>
-                      <td data-label="Cost">
+                      <td data-label="Product tokens">{story.productTokens ? mtok(story.productTokens) : "—"}</td>
+                      <td data-label="Product cost">{story.productTokens ? usd(story.productCost) : "—"}</td>
+                      <td data-label="Engineering tokens">{story.engineeringTokens ? mtok(story.engineeringTokens) : "—"}</td>
+                      <td data-label="Engineering cost">{story.engineeringTokens ? usd(story.engineeringCost) : "—"}</td>
+                      <td data-label="Total cost">
                         {usd(story.totalCost)}
                         {story.pending && <span className="cost-pending"> + pending</span>}
                       </td>
                     </tr>
                   ))}
                   <tr>
-                    <th scope="row">Scaffolding, not tied to a story</th>
-                    <td data-label="Tokens">{mtok(costs.scaffoldingTotals.tokens)}</td>
-                    <td data-label="Cost">{usd(costs.scaffoldingTotals.cost)}</td>
+                    <th scope="row">Scaffolding, not tied to a story (tool overhead included)</th>
+                    <td data-label="Product tokens">{mtok(costs.scaffoldingBySide.product.tokens)}</td>
+                    <td data-label="Product cost">{usd(costs.scaffoldingBySide.product.cost)}</td>
+                    <td data-label="Engineering tokens">{mtok(costs.scaffoldingBySide.engineering.tokens)}</td>
+                    <td data-label="Engineering cost">{usd(costs.scaffoldingBySide.engineering.cost)}</td>
+                    <td data-label="Total cost">{usd(costs.scaffoldingBySide.product.cost + costs.scaffoldingBySide.engineering.cost)}</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
                     <th scope="row">Total</th>
-                    <td data-label="Tokens">{mtok(costs.totals.tokens)}</td>
-                    <td data-label="Cost">{usd(costs.totals.cost)}</td>
+                    <td data-label="Product tokens">{mtok(costs.totalsBySide.product.tokens)}</td>
+                    <td data-label="Product cost">{usd(costs.totalsBySide.product.cost)}</td>
+                    <td data-label="Engineering tokens">{mtok(costs.totalsBySide.engineering.tokens)}</td>
+                    <td data-label="Engineering cost">{usd(costs.totalsBySide.engineering.cost)}</td>
+                    <td data-label="Total cost">{usd(costs.totals.cost)}</td>
                   </tr>
                 </tfoot>
               </table>
