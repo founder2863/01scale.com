@@ -74,7 +74,9 @@ export function tokensByEpic() {
       usd(xs.reduce((a, s) => a + (s.totalCost ?? 0), 0)) + (xs.some((s) => s.pending) ? " + pending" : ""),
     ];
   };
-  const { groups, other } = build([...stories], (s) => s.epic, (s) => ({ key: s.key, label: s.name, cells: sum([s]) }), sum);
+  // A story built together with others in one ledger entry shows its share, marked (Nikhil on PR #363).
+  const label = (s: TokenStory) => (s.sharedFrom?.length ? `${s.name} (share of ${s.sharedFrom.join("; ")})` : s.name);
+  const { groups, other } = build([...stories], (s) => s.epic, (s) => ({ key: s.key, label: label(s), cells: sum([s]) }), sum);
   const sc = costs.scaffoldingBySide;
   const extra: EpicTableRow[] = [
     ...(other.length ? [{ key: "other", label: "V2 stories", cells: sum(other) }] : []),

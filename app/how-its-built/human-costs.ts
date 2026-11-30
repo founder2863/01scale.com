@@ -25,7 +25,7 @@ export const humanCosts = {
     "productDays": 363,
     "engineeringDays": 201,
     "cost": 564000,
-    "tokenCost": 317.57,
+    "tokenCost": 320.35,
     "tbd": []
   },
   "projected": {
@@ -34,7 +34,7 @@ export const humanCosts = {
     "productDays": 860,
     "engineeringDays": 797,
     "cost": 1657000,
-    "tokenCost": 380.56,
+    "tokenCost": 383.34,
     "tbd": []
   },
   "excludedSoFar": {
@@ -769,7 +769,7 @@ export const humanCosts = {
         "productDays": 9,
         "engineeringDays": 15,
         "cost": 24000,
-        "tokenCost": 10.81,
+        "tokenCost": 13.59,
         "tbd": []
       },
       "soFar": {
@@ -778,7 +778,7 @@ export const humanCosts = {
         "productDays": 9,
         "engineeringDays": 15,
         "cost": 24000,
-        "tokenCost": 10.81,
+        "tokenCost": 13.59,
         "tbd": []
       }
     }
@@ -5455,7 +5455,7 @@ export const humanCosts = {
       "done": true,
       "issue": 364,
       "closed": "2026-11-30",
-      "tokenCost": 7.13,
+      "tokenCost": 9.91,
       "tokenCostShared": false,
       "tokenCostPending": false
     }

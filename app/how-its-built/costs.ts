@@ -14,6 +14,7 @@ export const costs = {
       "totalCost": 3.35,
       "yield": 78,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -31,6 +32,7 @@ export const costs = {
       "totalCost": 11.17,
       "yield": 22,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 7352046,
       "productCost": 8.38,
@@ -48,6 +50,7 @@ export const costs = {
       "totalCost": 3.07,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -65,6 +68,7 @@ export const costs = {
       "totalCost": 18.94,
       "yield": 38,
       "pending": false,
+      "sharedFrom": [],
       "epic": "IDENTITY-V1-E1",
       "productTokens": 10232529,
       "productCost": 14.21,
@@ -82,6 +86,7 @@ export const costs = {
       "totalCost": 1.0,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "IDENTITY-V1-E1",
       "productTokens": 0,
       "productCost": 0,
@@ -99,6 +104,7 @@ export const costs = {
       "totalCost": 4.87,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -116,6 +122,7 @@ export const costs = {
       "totalCost": 3.4,
       "yield": 66,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -133,6 +140,7 @@ export const costs = {
       "totalCost": 22.85,
       "yield": 32,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -150,6 +158,7 @@ export const costs = {
       "totalCost": 13.97,
       "yield": 26,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 36860904,
       "productCost": 13.97,
@@ -167,6 +176,7 @@ export const costs = {
       "totalCost": 7.24,
       "yield": 62,
       "pending": false,
+      "sharedFrom": [],
       "epic": "UPLOAD-V1-E2",
       "productTokens": 25129190,
       "productCost": 5.43,
@@ -184,6 +194,7 @@ export const costs = {
       "totalCost": 4.03,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "EXTRACTION-V1-E3",
       "productTokens": 11740130,
       "productCost": 3.02,
@@ -201,6 +212,7 @@ export const costs = {
       "totalCost": 4.25,
       "yield": 28,
       "pending": false,
+      "sharedFrom": [],
       "epic": "REVIEW-V1-E4",
       "productTokens": 15559762,
       "productCost": 3.19,
@@ -218,6 +230,7 @@ export const costs = {
       "totalCost": 0.94,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "DOCFLOW-V1-E5",
       "productTokens": 2001352,
       "productCost": 0.71,
@@ -235,6 +248,7 @@ export const costs = {
       "totalCost": 9.52,
       "yield": 53,
       "pending": false,
+      "sharedFrom": [],
       "epic": "PAYMENT-V1-E6",
       "productTokens": 7272251,
       "productCost": 7.14,
@@ -252,6 +266,7 @@ export const costs = {
       "totalCost": 2.81,
       "yield": 24,
       "pending": false,
+      "sharedFrom": [],
       "epic": "DELIVERY-V1-E7",
       "productTokens": 11014420,
       "productCost": 2.11,
@@ -260,37 +275,43 @@ export const costs = {
     },
     {
       "key": "IDENTITY-V1-E1-05",
-      "name": "IDENTITY-V1-E1-05, CORE-V1-E0-06 · Account management design",
+      "name": "IDENTITY-V1-E1-05 · Account page",
       "requests": 3,
-      "buildTokens": 1892303,
+      "buildTokens": 851536.35,
       "reworkTokens": 7148317,
-      "buildCost": 1.77,
+      "buildCost": 0.8,
       "reworkCost": 16.48,
-      "totalCost": 18.25,
-      "yield": 21,
+      "totalCost": 17.28,
+      "yield": 11,
       "pending": false,
+      "sharedFrom": [
+        "IDENTITY-V1-E1-05, CORE-V1-E0-06"
+      ],
       "epic": "IDENTITY-V1-E1",
-      "productTokens": 6780465,
-      "productCost": 13.69,
-      "engineeringTokens": 2260155,
-      "engineeringCost": 4.56
+      "productTokens": 5999890,
+      "productCost": 12.96,
+      "engineeringTokens": 1999963,
+      "engineeringCost": 4.32
     },
     {
       "key": "SERVICEKIT-V1-E0-07",
-      "name": "SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 · Service template and gateway design",
+      "name": "SERVICEKIT-V1-E0-07 · Service template",
       "requests": 1,
-      "buildTokens": 1391192,
+      "buildTokens": 863498.4827586208,
       "reworkTokens": 0,
-      "buildCost": 0.95,
+      "buildCost": 0.59,
       "reworkCost": 0,
-      "totalCost": 0.95,
+      "totalCost": 0.59,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [
+        "SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08"
+      ],
       "epic": "SERVICEKIT-V1-E0",
-      "productTokens": 1043394,
-      "productCost": 0.71,
-      "engineeringTokens": 347798,
-      "engineeringCost": 0.24
+      "productTokens": 647624,
+      "productCost": 0.44,
+      "engineeringTokens": 215875,
+      "engineeringCost": 0.15
     },
     {
       "key": "ARCH-REVIEW",
@@ -303,6 +324,7 @@ export const costs = {
       "totalCost": 7.4,
       "yield": 29,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -320,28 +342,12 @@ export const costs = {
       "totalCost": 19.59,
       "yield": 0,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 35755464,
       "productCost": 14.69,
       "engineeringTokens": 11918488,
       "engineeringCost": 4.9
-    },
-    {
-      "key": "01SCALE-V1-E0-14-16",
-      "name": "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · Market Outlook, PRD Reference and MCP (stories)",
-      "requests": 2,
-      "buildTokens": 4072016,
-      "reworkTokens": 0,
-      "buildCost": 0.91,
-      "reworkCost": 0,
-      "totalCost": 0.91,
-      "yield": 100,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 4072016,
-      "productCost": 0.91,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-17",
@@ -354,6 +360,7 @@ export const costs = {
       "totalCost": 2.19,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 11774013,
       "productCost": 2.19,
@@ -371,6 +378,7 @@ export const costs = {
       "totalCost": 0.84,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "EXTRACTION-V1-E3",
       "productTokens": 4213259,
       "productCost": 0.84,
@@ -388,6 +396,7 @@ export const costs = {
       "totalCost": 7.99,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "MVP2",
       "productTokens": 5614053,
       "productCost": 7.99,
@@ -405,45 +414,12 @@ export const costs = {
       "totalCost": 0.94,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
       "engineeringTokens": 5814557,
       "engineeringCost": 0.94
-    },
-    {
-      "key": "01SCALE-V1-E0-18-21",
-      "name": "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21 · Try it, design system, architecture section, section order (stories)",
-      "requests": 1,
-      "buildTokens": 4054132,
-      "reworkTokens": 0,
-      "buildCost": 1.55,
-      "reworkCost": 0,
-      "totalCost": 1.55,
-      "yield": 100,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 4054132,
-      "productCost": 1.55,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
-    },
-    {
-      "key": "01SCALE-V1-E0-22-30",
-      "name": "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30 · Platform Core, monitoring, security, product sections (stories)",
-      "requests": 2,
-      "buildTokens": 1724987,
-      "reworkTokens": 849206,
-      "buildCost": 1.11,
-      "reworkCost": 0.87,
-      "totalCost": 1.99,
-      "yield": 67,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 2574193,
-      "productCost": 1.99,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E0-31",
@@ -456,6 +432,7 @@ export const costs = {
       "totalCost": 1.66,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 5076346,
       "productCost": 1.66,
@@ -463,38 +440,24 @@ export const costs = {
       "engineeringCost": 0
     },
     {
-      "key": "01SCALE-V1-E0-22-23",
-      "name": "01SCALE-V1-E0-22, 01SCALE-V1-E0-23 · Platform menu, Core and architecture pages",
-      "requests": 1,
-      "buildTokens": 7335722,
-      "reworkTokens": 0,
-      "buildCost": 2.21,
-      "reworkCost": 0,
-      "totalCost": 2.21,
-      "yield": 100,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 0,
-      "productCost": 0,
-      "engineeringTokens": 7335722,
-      "engineeringCost": 2.21
-    },
-    {
       "key": "01SCALE-V1-E0-21",
       "name": "01SCALE-V1-E0-21 · Module page sections and two entry pages",
-      "requests": 3,
-      "buildTokens": 4741669,
+      "requests": 4,
+      "buildTokens": 5270468.826086957,
       "reworkTokens": 4048002,
-      "buildCost": 1.19,
+      "buildCost": 1.39,
       "reworkCost": 1.04,
-      "totalCost": 2.23,
-      "yield": 54,
+      "totalCost": 2.43,
+      "yield": 57,
       "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21"
+      ],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
-      "engineeringTokens": 8789671,
-      "engineeringCost": 2.23
+      "engineeringTokens": 9318471,
+      "engineeringCost": 2.43
     },
     {
       "key": "APPS-AUTOREP",
@@ -507,45 +470,12 @@ export const costs = {
       "totalCost": 2.52,
       "yield": 54,
       "pending": false,
+      "sharedFrom": [],
       "epic": "AUTOREP",
       "productTokens": 7630454,
       "productCost": 2.52,
       "engineeringTokens": 0,
       "engineeringCost": 0
-    },
-    {
-      "key": "01SCALE-V1-E0-32-35",
-      "name": "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35 · Products menu, app and service pages, a flow per app",
-      "requests": 5,
-      "buildTokens": 10344428,
-      "reworkTokens": 18636245,
-      "buildCost": 2.58,
-      "reworkCost": 4.19,
-      "totalCost": 6.77,
-      "yield": 36,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 0,
-      "productCost": 0,
-      "engineeringTokens": 28980673,
-      "engineeringCost": 6.77
-    },
-    {
-      "key": "01SCALE-V1-E0-36-42",
-      "name": "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42 · Home page: cover, numbers, companies, academics, recommendations",
-      "requests": 15,
-      "buildTokens": 16064641,
-      "reworkTokens": 38065528,
-      "buildCost": 4.37,
-      "reworkCost": 28.93,
-      "totalCost": 33.3,
-      "yield": 30,
-      "pending": false,
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 0,
-      "productCost": 0,
-      "engineeringTokens": 54130169,
-      "engineeringCost": 33.3
     },
     {
       "key": "01SCALE-V1-E0-43",
@@ -558,6 +488,7 @@ export const costs = {
       "totalCost": 0.95,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -575,6 +506,7 @@ export const costs = {
       "totalCost": 1.75,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "AUTOREP",
       "productTokens": 0,
       "productCost": 0,
@@ -592,6 +524,7 @@ export const costs = {
       "totalCost": 19.34,
       "yield": 75,
       "pending": true,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 20034324,
       "productCost": 19.34,
@@ -609,6 +542,7 @@ export const costs = {
       "totalCost": 42.86,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 31864982,
       "productCost": 21.43,
@@ -626,6 +560,7 @@ export const costs = {
       "totalCost": 1.51,
       "yield": 75,
       "pending": true,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 8834158,
       "productCost": 1.51,
@@ -643,6 +578,7 @@ export const costs = {
       "totalCost": 0.71,
       "yield": 68,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 2839788,
       "productCost": 0.71,
@@ -660,6 +596,7 @@ export const costs = {
       "totalCost": 1.27,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 3443224,
       "productCost": 1.27,
@@ -677,6 +614,7 @@ export const costs = {
       "totalCost": 1.29,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -694,6 +632,7 @@ export const costs = {
       "totalCost": 1.19,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -711,6 +650,7 @@ export const costs = {
       "totalCost": 0,
       "yield": 73,
       "pending": true,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 4910615,
       "productCost": 0.0,
@@ -728,6 +668,7 @@ export const costs = {
       "totalCost": 0,
       "yield": 100,
       "pending": true,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E8",
       "productTokens": 3386558,
       "productCost": 0.0,
@@ -737,36 +678,22 @@ export const costs = {
     {
       "key": "CORE-V1-E0-19",
       "name": "CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (SERVICEKIT-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow)",
-      "requests": 6,
-      "buildTokens": 36887681,
+      "requests": 7,
+      "buildTokens": 37857147.347826086,
       "reworkTokens": 24193311,
-      "buildCost": 13.62,
+      "buildCost": 13.99,
       "reworkCost": 6.39,
-      "totalCost": 20.02,
-      "yield": 60,
+      "totalCost": 20.39,
+      "yield": 61,
       "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21"
+      ],
       "epic": "CORE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
-      "engineeringTokens": 61080992,
-      "engineeringCost": 20.02
-    },
-    {
-      "key": "IDENTITY-V1-E1-09-E4-05",
-      "name": "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
-      "requests": 1,
-      "buildTokens": 16678321,
-      "reworkTokens": 0,
-      "buildCost": 4.46,
-      "reworkCost": 0,
-      "totalCost": 4.46,
-      "yield": 100,
-      "pending": false,
-      "epic": "IDENTITY-V1-E1",
-      "productTokens": 0,
-      "productCost": 0,
-      "engineeringTokens": 16678321,
-      "engineeringCost": 4.46
+      "engineeringTokens": 62050458,
+      "engineeringCost": 20.39
     },
     {
       "key": "01SCALE-V1-E8-11",
@@ -779,6 +706,7 @@ export const costs = {
       "totalCost": 3.68,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E8",
       "productTokens": 15732229,
       "productCost": 3.68,
@@ -796,6 +724,7 @@ export const costs = {
       "totalCost": 2.47,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -813,28 +742,12 @@ export const costs = {
       "totalCost": 0,
       "yield": 100,
       "pending": true,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
       "engineeringTokens": 5368106,
       "engineeringCost": 0.0
-    },
-    {
-      "key": "EXTRACTION-V1-E3-08-E5-05",
-      "name": "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design)",
-      "requests": 1,
-      "buildTokens": 30132017,
-      "reworkTokens": 0,
-      "buildCost": 7.2,
-      "reworkCost": 0,
-      "totalCost": 7.2,
-      "yield": 100,
-      "pending": false,
-      "epic": "EXTRACTION-V1-E3",
-      "productTokens": 22599013,
-      "productCost": 5.4,
-      "engineeringTokens": 7533004,
-      "engineeringCost": 1.8
     },
     {
       "key": "EXTRACTION-V1-E3-09",
@@ -847,6 +760,7 @@ export const costs = {
       "totalCost": 3.2,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "EXTRACTION-V1-E3",
       "productTokens": 10155964,
       "productCost": 2.4,
@@ -864,6 +778,7 @@ export const costs = {
       "totalCost": 2.98,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -881,6 +796,7 @@ export const costs = {
       "totalCost": 0,
       "yield": 100,
       "pending": true,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 0,
       "productCost": 0,
@@ -898,6 +814,7 @@ export const costs = {
       "totalCost": 9.61,
       "yield": 33,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 20856384,
       "productCost": 9.61,
@@ -915,6 +832,7 @@ export const costs = {
       "totalCost": 20.29,
       "yield": 91,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 57824498,
       "productCost": 20.29,
@@ -932,6 +850,7 @@ export const costs = {
       "totalCost": 3.72,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 13399399,
       "productCost": 3.72,
@@ -949,6 +868,7 @@ export const costs = {
       "totalCost": 3.7,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 13820535,
       "productCost": 3.7,
@@ -966,6 +886,7 @@ export const costs = {
       "totalCost": 8.9,
       "yield": 37,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 35435960,
       "productCost": 8.9,
@@ -983,6 +904,7 @@ export const costs = {
       "totalCost": 6.6,
       "yield": 62,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 17606118,
       "productCost": 6.6,
@@ -1000,6 +922,7 @@ export const costs = {
       "totalCost": 26.36,
       "yield": 95,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 79206107,
       "productCost": 26.36,
@@ -1017,6 +940,7 @@ export const costs = {
       "totalCost": 4.39,
       "yield": 34,
       "pending": true,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E0",
       "productTokens": 26032810,
       "productCost": 4.39,
@@ -1034,6 +958,7 @@ export const costs = {
       "totalCost": 9.02,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "CORE-V1-E0",
       "productTokens": 11424564,
       "productCost": 4.51,
@@ -1043,28 +968,691 @@ export const costs = {
     {
       "key": "01SCALE-V1-E8-19",
       "name": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
-      "requests": 4,
-      "buildTokens": 27267791,
+      "requests": 5,
+      "buildTokens": 38615496,
       "reworkTokens": 0,
-      "buildCost": 7.13,
+      "buildCost": 9.91,
       "reworkCost": 0,
-      "totalCost": 7.13,
+      "totalCost": 9.91,
       "yield": 100,
       "pending": false,
+      "sharedFrom": [],
       "epic": "01SCALE-V1-E8",
       "productTokens": 0,
       "productCost": 0,
-      "engineeringTokens": 27267791,
-      "engineeringCost": 7.13
+      "engineeringTokens": 38615496,
+      "engineeringCost": 9.91
+    },
+    {
+      "key": "CORE-V1-E0-06",
+      "name": "CORE-V1-E0-06 · Agent access: API keys and MCP",
+      "requests": 1,
+      "buildTokens": 1040766.6500000001,
+      "reworkTokens": 0,
+      "buildCost": 0.97,
+      "reworkCost": 0,
+      "totalCost": 0.97,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "IDENTITY-V1-E1-05, CORE-V1-E0-06"
+      ],
+      "epic": "CORE-V1-E0",
+      "productTokens": 780575,
+      "productCost": 0.73,
+      "engineeringTokens": 260192,
+      "engineeringCost": 0.24
+    },
+    {
+      "key": "GATEWAY-V1-E0-08",
+      "name": "GATEWAY-V1-E0-08 · Gateway",
+      "requests": 1,
+      "buildTokens": 527693.5172413792,
+      "reworkTokens": 0,
+      "buildCost": 0.36,
+      "reworkCost": 0,
+      "totalCost": 0.36,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08"
+      ],
+      "epic": "GATEWAY-V1-E0",
+      "productTokens": 395770,
+      "productCost": 0.27,
+      "engineeringTokens": 131923,
+      "engineeringCost": 0.09
+    },
+    {
+      "key": "01SCALE-V1-E0-14",
+      "name": "01SCALE-V1-E0-14 · Market Outlook section on every module page",
+      "requests": 2,
+      "buildTokens": 2357482.947368421,
+      "reworkTokens": 0,
+      "buildCost": 0.52,
+      "reworkCost": 0,
+      "totalCost": 0.52,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 2357483,
+      "productCost": 0.52,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-15",
+      "name": "01SCALE-V1-E0-15 · PRD Reference section on every module page",
+      "requests": 2,
+      "buildTokens": 857266.5263157894,
+      "reworkTokens": 0,
+      "buildCost": 0.19,
+      "reworkCost": 0,
+      "totalCost": 0.19,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 857267,
+      "productCost": 0.19,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-16",
+      "name": "01SCALE-V1-E0-16 · MCP section on every module page",
+      "requests": 2,
+      "buildTokens": 857266.5263157894,
+      "reworkTokens": 0,
+      "buildCost": 0.19,
+      "reworkCost": 0,
+      "totalCost": 0.19,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 857267,
+      "productCost": 0.19,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-18",
+      "name": "01SCALE-V1-E0-18 · A working journey on every module page (\"Try it\")",
+      "requests": 1,
+      "buildTokens": 1586399.4782608696,
+      "reworkTokens": 0,
+      "buildCost": 0.6,
+      "reworkCost": 0,
+      "totalCost": 0.6,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 1586399,
+      "productCost": 0.6,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-20",
+      "name": "01SCALE-V1-E0-20 · Architecture & System Design section for every service and app",
+      "requests": 1,
+      "buildTokens": 969466.347826087,
+      "reworkTokens": 0,
+      "buildCost": 0.37,
+      "reworkCost": 0,
+      "totalCost": 0.37,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 969466,
+      "productCost": 0.37,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "CORE-V1-E0-25",
+      "name": "CORE-V1-E0-25 · Monitoring",
+      "requests": 2,
+      "buildTokens": 234257.49382716048,
+      "reworkTokens": 115324.27160493826,
+      "buildCost": 0.15,
+      "reworkCost": 0.12,
+      "totalCost": 0.27,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "CORE-V1-E0",
+      "productTokens": 349582,
+      "productCost": 0.27,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "CORE-V1-E0-26",
+      "name": "CORE-V1-E0-26 · Security baseline, secrets and a safe live demo",
+      "requests": 2,
+      "buildTokens": 234257.49382716048,
+      "reworkTokens": 115324.27160493826,
+      "buildCost": 0.15,
+      "reworkCost": 0.12,
+      "totalCost": 0.27,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "CORE-V1-E0",
+      "productTokens": 349582,
+      "productCost": 0.27,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-22",
+      "name": "01SCALE-V1-E0-22 · Platform menu and Platform Core section",
+      "requests": 3,
+      "buildTokens": 4980901.1408859845,
+      "reworkTokens": 115324.27160493826,
+      "buildCost": 1.58,
+      "reworkCost": 0.12,
+      "totalCost": 1.7,
+      "yield": 98,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30",
+        "01SCALE-V1-E0-22, 01SCALE-V1-E0-23"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 5096225,
+      "productCost": 1.7,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-23",
+      "name": "01SCALE-V1-E0-23 · Platform Architecture and Apps Architecture pages",
+      "requests": 3,
+      "buildTokens": 2716855.1677559917,
+      "reworkTokens": 62904.148148148146,
+      "buildCost": 0.86,
+      "reworkCost": 0.06,
+      "totalCost": 0.93,
+      "yield": 98,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30",
+        "01SCALE-V1-E0-22, 01SCALE-V1-E0-23"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 2779759,
+      "productCost": 0.93,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-24",
+      "name": "01SCALE-V1-E0-24 · \"Built on\" panel on every service and app page",
+      "requests": 2,
+      "buildTokens": 85184.54320987655,
+      "reworkTokens": 41936.0987654321,
+      "buildCost": 0.05,
+      "reworkCost": 0.04,
+      "totalCost": 0.1,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 127121,
+      "productCost": 0.1,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-27",
+      "name": "01SCALE-V1-E0-27 · Metrics section on every module page",
+      "requests": 2,
+      "buildTokens": 340738.1728395062,
+      "reworkTokens": 167744.3950617284,
+      "buildCost": 0.22,
+      "reworkCost": 0.17,
+      "totalCost": 0.39,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 508483,
+      "productCost": 0.39,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-28",
+      "name": "01SCALE-V1-E0-28 · Monetization section on every module page",
+      "requests": 2,
+      "buildTokens": 191665.22222222222,
+      "reworkTokens": 94356.22222222222,
+      "buildCost": 0.12,
+      "reworkCost": 0.1,
+      "totalCost": 0.22,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 286021,
+      "productCost": 0.22,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-29",
+      "name": "01SCALE-V1-E0-29 · GTM section on every module page",
+      "requests": 2,
+      "buildTokens": 191665.22222222222,
+      "reworkTokens": 94356.22222222222,
+      "buildCost": 0.12,
+      "reworkCost": 0.1,
+      "totalCost": 0.22,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 286021,
+      "productCost": 0.22,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-30",
+      "name": "01SCALE-V1-E0-30 · Support section on every module page",
+      "requests": 2,
+      "buildTokens": 85184.54320987655,
+      "reworkTokens": 41936.0987654321,
+      "buildCost": 0.05,
+      "reworkCost": 0.04,
+      "totalCost": 0.1,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 127121,
+      "productCost": 0.1,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "01SCALE-V1-E0-32",
+      "name": "01SCALE-V1-E0-32 · Products menu: apps and services",
+      "requests": 5,
+      "buildTokens": 1591450.4615384617,
+      "reworkTokens": 2867114.6153846155,
+      "buildCost": 0.4,
+      "reworkCost": 0.64,
+      "totalCost": 1.04,
+      "yield": 36,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 4458565,
+      "engineeringCost": 1.04
+    },
+    {
+      "key": "01SCALE-V1-E0-33",
+      "name": "01SCALE-V1-E0-33 · A page for each app, with its versions",
+      "requests": 5,
+      "buildTokens": 2917659.1794871795,
+      "reworkTokens": 5256376.794871795,
+      "buildCost": 0.73,
+      "reworkCost": 1.18,
+      "totalCost": 1.91,
+      "yield": 36,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 8174036,
+      "engineeringCost": 1.91
+    },
+    {
+      "key": "01SCALE-V1-E0-34",
+      "name": "01SCALE-V1-E0-34 · A page for each service, with its versions",
+      "requests": 5,
+      "buildTokens": 2917659.1794871795,
+      "reworkTokens": 5256376.794871795,
+      "buildCost": 0.73,
+      "reworkCost": 1.18,
+      "totalCost": 1.91,
+      "yield": 36,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 8174036,
+      "engineeringCost": 1.91
+    },
+    {
+      "key": "01SCALE-V1-E0-35",
+      "name": "01SCALE-V1-E0-35 · A flow for each app, highlighted on every module that takes part",
+      "requests": 5,
+      "buildTokens": 2917659.1794871795,
+      "reworkTokens": 5256376.794871795,
+      "buildCost": 0.73,
+      "reworkCost": 1.18,
+      "totalCost": 1.91,
+      "yield": 36,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 8174036,
+      "engineeringCost": 1.91
+    },
+    {
+      "key": "01SCALE-V1-E0-36",
+      "name": "01SCALE-V1-E0-36 · Home page cover, order and snapshot",
+      "requests": 15,
+      "buildTokens": 3109285.3548387093,
+      "reworkTokens": 7367521.548387096,
+      "buildCost": 0.85,
+      "reworkCost": 5.6,
+      "totalCost": 6.45,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 10476807,
+      "engineeringCost": 6.45
+    },
+    {
+      "key": "01SCALE-V1-E0-37",
+      "name": "01SCALE-V1-E0-37 · In numbers",
+      "requests": 15,
+      "buildTokens": 2072856.9032258063,
+      "reworkTokens": 4911681.0322580645,
+      "buildCost": 0.56,
+      "reworkCost": 3.73,
+      "totalCost": 4.3,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 6984538,
+      "engineeringCost": 4.3
+    },
+    {
+      "key": "01SCALE-V1-E0-38",
+      "name": "01SCALE-V1-E0-38 · Companies worked for",
+      "requests": 15,
+      "buildTokens": 1036428.4516129032,
+      "reworkTokens": 2455840.5161290322,
+      "buildCost": 0.28,
+      "reworkCost": 1.87,
+      "totalCost": 2.15,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 3492269,
+      "engineeringCost": 2.15
+    },
+    {
+      "key": "01SCALE-V1-E0-39",
+      "name": "01SCALE-V1-E0-39 · What I owned, per company",
+      "requests": 15,
+      "buildTokens": 5700356.483870968,
+      "reworkTokens": 13507122.838709679,
+      "buildCost": 1.55,
+      "reworkCost": 10.27,
+      "totalCost": 11.82,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 19207479,
+      "engineeringCost": 11.82
+    },
+    {
+      "key": "01SCALE-V1-E0-40",
+      "name": "01SCALE-V1-E0-40 · Academics",
+      "requests": 15,
+      "buildTokens": 1036428.4516129032,
+      "reworkTokens": 2455840.5161290322,
+      "buildCost": 0.28,
+      "reworkCost": 1.87,
+      "totalCost": 2.15,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 3492269,
+      "engineeringCost": 2.15
+    },
+    {
+      "key": "01SCALE-V1-E0-41",
+      "name": "01SCALE-V1-E0-41 · What leaders say (recommendations)",
+      "requests": 15,
+      "buildTokens": 2072856.9032258063,
+      "reworkTokens": 4911681.0322580645,
+      "buildCost": 0.56,
+      "reworkCost": 3.73,
+      "totalCost": 4.3,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 6984538,
+      "engineeringCost": 4.3
+    },
+    {
+      "key": "01SCALE-V1-E0-42",
+      "name": "01SCALE-V1-E0-42 · LinkedIn and contact",
+      "requests": 15,
+      "buildTokens": 1036428.4516129032,
+      "reworkTokens": 2455840.5161290322,
+      "buildCost": 0.28,
+      "reworkCost": 1.87,
+      "totalCost": 2.15,
+      "yield": 30,
+      "pending": false,
+      "sharedFrom": [
+        "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42"
+      ],
+      "epic": "01SCALE-V1-E0",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 3492269,
+      "engineeringCost": 2.15
+    },
+    {
+      "key": "IDENTITY-V1-E1-09",
+      "name": "IDENTITY-V1-E1-09 · Account screens as UI components (`ui-identity`)",
+      "requests": 1,
+      "buildTokens": 5559440.333333333,
+      "reworkTokens": 0,
+      "buildCost": 1.49,
+      "reworkCost": 0,
+      "totalCost": 1.49,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05"
+      ],
+      "epic": "IDENTITY-V1-E1",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5559440,
+      "engineeringCost": 1.49
+    },
+    {
+      "key": "EXTRACTION-V1-E3-07",
+      "name": "EXTRACTION-V1-E3-07 · Jobs table for the admin as a UI component (`ui-extraction`)",
+      "requests": 1,
+      "buildTokens": 5559440.333333333,
+      "reworkTokens": 0,
+      "buildCost": 1.49,
+      "reworkCost": 0,
+      "totalCost": 1.49,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05"
+      ],
+      "epic": "EXTRACTION-V1-E3",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5559440,
+      "engineeringCost": 1.49
+    },
+    {
+      "key": "REVIEW-V1-E4-05",
+      "name": "REVIEW-V1-E4-05 · Eval candidates and accuracy for the admin as UI components (`ui-review`)",
+      "requests": 1,
+      "buildTokens": 5559440.333333333,
+      "reworkTokens": 0,
+      "buildCost": 1.49,
+      "reworkCost": 0,
+      "totalCost": 1.49,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05"
+      ],
+      "epic": "REVIEW-V1-E4",
+      "productTokens": 0,
+      "productCost": 0,
+      "engineeringTokens": 5559440,
+      "engineeringCost": 1.49
+    },
+    {
+      "key": "EXTRACTION-V1-E3-08",
+      "name": "EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it",
+      "requests": 1,
+      "buildTokens": 10044005.666666666,
+      "reworkTokens": 0,
+      "buildCost": 2.4,
+      "reworkCost": 0,
+      "totalCost": 2.4,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05"
+      ],
+      "epic": "EXTRACTION-V1-E3",
+      "productTokens": 7533004,
+      "productCost": 1.8,
+      "engineeringTokens": 2511001,
+      "engineeringCost": 0.6
+    },
+    {
+      "key": "REVIEW-V1-E4-06",
+      "name": "REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it",
+      "requests": 1,
+      "buildTokens": 10044005.666666666,
+      "reworkTokens": 0,
+      "buildCost": 2.4,
+      "reworkCost": 0,
+      "totalCost": 2.4,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05"
+      ],
+      "epic": "REVIEW-V1-E4",
+      "productTokens": 7533004,
+      "productCost": 1.8,
+      "engineeringTokens": 2511001,
+      "engineeringCost": 0.6
+    },
+    {
+      "key": "DOCFLOW-V1-E5-05",
+      "name": "DOCFLOW-V1-E5-05 · DocFlow holds results until payment",
+      "requests": 1,
+      "buildTokens": 10044005.666666666,
+      "reworkTokens": 0,
+      "buildCost": 2.4,
+      "reworkCost": 0,
+      "totalCost": 2.4,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [
+        "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05"
+      ],
+      "epic": "DOCFLOW-V1-E5",
+      "productTokens": 7533004,
+      "productCost": 1.8,
+      "engineeringTokens": 2511001,
+      "engineeringCost": 0.6
     }
   ],
   "storyTotals": {
-    "requests": 209,
-    "tokens": 1033221408,
-    "buildCost": 284.27,
+    "requests": 345,
+    "tokens": 1044569113,
+    "buildCost": 287.05,
     "reworkCost": 153.02,
-    "cost": 437.29,
-    "yield": 67,
+    "cost": 440.07,
+    "yield": 68,
     "pending": true
   },
   "scaffolding": [
@@ -1111,13 +1699,13 @@ export const costs = {
     "cost": 105.47
   },
   "totals": {
-    "requests": 329,
-    "tokens": 1264797844,
-    "cost": 542.76,
-    "buildCost": 284.27,
+    "requests": 330,
+    "tokens": 1276145549,
+    "cost": 545.54,
+    "buildCost": 287.05,
     "reworkCost": 153.02,
     "scaffoldingCost": 105.47,
-    "storyYield": 67,
+    "storyYield": 68,
     "overallYield": 55,
     "pendingRequests": 23,
     "pendingEstimate": 14.03,
@@ -1172,12 +1760,12 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 749733602,
-      "cost": 316.73
+      "tokens": 755571057,
+      "cost": 318.37
     },
     "engineering": {
-      "tokens": 515064242,
-      "cost": 226.03
+      "tokens": 520574489,
+      "cost": 227.17
     }
   },
   "byKind": {
@@ -1230,26 +1818,26 @@ export const costs = {
         "name": "CORE-V1-E0 · Foundation",
         "product": {
           "actual": {
-            "tokens": 123257960,
-            "build": 36.66,
-            "rework": 26.32,
-            "total": 62.98
+            "tokens": 124737699,
+            "build": 37.69,
+            "rework": 26.56,
+            "total": 64.25
           },
           "projected": 17.95
         },
         "engineering": {
           "actual": {
-            "tokens": 161280046,
-            "build": 67.34,
+            "tokens": 162509704,
+            "build": 67.96,
             "rework": 19.63,
-            "total": 86.97
+            "total": 87.58
           },
           "projected": 101.28
         },
         "grand": {
-          "actual": 149.95,
+          "actual": 151.83,
           "projected": 119.23,
-          "total": 269.18
+          "total": 271.06
         }
       },
       {
@@ -1278,17 +1866,27 @@ export const costs = {
         "key": "GATEWAY-V1-E0",
         "name": "GATEWAY-V1-E0 · Foundation",
         "product": {
-          "actual": null,
+          "actual": {
+            "tokens": 395770,
+            "build": 0.27,
+            "rework": 0.0,
+            "total": 0.27
+          },
           "projected": 3.17
         },
         "engineering": {
-          "actual": null,
+          "actual": {
+            "tokens": 131923,
+            "build": 0.09,
+            "rework": 0.0,
+            "total": 0.09
+          },
           "projected": 25.32
         },
         "grand": {
-          "actual": null,
+          "actual": 0.36,
           "projected": 28.49,
-          "total": 28.49
+          "total": 28.85
         }
       },
       {
@@ -1313,26 +1911,26 @@ export const costs = {
         "name": "SERVICEKIT-V1-E0 · Foundation",
         "product": {
           "actual": {
-            "tokens": 1043394,
-            "build": 0.71,
+            "tokens": 647624,
+            "build": 0.44,
             "rework": 0.0,
-            "total": 0.71
+            "total": 0.44
           },
           "projected": 6.32
         },
         "engineering": {
           "actual": {
-            "tokens": 347798,
-            "build": 0.24,
+            "tokens": 215875,
+            "build": 0.15,
             "rework": 0.0,
-            "total": 0.24
+            "total": 0.15
           },
           "projected": 101.29
         },
         "grand": {
-          "actual": 0.95,
+          "actual": 0.59,
           "projected": 107.61,
-          "total": 108.56
+          "total": 108.2
         }
       },
       {
@@ -1357,26 +1955,26 @@ export const costs = {
         "name": "IDENTITY-V1-E1 · Accounts with AWS Cognito",
         "product": {
           "actual": {
-            "tokens": 17012994,
-            "build": 8.75,
+            "tokens": 16232419,
+            "build": 8.02,
             "rework": 19.15,
-            "total": 27.9
+            "total": 27.17
           },
           "projected": 10.52
         },
         "engineering": {
           "actual": {
-            "tokens": 25519386,
-            "build": 8.38,
+            "tokens": 14140314,
+            "build": 5.16,
             "rework": 6.38,
-            "total": 14.76
+            "total": 11.55
           },
           "projected": 148.78
         },
         "grand": {
-          "actual": 42.66,
+          "actual": 38.72,
           "projected": 159.3,
-          "total": 201.96
+          "total": 198.02
         }
       },
       {
@@ -1428,26 +2026,26 @@ export const costs = {
         "name": "EXTRACTION-V1-E3 · Extraction with Claude",
         "product": {
           "actual": {
-            "tokens": 48708366,
-            "build": 11.66,
+            "tokens": 33642357,
+            "build": 8.06,
             "rework": 0.0,
-            "total": 11.66
+            "total": 8.06
           },
           "projected": 16.86
         },
         "engineering": {
           "actual": {
-            "tokens": 14831702,
-            "build": 3.61,
+            "tokens": 15369140,
+            "build": 3.89,
             "rework": 0.0,
-            "total": 3.61
+            "total": 3.89
           },
           "projected": 218.4
         },
         "grand": {
-          "actual": 15.27,
+          "actual": 11.95,
           "projected": 235.26,
-          "total": 250.53
+          "total": 247.21
         }
       },
       {
@@ -1455,26 +2053,26 @@ export const costs = {
         "name": "REVIEW-V1-E4 · Human review of low-confidence fields",
         "product": {
           "actual": {
-            "tokens": 15559762,
-            "build": 1.3,
+            "tokens": 23092767,
+            "build": 3.1,
             "rework": 1.89,
-            "total": 3.19
+            "total": 4.99
           },
           "projected": 8.42
         },
         "engineering": {
           "actual": {
-            "tokens": 5186588,
-            "build": 0.43,
+            "tokens": 13257029,
+            "build": 2.52,
             "rework": 0.63,
-            "total": 1.06
+            "total": 3.15
           },
           "projected": 88.64
         },
         "grand": {
-          "actual": 4.25,
+          "actual": 8.14,
           "projected": 97.06,
-          "total": 101.31
+          "total": 105.2
         }
       },
       {
@@ -1570,26 +2168,26 @@ export const costs = {
         "name": "DOCFLOW-V1-E5 · JSON review, metadata and CSV",
         "product": {
           "actual": {
-            "tokens": 2001352,
-            "build": 0.71,
+            "tokens": 9534357,
+            "build": 2.51,
             "rework": 0.0,
-            "total": 0.71
+            "total": 2.51
           },
           "projected": 8.42
         },
         "engineering": {
           "actual": {
-            "tokens": 667118,
-            "build": 0.24,
+            "tokens": 3178119,
+            "build": 0.84,
             "rework": 0.0,
-            "total": 0.24
+            "total": 0.84
           },
           "projected": 72.82
         },
         "grand": {
-          "actual": 0.95,
+          "actual": 3.35,
           "projected": 81.24,
-          "total": 82.19
+          "total": 84.59
         }
       },
       {
@@ -1750,26 +2348,26 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 89557064,
-            "build": 15.66,
-            "rework": 10.12,
-            "total": 25.78
+            "tokens": 94695356,
+            "build": 17.0,
+            "rework": 9.88,
+            "total": 26.88
           },
           "projected": 56.98
         },
         "engineering": {
           "actual": {
-            "tokens": 159900327,
-            "build": 30.12,
+            "tokens": 153093405,
+            "build": 28.11,
             "rework": 35.8,
-            "total": 65.92
+            "total": 63.91
           },
           "projected": 126.64
         },
         "grand": {
-          "actual": 91.7,
+          "actual": 90.79,
           "projected": 183.62,
-          "total": 275.32
+          "total": 274.41
         }
       },
       {
@@ -1786,17 +2384,17 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 27267791,
-            "build": 7.13,
+            "tokens": 38615496,
+            "build": 9.91,
             "rework": 0.0,
-            "total": 7.13
+            "total": 9.91
           },
           "projected": null
         },
         "grand": {
-          "actual": 10.81,
+          "actual": 13.59,
           "projected": null,
-          "total": 10.81
+          "total": 13.59
         }
       },
       {
@@ -1881,26 +2479,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 749733602,
-          "build": 163.17,
+          "tokens": 755571059,
+          "build": 164.77,
           "rework": 87.53,
-          "total": 316.73
+          "total": 318.37
         },
         "projected": 456.78
       },
       "engineering": {
         "actual": {
-          "tokens": 515064242,
-          "build": 121.09,
+          "tokens": 520574491,
+          "build": 122.24,
           "rework": 65.5,
-          "total": 226.03
+          "total": 227.17
         },
         "projected": 1557.46
       },
       "grand": {
-        "actual": 542.76,
+        "actual": 545.54,
         "projected": 2014.24,
-        "total": 2557.0
+        "total": 2559.78
       }
     },
     "roadmap": {

@@ -97,3 +97,18 @@ def test_projected_split_by_phase():
              "tokens": 12.0, "tokensBySide": {"product": 2.0, "engineering": 10.0}}]
     assert bc.side_tokens(proj[0], "product") == 2.0 and bc.side_tokens(proj[0], "engineering") == 10.0
     assert bc.side_tokens({"tokens": 5.0, "owner": "product"}, "engineering") == 0
+
+
+def test_shared_entry_split_by_size():
+    """A ledger entry naming several stories is shared over them by their days, each in its own story (PR #363)."""
+    rows = [{"session": "s", "n": 1, "area": "IDENTITY-V1-E1-09-E4-05", "kind": "build", "tokens": 90, "cost_usd": 9.0}]
+    names = {"IDENTITY-V1-E1-09-E4-05": "IDENTITY-V1-E1-09, REVIEW-V1-E4-05 · UI components"}
+    classes = {"stories": {"IDENTITY-V1-E1-09-E4-05": {"product": 0.0, "why": "code"}}}
+    out, names2, classes2 = bc.split_shared(rows, names, classes, {"IDENTITY-V1-E1-09": 2, "REVIEW-V1-E4-05": 1},
+                                            {"IDENTITY-V1-E1-09": "Account screens", "REVIEW-V1-E4-05": "Admin"})
+    by = {r["area"]: r for r in out}
+    assert by["IDENTITY-V1-E1-09"]["cost_usd"] == 6.0 and by["REVIEW-V1-E4-05"]["cost_usd"] == 3.0
+    assert sum(r["tokens"] for r in out) == 90
+    assert names2["REVIEW-V1-E4-05"] == "REVIEW-V1-E4-05 · Admin"
+    assert classes2["stories"]["REVIEW-V1-E4-05"]["product"] == 0.0
+    assert "REVIEW-V1-E4-05" not in classes["stories"]  # the input is not changed

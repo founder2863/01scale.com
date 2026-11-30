@@ -4896,9 +4896,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 6931478,
-      "output_tokens": 12189,
-      "cost_usd": 1.7529
+      "tokens": 8108422,
+      "output_tokens": 15061,
+      "cost_usd": 2.0758
+    },
+    {
+      "session": "310b4d6f",
+      "n": 19,
+      "ts": "2026-11-30T01:41:31.011Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Usage cost and Cost of reading one document fold under What I actually pay; combined ledger entries shared over their stories by size, each in its own epic (AC6, AC8; Nikhil on PR #363)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 10170761,
+      "output_tokens": 13246,
+      "cost_usd": 2.4529
     }
   ]
 }

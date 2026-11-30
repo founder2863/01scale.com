@@ -48,13 +48,13 @@ export const totalCost = {
     "01SCALE-V1-E8": "Total Cost pages on How It's Built"
   },
   "soFar": {
-    "tokensSpent": 539.0,
+    "tokensSpent": 541.78,
     "tokensPending": 23,
     "stories": 119,
     "productDays": 363.0,
     "devDays": 201.0,
     "humanCost": 564000,
-    "storyTokenCost": 317.57,
+    "storyTokenCost": 320.35,
     "built": [
       {
         "id": "01SCALE-V1-E0-00",
@@ -473,7 +473,7 @@ export const totalCost = {
         "productDays": 1.0,
         "devDays": 3.0,
         "cost": 4000,
-        "tokenCost": 7.13,
+        "tokenCost": 9.91,
         "basis": "two sizes"
       },
       {
