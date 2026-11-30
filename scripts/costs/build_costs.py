@@ -15,7 +15,7 @@ Definitions
 Product and Engineering (CORE-V1-E8-16, Nikhil's rules of 27 Nov 2026): every ledger row is counted
 toward Product, Engineering or both, by docs/process/token-classes.json. So far comes from the
 ledger; projected comes from the latest roadmap's cost by story, read from
-app/how-its-built/total-cost.ts (each remaining story follows the roadmap's owner).
+app/how-its-built/total-cost.ts (each remaining story's product and engineering tokens, from roadmap v7).
 Scaffolding is shown as "pre-requisites" under each side.
 
 Run from the repo root:  npm run costs   (after `npm run total-cost` when the roadmap changes)
@@ -34,6 +34,36 @@ TOTAL_COST = "app/how-its-built/total-cost.ts"
 SIDES = ("product", "engineering")
 
 
+def split_shared(rows, names, classes, story_days, story_titles):
+    """A ledger entry that names several stories ("IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, …", built
+    together in one request) is shared over them by their two sizes, each share on its own story and
+    so in its own epic (Nikhil on PR #363); the rows' totals do not change. Returns the rows to roll
+    up by story, the story names for the shares, and the classes with each share classed like the
+    entry it came from. Pure: the ledger is not changed."""
+    import human_costs  # noqa: E402  (same folder: the parser of a ledger entry's story IDs)
+    known = list(story_days)
+    names = dict(names)
+    classes = {**classes, "stories": dict(classes["stories"])}
+    out = []
+    for r in rows:
+        ids = [] if r["kind"] == "scaffolding" else human_costs.ledger_story_ids(names.get(r["area"], ""), known)
+        if len(ids) < 2:
+            out.append(r)
+            continue
+        weights = [story_days[i] or 0 for i in ids]
+        if not sum(weights):
+            weights = [1] * len(ids)
+        for sid, w in zip(ids, weights):
+            share = w / sum(weights)
+            out.append({**r, "area": sid, "tokens": r["tokens"] * share,
+                        "cost_usd": None if r["cost_usd"] is None else r["cost_usd"] * share, "sharedFrom": r["area"]})
+            # A share takes its story's own name, also where the entry's key is one of its stories.
+            if sid not in names or sid == r["area"]:
+                names[sid] = f"{sid} · {story_titles.get(sid, '')}".rstrip(" ·")
+            classes["stories"].setdefault(sid, classes["stories"][r["area"]])
+    return out, names, classes
+
+
 def money(x):
     return None if x is None else round(x, 2)
 
@@ -49,6 +79,14 @@ def product_share(row, classes):
     if entry is None:
         raise SystemExit(f"costs: pre-requisite row {row['session']}#{row['n']} ({row['area']}) is not classified in {CLASSES}")
     return entry["product"]
+
+
+def side_tokens(b, side):
+    """A remaining story's projected tokens on one side: per phase since roadmap v7
+    (CORE-V1-E8-18, `tokensBySide`), else all of it on its owner's side (roadmaps up to v6)."""
+    if "tokensBySide" in b:
+        return b["tokensBySide"].get(side, 0)
+    return b["tokens"] if b.get("owner") == side else 0
 
 
 def by_side(rows, names, classes, overhead, projected):
@@ -101,7 +139,7 @@ def by_side(rows, names, classes, overhead, projected):
         prereq_cost = sum(a["cost"] for a in o["prereq"])
         for a in o["prereq"]:
             a["cost"] = money(a["cost"])
-        remaining = sorted((b for b in projected if b["owner"] == side), key=lambda b: b["id"])
+        remaining = sorted((b for b in projected if side_tokens(b, side) > 0), key=lambda b: b["id"])
         o["storyTotals"] = {"tokens": sum(s["tokens"] for s in o["stories"]), "cost": money(story_cost),
                             "buildCost": money(sum(s["buildCost"] for s in o["stories"])),
                             "reworkCost": money(sum(s["reworkCost"] for s in o["stories"])),
@@ -109,9 +147,9 @@ def by_side(rows, names, classes, overhead, projected):
         o["prereqTotals"] = {"requests": sum(a["requests"] for a in o["prereq"]),
                              "tokens": sum(a["tokens"] for a in o["prereq"]), "cost": money(prereq_cost)}
         o["projected"] = [{"id": b["id"], "title": b["title"], "size": b["size"], "issue": b["issue"],
-                           "cost": b["tokens"]} for b in remaining]
+                           "cost": side_tokens(b, side)} for b in remaining]
         o["soFar"] = money(story_cost + prereq_cost)
-        o["projectedCost"] = money(sum(b["tokens"] for b in remaining))
+        o["projectedCost"] = money(sum(side_tokens(b, side) for b in remaining))
         o["projectedStories"] = len(remaining)
         o["total"] = money(story_cost + prereq_cost + sum(b["tokens"] for b in remaining))
     return out
@@ -153,8 +191,9 @@ def by_epic(rows, classes, sides, projected, epic_names):
             a[r["kind"]] += (r["cost_usd"] or 0) * w
             a["any"] = True
     for b in projected:
-        key = (b["epic"], b["owner"])
-        proj[key] = proj.get(key, 0) + b["tokens"]
+        for side in SIDES:
+            if side_tokens(b, side) > 0:
+                proj[(b["epic"], side)] = proj.get((b["epic"], side), 0) + side_tokens(b, side)
 
     def cell(epic, side):
         a = acc.get((epic, side))
@@ -214,11 +253,20 @@ def read_ts(path):
 def main():
     ledger = json.load(open(LEDGER))
     rows = ledger["requests"]
-    names = ledger["stories"]
+    classes = json.load(open(CLASSES, encoding="utf-8"))
+    # Every V1 story's days (both sizes) and title, to share combined ledger entries by size.
+    import human_costs  # noqa: E402
+    cm = json.load(open("docs/process/cost-model.json", encoding="utf-8"))
+    parsed = [s for path in cm["scope"]["epics_files"] for s in human_costs.parse_epics(open(path, encoding="utf-8").read())]
+    per = cm["person_days_per_size"]
+    story_days = {s["id"]: (sum(0 if x == "none" else per[x] for x in s["sizes"].values()) if s.get("sizes")
+                            else per.get(s["size"] or "", 0)) for s in parsed}
+    story_rows, names, classes = split_shared(rows, ledger["stories"], classes, story_days,
+                                              {s["id"]: s["title"] for s in parsed})
 
     stories = []
     for key, name in names.items():
-        mine = [r for r in rows if r["area"] == key]
+        mine = [r for r in story_rows if r["area"] == key]
         if not mine:
             continue
         build = [r for r in mine if r["kind"] == "build"]
@@ -239,6 +287,9 @@ def main():
             "totalCost": money(bc + rc),
             "yield": round(100 * bt / (bt + rt)) if bt + rt else None,
             "pending": pending,
+            # Built together with other stories in one ledger entry, shared by size (Nikhil on PR #363).
+            "sharedFrom": sorted({ledger["stories"].get(r["sharedFrom"], r["sharedFrom"]).split(" · ")[0]
+                                  for r in mine if r.get("sharedFrom")}),
         })
 
     areas = []
@@ -344,11 +395,23 @@ def main():
     }
 
     # Product and Engineering, so far and projected (CORE-V1-E8-16).
-    classes = json.load(open(CLASSES, encoding="utf-8"))
     total_cost = read_ts(TOTAL_COST) if os.path.exists(TOTAL_COST) else None
     projected = total_cost["projected"]["byStory"] if total_cost else []
-    sides = by_side(rows, names, classes, overhead, projected)
-    grid = by_epic(rows, classes, sides, projected, products.epic_names())
+    sides = by_side(story_rows, names, classes, overhead, projected)
+    grid = by_epic(story_rows, classes, sides, projected, products.epic_names())
+    # Each story's Product and Engineering share, on the Total Cost tab's story table (Nikhil on
+    # PR #363): the same figures as the Token Costs table, by the classification in token-classes.json
+    # (per request phase tags from CORE-V1-E8-18's PR 3 on).
+    for s in stories:
+        s["epic"] = epic_of(s["key"], classes)  # the epic row it rolls up to (Nikhil on PR #363)
+        for side in SIDES:
+            mine = next((x for x in sides[side]["stories"] if x["key"] == s["key"]), None)
+            s[f"{side}Tokens"] = mine["tokens"] if mine else 0
+            s[f"{side}Cost"] = mine["totalCost"] if mine else 0
+    side_scaffolding = {side: {"tokens": sides[side]["prereqTotals"]["tokens"], "cost": sides[side]["prereqTotals"]["cost"]}
+                        for side in SIDES}
+    side_totals = {side: {"tokens": sides[side]["storyTotals"]["tokens"] + sides[side]["prereqTotals"]["tokens"],
+                          "cost": sides[side]["soFar"]} for side in SIDES}
     split = {
         **grid,
         "roadmap": total_cost["version"] if total_cost else None,
@@ -363,6 +426,9 @@ def main():
         "scaffolding": areas,
         "scaffoldingTotals": scaffolding_totals,
         "totals": totals,
+        "scaffoldingBySide": side_scaffolding,
+        "epicNames": {**products.epic_names(), **EXTRA_ROWS},
+        "totalsBySide": side_totals,
         "byKind": by_kind,
         "mistakes": mistakes,
         "split": split,
@@ -403,7 +469,7 @@ def main():
         return "—" if x is None else f"{x / 1e6:.1f}M"
 
     lines += ["", "## By epic: Product and Engineering", "",
-              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
+              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, each story's product phase on the Product side and its engineering phase on the Engineering side (CORE-V1-E8-18); the roadmap gives one figure per phase, so projected tokens, build and rework show —.", "",
               "| Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in grid["rows"] + [grid["prereq"], grid["total"]]:

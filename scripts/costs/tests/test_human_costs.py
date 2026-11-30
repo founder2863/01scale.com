@@ -23,7 +23,8 @@ SAMPLE = """# Sample epics
 
 MODEL = {
     "person_days_per_size": {"S": 3, "M": 8, "L": 15},
-    "rates_usd_per_person_day": {"engineer": {"rate": 1000, "source": "test", "assumption": True}},
+    "rates_usd_per_person_day": {"engineer": {"rate": 1000, "source": "test", "assumption": True},
+                                 "product_manager": {"rate": 800, "source": "test", "assumption": True}},
     "default_role": "engineer",
     "scope": {"epics_files": [], "exclude_epics": ["01SCALE-V1-E8"], "why": "test"},
     "done": {"fetched": "2026-11-22", "stories": [
@@ -132,3 +133,31 @@ def test_two_sizes_counted_in_full():
     assert rows["SERVICEKIT-V1-E0-07"]["size"] == "product S · engineering L"
     assert rows["SERVICEKIT-V1-E0-03"]["personDays"] == 3
     assert rows["CORE-V1-E0-00"]["personDays"] == 1
+
+
+def test_two_rates():
+    """CORE-V1-E8-18: product days at the product manager rate, engineering days at the engineer rate."""
+    model = dict(MODEL, person_days_per_size={"XS": 1, "S": 3, "M": 8, "L": 15})
+    rows = {r["id"]: r for r in hc.build(model, hc.parse_epics(TWO_PHASE), None)["stories"]}
+    assert rows["SERVICEKIT-V1-E0-07"]["cost"] == 3 * 800 + 15 * 1000
+    assert rows["SERVICEKIT-V1-E0-07"]["productDays"] == 3 and rows["SERVICEKIT-V1-E0-07"]["engineeringDays"] == 15
+    assert rows["CORE-V1-E0-00"]["cost"] == 800
+
+
+def test_epic_rows_allocated_by_product_days():
+    """An epic-level ledger entry named in token_allocation goes to its stories by product days."""
+    text = """## E1 · Identity
+### IDENTITY-V1-E1-11 · Design: API spec
+- **Sizes:** product M · engineering none
+### IDENTITY-V1-E1-16 · Design: Read Me
+- **Sizes:** product XS · engineering none
+"""
+    model = dict(MODEL, person_days_per_size={"XS": 1, "S": 3, "M": 8, "L": 15},
+                 token_allocation={"areas": {"IDENTITY-V1-E1": {"stories": ["IDENTITY-V1-E1-11", "IDENTITY-V1-E1-16"]}}})
+    ledger = {"stories": {"IDENTITY-V1-E1": "IDENTITY-V1-E1 · Login design"},
+              "requests": [{"area": "IDENTITY-V1-E1", "kind": "build", "cost_usd": 9.0}]}
+    d = hc.build(model, hc.parse_epics(text), ledger)
+    rows = {r["id"]: r for r in d["stories"]}
+    assert rows["IDENTITY-V1-E1-11"]["tokenCost"] == 8.0
+    assert rows["IDENTITY-V1-E1-16"]["tokenCost"] == 1.0
+    assert not d["ledgerUnassigned"]

@@ -101,12 +101,16 @@ def ledger_story_ids(name, known_ids):
     return [i for i in ids if i in known_ids]
 
 
-def measured_token_costs(ledger, stories):
+def measured_token_costs(ledger, stories, allocation=None):
     """Measured build + rework cost per story (the same figure as the Token Costs table).
     An entry that covers several stories is split by their person-days (equally if any
-    is TBD), and each share is marked shared."""
+    is TBD), and each share is marked shared. An epic-level entry named in `allocation`
+    (CORE-V1-E8-18: the design rows recorded per epic before the design had stories) goes to
+    the stories listed there, split by their product days."""
     known = [s["id"] for s in stories]
     days = {s["id"]: s["personDays"] for s in stories}
+    product_days = {s["id"]: s.get("productDays") for s in stories}
+    allocation = allocation or {}
     per_story, unassigned = {}, []
     for key, name in ledger["stories"].items():
         rows = [r for r in ledger["requests"] if r["area"] == key and r["kind"] in ("build", "rework")]
@@ -116,11 +120,14 @@ def measured_token_costs(ledger, stories):
         cost = sum(priced) if priced else None  # None: the tool has not priced any of it yet
         pending = len(priced) < len(rows)
         ids = ledger_story_ids(name, known)
+        by_product = False
+        if not ids and key in allocation:
+            ids, by_product = [i for i in allocation[key]["stories"] if i in known], True
         if not ids:
             unassigned.append({"key": key, "name": name, "cost": money(cost), "pending": pending})
             continue
-        weights = [days[i] for i in ids]
-        if any(w is None for w in weights):
+        weights = [(product_days if by_product else days)[i] for i in ids]
+        if any(w is None for w in weights) or not sum(weights):
             weights = [1] * len(ids)
         for sid, w in zip(ids, weights):
             entry = per_story.setdefault(sid, {"cost": None, "shared": False, "pending": False, "keys": []})
@@ -156,17 +163,26 @@ def build(model, stories, ledger):
     role = model["default_role"]
     rate_info = model["rates_usd_per_person_day"][role]
     rate = rate_info["rate"]
+    # CORE-V1-E8-18: product days at the product manager rate, engineering days at the engineer rate.
+    pm_rate = model["rates_usd_per_person_day"]["product_manager"]["rate"]
+    eng_rate = model["rates_usd_per_person_day"]["engineer"]["rate"]
     excluded_epics = set(model["scope"].get("exclude_epics", []))
     done = {d["id"]: d for d in model["done"]["stories"]}
 
     for s in stories:
         if s.get("sizes"):  # two sizes (CORE-V1-E8-18): both phases, "none" is 0 days
             p, e = s["sizes"]["product"], s["sizes"]["engineering"]
-            s["personDays"] = sum(0 if x == "none" else days_per_size[x] for x in (p, e))
+            s["productDays"] = 0 if p == "none" else days_per_size[p]
+            s["engineeringDays"] = 0 if e == "none" else days_per_size[e]
+            s["personDays"] = s["productDays"] + s["engineeringDays"]
+            s["cost"] = s["productDays"] * pm_rate + s["engineeringDays"] * eng_rate
             s["size"] = f"product {p} · engineering {e}"
-        else:
+        else:  # one size (before CORE-V1-E8-18): engineering work at the default rate
             s["personDays"] = days_per_size.get(s["size"]) if s["size"] else None
-    tokens, unassigned = measured_token_costs(ledger, stories) if ledger else ({}, [])
+            s["productDays"], s["engineeringDays"] = (0, s["personDays"]) if s["personDays"] is not None else (None, None)
+            s["cost"] = None if s["personDays"] is None else s["personDays"] * rate
+    alloc = model.get("token_allocation", {}).get("areas", {})
+    tokens, unassigned = measured_token_costs(ledger, stories, alloc) if ledger else ({}, [])
 
     rows = []
     for s in stories:
@@ -179,7 +195,9 @@ def build(model, stories, ledger):
             "epic": s["epic"],
             "size": s["size"] or "TBD",
             "personDays": s["personDays"],
-            "cost": None if s["personDays"] is None else s["personDays"] * rate,
+            "productDays": s["productDays"],
+            "engineeringDays": s["engineeringDays"],
+            "cost": s["cost"],
             "done": bool(d),
             "issue": d["issue"] if d else None,
             "closed": d["closed"] if d else None,
@@ -196,6 +214,8 @@ def build(model, stories, ledger):
         return {
             "stories": len(sel),
             "personDays": sum(r["personDays"] for r in sized),
+            "productDays": sum(r["productDays"] for r in sized),
+            "engineeringDays": sum(r["engineeringDays"] for r in sized),
             "cost": sum(r["cost"] for r in sized),
             "tokenCost": money(sum(r["tokenCost"] or 0 for r in sel)),
             "tbd": [r["id"] for r in sel if r["personDays"] is None],
@@ -215,6 +235,7 @@ def build(model, stories, ledger):
         "updated": model["done"]["fetched"],
         "rate": {"role": role, "usdPerPersonDay": rate, "assumption": rate_info.get("assumption", True),
                  "source": rate_info.get("source", "")},
+        "rates": {"productManager": pm_rate, "engineer": eng_rate},
         "personDaysPerSize": days_per_size,
         "scope": model["scope"]["why"],
         "soFar": totals([r for r in in_scope if r["done"]]),
@@ -256,7 +277,9 @@ def main(argv):
 
     so_far, proj = data["soFar"], data["projected"]
     rate = data["rate"]["usdPerPersonDay"]
-    print(f"Rate: ${rate:,} per person-day ({data['rate']['role']}, assumption until CORE-V1-E8-02)")
+    rs = data["rates"]
+    print(f"Rates: product manager ${rs['productManager']:,}, engineer ${rs['engineer']:,} per person-day "
+          f"(assumptions until CORE-V1-E8-02); product days at the first, engineering days at the second")
     print(f"So far:    {so_far['stories']} done stories, {so_far['personDays']} person-days, ${so_far['cost']:,}")
     print(f"Projected: {proj['stories']} stories, {proj['personDays']} person-days, ${proj['cost']:,}")
     if proj["tbd"]:

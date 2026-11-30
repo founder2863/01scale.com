@@ -62,7 +62,8 @@
     "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
     "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
     "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component"
+    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component",
+    "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product"
   },
   "sessions": [
     {
@@ -4812,7 +4813,7 @@
       ],
       "tokens": 18397848,
       "output_tokens": 106470,
-      "cost_usd": 7.5219
+      "cost_usd": 7.5249
     },
     {
       "session": "310b4d6f",
@@ -4824,9 +4825,122 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 18154886,
-      "output_tokens": 53555,
-      "cost_usd": 5.4471
+      "tokens": 20344977,
+      "output_tokens": 60604,
+      "cost_usd": 6.0846
+    },
+    {
+      "session": "310b4d6f",
+      "n": 14,
+      "ts": "2026-11-30T00:42:05.652Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2c: human cost and Total Cost on two sizes, projected tokens per phase, epic design rows allocated; 71 backfilled issues closed with their costs (by a helper agent) and epic #270",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 22704963,
+      "output_tokens": 80409,
+      "cost_usd": 6.206
+    },
+    {
+      "session": "310b4d6f",
+      "n": 15,
+      "ts": "2026-11-30T01:05:10.973Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost tables: Product effort and Engineering effort columns instead of one combined size (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3573868,
+      "output_tokens": 6545,
+      "cost_usd": 0.9872
+    },
+    {
+      "session": "310b4d6f",
+      "n": 16,
+      "ts": "2026-11-30T01:09:05.849Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost, tokens table: Product and Engineering tokens and cost per story, from the Token Costs classification (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 6280846,
+      "output_tokens": 10174,
+      "cost_usd": 1.5896
+    },
+    {
+      "session": "310b4d6f",
+      "n": 17,
+      "ts": "2026-11-30T01:13:53.992Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Cost tables at the epic level, grouped by product with subtotals; epics open to their stories on Total Cost (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 10481599,
+      "output_tokens": 21747,
+      "cost_usd": 2.7996
+    },
+    {
+      "session": "310b4d6f",
+      "n": 18,
+      "ts": "2026-11-30T01:28:19.010Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Collapsible What I actually pay, matching section headings; story 01SCALE-V1-E8-19 written, its issue created and closed; decisions comment on PR #363",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 8108422,
+      "output_tokens": 15061,
+      "cost_usd": 2.0758
+    },
+    {
+      "session": "310b4d6f",
+      "n": 19,
+      "ts": "2026-11-30T01:41:31.011Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Usage cost and Cost of reading one document fold under What I actually pay; combined ledger entries shared over their stories by size, each in its own epic (AC6, AC8; Nikhil on PR #363)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 12633312,
+      "output_tokens": 17891,
+      "cost_usd": 3.1019
+    },
+    {
+      "session": "310b4d6f",
+      "n": 20,
+      "ts": "2026-11-30T01:50:47.417Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "Check why combined rows still showed on the preview (an older deploy) and reword a share to name the stories it was built with (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4360809,
+      "output_tokens": 5114,
+      "cost_usd": 1.0509
+    },
+    {
+      "session": "310b4d6f",
+      "n": 21,
+      "ts": "2026-11-30T01:54:47.057Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "A shared story note on its own line under the story name (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1263074,
+      "output_tokens": 2385,
+      "cost_usd": 0.3339
     }
   ]
 }

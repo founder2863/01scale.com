@@ -2,7 +2,7 @@
 // Do not edit: change ROADMAP.md or the epics files, then run `npm run roadmap:v7`.
 
 export const roadmap = {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "version": {
     "id": "v7",
     "adds": [
@@ -1477,19 +1477,30 @@ export const roadmap = {
             "how": "backfilled",
             "issue": 331,
             "href": "https://github.com/founder2863/01scale.com/issues/331"
+          },
+          {
+            "id": "01SCALE-V1-E8-19",
+            "title": "Cost tables by epic, grouped by product",
+            "size": "product XS · engineering S",
+            "productDays": 1,
+            "engineeringDays": 3,
+            "date": "2026-11-30",
+            "how": "issue closed",
+            "issue": 364,
+            "href": "https://github.com/founder2863/01scale.com/issues/364"
           }
         ],
-        "productDays": 96,
-        "engineeringDays": 73
+        "productDays": 97,
+        "engineeringDays": 76
       }
     ],
     "totals": {
-      "stories": 126,
-      "productDays": 380,
-      "engineeringDays": 207,
+      "stories": 127,
+      "productDays": 381,
+      "engineeringDays": 210,
       "byHow": {
         "backfilled": 77,
-        "issue closed": 47,
+        "issue closed": 48,
         "built, no issue (AutoRep)": 2
       }
     }
@@ -10610,13 +10621,13 @@ export const roadmap = {
       "engineer": 1000
     },
     "tokens": {
-      "ratePerPersonDay": 0.788,
-      "measuredStories": 37,
-      "measuredDays": 307,
-      "soFar": 512.06,
-      "projectedProduct": 426.69,
-      "projectedEngineering": 1454.48,
-      "projected": 1881.17
+      "ratePerPersonDay": 0.844,
+      "measuredStories": 38,
+      "measuredDays": 311,
+      "soFar": 538.41,
+      "projectedProduct": 456.94,
+      "projectedEngineering": 1557.6,
+      "projected": 2014.54
     },
     "Without": {
       "productDays": 433.0,
@@ -10636,7 +10647,7 @@ export const roadmap = {
       "teamDays": 125,
       "productManagers": 2,
       "engineers": 3,
-      "total": 626881
+      "total": 627015
     }
   },
   "sprint": {
@@ -13058,9 +13069,9 @@ export const roadmap = {
     }
   ],
   "totals": {
-    "stories": 255,
-    "days": 1512,
-    "doneStories": 126,
+    "stories": 256,
+    "days": 1516,
+    "doneStories": 127,
     "remainingStories": 129,
     "remainingDays": 925,
     "remainingProductDays": 433,

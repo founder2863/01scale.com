@@ -655,18 +655,22 @@ def done_so_far(epics, cost_model, v7, issues):
     areas = v7["backfilled_ledger_areas"]
     pending_00 = []
     for sid, st in epics.items():
-        if not st["backfilled"] or sid in out:
+        # A backfilled story keeps the date its work was done, even once its issue is closed
+        # (its issue was closed after the work, in CORE-V1-E8-18's costs PR).
+        if not st["backfilled"] or (sid in out and out[sid]["how"] != "issue closed"):
             continue
+        closed_issue = out.get(sid, {}).get("issue")
         if sid in areas["stories"]:
             day = last_row.get(areas["stories"][sid])
         elif sid.endswith("-00"):
+            out.pop(sid, None)
             pending_00.append(sid)
             continue
         else:
             day = last_row.get(areas["design"].get(sid.split("-")[0], ""))
         if not day:
             fail(f"{sid} is backfilled but its work has no date in the ledger")
-        out[sid] = {"date": day, "how": "backfilled", "issue": issues.get(sid)}
+        out[sid] = {"date": day, "how": "backfilled", "issue": closed_issue or issues.get(sid)}
     written = v7["epic_written"]["dates"]
     for sid in pending_00:
         epic = PRODUCTS.epic_of(sid)

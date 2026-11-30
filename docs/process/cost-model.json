@@ -1,5 +1,5 @@
 {
-  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
+  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rates are Nikhil's decisions; since CORE-V1-E8-18 a story's product days are priced at the product manager rate and its engineering days at the engineer rate (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
   "person_days_per_size": {
     "XS": 1,
     "S": 3,
@@ -41,8 +41,13 @@
   "done": {
     "source": "Closed GitHub issues with state_reason completed, titled [ID] Title",
     "repo": "founder2863/01scale.com",
-    "fetched": "2026-11-28",
+    "fetched": "2026-11-30",
     "stories": [
+      {
+        "id": "01SCALE-V1-E0-00",
+        "issue": 351,
+        "closed": "2026-11-30"
+      },
       {
         "id": "01SCALE-V1-E0-10",
         "issue": 56,
@@ -189,6 +194,11 @@
         "closed": "2026-11-28"
       },
       {
+        "id": "01SCALE-V1-E8-00",
+        "issue": 352,
+        "closed": "2026-11-30"
+      },
+      {
         "id": "01SCALE-V1-E8-01",
         "issue": 126,
         "closed": "2026-11-22"
@@ -202,6 +212,16 @@
         "id": "01SCALE-V1-E8-11",
         "issue": 171,
         "closed": "2026-11-23"
+      },
+      {
+        "id": "01SCALE-V1-E8-19",
+        "issue": 364,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "CORE-V1-E0-00",
+        "issue": 326,
+        "closed": "2026-11-30"
       },
       {
         "id": "CORE-V1-E0-12",
@@ -234,6 +254,21 @@
         "closed": "2026-11-28"
       },
       {
+        "id": "CORE-V1-E0-58",
+        "issue": 324,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "CORE-V1-E0-59",
+        "issue": 325,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "CORE-V1-E8-00",
+        "issue": 327,
+        "closed": "2026-11-30"
+      },
+      {
         "id": "CORE-V1-E8-09",
         "issue": 156,
         "closed": "2026-11-22"
@@ -264,9 +299,189 @@
         "closed": "2026-11-27"
       },
       {
+        "id": "DELIVERY-V1-E7-00",
+        "issue": 338,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-04",
+        "issue": 312,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-05",
+        "issue": 313,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-06",
+        "issue": 314,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-07",
+        "issue": 315,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-08",
+        "issue": 316,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DELIVERY-V1-E7-09",
+        "issue": 317,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E0-00",
+        "issue": 339,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E10-00",
+        "issue": 344,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E11-00",
+        "issue": 345,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E12-00",
+        "issue": 346,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E13-00",
+        "issue": 347,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E14-00",
+        "issue": 348,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E15-00",
+        "issue": 349,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E16-00",
+        "issue": 350,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E2-00",
+        "issue": 340,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-00",
+        "issue": 341,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-06",
+        "issue": 318,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-07",
+        "issue": 319,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-08",
+        "issue": 320,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-09",
+        "issue": 321,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-10",
+        "issue": 322,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-11",
+        "issue": 323,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E7-00",
+        "issue": 342,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "DOCFLOW-V1-E9-00",
+        "issue": 343,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E0-00",
+        "issue": 334,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-00",
+        "issue": 335,
+        "closed": "2026-11-30"
+      },
+      {
         "id": "EXTRACTION-V1-E3-07",
         "issue": 165,
         "closed": "2026-11-22"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-11",
+        "issue": 294,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-12",
+        "issue": 295,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-13",
+        "issue": 296,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-14",
+        "issue": 297,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-15",
+        "issue": 298,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-16",
+        "issue": 299,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "GATEWAY-V1-E0-00",
+        "issue": 328,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "GATEWAY-V1-E1-00",
+        "issue": 329,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-00",
+        "issue": 332,
+        "closed": "2026-11-30"
       },
       {
         "id": "IDENTITY-V1-E1-09",
@@ -274,10 +489,240 @@
         "closed": "2026-11-22"
       },
       {
+        "id": "IDENTITY-V1-E1-11",
+        "issue": 282,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-12",
+        "issue": 283,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-13",
+        "issue": 284,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-14",
+        "issue": 285,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-15",
+        "issue": 286,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "IDENTITY-V1-E1-16",
+        "issue": 287,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-00",
+        "issue": 337,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-06",
+        "issue": 306,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-07",
+        "issue": 307,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-08",
+        "issue": 308,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-09",
+        "issue": 309,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-10",
+        "issue": 310,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "PAYMENT-V1-E6-11",
+        "issue": 311,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-00",
+        "issue": 336,
+        "closed": "2026-11-30"
+      },
+      {
         "id": "REVIEW-V1-E4-05",
         "issue": 166,
         "closed": "2026-11-22"
+      },
+      {
+        "id": "REVIEW-V1-E4-07",
+        "issue": 300,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-08",
+        "issue": 301,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-09",
+        "issue": 302,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-10",
+        "issue": 303,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-11",
+        "issue": 304,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "REVIEW-V1-E4-12",
+        "issue": 305,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-00",
+        "issue": 330,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "SVC-V1-E9-00",
+        "issue": 331,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-00",
+        "issue": 333,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-06",
+        "issue": 288,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-07",
+        "issue": 289,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-08",
+        "issue": 290,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-09",
+        "issue": 291,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-10",
+        "issue": 292,
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "UPLOAD-V1-E2-11",
+        "issue": 293,
+        "closed": "2026-11-30"
       }
     ]
+  },
+  "token_allocation": {
+    "why": "Ledger entries recorded per epic before the design had stories of their own go to the backfilled stories that now hold that work, split by product days (Nikhil, 29 Nov 2026, CORE-V1-E8-18): each epic's design rows to its design document stories; DESIGN-ALL to CORE-V1-E0-58 and ARCH-REVIEW to CORE-V1-E0-59. Read by scripts/costs/human_costs.py; the ledger rows themselves are not changed.",
+    "areas": {
+      "IDENTITY-V1-E1": {
+        "stories": [
+          "IDENTITY-V1-E1-11",
+          "IDENTITY-V1-E1-12",
+          "IDENTITY-V1-E1-13",
+          "IDENTITY-V1-E1-14",
+          "IDENTITY-V1-E1-15",
+          "IDENTITY-V1-E1-16"
+        ]
+      },
+      "UPLOAD-V1-E2": {
+        "stories": [
+          "UPLOAD-V1-E2-06",
+          "UPLOAD-V1-E2-07",
+          "UPLOAD-V1-E2-08",
+          "UPLOAD-V1-E2-09",
+          "UPLOAD-V1-E2-10",
+          "UPLOAD-V1-E2-11"
+        ]
+      },
+      "EXTRACTION-V1-E3": {
+        "stories": [
+          "EXTRACTION-V1-E3-11",
+          "EXTRACTION-V1-E3-12",
+          "EXTRACTION-V1-E3-13",
+          "EXTRACTION-V1-E3-14",
+          "EXTRACTION-V1-E3-15",
+          "EXTRACTION-V1-E3-16"
+        ]
+      },
+      "REVIEW-V1-E4": {
+        "stories": [
+          "REVIEW-V1-E4-07",
+          "REVIEW-V1-E4-08",
+          "REVIEW-V1-E4-09",
+          "REVIEW-V1-E4-10",
+          "REVIEW-V1-E4-11",
+          "REVIEW-V1-E4-12"
+        ]
+      },
+      "PAYMENT-V1-E6": {
+        "stories": [
+          "PAYMENT-V1-E6-06",
+          "PAYMENT-V1-E6-07",
+          "PAYMENT-V1-E6-08",
+          "PAYMENT-V1-E6-09",
+          "PAYMENT-V1-E6-10",
+          "PAYMENT-V1-E6-11"
+        ]
+      },
+      "DELIVERY-V1-E7": {
+        "stories": [
+          "DELIVERY-V1-E7-04",
+          "DELIVERY-V1-E7-05",
+          "DELIVERY-V1-E7-06",
+          "DELIVERY-V1-E7-07",
+          "DELIVERY-V1-E7-08",
+          "DELIVERY-V1-E7-09"
+        ]
+      },
+      "DOCFLOW-V1-E5": {
+        "stories": [
+          "DOCFLOW-V1-E5-06",
+          "DOCFLOW-V1-E5-07",
+          "DOCFLOW-V1-E5-08",
+          "DOCFLOW-V1-E5-09",
+          "DOCFLOW-V1-E5-10",
+          "DOCFLOW-V1-E5-11"
+        ]
+      },
+      "DESIGN-ALL": {
+        "stories": [
+          "CORE-V1-E0-58"
+        ]
+      },
+      "ARCH-REVIEW": {
+        "stories": [
+          "CORE-V1-E0-59"
+        ]
+      }
+    }
   }
 }
