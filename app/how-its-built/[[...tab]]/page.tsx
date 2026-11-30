@@ -30,6 +30,10 @@ function dollars(value: number) {
   return `$${value.toLocaleString("en-US")}`;
 }
 
+function btok(value: number) {
+  return `${(value / 1_000_000_000).toFixed(2)}B`;
+}
+
 function mtok(value: number) {
   return `${(value / 1_000_000).toFixed(1)}M`;
 }
@@ -250,7 +254,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               <span className="stat-label">Total</span>
             </div>
             <div className="stat">
-              <span className="stat-value">{mtok(costs.totals.tokens)}</span>
+              <span className="stat-value">{btok(costs.totals.tokens)}</span>
               <span className="stat-label">Tokens</span>
             </div>
             <div className="stat">
@@ -280,7 +284,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                   <span className="stat-label">Total</span>
                 </div>
                 <div className="stat">
-                  <span className="stat-value">{mtok(projected.totals.tokens)}</span>
+                  <span className="stat-value">{btok(projected.totals.tokens)}</span>
                   <span className="stat-label">Tokens</span>
                 </div>
                 <div className="stat">

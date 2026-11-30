@@ -914,9 +914,9 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 25,
-      "buildTokens": 94727479,
-      "reworkTokens": 14206632,
+      "requests": 26,
+      "buildTokens": 95036367,
+      "reworkTokens": 14826426,
       "buildCost": 30.89,
       "reworkCost": 5.23,
       "totalCost": 36.12,
@@ -926,7 +926,7 @@ export const costs = {
       "epic": "CORE-V1-E8",
       "productTokens": 52682586,
       "productCost": 19.44,
-      "engineeringTokens": 56251525,
+      "engineeringTokens": 57180207,
       "engineeringCost": 16.68
     },
     {
@@ -1647,8 +1647,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 358,
-    "tokens": 1083017342,
+    "requests": 359,
+    "tokens": 1083946024,
     "buildCost": 293.7,
     "reworkCost": 158.3,
     "cost": 452.0,
@@ -1699,17 +1699,17 @@ export const costs = {
     "cost": 106.27
   },
   "totals": {
-    "requests": 345,
-    "tokens": 1317982509,
+    "requests": 346,
+    "tokens": 1318911191,
     "cost": 558.27,
     "buildCost": 293.7,
     "reworkCost": 158.3,
     "scaffoldingCost": 106.27,
     "storyYield": 67,
     "overallYield": 55,
-    "pendingRequests": 27,
-    "pendingEstimate": 15.71,
-    "pendingEstimated": 21
+    "pendingRequests": 28,
+    "pendingEstimate": 15.95,
+    "pendingEstimated": 22
   },
   "scaffoldingBySide": {
     "product": {
@@ -1764,7 +1764,7 @@ export const costs = {
       "cost": 346.08
     },
     "engineering": {
-      "tokens": 667933802,
+      "tokens": 668862484,
       "cost": 212.2
     }
   },
@@ -1869,7 +1869,7 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 149272534,
+            "tokens": 150201216,
             "build": 32.26,
             "rework": 9.66,
             "total": 41.92
@@ -2728,7 +2728,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 667933800,
+          "tokens": 668862482,
           "build": 124.83,
           "rework": 48.04,
           "total": 212.2
