@@ -970,18 +970,18 @@ export const costs = {
       "name": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
       "requests": 7,
       "buildTokens": 41078047,
-      "reworkTokens": 5623883,
+      "reworkTokens": 6257674,
       "buildCost": 10.55,
-      "reworkCost": 1.38,
-      "totalCost": 11.94,
-      "yield": 88,
+      "reworkCost": 1.53,
+      "totalCost": 12.08,
+      "yield": 87,
       "pending": false,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E8",
       "productTokens": 0,
       "productCost": 0,
-      "engineeringTokens": 46701930,
-      "engineeringCost": 11.94
+      "engineeringTokens": 47335721,
+      "engineeringCost": 12.08
     },
     {
       "key": "CORE-V1-E0-06",
@@ -1648,10 +1648,10 @@ export const costs = {
   ],
   "storyTotals": {
     "requests": 347,
-    "tokens": 1052655547,
+    "tokens": 1053289338,
     "buildCost": 287.7,
-    "reworkCost": 154.4,
-    "cost": 442.1,
+    "reworkCost": 154.54,
+    "cost": 442.24,
     "yield": 67,
     "pending": true
   },
@@ -1682,9 +1682,9 @@ export const costs = {
     },
     {
       "name": "Process",
-      "requests": 66,
-      "tokens": 195522868,
-      "cost": 61.53
+      "requests": 67,
+      "tokens": 198712926,
+      "cost": 62.34
     },
     {
       "name": "Tool overhead (background calls)",
@@ -1694,17 +1694,17 @@ export const costs = {
     }
   ],
   "scaffoldingTotals": {
-    "requests": 120,
-    "tokens": 231576436,
-    "cost": 105.47
+    "requests": 121,
+    "tokens": 234766494,
+    "cost": 106.27
   },
   "totals": {
-    "requests": 332,
-    "tokens": 1284231983,
-    "cost": 547.57,
+    "requests": 333,
+    "tokens": 1288055832,
+    "cost": 548.52,
     "buildCost": 287.7,
-    "reworkCost": 154.4,
-    "scaffoldingCost": 105.47,
+    "reworkCost": 154.54,
+    "scaffoldingCost": 106.27,
     "storyYield": 67,
     "overallYield": 55,
     "pendingRequests": 23,
@@ -1713,8 +1713,8 @@ export const costs = {
   },
   "scaffoldingBySide": {
     "product": {
-      "tokens": 134575999,
-      "cost": 66.0
+      "tokens": 137766057,
+      "cost": 66.81
     },
     "engineering": {
       "tokens": 97000437,
@@ -1760,12 +1760,12 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 755571057,
-      "cost": 318.36
+      "tokens": 758761115,
+      "cost": 319.17
     },
     "engineering": {
-      "tokens": 528660923,
-      "cost": 229.21
+      "tokens": 529294714,
+      "cost": 229.35
     }
   },
   "byKind": {
@@ -1794,8 +1794,8 @@ export const costs = {
       "cost": 105.4,
       "share": 19,
       "median": 8.2,
-      "typical": 0.7,
-      "extra": 95.6
+      "typical": 0.71,
+      "extra": 95.49
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -2384,17 +2384,17 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 46701930,
+            "tokens": 47335721,
             "build": 10.55,
-            "rework": 1.38,
-            "total": 11.94
+            "rework": 1.53,
+            "total": 12.08
           },
           "projected": null
         },
         "grand": {
-          "actual": 15.62,
+          "actual": 15.76,
           "projected": null,
-          "total": 15.62
+          "total": 15.76
         }
       },
       {
@@ -2452,10 +2452,10 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 134575999,
+          "tokens": 137766057,
           "build": null,
           "rework": null,
-          "total": 66.0
+          "total": 66.81
         },
         "projected": null
       },
@@ -2469,9 +2469,9 @@ export const costs = {
         "projected": null
       },
       "grand": {
-        "actual": 105.47,
+        "actual": 106.28,
         "projected": null,
-        "total": 105.47
+        "total": 106.28
       }
     },
     "total": {
@@ -2479,26 +2479,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 755571059,
+          "tokens": 758761117,
           "build": 164.77,
           "rework": 87.53,
-          "total": 318.36
+          "total": 319.17
         },
         "projected": 456.78
       },
       "engineering": {
         "actual": {
-          "tokens": 528660925,
+          "tokens": 529294716,
           "build": 122.88,
-          "rework": 66.88,
-          "total": 229.21
+          "rework": 67.03,
+          "total": 229.35
         },
         "projected": 1557.46
       },
       "grand": {
-        "actual": 547.57,
+        "actual": 548.52,
         "projected": 2014.24,
-        "total": 2561.81
+        "total": 2562.76
       }
     },
     "roadmap": {

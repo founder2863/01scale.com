@@ -124,3 +124,14 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Projected tokens on the Token Costs table | Each remaining story's product-phase tokens on the Product side and its engineering-phase tokens on the Engineering side, from roadmap v7 (no longer the whole story on its owner's side). |
 | Epic-level design rows in the ledger | Allocated in `cost-model.json` (`token_allocation`) to the backfilled stories that hold that work, by product days; the ledger rows are unchanged. |
 | The 71 backfilled issues | Closed with their PRs, measured token cost and human cost; AutoRep's 6 backfilled stories have no issues. |
+
+### 2026-11-30 · PR 3: projected rates, filling the issue fields, a new session (CORE-V1-E8-18)
+
+**Decided by:** Nikhil, after PR #363 merged.
+
+| Question | Decision |
+|---|---|
+| Projected tokens per phase | Measured product and engineering rates (cost per person-day of each phase on done stories), applied to each remaining story's two sizes, plus 25% for questions and process until CORE-V1-E8-17. v6's ×3 engineering multiplier is dropped. |
+| Filling the six issue fields | A script (`npm run issue-fields`) computes the values into a data file; the `record-token-costs` skill has Claude apply the changed ones through the GitHub tools. No GitHub Action for now (it could not be tested from a cloud session and would need a token with issue-field access). |
+| Where PR 3 runs | A fresh session: this one had grown too long, and every step re-reads it. |
+
