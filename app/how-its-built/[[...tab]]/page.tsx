@@ -561,9 +561,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                   </div>
                 ))}
               </dl>
-            </details>
 
-            <h3 className="section-subtitle">Usage cost, by provider</h3>
+              <h4 className="cost-more-title">Usage cost, by provider</h4>
             <table className="cost-table cost-table-text">
               <thead>
                 <tr>
@@ -592,7 +591,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               </tfoot>
             </table>
 
-            <h3 className="section-subtitle">Cost of reading one document</h3>
+              <h4 className="cost-more-title">Cost of reading one document</h4>
             <div className="cards">
               {perExtraction.map((row) => (
                 <div className="card" key={row.model}>
@@ -610,6 +609,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               job. The month starts on Opus 5.5; when its $5 is used, Haiku 5.5
               takes over and the extraction page says so.
             </p>
+            </details>
           </div>
           )}
 
