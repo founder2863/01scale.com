@@ -914,9 +914,9 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 26,
-      "buildTokens": 95036367,
-      "reworkTokens": 14826426,
+      "requests": 27,
+      "buildTokens": 105338747,
+      "reworkTokens": 15137171,
       "buildCost": 30.89,
       "reworkCost": 5.23,
       "totalCost": 36.12,
@@ -926,7 +926,7 @@ export const costs = {
       "epic": "CORE-V1-E8",
       "productTokens": 52682586,
       "productCost": 19.44,
-      "engineeringTokens": 57180207,
+      "engineeringTokens": 67793332,
       "engineeringCost": 16.68
     },
     {
@@ -1647,8 +1647,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 359,
-    "tokens": 1083946024,
+    "requests": 360,
+    "tokens": 1094559149,
     "buildCost": 293.7,
     "reworkCost": 158.3,
     "cost": 452.0,
@@ -1699,17 +1699,17 @@ export const costs = {
     "cost": 106.27
   },
   "totals": {
-    "requests": 346,
-    "tokens": 1318911191,
+    "requests": 347,
+    "tokens": 1329524316,
     "cost": 558.27,
     "buildCost": 293.7,
     "reworkCost": 158.3,
     "scaffoldingCost": 106.27,
     "storyYield": 67,
-    "overallYield": 55,
-    "pendingRequests": 28,
-    "pendingEstimate": 15.95,
-    "pendingEstimated": 22
+    "overallYield": 56,
+    "pendingRequests": 29,
+    "pendingEstimate": 18.15,
+    "pendingEstimated": 23
   },
   "scaffoldingBySide": {
     "product": {
@@ -1764,7 +1764,7 @@ export const costs = {
       "cost": 346.08
     },
     "engineering": {
-      "tokens": 668862484,
+      "tokens": 679475609,
       "cost": 212.2
     }
   },
@@ -1869,7 +1869,7 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 150201216,
+            "tokens": 160814340,
             "build": 32.26,
             "rework": 9.66,
             "total": 41.92
@@ -2728,7 +2728,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 668862482,
+          "tokens": 679475606,
           "build": 124.83,
           "rework": 48.04,
           "total": 212.2

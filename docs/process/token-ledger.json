@@ -5575,10 +5575,27 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 619794,
-      "output_tokens": 1411,
+      "tokens": 930539,
+      "output_tokens": 1528,
       "cost_usd": null,
-      "estimated_usd": 0.1565,
+      "estimated_usd": 0.23,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 12,
+      "ts": "2026-11-30T03:26:54.492Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3c: npm run issue-fields computes the six issue fields of every story and epic issue (active time from request timestamps, measured and projected token cost); applied to all 275 issues through the GitHub tools (a subagent for 274); skill step, decision log, STATUS, test",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 10302380,
+      "output_tokens": 100021,
+      "cost_usd": null,
+      "estimated_usd": 2.1291,
       "phase": "engineering"
     }
   ]
