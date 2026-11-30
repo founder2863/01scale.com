@@ -59,10 +59,28 @@ type Forecast = {
 const forecast = roadmap.forecast as unknown as { Without: Forecast; With: Forecast };
 const sprint = roadmap.sprint;
 type PlanCost = { productDays: number; devDays: number; work: number; team: number; teamDays: number; productManagers: number; engineers: number; total: number };
-type Tokens = { ratePerPersonDay: number; measuredStories: number; measuredDays: number; soFar: number; projectedProduct: number; projectedEngineering: number; projected: number };
+type SizeTokens = { stories: number; tokens: number; outputTokens: number; basis: string; usd: number };
+type Tokens = {
+  bySize: { product: Record<string, SizeTokens>; engineering: Record<string, SizeTokens> };
+  overhead: number;
+  prices: { model: string; asOf: string; source: string; perMillion: { input: number; output: number; cache_read: number; cache_write: number } };
+  inputMix: { input: number; cache_read: number; cache_write: number };
+  inputMixTokens: number;
+  projectedTokens: number;
+  soFar: number;
+  projectedProduct: number;
+  projectedEngineering: number;
+  projected: number;
+};
 const cost = roadmap.cost as unknown as { rates: { productManager: number; engineer: number }; tokens: Tokens; Without: PlanCost; With: PlanCost };
 const tokensModel = roadmap.tokensModel;
 
+function mtok(n: number) {
+  return n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : `${(n / 1e6).toFixed(1)}M`;
+}
+function pct(x: number) {
+  return `${(x * 100).toFixed(x < 0.01 ? 2 : 1)}%`;
+}
 function dollars(n: number) {
   return "$" + Math.round(n).toLocaleString("en-US");
 }
@@ -546,10 +564,43 @@ export default function RoadmapV7View() {
         </table>
       </div>
       <p className="note">
-        <strong>Tokens:</strong> {tokensModel.why} The measured rate is ${cost.tokens.ratePerPersonDay.toFixed(2)} per
-        person-day ({cost.tokens.measuredStories} stories, {cost.tokens.measuredDays} person-days). Already spent so far:{" "}
-        {dollars(cost.tokens.soFar)}, on the Token Costs tab.
+        <strong>Tokens:</strong> {tokensModel.why} Prices: {cost.tokens.prices.model}, ${cost.tokens.prices.perMillion.input} input,
+        ${cost.tokens.prices.perMillion.output} output, ${cost.tokens.prices.perMillion.cache_read} cache read and $
+        {cost.tokens.prices.perMillion.cache_write} cache write per million tokens ({cost.tokens.prices.source}). Input tokens are{" "}
+        {pct(cost.tokens.inputMix.cache_read)} cache reads, {pct(cost.tokens.inputMix.cache_write)} cache writes and{" "}
+        {pct(cost.tokens.inputMix.input)} fresh input, measured on {mtok(cost.tokens.inputMixTokens)} tokens of the ledger.
+        Remaining stories: {mtok(cost.tokens.projectedTokens)} tokens. Already spent so far: {dollars(cost.tokens.soFar)}, on the
+        Token Costs tab.
       </p>
+      <div className="rm-compare-wrap">
+        <table className="cost-table cost-table-text rm-compare">
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              <th scope="col">Product phase: tokens per story</th>
+              <th scope="col">Engineering phase: tokens per story</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.keys(cost.tokens.bySize.product).map((size) => (
+              <tr key={size}>
+                <th scope="row">{size}</th>
+                {(["product", "engineering"] as const).map((side) => {
+                  const r = cost.tokens.bySize[side][size];
+                  return (
+                    <td key={side} data-label={side === "product" ? "Product phase" : "Engineering phase"}>
+                      {mtok(r.tokens)} · ${r.usd.toFixed(2)}{" "}
+                      <span className="rm-range">
+                        · {r.basis === "average" ? `average of ${r.stories} done ${r.stories === 1 ? "story" : "stories"}` : r.basis}
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h3 className="section-subtitle">Forecast: without and with Claude Code</h3>
       <p className="note">

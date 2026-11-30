@@ -532,42 +532,122 @@ def team_plan(groups, tables, order, errors, people, needs, wave0, est, key,
     }
 
 
-def token_projection(stories_by_id, needs, epics, model):
+PRICES = "docs/process/api-prices.json"
+INPUT_KINDS = ("input", "cache_read", "cache_write")
+
+
+def input_mix(ledger):
+    """The share of each kind of input token (fresh input, cache read, cache write), measured on the
+    ledger's sessions whose by-kind charge and rates are recorded for a single model."""
+    tot = dict.fromkeys(INPUT_KINDS, 0.0)
+    for s in ledger["sessions"]:
+        rates = s.get("rates_usd_per_million") or {}
+        if len(rates) != 1:
+            continue
+        rate = next(iter(rates.values()))
+        for k in INPUT_KINDS:
+            if rate.get(k):
+                tot[k] += s["by_kind_usd"][k] / rate[k] * 1e6
+    whole = sum(tot.values())
+    if not whole:
+        fail("no session in the ledger records its tokens by kind, so the input mix cannot be measured")
+    return {k: v / whole for k, v in tot.items()}, round(whole)
+
+
+def token_projection(stories_by_id, needs, epics, model, done):
     """The projected token cost of the remaining planned stories when working with Claude Code
-    (v6's rule, per phase in v7): the measured cost per person-day of the stories built so far
-    (token ledger, build and rework, both sizes of each measured story), times each remaining
-    story's product days, and three times it for its engineering days, plus the overhead for
-    questions and process."""
+    (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the
+    average of the done stories with the same size in that phase (their build and rework tokens,
+    each ledger request by its own phase), priced at the published API price list, plus the
+    overhead for questions and process (kept until CORE-V1-E8-17). A size with no done story yet
+    is scaled from the next smaller size by its days (L from M). Output tokens are priced at the
+    output price; the rest at the input mix measured in the ledger (fresh input, cache reads,
+    cache writes)."""
+    import human_costs  # noqa: E402  (scripts/costs: the measured tokens per story and phase)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
+    prices_cfg = json.load(open(PRICES, encoding="utf-8"))
+    price = prices_cfg["models"][prices_cfg["projection_model"]]
     per = model["person_days_per_size"]
-    measured = {}
-    for r in ledger["requests"]:
-        sid = PRODUCTS.new_id(r["area"])
-        st = epics.get(sid)
-        if r["kind"] in ("build", "rework") and st and st["product"]:
-            c = r["cost_usd"] if r["cost_usd"] is not None else (r.get("estimated_usd") or 0)
-            measured[sid] = measured.get(sid, 0) + c
-    days = sum(per[epics[sid]["product"]] + per[epics[sid]["engineering"]] for sid in measured)
-    rate = sum(measured.values()) / days if days else 0
-    so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])
-    tk = model["tokens"]
-    product = engineering = 0.0
+    stories = [{"id": sid, "productDays": per[st["product"]], "engineeringDays": per[st["engineering"]],
+                "personDays": per[st["product"]] + per[st["engineering"]]} for sid, st in epics.items()]
+    alloc = model.get("token_allocation", {}).get("areas", {})
+    m = {(kind, field): human_costs.measured_by_phase(ledger, stories, alloc, field, (kind,))
+         for kind in ("build", "rework") for field in ("tokens", "output_tokens")}
+    tokens = human_costs.measured_by_phase(ledger, stories, alloc, "tokens")
+    mix, mix_tokens = input_mix(ledger)
+    input_price = sum(mix[k] * price[k] for k in INPUT_KINDS)
+
+    def usd(toks, out):
+        return ((toks - out) * input_price + out * price["output"]) / 1e6
+
+    def got(kind, field, side, sid):
+        return (m[(kind, field)][side].get(sid, {}).get("cost") or 0)
+
+    sizes = [z for z in ("XS", "S", "M", "L") if z in per]
+    by_size = {}
+    for side in ("product", "engineering"):
+        rows = {}
+        for z in sizes:
+            ids = [sid for sid, t in tokens[side].items()
+                   if sid in done and (t["cost"] or 0) > 0 and epics[sid][side] == z]
+            if not ids:
+                continue
+            r = {"stories": len(ids), "basis": "average"}
+            for kind in ("build", "rework"):
+                tk = sum(got(kind, "tokens", side, i) for i in ids) / len(ids)
+                out = sum(got(kind, "output_tokens", side, i) for i in ids) / len(ids)
+                r[kind] = {"tokens": round(tk), "outputTokens": round(out), "usd": round(usd(tk, out), 4)}
+            rows[z] = r
+        for i, z in enumerate(sizes):
+            if z in rows:
+                continue
+            smaller = next((y for y in reversed(sizes[:i]) if y in rows and rows[y]["basis"] == "average"), None)
+            if not smaller:
+                fail(f"no done story with a {side} size of {z} or smaller to project from")
+            f = per[z] / per[smaller]
+            rows[z] = {"stories": 0, "basis": f"scaled from {smaller}"}
+            for kind in ("build", "rework"):
+                b = rows[smaller][kind]
+                rows[z][kind] = {"tokens": round(b["tokens"] * f), "outputTokens": round(b["outputTokens"] * f),
+                                 "usd": round(b["usd"] * f, 4)}
+        for r in rows.values():
+            r["tokens"] = r["build"]["tokens"] + r["rework"]["tokens"]
+            r["outputTokens"] = r["build"]["outputTokens"] + r["rework"]["outputTokens"]
+            r["usd"] = round(r["build"]["usd"] + r["rework"]["usd"], 4)
+        by_size[side] = rows
+    overhead = model["tokens"]["overhead"]
+    by_story = {}
     for sid in needs:
-        st = stories_by_id[sid]
-        product += st["productDays"] * rate * (1 + tk["overhead"]) * tk["product_multiplier"]
-        engineering += st["engineeringDays"] * rate * (1 + tk["overhead"]) * tk["engineering_multiplier"]
-    return {"ratePerPersonDay": round(rate, 3), "measuredStories": len(measured), "measuredDays": days,
+        st = epics[sid]
+        b = {"usd": {}, "tokens": {}, "build": {}, "rework": {}, "buildTokens": {}, "reworkTokens": {}}
+        for side in ("product", "engineering"):
+            r = by_size[side][st[side]] if st[side] != "none" else None
+            b["tokens"][side] = round(r["tokens"] * (1 + overhead)) if r else 0
+            b["buildTokens"][side] = round(r["build"]["tokens"] * (1 + overhead)) if r else 0
+            b["reworkTokens"][side] = round(r["rework"]["tokens"] * (1 + overhead)) if r else 0
+            b["build"][side] = round(r["build"]["usd"] * (1 + overhead), 2) if r else 0.0
+            b["rework"][side] = round(r["rework"]["usd"] * (1 + overhead), 2) if r else 0.0
+            b["usd"][side] = round(b["build"][side] + b["rework"][side], 2)
+        by_story[sid] = b
+    product = sum(b["usd"]["product"] for b in by_story.values())
+    engineering = sum(b["usd"]["engineering"] for b in by_story.values())
+    so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])
+    return {"bySize": by_size, "byStory": by_story, "overhead": overhead,
+            "prices": {"model": prices_cfg["projection_model"], "asOf": prices_cfg["as_of"],
+                       "source": prices_cfg["source"], "perMillion": price},
+            "inputMix": {k: round(v, 4) for k, v in mix.items()}, "inputMixTokens": mix_tokens,
+            "projectedTokens": sum(b["tokens"]["product"] + b["tokens"]["engineering"] for b in by_story.values()),
             "soFar": round(so_far, 2), "projectedProduct": round(product, 2),
             "projectedEngineering": round(engineering, 2), "projected": round(product + engineering, 2)}
 
 
-def plan_cost(est, needs, plan, plan_cc, rates, stories_by_id, epics, model):
+def plan_cost(est, needs, plan, plan_cc, rates, stories_by_id, epics, model, done):
     """The cost of each plan (v5): the work (product days at the product manager rate, engineering
     days at the engineer rate) and the team over the plan's length (everyone paid every working
     day, busy or not), plus, with Claude Code, the projected tokens."""
     pm, eng = rates["product_manager"], rates["engineer"]
     out = {"rates": {"productManager": pm, "engineer": eng},
-           "tokens": token_projection(stories_by_id, needs, epics, model)}
+           "tokens": token_projection(stories_by_id, needs, epics, model, done)}
     for key, p in (("Without", plan), ("With", plan_cc)):
         product = sum(est[s][f"product{key}"] for s in needs)
         dev = sum(est[s][f"dev{key}"] for s in needs)
@@ -851,13 +931,12 @@ def main(argv):
         "plan": plan,
         "planWithClaudeCode": plan_cc,
         "forecast": forecasts,
-        "cost": plan_cost(est, needs, plan, plan_cc, model["rates"], stories_by_id, epics, model),
+        "cost": plan_cost(est, needs, plan, plan_cc, model["rates"], stories_by_id, epics, model, done),
         "sprint": {k: sprint[k] for k in ("days", "max_crew", "swarm_overhead", "rollover_rates", "runs",
                                            "decision_days", "why", "swarm_why", "rollover_why", "decision_why",
                                            "rollover_sprint_fraction", "pm_lead_days", "pm_lead_why",
                                            "pm_rollover_why")},
-        "tokensModel": {"why": model["tokens"]["why"], "engineeringMultiplier": model["tokens"]["engineering_multiplier"],
-                        "overhead": model["tokens"]["overhead"]},
+        "tokensModel": {"why": model["tokens"]["why"], "overhead": model["tokens"]["overhead"]},
         "readiness": [{"id": sid, **r} for sid, r in ready.items() if not r["ready"] and sid in needs],
         "estimatesModel": {k: model["estimates"][k] for k in ("source", "with_claude_code_factor", "with_claude_code_why")},
         "estimateTotals": {k: sum(e[k] for e in est.values()) for k in

@@ -286,6 +286,19 @@
       "rates_usd_per_million": {},
       "id": "09150571-095e-52c2-8def-665bc7902165",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "af4e5f1e-be3d-5366-9a3e-5f119cc038a9",
+      "splits": []
     }
   ],
   "requests": [
@@ -5398,6 +5411,175 @@
       "cost_usd": null,
       "estimated_usd": 0.105,
       "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 1,
+      "ts": "2026-11-30T02:20:14.460Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: projected tokens per phase at measured product and engineering rates from done stories (roadmap v7, Total Cost), v6's x3 engineering multiplier dropped; test, skill step, roadmap method and STATUS",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5162423,
+      "output_tokens": 17830,
+      "cost_usd": 2.3886,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 2,
+      "ts": "2026-11-30T02:30:44.866Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain where the projected rates come from and why the x3 was dropped (the decision log said so); human rates unchanged",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 341648,
+      "output_tokens": 1605,
+      "cost_usd": 0.1093,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 3,
+      "ts": "2026-11-30T02:33:50.418Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain that ledger costs are API-priced and propose separating tokens from the price; cause: Nikhil wants projected cost to read as tokens x API price",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 346677,
+      "output_tokens": 1398,
+      "cost_usd": 0.1086,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 4,
+      "ts": "2026-11-30T02:37:30.776Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: propose tokens per story from done stories of the same size, by phase, priced at the API; cause: Nikhil rejected a per-day calculation",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 352865,
+      "output_tokens": 2350,
+      "cost_usd": 0.1387,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 5,
+      "ts": "2026-11-30T02:40:59.971Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework after Nikhil's answers (average, published API prices, L scaled from M, keep 25%): per-story averages by size and phase priced at api-prices.json, input mix from the ledger, size table on roadmap v7, decision log, test",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5018087,
+      "output_tokens": 19783,
+      "cost_usd": 2.1901,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 6,
+      "ts": "2026-11-30T02:52:41.629Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: record Nikhil's answer that engineering needs no x3 (the estimate is based on historical token burn) in the decision log, STATUS and the PR",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1297545,
+      "output_tokens": 3391,
+      "cost_usd": 0.336,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 7,
+      "ts": "2026-11-30T02:56:09.206Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework: fill the Token Costs table's projected Tokens, Build and Rework columns (each size's build and rework averages from done stories, at API prices); cause: Nikhil found them empty on the preview",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4122134,
+      "output_tokens": 12060,
+      "cost_usd": 1.211,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 8,
+      "ts": "2026-11-30T03:06:18.913Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain how rework is measured and that build is a kind of work, not the engineering phase; cause: Nikhil's question on the projected columns",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 285693,
+      "output_tokens": 439,
+      "cost_usd": null,
+      "estimated_usd": 0.066,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 9,
+      "ts": "2026-11-30T03:08:13.235Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: notes under the Token Costs table on how the projection is worked out (averages by size, build and rework, API prices, input mix, 25%, no multiplier), every figure from costs.ts",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2621692,
+      "output_tokens": 7144,
+      "cost_usd": null,
+      "estimated_usd": 0.7394,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 10,
+      "ts": "2026-11-30T03:18:08.028Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: Actuals and Projected stat rows on Token Costs with the same fields (total, tokens, build, rework, scaffolding, token yield); projected build and rework tokens carried from roadmap v7",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3029123,
+      "output_tokens": 7294,
+      "cost_usd": null,
+      "estimated_usd": 0.8491,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 11,
+      "ts": "2026-11-30T03:24:44.605Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework: show the Actuals and Projected token totals in billions; cause: Nikhil's review",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 619794,
+      "output_tokens": 1411,
+      "cost_usd": null,
+      "estimated_usd": 0.1565,
+      "phase": "engineering"
     }
   ]
 }

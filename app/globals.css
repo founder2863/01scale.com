@@ -4619,3 +4619,18 @@ section[id] {
   font-weight: 400;
   color: var(--muted);
 }
+
+/* The assumptions behind the projected token columns (Nikhil on PR #368): shown at every width. */
+.projection-notes {
+  margin-top: 24px;
+}
+
+.projection-notes ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.projection-notes li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}

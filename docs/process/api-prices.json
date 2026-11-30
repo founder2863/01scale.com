@@ -1,0 +1,11 @@
+{
+  "about": "The published Claude API price list, in USD per million tokens, that prices the projected tokens of the remaining stories (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026). Read by scripts/site/roadmap_v7.py. Change a price only from the published list, with its date.",
+  "source": "Anthropic Claude API pricing, first-party API rates (model table cached 3 Nov 2026)",
+  "as_of": "2026-11-03",
+  "projection_model": "claude-opus-5-5",
+  "projection_model_why": "The model most of the work so far ran on (287 of 336 ledger requests on 30 Nov 2026) and Claude Code's default.",
+  "models": {
+    "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.2, "cache_write": 8.0}
+  },
+  "cache_write_why": "Cache writes at the one-hour rate (twice the input price), the cache Claude Code uses; the same rates are fitted from Claude Code's own charges in the ledger's sessions."
+}

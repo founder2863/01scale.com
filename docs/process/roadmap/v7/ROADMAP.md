@@ -11,7 +11,7 @@ Nikhil's decisions for `CORE-V1-E8-18` (27 to 29 Nov 2026, `docs/platform/core/s
 - **The work done so far is shown.** Every done story (a closed issue, a backfilled story or one built without an issue) sits in the week its work was done, from the week of 9 Nov 2026; the plan for the rest starts on Monday 30 Nov 2026.
 - **New stories planned.** MCP fundamentals (`CORE-V1-E0-60`) in the foundation, and each service's MCP design before its first endpoint; API keys (`IDENTITY-V1-E1-10`) before agent access; the pre-requisites epic (`CORE-V1-E8-17`), the SVC and AutoRep go-live epics (`SVC-V1-E9-01`) and this story with the product management work. The MCP section (`01SCALE-V1-E0-16`) leaves wave 0: it waits for the MCP designs.
 - **Hypercare follows go-live.** Hypercare (`DOCFLOW-V1-E9-12`) also needs wave 8, the business readiness that go-live needs: in v6 it only followed the go-live stories, which the plan hid because business readiness happened to finish first.
-- **Tokens per phase.** The projected token cost uses each remaining story's two sizes: product days at the measured cost per person-day, engineering days at three times it, plus 25% for questions and process (v6's rule, now per phase). Measured product and engineering rates replace it in PR 3 of `CORE-V1-E8-18`.
+- **Tokens per story, from done stories, at API prices** (`CORE-V1-E8-18` PR 3b, Nikhil, 30 Nov 2026). Each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (L, with no done story yet, scaled from M by days), priced at the published Claude API price list (`docs/process/api-prices.json`), plus 25% for questions and process (kept until `CORE-V1-E8-17`).
 
 ## Gaps found
 

@@ -175,8 +175,8 @@ def epic_of(area, classes):
 
 def by_epic(rows, classes, sides, projected, epic_names):
     """One row per epic (CORE-V1-E8-16, Nikhil's layout of 27 Nov 2026): for Product and Engineering,
-    actuals (tokens, build, rework, total) and projected (total only: the roadmap prices a story,
-    it does not split it), then a grand total. A cell with no data is None ("—" on the page). The
+    actuals (tokens, build, rework, total) and projected (total, and since roadmap v7 its tokens, build
+    and rework, CORE-V1-E8-18 PR 3b), then a grand total. A cell with no data is None ("—" on the page). The
     pre-requisites are one row, with no build/rework split and no projection. Pure."""
     def blank():
         return {"tokens": 0.0, "build": 0.0, "rework": 0.0, "any": False}
@@ -193,17 +193,26 @@ def by_epic(rows, classes, sides, projected, epic_names):
             a["tokens"] += r["tokens"] * w
             a[r["kind"]] += (r["cost_usd"] or 0) * w
             a["any"] = True
+    detail = {}
     for b in projected:
         for side in SIDES:
             if side_tokens(b, side) > 0:
                 proj[(b["epic"], side)] = proj.get((b["epic"], side), 0) + side_tokens(b, side)
+                # Tokens, build and rework of the projection (roadmap v7 on, CORE-V1-E8-18 PR 3b).
+                d = b.get("tokenDetail", {}).get(side)
+                if d:
+                    acc_d = detail.setdefault((b["epic"], side), {"tokens": 0, "build": 0.0, "rework": 0.0})
+                    for k in acc_d:
+                        acc_d[k] += d[k]
 
     def cell(epic, side):
         a = acc.get((epic, side))
         actual = None if not a else {"tokens": round(a["tokens"]), "build": money(a["build"]),
                                      "rework": money(a["rework"]), "total": money(a["build"] + a["rework"])}
         projected_total = money(proj[(epic, side)]) if (epic, side) in proj else None
-        return {"actual": actual, "projected": projected_total}
+        d = detail.get((epic, side))
+        parts = None if not d else {"tokens": round(d["tokens"]), "build": money(d["build"]), "rework": money(d["rework"])}
+        return {"actual": actual, "projected": projected_total, "projectedParts": parts}
 
     def grand(row):
         actual = [row[s]["actual"]["total"] for s in SIDES if row[s]["actual"]]
@@ -227,7 +236,7 @@ def by_epic(rows, classes, sides, projected, epic_names):
     for side in SIDES:
         t = sides[side]["prereqTotals"]
         prereq[side] = {"actual": {"tokens": t["tokens"], "build": None, "rework": None, "total": t["cost"]},
-                        "projected": None}
+                        "projected": None, "projectedParts": None}
     prereq["grand"] = grand(prereq)
 
     total = {"key": "TOTAL", "name": "Total"}
@@ -242,8 +251,40 @@ def by_epic(rows, classes, sides, projected, epic_names):
                                   "rework": st["storyTotals"]["reworkCost"],
                                   "total": st["soFar"]},
                        "projected": money(sum(projs)) if projs else None}
+        parts = [x[side]["projectedParts"] for x in rows_ if x[side].get("projectedParts")]
+        total[side]["projectedParts"] = None if not parts else {
+            "tokens": sum(p["tokens"] for p in parts), "build": money(sum(p["build"] for p in parts)),
+            "rework": money(sum(p["rework"] for p in parts))}
     total["grand"] = grand(total)
     return {"rows": out, "prereq": prereq, "total": total}
+
+
+def projection_notes(total_cost, grid):
+    """The figures behind the projection notes on Token Costs: the price list, the input mix, the
+    overhead, how many done stories each size's average rests on, and the share of rework, actual
+    and projected, on each side. Pure."""
+    m = total_cost["projected"].get("tokenModel")
+    if not m:
+        return None
+    t = grid["total"]
+    share = {}
+    for side in SIDES:
+        a, p = t[side]["actual"], t[side].get("projectedParts")
+        share[side] = {
+            "actual": round(100 * a["rework"] / (a["build"] + a["rework"])) if a and (a["build"] or 0) + (a["rework"] or 0) else None,
+            "projected": round(100 * p["rework"] / (p["build"] + p["rework"])) if p and p["build"] + p["rework"] else None,
+        }
+    sizes = {side: [{"size": z, "stories": r["stories"], "basis": r["basis"], "tokens": r["tokens"]}
+                    for z, r in m["bySize"][side].items()] for side in SIDES}
+    details = [d for b in total_cost["projected"]["byStory"] for d in b.get("tokenDetail", {}).values()]
+    bt = sum(d.get("buildTokens", 0) for d in details)
+    rt = sum(d.get("reworkTokens", 0) for d in details)
+    totals = {"cost": money(sum(d["build"] + d["rework"] for d in details)), "tokens": bt + rt,
+              "buildCost": money(sum(d["build"] for d in details)), "reworkCost": money(sum(d["rework"] for d in details)),
+              "storyYield": round(100 * bt / (bt + rt)) if bt + rt else None}
+    return {"totals": totals, "prices": m["prices"], "inputMix": m["inputMix"], "inputMixTokens": m["inputMixTokens"],
+            "overhead": m["overhead"], "projectedTokens": m["projectedTokens"], "projected": m["projected"],
+            "reworkShare": share, "sizes": sizes}
 
 
 def read_ts(path):
@@ -418,6 +459,8 @@ def main():
         **grid,
         "roadmap": total_cost["version"] if total_cost else None,
         "tokensWhy": total_cost["projected"]["tokensWhy"] if total_cost else "",
+        # The projection's assumptions, shown as notes under the table (CORE-V1-E8-18 PR 3b).
+        "projection": projection_notes(total_cost, grid) if total_cost else None,
     }
 
     data = {
@@ -471,14 +514,14 @@ def main():
         return "—" if x is None else f"{x / 1e6:.1f}M"
 
     lines += ["", "## By epic: Product and Engineering", "",
-              "Each ledger request counts toward Product, Engineering or both by its phase: product up to ready to develop (requirements, UX and the technical design), engineering for the build, tests and release, a mixed request split evenly (rules in `docs/platform/core/shared/v1/DECISIONS.md`, CORE-V1-E8-18). Projected: the remaining stories of the latest roadmap, each story's product phase on the Product side and its engineering phase on the Engineering side (CORE-V1-E8-18); the roadmap gives one figure per phase, so projected tokens, build and rework show —.", "",
+              "Each ledger request counts toward Product, Engineering or both by its phase: product up to ready to develop (requirements, UX and the technical design), engineering for the build, tests and release, a mixed request split evenly (rules in `docs/platform/core/shared/v1/DECISIONS.md`, CORE-V1-E8-18). Projected: the remaining stories of the latest roadmap, each story's product phase on the Product side and its engineering phase on the Engineering side (CORE-V1-E8-18); each remaining story's tokens, build and rework are the averages of done stories of the same size in that phase, priced at the published API list (CORE-V1-E8-18 PR 3b).", "",
               "| Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in grid["rows"] + [grid["prereq"], grid["total"]]:
         cells = []
         for side in SIDES:
             a = r[side]["actual"] or {}
-            cells += [tk(a.get("tokens")), d(a.get("build")), d(a.get("rework")), d(a.get("total")), d(r[side]["projected"])]
+            cells += [tk(a.get("tokens")), d(a.get("build")), d(a.get("rework")), d(a.get("total")), d(r[side]["projected"])]  # tokens, build and rework of the projection are on the page
         g = r["grand"]
         cells += [d(g["actual"]), d(g["projected"]), d(g["total"])]
         name = f"**{r['name']}**" if r["key"] == "TOTAL" else r["name"]

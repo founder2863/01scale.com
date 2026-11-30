@@ -64,7 +64,6 @@ def main():
     n = latest_version()
     slug = f"v{n}"
     roadmap = read_ts(f"app/how-its-built/roadmap-{slug}.ts")
-    rmodel = json.load(open(f"docs/process/roadmap/{slug}/model.json", encoding="utf-8"))
     human = read_ts(HUMAN)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
     rates_cfg = json.load(open(MODEL, encoding="utf-8"))["rates_usd_per_person_day"]
@@ -103,17 +102,17 @@ def main():
     # development days at the engineer rate. With: the same with Claude Code's days, plus the
     # story's projected tokens (the roadmap's rule). These add up to the work, not the team: the
     # team total also pays for idle days.
-    tk_rate = cost["tokens"]["ratePerPersonDay"]
-    tmodel = rmodel["tokens"]
+    tk = cost["tokens"]
     by_story = []
     for sid in sorted(planned):
         st = known.get(sid)
         if not st or st["done"]:
             continue
         e = st["estimates"]
-        # Per phase (roadmap v7): product days at the measured rate, engineering days at three times it.
-        tk_product = round(st["productDays"] * tmodel["product_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
-        tk_eng = round(st["engineeringDays"] * tmodel["engineering_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
+        # Per phase (roadmap v7, CORE-V1-E8-18 PR 3b): the story's projected tokens in each phase
+        # (the average of done stories of its size) at the published API price, from the roadmap.
+        story = tk["byStory"][sid]
+        tk_product, tk_eng = story["usd"]["product"], story["usd"]["engineering"]
         story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
@@ -121,6 +120,12 @@ def main():
                          "epic": sid.rsplit("-", 1)[0],
                          "without": story_without, "with": story_with, "tokens": story_tokens,
                          "tokensBySide": {"product": tk_product, "engineering": tk_eng},
+                         # Tokens, build and rework per phase (CORE-V1-E8-18 PR 3b), for the Token Costs table.
+                         "tokenDetail": {side: {"tokens": story["tokens"][side], "build": story["build"][side],
+                                                "rework": story["rework"][side],
+                                                "buildTokens": story["buildTokens"][side],
+                                                "reworkTokens": story["reworkTokens"][side]}
+                                         for side in ("product", "engineering")},
                          "daysWithout": e["productWithout"] + e["devWithout"], "daysWith": e["productWith"] + e["devWith"]})
     epics = []
     for ep in sorted({b["epic"] for b in by_story}, key=products.epic_sort_key):
@@ -164,7 +169,10 @@ def main():
                      "tokens": tokens["projected"], "tokensProduct": tokens["projectedProduct"],
                      "tokensEngineering": tokens["projectedEngineering"], "total": with_cc["total"]},
             "saved": without["total"] - with_cc["total"],
-            "tokenRate": tokens["ratePerPersonDay"],
+            "tokenPrices": tokens["prices"],
+            # How the token projection is worked out (CORE-V1-E8-18 PR 3b), for the notes on Token Costs.
+            "tokenModel": {k: tokens[k] for k in ("bySize", "prices", "inputMix", "inputMixTokens", "overhead",
+                                                  "projectedTokens", "projected")},
             "tokensWhy": roadmap.get("tokensModel", {}).get("why", ""),
             "milestones": [
                 {"name": m["name"],
