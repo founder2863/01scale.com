@@ -746,7 +746,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Product + development days the stories take</th>
+                  <th scope="row">Product + engineering days the stories take</th>
                   <td data-label="Without Claude Code">
                     {num(totalCost.projected.without.productDays)} + {num(totalCost.projected.without.devDays)}
                   </td>
