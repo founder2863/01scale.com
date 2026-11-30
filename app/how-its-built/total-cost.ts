@@ -13,14 +13,25 @@ export const totalCost = {
     "engineer": 1000
   },
   "soFar": {
-    "tokensSpent": 525.02,
+    "tokensSpent": 530.12,
     "tokensPending": 23,
-    "stories": 47,
-    "productDays": 139.0,
+    "stories": 118,
+    "productDays": 362.0,
     "devDays": 198.0,
-    "humanCost": 337000,
-    "storyTokenCost": 244.09,
+    "humanCost": 560000,
+    "storyTokenCost": 310.44,
     "built": [
+      {
+        "id": "01SCALE-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product M · engineering none",
+        "issue": 351,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
       {
         "id": "01SCALE-V1-E0-10",
         "title": "Site navigation and product page template",
@@ -341,6 +352,17 @@ export const totalCost = {
         "basis": "two sizes"
       },
       {
+        "id": "01SCALE-V1-E8-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 352,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
         "id": "01SCALE-V1-E8-01",
         "title": "Rename Costs to Total Projected Cost, and split out Constraints",
         "size": "product XS · engineering S",
@@ -371,6 +393,17 @@ export const totalCost = {
         "devDays": 1.0,
         "cost": 2000,
         "tokenCost": 3.68,
+        "basis": "two sizes"
+      },
+      {
+        "id": "CORE-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 326,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
         "basis": "two sizes"
       },
       {
@@ -440,6 +473,39 @@ export const totalCost = {
         "basis": "two sizes"
       },
       {
+        "id": "CORE-V1-E0-58",
+        "title": "Design every module with the design skills",
+        "size": "product S · engineering none",
+        "issue": 324,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 11.17,
+        "basis": "two sizes"
+      },
+      {
+        "id": "CORE-V1-E0-59",
+        "title": "Architecture review of the whole design",
+        "size": "product M · engineering none",
+        "issue": 325,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 7.4,
+        "basis": "two sizes"
+      },
+      {
+        "id": "CORE-V1-E8-00",
+        "title": "PRD and epic",
+        "size": "product M · engineering none",
+        "issue": 327,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
         "id": "CORE-V1-E8-09",
         "title": "Human cost script and skill",
         "size": "product XS · engineering M",
@@ -506,6 +572,303 @@ export const totalCost = {
         "basis": "two sizes"
       },
       {
+        "id": "DELIVERY-V1-E7-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 338,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-04",
+        "title": "Design: Delivery API spec",
+        "size": "product S · engineering none",
+        "issue": 312,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.7,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-05",
+        "title": "Design: Delivery data model",
+        "size": "product S · engineering none",
+        "issue": 313,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.7,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-06",
+        "title": "Design: Delivery schema",
+        "size": "product XS · engineering none",
+        "issue": 314,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.23,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-07",
+        "title": "Design: Delivery user journeys",
+        "size": "product S · engineering none",
+        "issue": 315,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.7,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-08",
+        "title": "Design: Delivery UI components",
+        "size": "product XS · engineering none",
+        "issue": 316,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.23,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DELIVERY-V1-E7-09",
+        "title": "Design: Delivery Read Me",
+        "size": "product XS · engineering none",
+        "issue": 317,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.23,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 339,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E10-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 344,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E11-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 345,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E12-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 346,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E13-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 347,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E14-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 348,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E15-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 349,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E16-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 350,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E2-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 340,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 341,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-06",
+        "title": "Design: DocFlow API spec",
+        "size": "product M · engineering none",
+        "issue": 318,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 0.4,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-07",
+        "title": "Design: DocFlow data model",
+        "size": "product S · engineering none",
+        "issue": 319,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.15,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-08",
+        "title": "Design: DocFlow schema",
+        "size": "product XS · engineering none",
+        "issue": 320,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.05,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-09",
+        "title": "Design: DocFlow user journeys",
+        "size": "product S · engineering none",
+        "issue": 321,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.15,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-10",
+        "title": "Design: DocFlow UI components",
+        "size": "product S · engineering none",
+        "issue": 322,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.15,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-11",
+        "title": "Design: DocFlow Read Me",
+        "size": "product XS · engineering none",
+        "issue": 323,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.05,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E7-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 342,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "DOCFLOW-V1-E9-00",
+        "title": "PRD and epic",
+        "size": "product M · engineering none",
+        "issue": 343,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 334,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-00",
+        "title": "PRD and epic",
+        "size": "product M · engineering none",
+        "issue": 335,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
         "id": "EXTRACTION-V1-E3-07",
         "title": "Jobs table for the admin as a UI component (`ui-extraction`)",
         "size": "product XS · engineering S",
@@ -514,6 +877,105 @@ export const totalCost = {
         "devDays": 3.0,
         "cost": 4000,
         "tokenCost": 1.49,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-11",
+        "title": "Design: Extraction API spec",
+        "size": "product M · engineering none",
+        "issue": 294,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 1.53,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-12",
+        "title": "Design: Extraction data model",
+        "size": "product S · engineering none",
+        "issue": 295,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.58,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-13",
+        "title": "Design: Extraction schema",
+        "size": "product S · engineering none",
+        "issue": 296,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.58,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-14",
+        "title": "Design: Extraction user journeys",
+        "size": "product S · engineering none",
+        "issue": 297,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.58,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-15",
+        "title": "Design: Extraction UI components",
+        "size": "product S · engineering none",
+        "issue": 298,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.58,
+        "basis": "two sizes"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-16",
+        "title": "Design: Extraction Read Me",
+        "size": "product XS · engineering none",
+        "issue": 299,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.19,
+        "basis": "two sizes"
+      },
+      {
+        "id": "GATEWAY-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 328,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "GATEWAY-V1-E1-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 329,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 332,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
         "basis": "two sizes"
       },
       {
@@ -528,6 +990,160 @@ export const totalCost = {
         "basis": "two sizes"
       },
       {
+        "id": "IDENTITY-V1-E1-11",
+        "title": "Design: Identity API spec",
+        "size": "product M · engineering none",
+        "issue": 282,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 7.22,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-12",
+        "title": "Design: Identity data model",
+        "size": "product S · engineering none",
+        "issue": 283,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 2.71,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-13",
+        "title": "Design: Identity schema",
+        "size": "product S · engineering none",
+        "issue": 284,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 2.71,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-14",
+        "title": "Design: Identity user journeys",
+        "size": "product S · engineering none",
+        "issue": 285,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 2.71,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-15",
+        "title": "Design: Identity UI components",
+        "size": "product S · engineering none",
+        "issue": 286,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 2.71,
+        "basis": "two sizes"
+      },
+      {
+        "id": "IDENTITY-V1-E1-16",
+        "title": "Design: Identity Read Me",
+        "size": "product XS · engineering none",
+        "issue": 287,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.9,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 337,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-06",
+        "title": "Design: Payment API spec",
+        "size": "product S · engineering none",
+        "issue": 306,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.79,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-07",
+        "title": "Design: Payment data model",
+        "size": "product S · engineering none",
+        "issue": 307,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.79,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-08",
+        "title": "Design: Payment schema",
+        "size": "product S · engineering none",
+        "issue": 308,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.79,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-09",
+        "title": "Design: Payment user journeys",
+        "size": "product S · engineering none",
+        "issue": 309,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.79,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-10",
+        "title": "Design: Payment UI components",
+        "size": "product S · engineering none",
+        "issue": 310,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.79,
+        "basis": "two sizes"
+      },
+      {
+        "id": "PAYMENT-V1-E6-11",
+        "title": "Design: Payment Read Me",
+        "size": "product XS · engineering none",
+        "issue": 311,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.6,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 336,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
         "id": "REVIEW-V1-E4-05",
         "title": "Eval candidates and accuracy for the admin as UI components (`ui-review`)",
         "size": "product XS · engineering S",
@@ -536,6 +1152,171 @@ export const totalCost = {
         "devDays": 3.0,
         "cost": 4000,
         "tokenCost": 1.49,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-07",
+        "title": "Design: Human Review API spec",
+        "size": "product M · engineering none",
+        "issue": 300,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 1.62,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-08",
+        "title": "Design: Human Review data model",
+        "size": "product S · engineering none",
+        "issue": 301,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.61,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-09",
+        "title": "Design: Human Review schema",
+        "size": "product S · engineering none",
+        "issue": 302,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.61,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-10",
+        "title": "Design: Human Review user journeys",
+        "size": "product S · engineering none",
+        "issue": 303,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.61,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-11",
+        "title": "Design: Human Review UI components",
+        "size": "product S · engineering none",
+        "issue": 304,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 0.61,
+        "basis": "two sizes"
+      },
+      {
+        "id": "REVIEW-V1-E4-12",
+        "title": "Design: Human Review Read Me",
+        "size": "product XS · engineering none",
+        "issue": 305,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.2,
+        "basis": "two sizes"
+      },
+      {
+        "id": "SERVICEKIT-V1-E0-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 330,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "SVC-V1-E9-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "issue": 331,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-00",
+        "title": "PRD and epic",
+        "size": "product S · engineering none",
+        "issue": 333,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": null,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-06",
+        "title": "Design: Upload API spec",
+        "size": "product M · engineering none",
+        "issue": 288,
+        "productDays": 8.0,
+        "devDays": 0.0,
+        "cost": 8000,
+        "tokenCost": 3.05,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-07",
+        "title": "Design: Upload data model",
+        "size": "product S · engineering none",
+        "issue": 289,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.14,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-08",
+        "title": "Design: Upload schema",
+        "size": "product XS · engineering none",
+        "issue": 290,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.38,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-09",
+        "title": "Design: Upload user journeys",
+        "size": "product S · engineering none",
+        "issue": 291,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.14,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-10",
+        "title": "Design: Upload UI components",
+        "size": "product S · engineering none",
+        "issue": 292,
+        "productDays": 3.0,
+        "devDays": 0.0,
+        "cost": 3000,
+        "tokenCost": 1.14,
+        "basis": "two sizes"
+      },
+      {
+        "id": "UPLOAD-V1-E2-11",
+        "title": "Design: Upload Read Me",
+        "size": "product XS · engineering none",
+        "issue": 293,
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.38,
         "basis": "two sizes"
       }
     ]
@@ -557,13 +1338,13 @@ export const totalCost = {
       "work": 384000,
       "productDays": 181.75,
       "devDays": 202.25,
-      "tokens": 1881.17,
-      "tokensProduct": 426.69,
-      "tokensEngineering": 1454.48,
-      "total": 626881
+      "tokens": 1936.74,
+      "tokensProduct": 439.29,
+      "tokensEngineering": 1497.45,
+      "total": 626937
     },
-    "saved": 818119,
-    "tokenRate": 0.788,
+    "saved": 818063,
+    "tokenRate": 0.812,
     "tokensWhy": "Projected token cost when working with Claude Code: each remaining story's product days times the measured cost per person-day of the stories built so far (token ledger), and its engineering days times three times it (code, tests and fixes cost more than the design and site work measured so far), plus 25% for questions and process (v6's rule, per phase in v7). Measured product and engineering rates replace it in PR 3 of CORE-V1-E8-18.",
     "milestones": [
       {
@@ -595,7 +1376,7 @@ export const totalCost = {
         "stories": 4,
         "without": 49000,
         "with": 20113,
-        "tokens": 111.29
+        "tokens": 114.68
       },
       {
         "epic": "CORE-V1-E8",
@@ -603,7 +1384,7 @@ export const totalCost = {
         "stories": 9,
         "without": 80000,
         "with": 33146,
-        "tokens": 143.81
+        "tokens": 148.19
       },
       {
         "epic": "GATEWAY-V1-E0",
@@ -611,7 +1392,7 @@ export const totalCost = {
         "stories": 1,
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59
+        "tokens": 27.4
       },
       {
         "epic": "GATEWAY-V1-E1",
@@ -619,15 +1400,15 @@ export const totalCost = {
         "stories": 1,
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85
+        "tokens": 10.16
       },
       {
         "epic": "SERVICEKIT-V1-E0",
         "name": "Foundation",
         "stories": 5,
         "without": 38000,
-        "with": 15851,
-        "tokens": 100.47
+        "with": 15853,
+        "tokens": 103.55
       },
       {
         "epic": "SVC-V1-E9",
@@ -635,7 +1416,7 @@ export const totalCost = {
         "stories": 1,
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88
+        "tokens": 8.12
       },
       {
         "epic": "IDENTITY-V1-E1",
@@ -643,7 +1424,7 @@ export const totalCost = {
         "stories": 9,
         "without": 57000,
         "with": 24151,
-        "tokens": 148.72
+        "tokens": 153.32
       },
       {
         "epic": "UPLOAD-V1-E2",
@@ -651,7 +1432,7 @@ export const totalCost = {
         "stories": 5,
         "without": 31000,
         "with": 13081,
-        "tokens": 79.78
+        "tokens": 82.24
       },
       {
         "epic": "EXTRACTION-V1-E0",
@@ -659,15 +1440,15 @@ export const totalCost = {
         "stories": 1,
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62
+        "tokens": 25.38
       },
       {
         "epic": "EXTRACTION-V1-E3",
         "name": "Extraction with Claude",
         "stories": 10,
         "without": 85000,
-        "with": 35471,
-        "tokens": 219.64
+        "with": 35475,
+        "tokens": 226.38
       },
       {
         "epic": "REVIEW-V1-E4",
@@ -675,7 +1456,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 15342,
-        "tokens": 90.61
+        "tokens": 93.42
       },
       {
         "epic": "PAYMENT-V1-E6",
@@ -683,7 +1464,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 15342,
-        "tokens": 90.61
+        "tokens": 93.42
       },
       {
         "epic": "DELIVERY-V1-E7",
@@ -691,7 +1472,7 @@ export const totalCost = {
         "stories": 2,
         "without": 15000,
         "with": 6287,
-        "tokens": 36.44
+        "tokens": 37.56
       },
       {
         "epic": "DOCFLOW-V1-E0",
@@ -699,7 +1480,7 @@ export const totalCost = {
         "stories": 1,
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62
+        "tokens": 25.38
       },
       {
         "epic": "DOCFLOW-V1-E2",
@@ -707,7 +1488,7 @@ export const totalCost = {
         "stories": 1,
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85
+        "tokens": 10.16
       },
       {
         "epic": "DOCFLOW-V1-E5",
@@ -715,7 +1496,7 @@ export const totalCost = {
         "stories": 6,
         "without": 31000,
         "with": 13327,
-        "tokens": 75.84
+        "tokens": 78.2
       },
       {
         "epic": "DOCFLOW-V1-E7",
@@ -723,7 +1504,7 @@ export const totalCost = {
         "stories": 2,
         "without": 13000,
         "with": 5535,
-        "tokens": 34.47
+        "tokens": 35.54
       },
       {
         "epic": "DOCFLOW-V1-E9",
@@ -731,7 +1512,7 @@ export const totalCost = {
         "stories": 14,
         "without": 85000,
         "with": 35695,
-        "tokens": 192.07
+        "tokens": 197.9
       },
       {
         "epic": "DOCFLOW-V1-E10",
@@ -739,7 +1520,7 @@ export const totalCost = {
         "stories": 6,
         "without": 44000,
         "with": 18046,
-        "tokens": 45.32
+        "tokens": 46.68
       },
       {
         "epic": "DOCFLOW-V1-E11",
@@ -747,7 +1528,7 @@ export const totalCost = {
         "stories": 4,
         "without": 40000,
         "with": 16306,
-        "tokens": 55.16
+        "tokens": 56.84
       },
       {
         "epic": "DOCFLOW-V1-E12",
@@ -755,7 +1536,7 @@ export const totalCost = {
         "stories": 7,
         "without": 39000,
         "with": 16055,
-        "tokens": 54.19
+        "tokens": 55.8
       },
       {
         "epic": "DOCFLOW-V1-E13",
@@ -763,7 +1544,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 14792,
-        "tokens": 41.38
+        "tokens": 42.62
       },
       {
         "epic": "DOCFLOW-V1-E14",
@@ -771,7 +1552,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 14792,
-        "tokens": 41.38
+        "tokens": 42.62
       },
       {
         "epic": "DOCFLOW-V1-E15",
@@ -779,7 +1560,7 @@ export const totalCost = {
         "stories": 4,
         "without": 27000,
         "with": 11287,
-        "tokens": 36.45
+        "tokens": 37.54
       },
       {
         "epic": "DOCFLOW-V1-E16",
@@ -787,15 +1568,15 @@ export const totalCost = {
         "stories": 1,
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88
+        "tokens": 8.12
       },
       {
         "epic": "01SCALE-V1-E0",
         "name": "01scale.com: the site, product pages and How It's Built",
         "stories": 11,
         "without": 94000,
-        "with": 39173,
-        "tokens": 171.41
+        "with": 39175,
+        "tokens": 176.59
       }
     ],
     "byStory": [
@@ -807,7 +1588,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 11000,
         "with": 4517,
-        "tokens": 16.75,
+        "tokens": 17.26,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 9.14
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -819,7 +1604,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -831,7 +1620,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -842,8 +1635,12 @@ export const totalCost = {
         "issue": 95,
         "epic": "01SCALE-V1-E0",
         "without": 18000,
-        "with": 7297,
-        "tokens": 47.28,
+        "with": 7299,
+        "tokens": 48.71,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 45.67
+        },
         "daysWithout": 18.0,
         "daysWith": 7.25
       },
@@ -855,7 +1652,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 11000,
         "with": 4517,
-        "tokens": 16.75,
+        "tokens": 17.26,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 9.14
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -867,7 +1668,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -879,7 +1684,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 16000,
         "with": 6532,
-        "tokens": 31.52,
+        "tokens": 32.48,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 24.36
+        },
         "daysWithout": 16.0,
         "daysWith": 6.5
       },
@@ -891,7 +1700,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 9000,
         "with": 3761,
-        "tokens": 10.84,
+        "tokens": 11.16,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 3.04
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -903,7 +1716,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 9000,
         "with": 3761,
-        "tokens": 10.84,
+        "tokens": 11.16,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 3.04
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -915,7 +1732,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -927,7 +1748,11 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -939,7 +1764,11 @@ export const totalCost = {
         "epic": "CORE-V1-E0",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -951,7 +1780,11 @@ export const totalCost = {
         "epic": "CORE-V1-E0",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -963,7 +1796,11 @@ export const totalCost = {
         "epic": "CORE-V1-E0",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -975,7 +1812,11 @@ export const totalCost = {
         "epic": "CORE-V1-E0",
         "without": 16000,
         "with": 6532,
-        "tokens": 31.52,
+        "tokens": 32.48,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 24.36
+        },
         "daysWithout": 16.0,
         "daysWith": 6.5
       },
@@ -987,7 +1828,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -999,7 +1844,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 11000,
         "with": 4517,
-        "tokens": 16.75,
+        "tokens": 17.26,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 9.14
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -1011,7 +1860,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -1023,7 +1876,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1035,7 +1892,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1047,7 +1908,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 2000,
         "with": 1004,
-        "tokens": 3.94,
+        "tokens": 4.06,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 3.04
+        },
         "daysWithout": 2.0,
         "daysWith": 1.0
       },
@@ -1059,7 +1924,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 18000,
         "with": 7274,
-        "tokens": 23.64,
+        "tokens": 24.37,
+        "tokensBySide": {
+          "product": 15.23,
+          "engineering": 9.14
+        },
         "daysWithout": 18.0,
         "daysWith": 7.25
       },
@@ -1071,7 +1940,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1083,7 +1956,11 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 16000,
         "with": 6532,
-        "tokens": 31.52,
+        "tokens": 32.48,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 24.36
+        },
         "daysWithout": 16.0,
         "daysWith": 6.5
       },
@@ -1095,7 +1972,11 @@ export const totalCost = {
         "epic": "DELIVERY-V1-E7",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1107,7 +1988,11 @@ export const totalCost = {
         "epic": "DELIVERY-V1-E7",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1119,7 +2004,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E0",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1131,7 +2020,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 9000,
         "with": 3761,
-        "tokens": 10.84,
+        "tokens": 11.16,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 3.04
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1143,7 +2036,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1155,7 +2052,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1167,7 +2068,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1179,7 +2084,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1191,7 +2100,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1203,7 +2116,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1215,7 +2132,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1227,7 +2148,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 16000,
         "with": 6532,
-        "tokens": 31.52,
+        "tokens": 32.48,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 24.36
+        },
         "daysWithout": 16.0,
         "daysWith": 6.5
       },
@@ -1239,7 +2164,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1251,7 +2180,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1263,7 +2196,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1275,7 +2212,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1287,7 +2228,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1299,7 +2244,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1311,7 +2260,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1323,7 +2276,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -1335,7 +2292,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1347,7 +2308,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1359,7 +2324,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1371,7 +2340,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1383,7 +2356,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1395,7 +2372,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1407,7 +2388,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1419,7 +2404,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1431,7 +2420,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1443,7 +2436,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1455,7 +2452,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1467,7 +2468,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1479,7 +2484,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 9000,
         "with": 3761,
-        "tokens": 10.84,
+        "tokens": 11.16,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 3.04
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1491,7 +2500,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1503,7 +2516,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1515,7 +2532,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1527,7 +2548,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E16",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1539,7 +2564,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E2",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1551,7 +2580,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1563,7 +2596,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1575,7 +2612,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1587,7 +2628,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1599,7 +2644,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1611,7 +2660,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1623,7 +2676,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E7",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1635,7 +2692,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E7",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1647,7 +2708,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1659,7 +2724,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3274,
-        "tokens": 23.64,
+        "tokens": 24.36,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 24.36
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1671,7 +2740,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3274,
-        "tokens": 23.64,
+        "tokens": 24.36,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 24.36
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -1683,7 +2756,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
         "with": 1259,
-        "tokens": 8.87,
+        "tokens": 9.14,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 9.14
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1695,7 +2772,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1707,7 +2788,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1719,7 +2804,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1731,7 +2820,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1743,7 +2836,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1755,7 +2852,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1767,7 +2868,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1779,7 +2884,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1791,7 +2900,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1756,
-        "tokens": 5.91,
+        "tokens": 6.08,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 3.04
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1803,7 +2916,11 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
         "with": 1253,
-        "tokens": 2.96,
+        "tokens": 3.04,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 0.0
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1815,7 +2932,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E0",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1827,7 +2948,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1838,8 +2963,12 @@ export const totalCost = {
         "issue": 34,
         "epic": "EXTRACTION-V1-E3",
         "without": 16000,
-        "with": 6545,
-        "tokens": 45.31,
+        "with": 6547,
+        "tokens": 46.69,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 45.67
+        },
         "daysWithout": 16.0,
         "daysWith": 6.5
       },
@@ -1851,7 +2980,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1863,7 +2996,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1875,7 +3012,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1886,8 +3027,12 @@ export const totalCost = {
         "issue": 88,
         "epic": "EXTRACTION-V1-E3",
         "without": 18000,
-        "with": 7297,
-        "tokens": 47.28,
+        "with": 7299,
+        "tokens": 48.71,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 45.67
+        },
         "daysWithout": 18.0,
         "daysWith": 7.25
       },
@@ -1899,7 +3044,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1911,7 +3060,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1923,7 +3076,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1935,7 +3092,11 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -1947,7 +3108,11 @@ export const totalCost = {
         "epic": "GATEWAY-V1-E0",
         "without": 11000,
         "with": 4527,
-        "tokens": 26.59,
+        "tokens": 27.4,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 24.36
+        },
         "daysWithout": 11.0,
         "daysWith": 4.5
       },
@@ -1959,7 +3124,11 @@ export const totalCost = {
         "epic": "GATEWAY-V1-E1",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -1971,7 +3140,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 3000,
         "with": 1259,
-        "tokens": 8.87,
+        "tokens": 9.14,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 9.14
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -1983,7 +3156,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -1995,7 +3172,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2007,7 +3188,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2019,7 +3204,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2031,7 +3220,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2043,7 +3236,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2055,7 +3252,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2067,7 +3268,11 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -2079,7 +3284,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2091,7 +3300,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2103,7 +3316,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2115,7 +3332,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2127,7 +3348,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2139,7 +3364,11 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -2151,7 +3380,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2163,7 +3396,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2175,7 +3412,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2187,7 +3428,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2199,7 +3444,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2211,7 +3460,11 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       },
@@ -2223,7 +3476,11 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2235,7 +3492,11 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2247,7 +3508,11 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 3000,
         "with": 1259,
-        "tokens": 8.87,
+        "tokens": 9.14,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 9.14
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -2259,7 +3524,11 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2270,8 +3539,12 @@ export const totalCost = {
         "issue": 13,
         "epic": "SERVICEKIT-V1-E0",
         "without": 18000,
-        "with": 7297,
-        "tokens": 47.28,
+        "with": 7299,
+        "tokens": 48.71,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 45.67
+        },
         "daysWithout": 18.0,
         "daysWith": 7.25
       },
@@ -2283,7 +3556,11 @@ export const totalCost = {
         "epic": "SVC-V1-E9",
         "without": 8000,
         "with": 3258,
-        "tokens": 7.88,
+        "tokens": 8.12,
+        "tokensBySide": {
+          "product": 8.12,
+          "engineering": 0.0
+        },
         "daysWithout": 8.0,
         "daysWith": 3.25
       },
@@ -2295,7 +3572,11 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 3000,
         "with": 1259,
-        "tokens": 8.87,
+        "tokens": 9.14,
+        "tokensBySide": {
+          "product": 0.0,
+          "engineering": 9.14
+        },
         "daysWithout": 3.0,
         "daysWith": 1.25
       },
@@ -2307,7 +3588,11 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2319,7 +3604,11 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 4000,
         "with": 1760,
-        "tokens": 9.85,
+        "tokens": 10.16,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 9.14
+        },
         "daysWithout": 4.0,
         "daysWith": 1.75
       },
@@ -2331,7 +3620,11 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
         "with": 3775,
-        "tokens": 24.62,
+        "tokens": 25.38,
+        "tokensBySide": {
+          "product": 1.02,
+          "engineering": 24.36
+        },
         "daysWithout": 9.0,
         "daysWith": 3.75
       },
@@ -2343,501 +3636,22 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 6000,
         "with": 2512,
-        "tokens": 11.82,
+        "tokens": 12.18,
+        "tokensBySide": {
+          "product": 3.04,
+          "engineering": 9.14
+        },
         "daysWithout": 6.0,
         "daysWith": 2.5
       }
     ],
     "byStoryTotal": {
       "without": 925000,
-      "with": 385905,
-      "tokens": 1880.33,
+      "with": 385913,
+      "tokens": 1937.81,
       "stories": 129
     },
     "notPlanned": [
-      {
-        "id": "CORE-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "CORE-V1-E0-58",
-        "title": "Design every module with the design skills",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "CORE-V1-E0-59",
-        "title": "Architecture review of the whole design",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "CORE-V1-E8-00",
-        "title": "PRD and epic",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "GATEWAY-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "GATEWAY-V1-E1-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "SERVICEKIT-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "SVC-V1-E9-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-11",
-        "title": "Design: Identity API spec",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-12",
-        "title": "Design: Identity data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-13",
-        "title": "Design: Identity schema",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-14",
-        "title": "Design: Identity user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-15",
-        "title": "Design: Identity UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "IDENTITY-V1-E1-16",
-        "title": "Design: Identity Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-06",
-        "title": "Design: Upload API spec",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-07",
-        "title": "Design: Upload data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-08",
-        "title": "Design: Upload schema",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-09",
-        "title": "Design: Upload user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-10",
-        "title": "Design: Upload UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "UPLOAD-V1-E2-11",
-        "title": "Design: Upload Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-00",
-        "title": "PRD and epic",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-11",
-        "title": "Design: Extraction API spec",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-12",
-        "title": "Design: Extraction data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-13",
-        "title": "Design: Extraction schema",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-14",
-        "title": "Design: Extraction user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-15",
-        "title": "Design: Extraction UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "EXTRACTION-V1-E3-16",
-        "title": "Design: Extraction Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-07",
-        "title": "Design: Human Review API spec",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-08",
-        "title": "Design: Human Review data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-09",
-        "title": "Design: Human Review schema",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-10",
-        "title": "Design: Human Review user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-11",
-        "title": "Design: Human Review UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "REVIEW-V1-E4-12",
-        "title": "Design: Human Review Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-06",
-        "title": "Design: Payment API spec",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-07",
-        "title": "Design: Payment data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-08",
-        "title": "Design: Payment schema",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-09",
-        "title": "Design: Payment user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-10",
-        "title": "Design: Payment UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "PAYMENT-V1-E6-11",
-        "title": "Design: Payment Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-04",
-        "title": "Design: Delivery API spec",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-05",
-        "title": "Design: Delivery data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-06",
-        "title": "Design: Delivery schema",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-07",
-        "title": "Design: Delivery user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-08",
-        "title": "Design: Delivery UI components",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DELIVERY-V1-E7-09",
-        "title": "Design: Delivery Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E2-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-06",
-        "title": "Design: DocFlow API spec",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-07",
-        "title": "Design: DocFlow data model",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-08",
-        "title": "Design: DocFlow schema",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-09",
-        "title": "Design: DocFlow user journeys",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-10",
-        "title": "Design: DocFlow UI components",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E5-11",
-        "title": "Design: DocFlow Read Me",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E7-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E9-00",
-        "title": "PRD and epic",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E10-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E11-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E12-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E13-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E14-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E15-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
-      },
-      {
-        "id": "DOCFLOW-V1-E16-00",
-        "title": "PRD and epic",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
       {
         "id": "AUTOREP-V1-E1-00",
         "title": "PRD and epic",
@@ -3026,22 +3840,8 @@ export const totalCost = {
         "size": "product S · engineering XS",
         "personDays": 4,
         "issue": null
-      },
-      {
-        "id": "01SCALE-V1-E0-00",
-        "title": "PRD and epic",
-        "size": "product M · engineering none",
-        "personDays": 8,
-        "issue": null
-      },
-      {
-        "id": "01SCALE-V1-E8-00",
-        "title": "PRD and epic",
-        "size": "product S · engineering none",
-        "personDays": 3,
-        "issue": null
       }
     ],
-    "notPlannedDays": 391
+    "notPlannedDays": 168
   }
 } as const;

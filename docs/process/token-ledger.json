@@ -4812,7 +4812,7 @@
       ],
       "tokens": 18397848,
       "output_tokens": 106470,
-      "cost_usd": 7.5219
+      "cost_usd": 6.9096
     },
     {
       "session": "310b4d6f",
@@ -4824,9 +4824,24 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 18154886,
-      "output_tokens": 53555,
-      "cost_usd": 5.4471
+      "tokens": 20344977,
+      "output_tokens": 60604,
+      "cost_usd": 6.0846
+    },
+    {
+      "session": "310b4d6f",
+      "n": 14,
+      "ts": "2026-11-30T00:42:05.652Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2c: human cost and Total Cost on two sizes, projected tokens per phase, epic design rows allocated; 71 backfilled issues closed with their costs (by a helper agent) and epic #270",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 20231240,
+      "output_tokens": 76454,
+      "cost_usd": 5.0702
     }
   ]
 }
