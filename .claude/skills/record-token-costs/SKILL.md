@@ -27,7 +27,7 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
    - `summary`: a neutral one-line description of the request. Never copy the person's words.
    - `phase`: `product`, `engineering` or `mixed` (see "How to tag the phase" below). A `mixed` row also gets `productShare` and a `phaseNote` saying what each part was.
 5. A new story area whose key names no epic (for example `P0-SITE`) needs its row on the table under `epics` in `docs/process/token-classes.json`. `npm run costs` stops on a request with no phase, a mixed request with no share, or an area with no epic.
-6. Run `npm run costs`, then `npm run build`.
+6. Run `npm run roadmap:v7 -- --offline` and `npm run total-cost` (the projected tokens use rates measured from the ledger's done stories, per phase: CORE-V1-E8-18 PR 3b), then `npm run costs`, then `npm run build`.
 7. In the pull request, state the totals, with Product and Engineering so far, and anything unusual (for example a large context reload).
 
 ## How to tag the phase

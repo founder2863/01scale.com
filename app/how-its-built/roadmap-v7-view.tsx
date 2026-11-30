@@ -59,7 +59,8 @@ type Forecast = {
 const forecast = roadmap.forecast as unknown as { Without: Forecast; With: Forecast };
 const sprint = roadmap.sprint;
 type PlanCost = { productDays: number; devDays: number; work: number; team: number; teamDays: number; productManagers: number; engineers: number; total: number };
-type Tokens = { ratePerPersonDay: number; measuredStories: number; measuredDays: number; soFar: number; projectedProduct: number; projectedEngineering: number; projected: number };
+type Measured = { rate: number; stories: number; days: number; cost: number };
+type Tokens = { productRate: number; engineeringRate: number; measured: { product: Measured; engineering: Measured }; overhead: number; soFar: number; projectedProduct: number; projectedEngineering: number; projected: number };
 const cost = roadmap.cost as unknown as { rates: { productManager: number; engineer: number }; tokens: Tokens; Without: PlanCost; With: PlanCost };
 const tokensModel = roadmap.tokensModel;
 
@@ -546,8 +547,11 @@ export default function RoadmapV7View() {
         </table>
       </div>
       <p className="note">
-        <strong>Tokens:</strong> {tokensModel.why} The measured rate is ${cost.tokens.ratePerPersonDay.toFixed(2)} per
-        person-day ({cost.tokens.measuredStories} stories, {cost.tokens.measuredDays} person-days). Already spent so far:{" "}
+        <strong>Tokens:</strong> {tokensModel.why} The measured rates are ${cost.tokens.productRate.toFixed(2)} per
+        product day ({cost.tokens.measured.product.stories} stories, {cost.tokens.measured.product.days} product days,{" "}
+        {dollars(cost.tokens.measured.product.cost)}) and ${cost.tokens.engineeringRate.toFixed(2)} per engineering day (
+        {cost.tokens.measured.engineering.stories} stories, {cost.tokens.measured.engineering.days} engineering days,{" "}
+        {dollars(cost.tokens.measured.engineering.cost)}). Already spent so far:{" "}
         {dollars(cost.tokens.soFar)}, on the Token Costs tab.
       </p>
 

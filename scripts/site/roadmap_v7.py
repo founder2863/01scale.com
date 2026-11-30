@@ -532,42 +532,47 @@ def team_plan(groups, tables, order, errors, people, needs, wave0, est, key,
     }
 
 
-def token_projection(stories_by_id, needs, epics, model):
-    """The projected token cost of the remaining planned stories when working with Claude Code
-    (v6's rule, per phase in v7): the measured cost per person-day of the stories built so far
-    (token ledger, build and rework, both sizes of each measured story), times each remaining
-    story's product days, and three times it for its engineering days, plus the overhead for
-    questions and process."""
+def token_projection(stories_by_id, needs, epics, model, done):
+    """The projected token cost of the remaining planned stories when working with Claude Code,
+    per phase at measured rates (CORE-V1-E8-18 AC7, Nikhil, 30 Nov 2026): each remaining story's
+    product days times the measured product cost per product day, plus its engineering days times
+    the measured engineering cost per engineering day, plus the overhead for questions and process
+    (kept until CORE-V1-E8-17). A phase's rate is measured on the done stories that have tokens in
+    that phase: their build and rework cost in that phase (each ledger request by its own phase,
+    shared over its stories as on the Token Costs tab) over their days in that phase. v6's
+    engineering multiplier is dropped."""
+    import human_costs  # noqa: E402  (scripts/costs: the measured cost per story and phase)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
     per = model["person_days_per_size"]
-    measured = {}
-    for r in ledger["requests"]:
-        sid = PRODUCTS.new_id(r["area"])
-        st = epics.get(sid)
-        if r["kind"] in ("build", "rework") and st and st["product"]:
-            c = r["cost_usd"] if r["cost_usd"] is not None else (r.get("estimated_usd") or 0)
-            measured[sid] = measured.get(sid, 0) + c
-    days = sum(per[epics[sid]["product"]] + per[epics[sid]["engineering"]] for sid in measured)
-    rate = sum(measured.values()) / days if days else 0
+    stories = [{"id": sid, "productDays": per[st["product"]], "engineeringDays": per[st["engineering"]],
+                "personDays": per[st["product"]] + per[st["engineering"]]} for sid, st in epics.items()]
+    days = {s["id"]: s for s in stories}
+    measured = human_costs.measured_by_phase(ledger, stories, model.get("token_allocation", {}).get("areas", {}))
+    rates = {}
+    for side in ("product", "engineering"):
+        key = f"{side}Days"
+        ids = [sid for sid, t in measured[side].items()
+               if sid in done and (t["cost"] or 0) > 0 and days[sid][key]]
+        cost = sum(measured[side][sid]["cost"] for sid in ids)
+        d = sum(days[sid][key] for sid in ids)
+        rates[side] = {"rate": round(cost / d, 3) if d else 0, "stories": len(ids), "days": d, "cost": round(cost, 2)}
     so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])
-    tk = model["tokens"]
-    product = engineering = 0.0
-    for sid in needs:
-        st = stories_by_id[sid]
-        product += st["productDays"] * rate * (1 + tk["overhead"]) * tk["product_multiplier"]
-        engineering += st["engineeringDays"] * rate * (1 + tk["overhead"]) * tk["engineering_multiplier"]
-    return {"ratePerPersonDay": round(rate, 3), "measuredStories": len(measured), "measuredDays": days,
+    overhead = model["tokens"]["overhead"]
+    product = sum(stories_by_id[sid]["productDays"] for sid in needs) * rates["product"]["rate"] * (1 + overhead)
+    engineering = sum(stories_by_id[sid]["engineeringDays"] for sid in needs) * rates["engineering"]["rate"] * (1 + overhead)
+    return {"productRate": rates["product"]["rate"], "engineeringRate": rates["engineering"]["rate"],
+            "measured": rates, "overhead": overhead,
             "soFar": round(so_far, 2), "projectedProduct": round(product, 2),
             "projectedEngineering": round(engineering, 2), "projected": round(product + engineering, 2)}
 
 
-def plan_cost(est, needs, plan, plan_cc, rates, stories_by_id, epics, model):
+def plan_cost(est, needs, plan, plan_cc, rates, stories_by_id, epics, model, done):
     """The cost of each plan (v5): the work (product days at the product manager rate, engineering
     days at the engineer rate) and the team over the plan's length (everyone paid every working
     day, busy or not), plus, with Claude Code, the projected tokens."""
     pm, eng = rates["product_manager"], rates["engineer"]
     out = {"rates": {"productManager": pm, "engineer": eng},
-           "tokens": token_projection(stories_by_id, needs, epics, model)}
+           "tokens": token_projection(stories_by_id, needs, epics, model, done)}
     for key, p in (("Without", plan), ("With", plan_cc)):
         product = sum(est[s][f"product{key}"] for s in needs)
         dev = sum(est[s][f"dev{key}"] for s in needs)
@@ -851,13 +856,12 @@ def main(argv):
         "plan": plan,
         "planWithClaudeCode": plan_cc,
         "forecast": forecasts,
-        "cost": plan_cost(est, needs, plan, plan_cc, model["rates"], stories_by_id, epics, model),
+        "cost": plan_cost(est, needs, plan, plan_cc, model["rates"], stories_by_id, epics, model, done),
         "sprint": {k: sprint[k] for k in ("days", "max_crew", "swarm_overhead", "rollover_rates", "runs",
                                            "decision_days", "why", "swarm_why", "rollover_why", "decision_why",
                                            "rollover_sprint_fraction", "pm_lead_days", "pm_lead_why",
                                            "pm_rollover_why")},
-        "tokensModel": {"why": model["tokens"]["why"], "engineeringMultiplier": model["tokens"]["engineering_multiplier"],
-                        "overhead": model["tokens"]["overhead"]},
+        "tokensModel": {"why": model["tokens"]["why"], "overhead": model["tokens"]["overhead"]},
         "readiness": [{"id": sid, **r} for sid, r in ready.items() if not r["ready"] and sid in needs],
         "estimatesModel": {k: model["estimates"][k] for k in ("source", "with_claude_code_factor", "with_claude_code_why")},
         "estimateTotals": {k: sum(e[k] for e in est.values()) for k in

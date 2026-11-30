@@ -44,10 +44,8 @@
     "source": "docs/process/cost-model.json (Nikhil, 26 Nov 2026: a product manager costs the same as an engineer for now; no other roles yet)"
   },
   "tokens": {
-    "engineering_multiplier": 3,
-    "product_multiplier": 1,
     "overhead": 0.25,
-    "why": "Projected token cost when working with Claude Code: each remaining story's product days times the measured cost per person-day of the stories built so far (token ledger), and its engineering days times three times it (code, tests and fixes cost more than the design and site work measured so far), plus 25% for questions and process (v6's rule, per phase in v7). Measured product and engineering rates replace it in PR 3 of CORE-V1-E8-18."
+    "why": "Projected token cost when working with Claude Code, per phase at measured rates (CORE-V1-E8-18, Nikhil, 30 Nov 2026): each remaining story's product days times the measured product cost per product day, plus its engineering days times the measured engineering cost per engineering day, plus 25% for questions and process (kept until CORE-V1-E8-17). Each rate is measured on the done stories with tokens in that phase: their build and rework cost in that phase (each ledger request by its own phase) over their days in that phase. v6's three-times engineering multiplier is dropped."
   },
   "dates": {
     "plan_start": "2026-11-30",

@@ -64,7 +64,6 @@ def main():
     n = latest_version()
     slug = f"v{n}"
     roadmap = read_ts(f"app/how-its-built/roadmap-{slug}.ts")
-    rmodel = json.load(open(f"docs/process/roadmap/{slug}/model.json", encoding="utf-8"))
     human = read_ts(HUMAN)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
     rates_cfg = json.load(open(MODEL, encoding="utf-8"))["rates_usd_per_person_day"]
@@ -103,17 +102,17 @@ def main():
     # development days at the engineer rate. With: the same with Claude Code's days, plus the
     # story's projected tokens (the roadmap's rule). These add up to the work, not the team: the
     # team total also pays for idle days.
-    tk_rate = cost["tokens"]["ratePerPersonDay"]
-    tmodel = rmodel["tokens"]
+    tk = cost["tokens"]
     by_story = []
     for sid in sorted(planned):
         st = known.get(sid)
         if not st or st["done"]:
             continue
         e = st["estimates"]
-        # Per phase (roadmap v7): product days at the measured rate, engineering days at three times it.
-        tk_product = round(st["productDays"] * tmodel["product_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
-        tk_eng = round(st["engineeringDays"] * tmodel["engineering_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
+        # Per phase (roadmap v7, CORE-V1-E8-18 AC7): product days at the measured product rate,
+        # engineering days at the measured engineering rate, plus the overhead.
+        tk_product = round(st["productDays"] * tk["productRate"] * (1 + tk["overhead"]), 2)
+        tk_eng = round(st["engineeringDays"] * tk["engineeringRate"] * (1 + tk["overhead"]), 2)
         story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
@@ -164,7 +163,7 @@ def main():
                      "tokens": tokens["projected"], "tokensProduct": tokens["projectedProduct"],
                      "tokensEngineering": tokens["projectedEngineering"], "total": with_cc["total"]},
             "saved": without["total"] - with_cc["total"],
-            "tokenRate": tokens["ratePerPersonDay"],
+            "tokenRates": {"product": tokens["productRate"], "engineering": tokens["engineeringRate"]},
             "tokensWhy": roadmap.get("tokensModel", {}).get("why", ""),
             "milestones": [
                 {"name": m["name"],

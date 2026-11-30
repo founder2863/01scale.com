@@ -139,6 +139,24 @@ def measured_token_costs(ledger, stories, allocation=None):
     return per_story, unassigned
 
 
+def measured_by_phase(ledger, stories, allocation=None):
+    """Measured build + rework cost per story and phase (CORE-V1-E8-18 AC7): each ledger request's
+    cost goes to Product and Engineering by its phase (a mixed request by its productShare, read
+    by build_costs.product_share), then to its stories as in measured_token_costs. Returns
+    {"product": per_story, "engineering": per_story}. Pure: the ledger is not changed."""
+    import build_costs  # noqa: E402  (same folder: the phase rule of a ledger request)
+    out = {}
+    for side in ("product", "engineering"):
+        def part(r):
+            p = build_costs.product_share(r)
+            return p if side == "product" else 1 - p
+        scaled = {**ledger, "requests": [
+            {**r, "cost_usd": None if r["cost_usd"] is None else r["cost_usd"] * part(r)}
+            for r in ledger["requests"] if r["kind"] in ("build", "rework")]}
+        out[side], _ = measured_token_costs(scaled, stories, allocation)
+    return out
+
+
 def fetch_done(repo):
     """Stories whose GitHub issue is closed as completed. Needs the gh CLI and network."""
     out = subprocess.run(

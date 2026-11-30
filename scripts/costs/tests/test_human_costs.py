@@ -161,3 +161,26 @@ def test_epic_rows_allocated_by_product_days():
     assert rows["IDENTITY-V1-E1-11"]["tokenCost"] == 8.0
     assert rows["IDENTITY-V1-E1-16"]["tokenCost"] == 1.0
     assert not d["ledgerUnassigned"]
+
+
+def test_measured_by_phase():
+    """CORE-V1-E8-18 AC7: each request's cost goes to its phase, a mixed one by its productShare,
+    then to its stories; the two phases add up to the measured total."""
+    stories = [{"id": "A-V1-E1-01", "personDays": 11, "productDays": 3, "engineeringDays": 8},
+               {"id": "A-V1-E1-02", "personDays": 3, "productDays": 3, "engineeringDays": 0}]
+    ledger = {
+        "stories": {"A1": "A-V1-E1-01 · One", "A2": "A-V1-E1-02 · Two"},
+        "requests": [
+            {"session": "s", "n": 1, "area": "A1", "kind": "build", "cost_usd": 2.0, "phase": "product"},
+            {"session": "s", "n": 2, "area": "A1", "kind": "rework", "cost_usd": 4.0, "phase": "mixed", "productShare": 0.25},
+            {"session": "s", "n": 3, "area": "A2", "kind": "build", "cost_usd": 1.0, "phase": "product"},
+            {"session": "s", "n": 4, "area": "Process", "kind": "scaffolding", "cost_usd": 9.0, "phase": "engineering"},
+        ],
+    }
+    m = hc.measured_by_phase(ledger, stories)
+    assert m["product"]["A-V1-E1-01"]["cost"] == 3.0
+    assert m["engineering"]["A-V1-E1-01"]["cost"] == 3.0
+    assert m["product"]["A-V1-E1-02"]["cost"] == 1.0
+    assert m["engineering"]["A-V1-E1-02"]["cost"] == 0.0
+    whole, _ = hc.measured_token_costs(ledger, stories)
+    assert m["product"]["A-V1-E1-01"]["cost"] + m["engineering"]["A-V1-E1-01"]["cost"] == whole["A-V1-E1-01"]["cost"]

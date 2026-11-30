@@ -11,7 +11,7 @@ export const roadmap = {
       "**The work done so far is shown.** Every done story (a closed issue, a backfilled story or one built without an issue) sits in the week its work was done, from the week of 9 Nov 2026; the plan for the rest starts on Monday 30 Nov 2026.",
       "**New stories planned.** MCP fundamentals (`CORE-V1-E0-60`) in the foundation, and each service's MCP design before its first endpoint; API keys (`IDENTITY-V1-E1-10`) before agent access; the pre-requisites epic (`CORE-V1-E8-17`), the SVC and AutoRep go-live epics (`SVC-V1-E9-01`) and this story with the product management work. The MCP section (`01SCALE-V1-E0-16`) leaves wave 0: it waits for the MCP designs.",
       "**Hypercare follows go-live.** Hypercare (`DOCFLOW-V1-E9-12`) also needs wave 8, the business readiness that go-live needs: in v6 it only followed the go-live stories, which the plan hid because business readiness happened to finish first.",
-      "**Tokens per phase.** The projected token cost uses each remaining story's two sizes: product days at the measured cost per person-day, engineering days at three times it, plus 25% for questions and process (v6's rule, now per phase). Measured product and engineering rates replace it in PR 3 of `CORE-V1-E8-18`."
+      "**Tokens per phase, at measured rates** (`CORE-V1-E8-18` PR 3b, Nikhil, 30 Nov 2026). The projected token cost uses each remaining story's two sizes: its product days at the measured product cost per product day, plus its engineering days at the measured engineering cost per engineering day, plus 25% for questions and process (kept until `CORE-V1-E8-17`). Each rate is measured on the done stories with tokens in that phase, every ledger request counted by its own phase. v6's three-times engineering multiplier is dropped."
     ],
     "gaps": [
       "**Not reviewed yet.** v7 is the current version; reviewing it will list the gaps that v8 addresses."
@@ -10621,13 +10621,27 @@ export const roadmap = {
       "engineer": 1000
     },
     "tokens": {
-      "ratePerPersonDay": 0.844,
-      "measuredStories": 38,
-      "measuredDays": 311,
-      "soFar": 538.41,
-      "projectedProduct": 456.94,
-      "projectedEngineering": 1557.6,
-      "projected": 2014.54
+      "productRate": 0.67,
+      "engineeringRate": 0.821,
+      "measured": {
+        "product": {
+          "rate": 0.67,
+          "stories": 80,
+          "days": 262,
+          "cost": 175.52
+        },
+        "engineering": {
+          "rate": 0.821,
+          "stories": 43,
+          "days": 181,
+          "cost": 148.67
+        }
+      },
+      "overhead": 0.25,
+      "soFar": 548.03,
+      "projectedProduct": 362.64,
+      "projectedEngineering": 504.91,
+      "projected": 867.55
     },
     "Without": {
       "productDays": 433.0,
@@ -10647,7 +10661,7 @@ export const roadmap = {
       "teamDays": 125,
       "productManagers": 2,
       "engineers": 3,
-      "total": 627015
+      "total": 625868
     }
   },
   "sprint": {
@@ -10670,8 +10684,7 @@ export const roadmap = {
     "pm_rollover_why": "Product manager stories run in sprints and can roll over without a limit (Nikhil, 27 Nov 2026): at the end of each sprint a product manager story still open rolls over with a 20% chance (the engineering rate), half a sprint each time, again and again."
   },
   "tokensModel": {
-    "why": "Projected token cost when working with Claude Code: each remaining story's product days times the measured cost per person-day of the stories built so far (token ledger), and its engineering days times three times it (code, tests and fixes cost more than the design and site work measured so far), plus 25% for questions and process (v6's rule, per phase in v7). Measured product and engineering rates replace it in PR 3 of CORE-V1-E8-18.",
-    "engineeringMultiplier": 3,
+    "why": "Projected token cost when working with Claude Code, per phase at measured rates (CORE-V1-E8-18, Nikhil, 30 Nov 2026): each remaining story's product days times the measured product cost per product day, plus its engineering days times the measured engineering cost per engineering day, plus 25% for questions and process (kept until CORE-V1-E8-17). Each rate is measured on the done stories with tokens in that phase: their build and rework cost in that phase (each ledger request by its own phase) over their days in that phase. v6's three-times engineering multiplier is dropped.",
     "overhead": 0.25
   },
   "readiness": [
