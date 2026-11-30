@@ -4,60 +4,66 @@
     "P0-SITE": "Phase 0 · Site launch (home page, demos, theme)",
     "DESIGN-ALL": "Design · API and database for every story",
     "ARCH": "Architecture decision and Architecture page",
-    "MVP1-E1": "MVP1-E1 · Login design (Identity, version 1)",
-    "MVP1-E1-01": "MVP1-E1-01 · Cognito setup guidance",
-    "MVP1-E0-10": "MVP1-E0-10 · Products pages and navigation",
-    "MVP1-E0-11": "MVP1-E0-11 · Product vision page",
-    "MVP1-E0-12": "MVP1-E0-12 · Design skills and How It's Built",
-    "MVP1-E0-13": "MVP1-E0-13 · Token cost tracking",
-    "MVP1-E2": "MVP1-E2 · Upload design",
-    "MVP1-E3": "MVP1-E3 · Extraction design",
-    "MVP1-E4": "MVP1-E4 · Human Review design",
-    "MVP1-E5": "MVP1-E5 · DocFlow app design (JSON and CSV output)",
-    "MVP1-E6": "MVP1-E6 · Payment design",
-    "MVP1-E7": "MVP1-E7 · Delivery design",
-    "MVP1-E1-05": "MVP1-E1-05, E0-06 · Account management design",
-    "MVP1-E0-07": "MVP1-E0-07, E0-08 · Service template and gateway design",
+    "IDENTITY-V1-E1": "IDENTITY-V1-E1 · Login design (Identity, version 1)",
+    "IDENTITY-V1-E1-01": "IDENTITY-V1-E1-01 · Cognito setup guidance",
+    "01SCALE-V1-E0-10": "01SCALE-V1-E0-10 · Products pages and navigation",
+    "01SCALE-V1-E0-11": "01SCALE-V1-E0-11 · Product vision page",
+    "CORE-V1-E0-12": "CORE-V1-E0-12 · Design skills and How It's Built",
+    "CORE-V1-E0-13": "CORE-V1-E0-13 · Token cost tracking",
+    "UPLOAD-V1-E2": "UPLOAD-V1-E2 · Upload design",
+    "EXTRACTION-V1-E3": "EXTRACTION-V1-E3 · Extraction design",
+    "REVIEW-V1-E4": "REVIEW-V1-E4 · Human Review design",
+    "DOCFLOW-V1-E5": "DOCFLOW-V1-E5 · DocFlow app design (JSON and CSV output)",
+    "PAYMENT-V1-E6": "PAYMENT-V1-E6 · Payment design",
+    "DELIVERY-V1-E7": "DELIVERY-V1-E7 · Delivery design",
+    "IDENTITY-V1-E1-05": "IDENTITY-V1-E1-05, CORE-V1-E0-06 · Account management design",
+    "SERVICEKIT-V1-E0-07": "SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 · Service template and gateway design",
     "ARCH-REVIEW": "Architect skill and MVP1 architecture review",
     "DECISIONS-1117": "Founder decisions on MVP1 design questions (17 Nov)",
-    "MVP1-E0-14-16": "MVP1-E0-14 to E0-16 · Market Outlook, PRD Reference and MCP (stories)",
-    "MVP1-E0-17": "MVP1-E0-17 · Token yield explained on Token Costs",
-    "MVP1-E3-06": "MVP1-E3-06 · Ask questions about my documents, RAG (story)",
+    "01SCALE-V1-E0-14-16": "01SCALE-V1-E0-14 to 01SCALE-V1-E0-16 · Market Outlook, PRD Reference and MCP (stories)",
+    "01SCALE-V1-E0-17": "01SCALE-V1-E0-17 · Token yield explained on Token Costs",
+    "EXTRACTION-V1-E3-06": "EXTRACTION-V1-E3-06 · Ask questions about my documents, RAG (story)",
     "MVP2-STORIES": "MVP2 stories: agents, roles and groups; scheduled payments; deactivation",
     "SITE-ANALYTICS": "Vercel Web Analytics on the site",
-    "MVP1-E0-18-21": "MVP1-E0-18 to E0-21 · Try it, design system, architecture section, section order (stories)",
-    "MVP1-E0-22-30": "MVP1-E0-22 to E0-30 · Platform Core, monitoring, security, product sections (stories)",
-    "MVP1-E0-31": "MVP1-E0-31 · Costs tab and the Claude demo budget",
-    "MVP1-E0-22-23": "MVP1-E0-22, E0-23 · Platform menu, Core and architecture pages",
-    "MVP1-E0-21": "MVP1-E0-21 · Module page sections and two entry pages",
+    "01SCALE-V1-E0-18-21": "01SCALE-V1-E0-18 to 01SCALE-V1-E0-21 · Try it, design system, architecture section, section order (stories)",
+    "01SCALE-V1-E0-22-30": "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30 · Platform Core, monitoring, security, product sections (stories)",
+    "01SCALE-V1-E0-31": "01SCALE-V1-E0-31 · Costs tab and the Claude demo budget",
+    "01SCALE-V1-E0-22-23": "01SCALE-V1-E0-22, 01SCALE-V1-E0-23 · Platform menu, Core and architecture pages",
+    "01SCALE-V1-E0-21": "01SCALE-V1-E0-21 · Module page sections and two entry pages",
     "APPS-AUTOREP": "Apps by version, and AutoRep V1 PRD and epics (stories)",
-    "MVP1-E0-32-35": "MVP1-E0-32 to E0-35 · Products menu, app and service pages, a flow per app",
-    "MVP1-E0-36-42": "MVP1-E0-36 to E0-42 · Home page: cover, numbers, companies, academics, recommendations",
-    "MVP1-E0-43": "MVP1-E0-43 · Platform Architecture diagram",
-    "AUTOREP-E6-03": "AUTOREP-E6-03 · AutoRep overview diagram",
-    "MVP1-E8": "MVP1-E8 · Total projected cost (tab and stories)",
-    "MVP1-E0-44": "MVP1-E0-44 · Product names and versions (story)",
-    "MVP1-E0-47": "MVP1-E0-47 · Payments article on Expensive Mistakes",
-    "MVP1-E0-45": "MVP1-E0-45 · Total tokens so far on the Token Costs tab",
-    "MVP1-E0-46": "MVP1-E0-46 · Expensive Mistakes tab and four lessons",
-    "MVP1-E0-48": "MVP1-E0-48 · App pages with the module side menu",
-    "MVP1-E0-49": "MVP1-E0-49 · Section menu on phones, and Previous / Next",
-    "MVP1-E8-09": "MVP1-E8-09 · Human cost script and skill",
-    "MVP1-E8-10": "MVP1-E8-10 · Total Projected Cost page, four tabs",
-    "MVP1-E0-19": "MVP1-E0-19 · Design system (packages/ui-core), service UI packages (E0-07 AC6) and the DocFlow V1 clickable prototype (E0-18 for DocFlow)",
-    "MVP1-E1-09-E4-05": "MVP1-E1-09, E3-07, E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
-    "MVP1-E8-11": "MVP1-E8-11 · Name the navigation item \"Total Cost\"",
-    "MVP1-E0-50": "MVP1-E0-50 · One Overview for every app (with the E0-51 story written alongside)",
-    "MVP1-E0-51": "MVP1-E0-51 · DocFlow high-level design diagram",
-    "MVP1-E3-08-E5-05": "MVP1-E3-08, E4-06, E5-05 · Results held for the app until it releases them (design)",
-    "MVP1-E3-09": "MVP1-E3-09 · A free daily quota for jobs a person starts (design)",
-    "MVP1-E0-52": "MVP1-E0-52 · Design system page shows the components",
-    "MVP1-E0-53": "MVP1-E0-53 · Hide the app flow bands on module pages",
-    "MVP1-E0-54": "MVP1-E0-54 · Roadmap tab on How It's Built",
-    "MVP1-E8-12": "MVP1-E8-12 · Four estimates per story, and the plan without and with Claude Code",
-    "MVP1-E8-13": "MVP1-E8-13 · Roadmap v5: a second product manager, and the cost of each plan",
-    "MVP1-E8-14": "MVP1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",
-    "MVP1-E8-15": "MVP1-E8-15 · Total Cost from the latest roadmap: so far and projected"
+    "01SCALE-V1-E0-32-35": "01SCALE-V1-E0-32 to 01SCALE-V1-E0-35 · Products menu, app and service pages, a flow per app",
+    "01SCALE-V1-E0-36-42": "01SCALE-V1-E0-36 to 01SCALE-V1-E0-42 · Home page: cover, numbers, companies, academics, recommendations",
+    "01SCALE-V1-E0-43": "01SCALE-V1-E0-43 · Platform Architecture diagram",
+    "AUTOREP-V1-E6-03": "AUTOREP-V1-E6-03 · AutoRep overview diagram",
+    "CORE-V1-E8": "CORE-V1-E8 · Total projected cost (tab and stories)",
+    "CORE-V1-E0-44": "CORE-V1-E0-44 · Product names and versions (story)",
+    "01SCALE-V1-E0-47": "01SCALE-V1-E0-47 · Payments article on Expensive Mistakes",
+    "01SCALE-V1-E0-45": "01SCALE-V1-E0-45 · Total tokens so far on the Token Costs tab",
+    "01SCALE-V1-E0-46": "01SCALE-V1-E0-46 · Expensive Mistakes tab and four lessons",
+    "01SCALE-V1-E0-48": "01SCALE-V1-E0-48 · App pages with the module side menu",
+    "01SCALE-V1-E0-49": "01SCALE-V1-E0-49 · Section menu on phones, and Previous / Next",
+    "CORE-V1-E8-09": "CORE-V1-E8-09 · Human cost script and skill",
+    "01SCALE-V1-E8-10": "01SCALE-V1-E8-10 · Total Projected Cost page, four tabs",
+    "CORE-V1-E0-19": "CORE-V1-E0-19 · Design system (packages/ui-core), service UI packages (SERVICEKIT-V1-E0-07 AC6) and the DocFlow V1 clickable prototype (01SCALE-V1-E0-18 for DocFlow)",
+    "IDENTITY-V1-E1-09-E4-05": "IDENTITY-V1-E1-09, EXTRACTION-V1-E3-07, REVIEW-V1-E4-05 · Account and admin UI components (ui-identity, ui-extraction, ui-review)",
+    "01SCALE-V1-E8-11": "01SCALE-V1-E8-11 · Name the navigation item \"Total Cost\"",
+    "01SCALE-V1-E0-50": "01SCALE-V1-E0-50 · One Overview for every app (with the 01SCALE-V1-E0-51 story written alongside)",
+    "01SCALE-V1-E0-51": "01SCALE-V1-E0-51 · DocFlow high-level design diagram",
+    "EXTRACTION-V1-E3-08-E5-05": "EXTRACTION-V1-E3-08, REVIEW-V1-E4-06, DOCFLOW-V1-E5-05 · Results held for the app until it releases them (design)",
+    "EXTRACTION-V1-E3-09": "EXTRACTION-V1-E3-09 · A free daily quota for jobs a person starts (design)",
+    "01SCALE-V1-E0-52": "01SCALE-V1-E0-52 · Design system page shows the components",
+    "01SCALE-V1-E0-53": "01SCALE-V1-E0-53 · Hide the app flow bands on module pages",
+    "01SCALE-V1-E0-54": "01SCALE-V1-E0-54 · Roadmap tab on How It's Built",
+    "CORE-V1-E8-12": "CORE-V1-E8-12 · Four estimates per story, and the plan without and with Claude Code",
+    "CORE-V1-E8-13": "CORE-V1-E8-13 · Roadmap v5: a second product manager, and the cost of each plan",
+    "CORE-V1-E8-14": "CORE-V1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost",
+    "CORE-V1-E8-15": "CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected",
+    "CORE-V1-E8-16": "CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected",
+    "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
+    "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
+    "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
+    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component",
+    "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product"
   },
   "sessions": [
     {
@@ -221,6 +227,78 @@
       },
       "id": "c5c5ca89-4115-59c8-af00-32ff5dda3a8b",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.02,
+        "output": 1.93,
+        "cache_read": 4.98,
+        "cache_write": 1.74
+      },
+      "overhead_usd": 0.1386,
+      "tool_total_usd": 8.6658,
+      "rates_usd_per_million": {
+        "claude-opus-5-5": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "id": "bca467e6-6c9f-5e93-b12b-7c5143f68008",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 38.3088,
+      "rates_usd_per_million": {},
+      "id": "3837e261-1019-58b0-a509-b6d6d2f9c2d3",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "310b4d6f-a6fa-5448-ac05-d8e845794bdd",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 3.2759,
+      "rates_usd_per_million": {},
+      "id": "09150571-095e-52c2-8def-665bc7902165",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "af4e5f1e-be3d-5366-9a3e-5f119cc038a9",
+      "splits": []
     }
   ],
   "requests": [
@@ -236,7 +314,8 @@
       ],
       "tokens": 936298,
       "output_tokens": 2956,
-      "cost_usd": 0.7558
+      "cost_usd": 0.7558,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -250,7 +329,8 @@
       ],
       "tokens": 1030527,
       "output_tokens": 2114,
-      "cost_usd": 0.4329
+      "cost_usd": 0.4329,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -264,7 +344,8 @@
       ],
       "tokens": 197797,
       "output_tokens": 624,
-      "cost_usd": 0.0798
+      "cost_usd": 0.0798,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -278,7 +359,8 @@
       ],
       "tokens": 198891,
       "output_tokens": 397,
-      "cost_usd": 0.0632
+      "cost_usd": 0.0632,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -292,7 +374,8 @@
       ],
       "tokens": 1000934,
       "output_tokens": 3682,
-      "cost_usd": 0.5916
+      "cost_usd": 0.5916,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -306,7 +389,8 @@
       ],
       "tokens": 347562,
       "output_tokens": 961,
-      "cost_usd": 0.1276
+      "cost_usd": 0.1276,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -320,7 +404,8 @@
       ],
       "tokens": 119287,
       "output_tokens": 691,
-      "cost_usd": 0.0896
+      "cost_usd": 0.0896,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -334,7 +419,8 @@
       ],
       "tokens": 119798,
       "output_tokens": 491,
-      "cost_usd": 0.0548
+      "cost_usd": 0.0548,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -348,7 +434,8 @@
       ],
       "tokens": 119983,
       "output_tokens": 172,
-      "cost_usd": 0.0388
+      "cost_usd": 0.0388,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -362,7 +449,8 @@
       ],
       "tokens": 902025,
       "output_tokens": 6859,
-      "cost_usd": 0.6652
+      "cost_usd": 0.6652,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -376,7 +464,8 @@
       ],
       "tokens": 1134215,
       "output_tokens": 6391,
-      "cost_usd": 0.6997
+      "cost_usd": 0.6997,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -391,7 +480,8 @@
       ],
       "tokens": 909442,
       "output_tokens": 2846,
-      "cost_usd": 0.3344
+      "cost_usd": 0.3344,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -405,7 +495,8 @@
       ],
       "tokens": 808099,
       "output_tokens": 7562,
-      "cost_usd": 0.7481
+      "cost_usd": 0.7481,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -419,7 +510,8 @@
       ],
       "tokens": 2172267,
       "output_tokens": 40101,
-      "cost_usd": 3.0794
+      "cost_usd": 3.0794,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -433,7 +525,8 @@
       ],
       "tokens": 483587,
       "output_tokens": 3090,
-      "cost_usd": 5.8079
+      "cost_usd": 5.8079,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -447,7 +540,8 @@
       ],
       "tokens": 244767,
       "output_tokens": 1034,
-      "cost_usd": 0.1322
+      "cost_usd": 0.1322,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -461,7 +555,8 @@
       ],
       "tokens": 245740,
       "output_tokens": 927,
-      "cost_usd": 0.1031
+      "cost_usd": 0.1031,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -475,7 +570,8 @@
       ],
       "tokens": 495927,
       "output_tokens": 2513,
-      "cost_usd": 0.2428
+      "cost_usd": 0.2428,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -489,7 +585,8 @@
       ],
       "tokens": 250182,
       "output_tokens": 1094,
-      "cost_usd": 2.9804
+      "cost_usd": 2.9804,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -503,7 +600,8 @@
       ],
       "tokens": 251149,
       "output_tokens": 860,
-      "cost_usd": 0.1034
+      "cost_usd": 0.1034,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -517,7 +615,8 @@
       ],
       "tokens": 251987,
       "output_tokens": 782,
-      "cost_usd": 0.096
+      "cost_usd": 0.096,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -531,7 +630,8 @@
       ],
       "tokens": 776642,
       "output_tokens": 9262,
-      "cost_usd": 0.6805
+      "cost_usd": 0.6805,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -545,7 +645,8 @@
       ],
       "tokens": 7630461,
       "output_tokens": 104918,
-      "cost_usd": 8.0874
+      "cost_usd": 8.0874,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -559,7 +660,8 @@
       ],
       "tokens": 414588,
       "output_tokens": 1419,
-      "cost_usd": 0.1418
+      "cost_usd": 0.1418,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -573,7 +675,8 @@
       ],
       "tokens": 1253068,
       "output_tokens": 4274,
-      "cost_usd": 0.4882
+      "cost_usd": 0.4882,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -587,7 +690,8 @@
       ],
       "tokens": 420085,
       "output_tokens": 666,
-      "cost_usd": 0.111
+      "cost_usd": 0.111,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -601,7 +705,8 @@
       ],
       "tokens": 4757231,
       "output_tokens": 16347,
-      "cost_usd": 1.9031
+      "cost_usd": 1.9031,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -615,13 +720,16 @@
       ],
       "tokens": 1322072,
       "output_tokens": 1089,
-      "cost_usd": 6.3209
+      "cost_usd": 6.3209,
+      "phase": "mixed",
+      "productShare": 0.75,
+      "phaseNote": "split the pull request; Architecture page on the site"
     },
     {
       "session": "fdd431bb",
       "n": 29,
       "ts": "2026-11-16T14:05:23.845Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "build",
       "summary": "Login: questions before building",
       "models": [
@@ -629,13 +737,14 @@
       ],
       "tokens": 886146,
       "output_tokens": 1838,
-      "cost_usd": 6.2895
+      "cost_usd": 6.2895,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 30,
       "ts": "2026-11-16T15:05:36.619Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "build",
       "summary": "Login design: developer guide, API spec, data model, Cognito setup, pending stories",
       "models": [
@@ -643,13 +752,14 @@
       ],
       "tokens": 4311270,
       "output_tokens": 46886,
-      "cost_usd": 3.61
+      "cost_usd": 3.61,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 31,
       "ts": "2026-11-16T19:52:04.893Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "rework",
       "summary": "Review question: email length limit",
       "models": [
@@ -657,13 +767,14 @@
       ],
       "tokens": 504562,
       "output_tokens": 752,
-      "cost_usd": 7.1361
+      "cost_usd": 7.1361,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 32,
       "ts": "2026-11-16T19:56:23.663Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "rework",
       "summary": "Fix the email limit to 254 and comment on the pull request",
       "models": [
@@ -671,13 +782,14 @@
       ],
       "tokens": 1520033,
       "output_tokens": 1424,
-      "cost_usd": 0.4159
+      "cost_usd": 0.4159,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 33,
       "ts": "2026-11-16T19:58:39.209Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "rework",
       "summary": "Check every document for the email limit change",
       "models": [
@@ -685,13 +797,14 @@
       ],
       "tokens": 1016695,
       "output_tokens": 778,
-      "cost_usd": 0.2485
+      "cost_usd": 0.2485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 34,
       "ts": "2026-11-16T20:17:22.067Z",
-      "area": "MVP1-E0-10",
+      "area": "01SCALE-V1-E0-10",
       "kind": "build",
       "summary": "Products section: page per module, seven tabs, two-level menu, full width",
       "models": [
@@ -699,13 +812,14 @@
       ],
       "tokens": 7750409,
       "output_tokens": 55294,
-      "cost_usd": 4.8655
+      "cost_usd": 4.8655,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 35,
       "ts": "2026-11-16T20:44:22.260Z",
-      "area": "MVP1-E0-11",
+      "area": "01SCALE-V1-E0-11",
       "kind": "build",
       "summary": "Product vision page and flow diagram on every component page",
       "models": [
@@ -713,13 +827,14 @@
       ],
       "tokens": 6000124,
       "output_tokens": 19678,
-      "cost_usd": 2.4504
+      "cost_usd": 2.4504,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 36,
       "ts": "2026-11-16T20:57:29.650Z",
-      "area": "MVP1-E0-11",
+      "area": "01SCALE-V1-E0-11",
       "kind": "rework",
       "summary": "Product name: keep the alternative name",
       "models": [
@@ -727,13 +842,14 @@
       ],
       "tokens": 611483,
       "output_tokens": 446,
-      "cost_usd": 0.1403
+      "cost_usd": 0.1403,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 37,
       "ts": "2026-11-16T20:58:26.327Z",
-      "area": "MVP1-E0-11",
+      "area": "01SCALE-V1-E0-11",
       "kind": "rework",
       "summary": "Product name: switch back to DocFlow everywhere",
       "models": [
@@ -741,7 +857,8 @@
       ],
       "tokens": 2466253,
       "output_tokens": 4890,
-      "cost_usd": 0.8083
+      "cost_usd": 0.8083,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -755,7 +872,8 @@
       ],
       "tokens": 1241913,
       "output_tokens": 892,
-      "cost_usd": 0.3161
+      "cost_usd": 0.3161,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -769,13 +887,14 @@
       ],
       "tokens": 1245300,
       "output_tokens": 942,
-      "cost_usd": 0.2911
+      "cost_usd": 0.2911,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 40,
       "ts": "2026-11-16T21:27:09.764Z",
-      "area": "MVP1-E1-01",
+      "area": "IDENTITY-V1-E1-01",
       "kind": "build",
       "summary": "AWS setup checklist",
       "models": [
@@ -783,13 +902,14 @@
       ],
       "tokens": 629609,
       "output_tokens": 1425,
-      "cost_usd": 0.2754
+      "cost_usd": 0.2754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 41,
       "ts": "2026-11-16T21:30:02.498Z",
-      "area": "MVP1-E1-01",
+      "area": "IDENTITY-V1-E1-01",
       "kind": "build",
       "summary": "AWS free credits question",
       "models": [
@@ -797,13 +917,14 @@
       ],
       "tokens": 630294,
       "output_tokens": 665,
-      "cost_usd": 0.1754
+      "cost_usd": 0.1754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 42,
       "ts": "2026-11-16T21:31:41.013Z",
-      "area": "MVP1-E1-01",
+      "area": "IDENTITY-V1-E1-01",
       "kind": "build",
       "summary": "AWS sign-up with GitHub: pros and cons",
       "models": [
@@ -811,13 +932,14 @@
       ],
       "tokens": 631271,
       "output_tokens": 959,
-      "cost_usd": 0.1752
+      "cost_usd": 0.1752,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 43,
       "ts": "2026-11-16T21:34:59.349Z",
-      "area": "MVP1-E1-01",
+      "area": "IDENTITY-V1-E1-01",
       "kind": "build",
       "summary": "AWS sign-up options explained",
       "models": [
@@ -826,13 +948,14 @@
       ],
       "tokens": 1278893,
       "output_tokens": 3004,
-      "cost_usd": 0.3781
+      "cost_usd": 0.3781,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 44,
       "ts": "2026-11-16T22:46:39.100Z",
-      "area": "MVP1-E0-12",
+      "area": "CORE-V1-E0-12",
       "kind": "build",
       "summary": "How to showcase skills and agents: recommendation",
       "models": [
@@ -840,13 +963,14 @@
       ],
       "tokens": 636497,
       "output_tokens": 1878,
-      "cost_usd": 9.2741
+      "cost_usd": 9.2741,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 45,
       "ts": "2026-11-16T23:27:38.056Z",
-      "area": "MVP1-E0-12",
+      "area": "CORE-V1-E0-12",
       "kind": "build",
       "summary": "One skill per design document: recommendation",
       "models": [
@@ -854,13 +978,14 @@
       ],
       "tokens": 638856,
       "output_tokens": 1092,
-      "cost_usd": 9.293
+      "cost_usd": 9.293,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 46,
       "ts": "2026-11-17T00:15:07.896Z",
-      "area": "MVP1-E0-12",
+      "area": "CORE-V1-E0-12",
       "kind": "build",
       "summary": "Build the design skills, story and How It's Built page",
       "models": [
@@ -868,13 +993,16 @@
       ],
       "tokens": 3911878,
       "output_tokens": 23944,
-      "cost_usd": 2.0955
+      "cost_usd": 2.0955,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "build the design skills, story and How It's Built page"
     },
     {
       "session": "fdd431bb",
       "n": 47,
       "ts": "2026-11-17T00:20:57.632Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "build",
       "summary": "Token cost tracking on How It's Built (and finishing the skills work)",
       "models": [
@@ -882,7 +1010,8 @@
       ],
       "tokens": 9488541,
       "output_tokens": 38191,
-      "cost_usd": 8.4448
+      "cost_usd": 8.4448,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -896,13 +1025,14 @@
       ],
       "tokens": 1320221,
       "output_tokens": 1588,
-      "cost_usd": 0.2202
+      "cost_usd": 0.2202,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 49,
       "ts": "2026-11-17T00:51:11.113Z",
-      "area": "MVP1-E1",
+      "area": "IDENTITY-V1-E1",
       "kind": "rework",
       "summary": "Settle the four open Login design questions (and plan the remaining designs)",
       "models": [
@@ -910,13 +1040,14 @@
       ],
       "tokens": 5404666,
       "output_tokens": 10549,
-      "cost_usd": 1.2443
+      "cost_usd": 1.2443,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 50,
       "ts": "2026-11-17T01:12:49Z",
-      "area": "MVP1-E2",
+      "area": "UPLOAD-V1-E2",
       "kind": "build",
       "summary": "Upload design: renderer, API spec, data model, schema with PGlite check, journeys, components, read me, S3 guide",
       "models": [
@@ -924,13 +1055,14 @@
       ],
       "tokens": 20858627,
       "output_tokens": 58241,
-      "cost_usd": 5.0052
+      "cost_usd": 5.0052,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 51,
       "ts": "2026-11-17T01:22:25Z",
-      "area": "MVP1-E3",
+      "area": "EXTRACTION-V1-E3",
       "kind": "build",
       "summary": "Extraction design: API spec, data model, schema, journeys, components, read me",
       "models": [
@@ -938,13 +1070,14 @@
       ],
       "tokens": 15653506,
       "output_tokens": 50838,
-      "cost_usd": 4.0256
+      "cost_usd": 4.0256,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 52,
       "ts": "2026-11-17T01:31:21Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "build",
       "summary": "Human Review design: all six documents",
       "models": [
@@ -952,13 +1085,14 @@
       ],
       "tokens": 5810683,
       "output_tokens": 26668,
-      "cost_usd": 1.7287
+      "cost_usd": 1.7287,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 53,
       "ts": "2026-11-17T01:35:45Z",
-      "area": "MVP1-E6",
+      "area": "PAYMENT-V1-E6",
       "kind": "build",
       "summary": "Payment design: all six documents, with a schema check fix",
       "models": [
@@ -966,13 +1100,14 @@
       ],
       "tokens": 5154747,
       "output_tokens": 21440,
-      "cost_usd": 1.5103
+      "cost_usd": 1.5103,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 54,
       "ts": "2026-11-17T01:39:37Z",
-      "area": "MVP1-E7",
+      "area": "DELIVERY-V1-E7",
       "kind": "build",
       "summary": "Delivery design: all six documents",
       "models": [
@@ -980,13 +1115,14 @@
       ],
       "tokens": 3491642,
       "output_tokens": 13548,
-      "cost_usd": 0.8691
+      "cost_usd": 0.8691,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 55,
       "ts": "2026-11-17T01:42:18Z",
-      "area": "MVP1-E5",
+      "area": "DOCFLOW-V1-E5",
       "kind": "build",
       "summary": "DocFlow app design (JSON and CSV output): all six documents",
       "models": [
@@ -994,13 +1130,14 @@
       ],
       "tokens": 2668470,
       "output_tokens": 17297,
-      "cost_usd": 0.9423
+      "cost_usd": 0.9423,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 56,
       "ts": "2026-11-17T01:45:23Z",
-      "area": "MVP1-E1-05",
+      "area": "IDENTITY-V1-E1-05",
       "kind": "build",
       "summary": "Account management design (account page, API keys) and schema check for a service part",
       "models": [
@@ -1008,13 +1145,14 @@
       ],
       "tokens": 1892303,
       "output_tokens": 20689,
-      "cost_usd": 1.7718
+      "cost_usd": 1.7718,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 57,
       "ts": "2026-11-17T01:51:11Z",
-      "area": "MVP1-E0-07",
+      "area": "SERVICEKIT-V1-E0-07",
       "kind": "build",
       "summary": "Service template and gateway design documents",
       "models": [
@@ -1022,7 +1160,8 @@
       ],
       "tokens": 1391192,
       "output_tokens": 19776,
-      "cost_usd": 0.9485
+      "cost_usd": 0.9485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1036,7 +1175,8 @@
       ],
       "tokens": 1105127,
       "output_tokens": 3689,
-      "cost_usd": 0.305
+      "cost_usd": 0.305,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1050,7 +1190,8 @@
       ],
       "tokens": 4698308,
       "output_tokens": 24280,
-      "cost_usd": 3.0043
+      "cost_usd": 3.0043,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1064,7 +1205,8 @@
       ],
       "tokens": 237395,
       "output_tokens": 1213,
-      "cost_usd": 0.1149
+      "cost_usd": 0.1149,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1078,7 +1220,8 @@
       ],
       "tokens": 1452152,
       "output_tokens": 4351,
-      "cost_usd": 0.3757
+      "cost_usd": 0.3757,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1092,7 +1235,8 @@
       ],
       "tokens": 744217,
       "output_tokens": 3761,
-      "cost_usd": 0.2326
+      "cost_usd": 0.2326,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1106,7 +1250,8 @@
       ],
       "tokens": 13887191,
       "output_tokens": 51661,
-      "cost_usd": 4.0857
+      "cost_usd": 4.0857,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1120,7 +1265,8 @@
       ],
       "tokens": 339878,
       "output_tokens": 1437,
-      "cost_usd": 0.0884
+      "cost_usd": 0.0884,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1134,7 +1280,8 @@
       ],
       "tokens": 2832978,
       "output_tokens": 14115,
-      "cost_usd": 3.8482
+      "cost_usd": 3.8482,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1148,7 +1295,8 @@
       ],
       "tokens": 365607,
       "output_tokens": 2607,
-      "cost_usd": 0.1185
+      "cost_usd": 0.1185,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1162,7 +1310,8 @@
       ],
       "tokens": 2595487,
       "output_tokens": 6818,
-      "cost_usd": 0.6003
+      "cost_usd": 0.6003,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1176,7 +1325,8 @@
       ],
       "tokens": 2671924,
       "output_tokens": 7624,
-      "cost_usd": 0.6592
+      "cost_usd": 0.6592,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1190,13 +1340,14 @@
       ],
       "tokens": 15540941,
       "output_tokens": 45152,
-      "cost_usd": 4.2896
+      "cost_usd": 4.2896,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 70,
       "ts": "2026-11-17T12:26:26.048Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "rework",
       "summary": "Show cost baselines at the top of the Token Costs page",
       "models": [
@@ -1204,13 +1355,14 @@
       ],
       "tokens": 12695273,
       "output_tokens": 16808,
-      "cost_usd": 2.4567
+      "cost_usd": 2.4567,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 71,
       "ts": "2026-11-17T12:39:02.078Z",
-      "area": "MVP1-E0-12",
+      "area": "CORE-V1-E0-12",
       "kind": "rework",
       "summary": "Split How It's Built into three tabs, Skills first",
       "models": [
@@ -1218,25 +1370,27 @@
       ],
       "tokens": 10875540,
       "output_tokens": 16258,
-      "cost_usd": 2.1901
+      "cost_usd": 2.1901,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 72,
       "ts": "2026-11-17T12:49:22.852Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "rework",
       "summary": "Cost baseline wording (no answer recorded)",
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 73,
       "ts": "2026-11-17T12:50:25.839Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "rework",
       "summary": "Redesign the cost baseline as four tiles",
       "models": [
@@ -1244,13 +1398,14 @@
       ],
       "tokens": 6848352,
       "output_tokens": 8457,
-      "cost_usd": 1.3226
+      "cost_usd": 1.3226,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 74,
       "ts": "2026-11-17T12:57:56.178Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "rework",
       "summary": "One row of rate tiles per model",
       "models": [
@@ -1258,7 +1413,8 @@
       ],
       "tokens": 5249378,
       "output_tokens": 6031,
-      "cost_usd": 0.9434
+      "cost_usd": 0.9434,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1272,7 +1428,8 @@
       ],
       "tokens": 7810576,
       "output_tokens": 13892,
-      "cost_usd": 7.0606
+      "cost_usd": 7.0606,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1286,7 +1443,8 @@
       ],
       "tokens": 610148,
       "output_tokens": 1346,
-      "cost_usd": 0.1237
+      "cost_usd": 0.1237,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1300,13 +1458,14 @@
       ],
       "tokens": 3707683,
       "output_tokens": 7394,
-      "cost_usd": 0.789
+      "cost_usd": 0.789,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 78,
       "ts": "2026-11-17T16:23:37.128Z",
-      "area": "MVP1-E2",
+      "area": "UPLOAD-V1-E2",
       "kind": "rework",
       "summary": "Answer review comments on the Upload design",
       "models": [
@@ -1314,13 +1473,14 @@
       ],
       "tokens": 5007842,
       "output_tokens": 6700,
-      "cost_usd": 0.9301
+      "cost_usd": 0.9301,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 79,
       "ts": "2026-11-17T16:39:24.038Z",
-      "area": "MVP1-E2",
+      "area": "UPLOAD-V1-E2",
       "kind": "rework",
       "summary": "Apply the chosen Upload option to the docs",
       "models": [
@@ -1328,13 +1488,14 @@
       ],
       "tokens": 3808365,
       "output_tokens": 5384,
-      "cost_usd": 0.7075
+      "cost_usd": 0.7075,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 80,
       "ts": "2026-11-17T16:42:38.306Z",
-      "area": "MVP1-E2",
+      "area": "UPLOAD-V1-E2",
       "kind": "rework",
       "summary": "Keep the Continue tap; update the Upload story and docs",
       "models": [
@@ -1342,7 +1503,8 @@
       ],
       "tokens": 3830752,
       "output_tokens": 2339,
-      "cost_usd": 0.5923
+      "cost_usd": 0.5923,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1356,7 +1518,8 @@
       ],
       "tokens": 1927641,
       "output_tokens": 2117,
-      "cost_usd": 0.345
+      "cost_usd": 0.345,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1371,7 +1534,8 @@
       ],
       "tokens": 1312405,
       "output_tokens": 3734,
-      "cost_usd": 0.2617
+      "cost_usd": 0.2617,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1385,7 +1549,8 @@
       ],
       "tokens": 1307609,
       "output_tokens": 1608,
-      "cost_usd": 0.2737
+      "cost_usd": 0.2737,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1399,7 +1564,8 @@
       ],
       "tokens": 654742,
       "output_tokens": 513,
-      "cost_usd": 0.0996
+      "cost_usd": 0.0996,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1413,7 +1579,8 @@
       ],
       "tokens": 3965720,
       "output_tokens": 4079,
-      "cost_usd": 0.7181
+      "cost_usd": 0.7181,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1427,7 +1594,8 @@
       ],
       "tokens": 664568,
       "output_tokens": 503,
-      "cost_usd": 0.1006
+      "cost_usd": 0.1006,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1441,7 +1609,8 @@
       ],
       "tokens": 664944,
       "output_tokens": 354,
-      "cost_usd": 0.0968
+      "cost_usd": 0.0968,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1455,25 +1624,27 @@
       ],
       "tokens": 2005861,
       "output_tokens": 1617,
-      "cost_usd": 0.3596
+      "cost_usd": 0.3596,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 89,
       "ts": "2026-11-18T20:30:16.549Z",
-      "area": "MVP1-E0-14-16",
+      "area": "01SCALE-V1-E0-14-16",
       "kind": "build",
       "summary": "Write the Market Outlook, PRD Reference and MCP stories (no answer recorded)",
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 90,
       "ts": "2026-11-18T20:31:02.124Z",
-      "area": "MVP1-E0-14-16",
+      "area": "01SCALE-V1-E0-14-16",
       "kind": "build",
       "summary": "Write the Market Outlook, PRD Reference and MCP stories and issues",
       "models": [
@@ -1481,7 +1652,8 @@
       ],
       "tokens": 4072016,
       "output_tokens": 8849,
-      "cost_usd": 0.9067
+      "cost_usd": 0.9067,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1495,13 +1667,14 @@
       ],
       "tokens": 2771656,
       "output_tokens": 10350,
-      "cost_usd": 0.7432
+      "cost_usd": 0.7432,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 92,
       "ts": "2026-11-18T21:35:11.846Z",
-      "area": "MVP1-E3-06",
+      "area": "EXTRACTION-V1-E3-06",
       "kind": "build",
       "summary": "Write the RAG story",
       "models": [
@@ -1509,7 +1682,8 @@
       ],
       "tokens": 4213259,
       "output_tokens": 7460,
-      "cost_usd": 0.8378
+      "cost_usd": 0.8378,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1523,7 +1697,8 @@
       ],
       "tokens": 2842397,
       "output_tokens": 4768,
-      "cost_usd": 7.247
+      "cost_usd": 7.247,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1537,13 +1712,14 @@
       ],
       "tokens": 1426392,
       "output_tokens": 1157,
-      "cost_usd": 6.9779
+      "cost_usd": 6.9779,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 95,
       "ts": "2026-11-19T17:48:50.704Z",
-      "area": "MVP1-E0-17",
+      "area": "01SCALE-V1-E0-17",
       "kind": "build",
       "summary": "Write the token yield dashboard story",
       "models": [
@@ -1551,7 +1727,8 @@
       ],
       "tokens": 2151338,
       "output_tokens": 3506,
-      "cost_usd": 0.413
+      "cost_usd": 0.413,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1565,7 +1742,8 @@
       ],
       "tokens": 1440483,
       "output_tokens": 2210,
-      "cost_usd": 0.266
+      "cost_usd": 0.266,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1579,7 +1757,8 @@
       ],
       "tokens": 722509,
       "output_tokens": 898,
-      "cost_usd": 0.1187
+      "cost_usd": 0.1187,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1593,7 +1772,8 @@
       ],
       "tokens": 3626476,
       "output_tokens": 3147,
-      "cost_usd": 0.6017
+      "cost_usd": 0.6017,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1607,7 +1787,8 @@
       ],
       "tokens": 1455884,
       "output_tokens": 747,
-      "cost_usd": 0.2211
+      "cost_usd": 0.2211,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1621,13 +1802,14 @@
       ],
       "tokens": 2188081,
       "output_tokens": 1042,
-      "cost_usd": 0.3338
+      "cost_usd": 0.3338,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 101,
       "ts": "2026-11-19T18:12:58.632Z",
-      "area": "MVP1-E0-17",
+      "area": "01SCALE-V1-E0-17",
       "kind": "build",
       "summary": "Build the one-line token yield formula with its explainer",
       "models": [
@@ -1635,13 +1817,14 @@
       ],
       "tokens": 9622675,
       "output_tokens": 12759,
-      "cost_usd": 1.7769
+      "cost_usd": 1.7769,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 102,
       "ts": "2026-11-20T00:51:59.993Z",
-      "area": "MVP1-E6",
+      "area": "PAYMENT-V1-E6",
       "kind": "rework",
       "summary": "Record payment decisions, add the refunds story, check a failed deployment (after a long break)",
       "models": [
@@ -1649,13 +1832,14 @@
       ],
       "tokens": 4541588,
       "output_tokens": 6200,
-      "cost_usd": 8.0102
+      "cost_usd": 8.0102,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 103,
       "ts": "2026-11-20T01:19:21.188Z",
-      "area": "MVP1-E7",
+      "area": "DELIVERY-V1-E7",
       "kind": "rework",
       "summary": "Answer a review comment on the Delivery design",
       "models": [
@@ -1663,7 +1847,8 @@
       ],
       "tokens": 6941088,
       "output_tokens": 7059,
-      "cost_usd": 1.2449
+      "cost_usd": 1.2449,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1677,13 +1862,14 @@
       ],
       "tokens": 2338667,
       "output_tokens": 1630,
-      "cost_usd": 0.4019
+      "cost_usd": 0.4019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 105,
       "ts": "2026-11-20T17:28:20.269Z",
-      "area": "MVP1-E1-05",
+      "area": "IDENTITY-V1-E1-05",
       "kind": "rework",
       "summary": "Answer review comments on account management (after a long break)",
       "models": [
@@ -1691,13 +1877,14 @@
       ],
       "tokens": 3953057,
       "output_tokens": 6430,
-      "cost_usd": 8.2899
+      "cost_usd": 8.2899,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 106,
       "ts": "2026-11-20T19:20:52.205Z",
-      "area": "MVP1-E1-05",
+      "area": "IDENTITY-V1-E1-05",
       "kind": "rework",
       "summary": "Choose immediate deletion; add the deactivation story for MVP2",
       "models": [
@@ -1705,7 +1892,8 @@
       ],
       "tokens": 3195260,
       "output_tokens": 4303,
-      "cost_usd": 8.1928
+      "cost_usd": 8.1928,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1719,7 +1907,8 @@
       ],
       "tokens": 1601428,
       "output_tokens": 820,
-      "cost_usd": 0.2395
+      "cost_usd": 0.2395,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1733,7 +1922,8 @@
       ],
       "tokens": 1604153,
       "output_tokens": 895,
-      "cost_usd": 0.2515
+      "cost_usd": 0.2515,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1747,7 +1937,8 @@
       ],
       "tokens": 1608019,
       "output_tokens": 969,
-      "cost_usd": 0.2647
+      "cost_usd": 0.2647,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1761,7 +1952,8 @@
       ],
       "tokens": 3235913,
       "output_tokens": 2933,
-      "cost_usd": 0.5633
+      "cost_usd": 0.5633,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1775,7 +1967,8 @@
       ],
       "tokens": 2461535,
       "output_tokens": 2267,
-      "cost_usd": 0.5003
+      "cost_usd": 0.5003,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1789,7 +1982,8 @@
       ],
       "tokens": 824771,
       "output_tokens": 2033,
-      "cost_usd": 0.1676
+      "cost_usd": 0.1676,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1803,7 +1997,8 @@
       ],
       "tokens": 1651281,
       "output_tokens": 1237,
-      "cost_usd": 0.2754
+      "cost_usd": 0.2754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1817,7 +2012,8 @@
       ],
       "tokens": 827080,
       "output_tokens": 809,
-      "cost_usd": 0.1403
+      "cost_usd": 0.1403,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1831,7 +2027,8 @@
       ],
       "tokens": 5841160,
       "output_tokens": 5516,
-      "cost_usd": 1.0345
+      "cost_usd": 1.0345,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1845,7 +2042,8 @@
       ],
       "tokens": 3360812,
       "output_tokens": 2016,
-      "cost_usd": 0.5203
+      "cost_usd": 0.5203,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1859,7 +2057,8 @@
       ],
       "tokens": 2529952,
       "output_tokens": 1237,
-      "cost_usd": 0.4019
+      "cost_usd": 0.4019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1873,7 +2072,8 @@
       ],
       "tokens": 2537395,
       "output_tokens": 1955,
-      "cost_usd": 0.4016
+      "cost_usd": 0.4016,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1887,13 +2087,14 @@
       ],
       "tokens": 847942,
       "output_tokens": 1186,
-      "cost_usd": 0.1509
+      "cost_usd": 0.1509,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 120,
       "ts": "2026-11-20T20:43:21.847Z",
-      "area": "MVP1-E7",
+      "area": "DELIVERY-V1-E7",
       "kind": "rework",
       "summary": "Record the concern and combine the Delivery address lookup",
       "models": [
@@ -1901,7 +2102,8 @@
       ],
       "tokens": 4253164,
       "output_tokens": 3433,
-      "cost_usd": 0.6991
+      "cost_usd": 0.6991,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1915,7 +2117,8 @@
       ],
       "tokens": 2562649,
       "output_tokens": 1031,
-      "cost_usd": 0.3966
+      "cost_usd": 0.3966,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1929,7 +2132,8 @@
       ],
       "tokens": 2573901,
       "output_tokens": 2147,
-      "cost_usd": 0.4339
+      "cost_usd": 0.4339,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1943,13 +2147,14 @@
       ],
       "tokens": 5178261,
       "output_tokens": 4018,
-      "cost_usd": 0.8408
+      "cost_usd": 0.8408,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 124,
       "ts": "2026-11-20T21:14:51.101Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "rework",
       "summary": "Explain the small-group rule in the accuracy report",
       "models": [
@@ -1957,13 +2162,14 @@
       ],
       "tokens": 1742014,
       "output_tokens": 1193,
-      "cost_usd": 0.3304
+      "cost_usd": 0.3304,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 125,
       "ts": "2026-11-20T21:16:47.356Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "rework",
       "summary": "Show all counts; add the group-rules story for MVP2",
       "models": [
@@ -1971,13 +2177,14 @@
       ],
       "tokens": 6129748,
       "output_tokens": 5903,
-      "cost_usd": 1.0369
+      "cost_usd": 1.0369,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 126,
       "ts": "2026-11-20T21:19:01.794Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "rework",
       "summary": "Rewrite the judge quality story",
       "models": [
@@ -1985,13 +2192,14 @@
       ],
       "tokens": 4408236,
       "output_tokens": 3631,
-      "cost_usd": 0.7212
+      "cost_usd": 0.7212,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 127,
       "ts": "2026-11-20T21:21:41.153Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "rework",
       "summary": "Explain why eval candidates are deleted with the account",
       "models": [
@@ -1999,13 +2207,14 @@
       ],
       "tokens": 884497,
       "output_tokens": 1081,
-      "cost_usd": 0.1501
+      "cost_usd": 0.1501,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 128,
       "ts": "2026-11-20T21:23:59.510Z",
-      "area": "MVP1-E4",
+      "area": "REVIEW-V1-E4",
       "kind": "rework",
       "summary": "Record the eval-candidate decision",
       "models": [
@@ -2013,7 +2222,8 @@
       ],
       "tokens": 1771172,
       "output_tokens": 994,
-      "cost_usd": 0.2806
+      "cost_usd": 0.2806,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2027,7 +2237,8 @@
       ],
       "tokens": 2663343,
       "output_tokens": 1369,
-      "cost_usd": 8.9616
+      "cost_usd": 8.9616,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2041,7 +2252,8 @@
       ],
       "tokens": 3565044,
       "output_tokens": 2848,
-      "cost_usd": 0.5837
+      "cost_usd": 0.5837,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2055,13 +2267,14 @@
       ],
       "tokens": 893537,
       "output_tokens": 1363,
-      "cost_usd": 0.1558
+      "cost_usd": 0.1558,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 132,
       "ts": "2026-11-21T13:25:56.129Z",
-      "area": "MVP1-E0-18-21",
+      "area": "01SCALE-V1-E0-18-21",
       "kind": "build",
       "summary": "Weigh in and write the Try it, design system, architecture and order stories",
       "models": [
@@ -2069,7 +2282,8 @@
       ],
       "tokens": 4054132,
       "output_tokens": 13560,
-      "cost_usd": 1.5451
+      "cost_usd": 1.5451,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2083,7 +2297,8 @@
       ],
       "tokens": 239746,
       "output_tokens": 3771,
-      "cost_usd": 0.1684
+      "cost_usd": 0.1684,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2097,13 +2312,14 @@
       ],
       "tokens": 124141,
       "output_tokens": 2636,
-      "cost_usd": 0.1085
+      "cost_usd": 0.1085,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 135,
       "ts": "2026-11-21T13:57:52.427Z",
-      "area": "MVP1-E0-22-30",
+      "area": "01SCALE-V1-E0-22-30",
       "kind": "build",
       "summary": "Write the Platform Core, monitoring, security and product section stories",
       "models": [
@@ -2111,13 +2327,14 @@
       ],
       "tokens": 1724987,
       "output_tokens": 20901,
-      "cost_usd": 1.1133
+      "cost_usd": 1.1133,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 136,
       "ts": "2026-11-21T14:15:38.149Z",
-      "area": "MVP1-E0-22-30",
+      "area": "01SCALE-V1-E0-22-30",
       "kind": "rework",
       "summary": "Record monitoring, daily cap and support decisions; propose budgets",
       "models": [
@@ -2125,7 +2342,8 @@
       ],
       "tokens": 849206,
       "output_tokens": 6603,
-      "cost_usd": 0.8724
+      "cost_usd": 0.8724,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2139,13 +2357,14 @@
       ],
       "tokens": 214575,
       "output_tokens": 1504,
-      "cost_usd": 0.0888
+      "cost_usd": 0.0888,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 138,
       "ts": "2026-11-21T14:35:23.813Z",
-      "area": "MVP1-E0-31",
+      "area": "01SCALE-V1-E0-31",
       "kind": "build",
       "summary": "Record the Claude budget and build the Costs tab",
       "models": [
@@ -2153,7 +2372,10 @@
       ],
       "tokens": 5076346,
       "output_tokens": 19564,
-      "cost_usd": 1.6607
+      "cost_usd": 1.6607,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "record the Claude budget (product), build the Costs tab (engineering)"
     },
     {
       "session": "fdd431bb",
@@ -2167,13 +2389,14 @@
       ],
       "tokens": 522929,
       "output_tokens": 1030,
-      "cost_usd": 0.1123
+      "cost_usd": 0.1123,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 140,
       "ts": "2026-11-21T14:57:41.019Z",
-      "area": "MVP1-E0-22-23",
+      "area": "01SCALE-V1-E0-22-23",
       "kind": "build",
       "summary": "Build the Platform menu, Core pages and architecture pages",
       "models": [
@@ -2181,7 +2404,8 @@
       ],
       "tokens": 7335722,
       "output_tokens": 24773,
-      "cost_usd": 2.2089
+      "cost_usd": 2.2089,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2195,13 +2419,14 @@
       ],
       "tokens": 325580,
       "output_tokens": 714,
-      "cost_usd": 0.1242
+      "cost_usd": 0.1242,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 142,
       "ts": "2026-11-21T15:18:37.374Z",
-      "area": "MVP1-E0-21",
+      "area": "01SCALE-V1-E0-21",
       "kind": "build",
       "summary": "Build the grouped module page sections",
       "models": [
@@ -2209,13 +2434,14 @@
       ],
       "tokens": 4394188,
       "output_tokens": 12648,
-      "cost_usd": 1.1335
+      "cost_usd": 1.1335,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 143,
       "ts": "2026-11-21T15:25:54.126Z",
-      "area": "MVP1-E0-21",
+      "area": "01SCALE-V1-E0-21",
       "kind": "build",
       "summary": "Confirm Market Outlook stays first",
       "models": [
@@ -2223,7 +2449,8 @@
       ],
       "tokens": 347481,
       "output_tokens": 172,
-      "cost_usd": 0.0572
+      "cost_usd": 0.0572,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2237,7 +2464,8 @@
       ],
       "tokens": 710323,
       "output_tokens": 1222,
-      "cost_usd": 0.2171
+      "cost_usd": 0.2171,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2251,13 +2479,14 @@
       ],
       "tokens": 358381,
       "output_tokens": 1258,
-      "cost_usd": 0.0899
+      "cost_usd": 0.0899,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 146,
       "ts": "2026-11-21T15:50:53.269Z",
-      "area": "MVP1-E0-21",
+      "area": "01SCALE-V1-E0-21",
       "kind": "rework",
       "summary": "Build the two entry pages and update the story",
       "models": [
@@ -2265,7 +2494,8 @@
       ],
       "tokens": 4048002,
       "output_tokens": 11921,
-      "cost_usd": 1.0362
+      "cost_usd": 1.0362,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2279,7 +2509,8 @@
       ],
       "tokens": 383980,
       "output_tokens": 5684,
-      "cost_usd": 0.2257
+      "cost_usd": 0.2257,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2293,7 +2524,8 @@
       ],
       "tokens": 387240,
       "output_tokens": 3044,
-      "cost_usd": 0.1916
+      "cost_usd": 0.1916,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2307,7 +2539,8 @@
       ],
       "tokens": 389730,
       "output_tokens": 2282,
-      "cost_usd": 0.1446
+      "cost_usd": 0.1446,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2321,7 +2554,8 @@
       ],
       "tokens": 4110939,
       "output_tokens": 26691,
-      "cost_usd": 1.5966
+      "cost_usd": 1.5966,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2335,13 +2569,14 @@
       ],
       "tokens": 3519515,
       "output_tokens": 8281,
-      "cost_usd": 0.9233
+      "cost_usd": 0.9233,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 152,
       "ts": "2026-11-21T18:43:36.704Z",
-      "area": "MVP1-E0-32-35",
+      "area": "01SCALE-V1-E0-32-35",
       "kind": "build",
       "summary": "Build the Products menu by version, app pages and flows",
       "models": [
@@ -2349,13 +2584,14 @@
       ],
       "tokens": 10344428,
       "output_tokens": 28989,
-      "cost_usd": 2.5818
+      "cost_usd": 2.5818,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 153,
       "ts": "2026-11-21T19:09:38.314Z",
-      "area": "MVP1-E0-32-35",
+      "area": "01SCALE-V1-E0-32-35",
       "kind": "rework",
       "summary": "Rename a module and add the AutoRep module page story",
       "models": [
@@ -2363,7 +2599,10 @@
       ],
       "tokens": 2495957,
       "output_tokens": 3112,
-      "cost_usd": 0.5099
+      "cost_usd": 0.5099,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename a module (engineering), add the AutoRep module page story (product)"
     },
     {
       "session": "fdd431bb",
@@ -2377,7 +2616,8 @@
       ],
       "tokens": 503922,
       "output_tokens": 3237,
-      "cost_usd": 4.7097
+      "cost_usd": 4.7097,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2391,13 +2631,14 @@
       ],
       "tokens": 506012,
       "output_tokens": 2021,
-      "cost_usd": 0.1536
+      "cost_usd": 0.1536,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 156,
       "ts": "2026-11-21T20:49:42.634Z",
-      "area": "MVP1-E0-32-35",
+      "area": "01SCALE-V1-E0-32-35",
       "kind": "rework",
       "summary": "Rebuild the menu as apps and services, with app and service pages",
       "models": [
@@ -2405,13 +2646,14 @@
       ],
       "tokens": 11087541,
       "output_tokens": 27897,
-      "cost_usd": 2.6588
+      "cost_usd": 2.6588,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 157,
       "ts": "2026-11-21T21:18:59.556Z",
-      "area": "MVP1-E0-32-35",
+      "area": "01SCALE-V1-E0-32-35",
       "kind": "rework",
       "summary": "Show TBD for undecided service versions",
       "models": [
@@ -2419,13 +2661,14 @@
       ],
       "tokens": 2233933,
       "output_tokens": 3514,
-      "cost_usd": 0.4884
+      "cost_usd": 0.4884,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 158,
       "ts": "2026-11-21T21:33:23.062Z",
-      "area": "MVP1-E0-32-35",
+      "area": "01SCALE-V1-E0-32-35",
       "kind": "rework",
       "summary": "Show TBD where no app uses a module",
       "models": [
@@ -2433,7 +2676,8 @@
       ],
       "tokens": 2818814,
       "output_tokens": 3292,
-      "cost_usd": 0.5292
+      "cost_usd": 0.5292,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2447,7 +2691,8 @@
       ],
       "tokens": 1139970,
       "output_tokens": 2129,
-      "cost_usd": 5.4767
+      "cost_usd": 5.4767,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2461,7 +2706,8 @@
       ],
       "tokens": 571249,
       "output_tokens": 618,
-      "cost_usd": 0.1044
+      "cost_usd": 0.1044,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2475,13 +2721,14 @@
       ],
       "tokens": 1743988,
       "output_tokens": 3971,
-      "cost_usd": 0.4683
+      "cost_usd": 0.4683,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 162,
       "ts": "2026-11-21T23:37:07.234Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "build",
       "summary": "Build the home page cover",
       "models": [
@@ -2489,13 +2736,14 @@
       ],
       "tokens": 5365563,
       "output_tokens": 10455,
-      "cost_usd": 1.1662
+      "cost_usd": 1.1662,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 163,
       "ts": "2026-11-21T23:51:43.139Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "build",
       "summary": "Propose layouts and questions for the home sections",
       "models": [
@@ -2504,13 +2752,14 @@
       ],
       "tokens": 1224520,
       "output_tokens": 5823,
-      "cost_usd": 0.321
+      "cost_usd": 0.321,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 164,
       "ts": "2026-11-22T00:26:27.655Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "build",
       "summary": "Read the résumés for conflicts and ask questions",
       "models": [
@@ -2518,13 +2767,14 @@
       ],
       "tokens": 1299365,
       "output_tokens": 5147,
-      "cost_usd": 0.8618
+      "cost_usd": 0.8618,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 165,
       "ts": "2026-11-22T00:38:27.231Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "build",
       "summary": "Build the home page sections",
       "models": [
@@ -2532,13 +2782,14 @@
       ],
       "tokens": 8175193,
       "output_tokens": 23710,
-      "cost_usd": 2.0225
+      "cost_usd": 2.0225,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 166,
       "ts": "2026-11-22T00:42:06.025Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Change the degree wording",
       "models": [
@@ -2546,13 +2797,14 @@
       ],
       "tokens": 1384775,
       "output_tokens": 1239,
-      "cost_usd": 0.2375
+      "cost_usd": 0.2375,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 167,
       "ts": "2026-11-22T00:48:09.500Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Shorten the degree; try to fetch logos",
       "models": [
@@ -2560,13 +2812,16 @@
       ],
       "tokens": 3475766,
       "output_tokens": 3093,
-      "cost_usd": 0.5773
+      "cost_usd": 0.5773,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "shorten the degree (content), try to fetch logos (engineering)"
     },
     {
       "session": "fdd431bb",
       "n": 168,
       "ts": "2026-11-22T00:52:18.287Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Add company logos and rename the section",
       "models": [
@@ -2574,13 +2829,14 @@
       ],
       "tokens": 4912504,
       "output_tokens": 5099,
-      "cost_usd": 0.8679
+      "cost_usd": 0.8679,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 169,
       "ts": "2026-11-22T01:19:50.934Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Rewrite What I owned as tabs per company",
       "models": [
@@ -2588,13 +2844,14 @@
       ],
       "tokens": 5708221,
       "output_tokens": 9343,
-      "cost_usd": 1.1219
+      "cost_usd": 1.1219,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 170,
       "ts": "2026-11-22T01:24:17.286Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Merge companies with what I owned; move products",
       "models": [
@@ -2602,13 +2859,14 @@
       ],
       "tokens": 4345900,
       "output_tokens": 6893,
-      "cost_usd": 0.8564
+      "cost_usd": 0.8564,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 171,
       "ts": "2026-11-22T01:32:08.608Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Open a follow-up for commits merged too late",
       "models": [
@@ -2616,13 +2874,14 @@
       ],
       "tokens": 2917197,
       "output_tokens": 1986,
-      "cost_usd": 0.4615
+      "cost_usd": 0.4615,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 172,
       "ts": "2026-11-22T02:36:57.127Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Update products owned and add university logos (after a long break)",
       "models": [
@@ -2630,13 +2889,14 @@
       ],
       "tokens": 6659168,
       "output_tokens": 8498,
-      "cost_usd": 8.2047
+      "cost_usd": 8.2047,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 173,
       "ts": "2026-11-22T02:40:32.407Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Change two academics names",
       "models": [
@@ -2644,13 +2904,14 @@
       ],
       "tokens": 1496704,
       "output_tokens": 1327,
-      "cost_usd": 0.251
+      "cost_usd": 0.251,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 174,
       "ts": "2026-11-22T02:51:58.367Z",
-      "area": "MVP1-E0-43",
+      "area": "01SCALE-V1-E0-43",
       "kind": "build",
       "summary": "Build the Platform Architecture diagram changes",
       "models": [
@@ -2658,13 +2919,14 @@
       ],
       "tokens": 3013207,
       "output_tokens": 3659,
-      "cost_usd": 0.5639
+      "cost_usd": 0.5639,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 175,
       "ts": "2026-11-22T03:00:31.885Z",
-      "area": "MVP1-E0-43",
+      "area": "01SCALE-V1-E0-43",
       "kind": "build",
       "summary": "Finish the diagram pull request after a restart",
       "models": [
@@ -2672,7 +2934,8 @@
       ],
       "tokens": 2275239,
       "output_tokens": 2069,
-      "cost_usd": 0.3908
+      "cost_usd": 0.3908,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2686,13 +2949,14 @@
       ],
       "tokens": 4590355,
       "output_tokens": 6375,
-      "cost_usd": 0.8672
+      "cost_usd": 0.8672,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 177,
       "ts": "2026-11-22T03:09:34.236Z",
-      "area": "AUTOREP-E6-03",
+      "area": "AUTOREP-V1-E6-03",
       "kind": "build",
       "summary": "Ask for the missing reference image",
       "models": [
@@ -2700,13 +2964,14 @@
       ],
       "tokens": 1539064,
       "output_tokens": 971,
-      "cost_usd": 0.2386
+      "cost_usd": 0.2386,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 178,
       "ts": "2026-11-22T03:09:59.796Z",
-      "area": "AUTOREP-E6-03",
+      "area": "AUTOREP-V1-E6-03",
       "kind": "build",
       "summary": "Build the AutoRep overview diagram",
       "models": [
@@ -2714,13 +2979,14 @@
       ],
       "tokens": 7052031,
       "output_tokens": 14326,
-      "cost_usd": 1.5142
+      "cost_usd": 1.5142,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 179,
       "ts": "2026-11-22T13:08:33.866Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Recommend rewrites of the snapshot cards (after a long break)",
       "models": [
@@ -2728,13 +2994,14 @@
       ],
       "tokens": 793087,
       "output_tokens": 1521,
-      "cost_usd": 7.7206
+      "cost_usd": 7.7206,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 180,
       "ts": "2026-11-22T14:16:10.059Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Revise one snapshot card (after a long break)",
       "models": [
@@ -2742,13 +3009,14 @@
       ],
       "tokens": 793546,
       "output_tokens": 446,
-      "cost_usd": 7.7084
+      "cost_usd": 7.7084,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 181,
       "ts": "2026-11-22T14:17:24.330Z",
-      "area": "MVP1-E0-36-42",
+      "area": "01SCALE-V1-E0-36-42",
       "kind": "rework",
       "summary": "Apply the snapshot wording; fix a phone overflow",
       "models": [
@@ -2756,13 +3024,14 @@
       ],
       "tokens": 5578660,
       "output_tokens": 4698,
-      "cost_usd": 0.9238
+      "cost_usd": 0.9238,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 182,
       "ts": "2026-11-22T14:30:57.419Z",
-      "area": "MVP1-E8",
+      "area": "CORE-V1-E8",
       "kind": "build",
       "summary": "Write the E8 epic and build the tab rename and split",
       "models": [
@@ -2770,13 +3039,16 @@
       ],
       "tokens": 6467619,
       "output_tokens": 10523,
-      "cost_usd": 1.35
+      "cost_usd": 1.35,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write the E8 epic (product), build the tab rename and split (engineering)"
     },
     {
       "session": "fdd431bb",
       "n": 183,
       "ts": "2026-11-22T14:38:46.903Z",
-      "area": "MVP1-E8",
+      "area": "CORE-V1-E8",
       "kind": "build",
       "summary": "Record the cost-model answers and open the E8 issues (after a long break)",
       "models": [
@@ -2784,13 +3056,14 @@
       ],
       "tokens": 6581095,
       "output_tokens": 9901,
-      "cost_usd": 9.0304
+      "cost_usd": 9.0304,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 184,
       "ts": "2026-11-22T15:16:00.139Z",
-      "area": "MVP1-E8",
+      "area": "CORE-V1-E8",
       "kind": "rework",
       "summary": "Add AutoRep to the E8 scope; write the naming story (mixed, after a long break)",
       "models": [
@@ -2798,13 +3071,14 @@
       ],
       "tokens": 5041623,
       "output_tokens": 8900,
-      "cost_usd": 8.9633
+      "cost_usd": 8.9633,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 185,
       "ts": "2026-11-22T15:21:27.800Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "build",
       "summary": "Recommend addresses and PRD split for the naming story",
       "models": [
@@ -2812,7 +3086,8 @@
       ],
       "tokens": 846845,
       "output_tokens": 2291,
-      "cost_usd": 0.1794
+      "cost_usd": 0.1794,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2826,7 +3101,10 @@
       ],
       "tokens": 847078,
       "output_tokens": 225,
-      "cost_usd": 0.141
+      "cost_usd": 0.141,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
@@ -2840,13 +3118,16 @@
       ],
       "tokens": 847227,
       "output_tokens": 143,
-      "cost_usd": 0.1174
+      "cost_usd": 0.1174,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
       "n": 188,
       "ts": "2026-11-22T15:30:16.943Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "build",
       "summary": "Weigh story IDs against the light PRD scheme (after a long break)",
       "models": [
@@ -2854,25 +3135,27 @@
       ],
       "tokens": 849021,
       "output_tokens": 1734,
-      "cost_usd": 8.262
+      "cost_usd": 8.262,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 189,
       "ts": "2026-11-22T15:35:30.622Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "build",
       "summary": "Propose the website-mirroring structure (interrupted)",
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 190,
       "ts": "2026-11-22T15:45:28.171Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "build",
       "summary": "Propose the website-mirroring structure after a restart (after a long break)",
       "models": [
@@ -2880,13 +3163,14 @@
       ],
       "tokens": 856907,
       "output_tokens": 2003,
-      "cost_usd": 8.3491
+      "cost_usd": 8.3491,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 191,
       "ts": "2026-11-22T15:52:11.228Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "build",
       "summary": "Record the naming decisions and estimate; write the E8-08 story",
       "models": [
@@ -2894,7 +3178,8 @@
       ],
       "tokens": 5191296,
       "output_tokens": 10789,
-      "cost_usd": 1.1
+      "cost_usd": 1.1,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2908,13 +3193,14 @@
       ],
       "tokens": 8351015,
       "output_tokens": 20794,
-      "cost_usd": 2.7466
+      "cost_usd": 2.7466,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 193,
       "ts": "2026-11-22T16:31:34.681Z",
-      "area": "MVP1-E0-44",
+      "area": "CORE-V1-E0-44",
       "kind": "rework",
       "summary": "Confirm the site story ID format in the pull request",
       "models": [
@@ -2922,7 +3208,8 @@
       ],
       "tokens": 289300,
       "output_tokens": 1076,
-      "cost_usd": 0.0751
+      "cost_usd": 0.0751,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2936,13 +3223,14 @@
       ],
       "tokens": 584279,
       "output_tokens": 1665,
-      "cost_usd": 0.1376
+      "cost_usd": 0.1376,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 195,
       "ts": "2026-11-22T16:37:43.519Z",
-      "area": "MVP1-E0-13",
+      "area": "CORE-V1-E0-13",
       "kind": "rework",
       "summary": "Add a Total line under each cost table; bring in the open tab changes",
       "models": [
@@ -2950,13 +3238,14 @@
       ],
       "tokens": 2579360,
       "output_tokens": 8938,
-      "cost_usd": 0.8028
+      "cost_usd": 0.8028,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 196,
       "ts": "2026-11-22T16:43:04.636Z",
-      "area": "MVP1-E0-45",
+      "area": "01SCALE-V1-E0-45",
       "kind": "build",
       "summary": "Write and build the total tokens tile",
       "models": [
@@ -2964,13 +3253,16 @@
       ],
       "tokens": 1926762,
       "output_tokens": 5099,
-      "cost_usd": 0.4798
+      "cost_usd": 0.4798,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the total tokens tile"
     },
     {
       "session": "fdd431bb",
       "n": 197,
       "ts": "2026-11-22T16:46:35.812Z",
-      "area": "MVP1-E0-45",
+      "area": "01SCALE-V1-E0-45",
       "kind": "rework",
       "summary": "Put total cost before total tokens",
       "models": [
@@ -2978,13 +3270,14 @@
       ],
       "tokens": 913026,
       "output_tokens": 2159,
-      "cost_usd": 0.2301
+      "cost_usd": 0.2301,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 198,
       "ts": "2026-11-22T16:50:59.630Z",
-      "area": "MVP1-E0-46",
+      "area": "01SCALE-V1-E0-46",
       "kind": "build",
       "summary": "Propose names and a format for a lessons tab",
       "models": [
@@ -2992,13 +3285,14 @@
       ],
       "tokens": 185545,
       "output_tokens": 967,
-      "cost_usd": 0.0503
+      "cost_usd": 0.0503,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 199,
       "ts": "2026-11-22T16:56:42.163Z",
-      "area": "MVP1-E0-46",
+      "area": "01SCALE-V1-E0-46",
       "kind": "build",
       "summary": "Write and build the Expensive Mistakes tab and four articles",
       "models": [
@@ -3006,7 +3300,10 @@
       ],
       "tokens": 3257679,
       "output_tokens": 19640,
-      "cost_usd": 1.2184
+      "cost_usd": 1.2184,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the Expensive Mistakes tab and four articles"
     },
     {
       "session": "fdd431bb",
@@ -3021,13 +3318,14 @@
       ],
       "tokens": 450789,
       "output_tokens": 1452,
-      "cost_usd": 0.1534
+      "cost_usd": 0.1534,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
       "n": 201,
       "ts": "2026-11-22T17:14:30.480Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Ask questions on adding a published article",
       "models": [
@@ -3035,13 +3333,14 @@
       ],
       "tokens": 231946,
       "output_tokens": 1850,
-      "cost_usd": 0.1787
+      "cost_usd": 0.1787,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 202,
       "ts": "2026-11-22T17:18:24.971Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Recommend the lowest-cost way to add the article",
       "models": [
@@ -3049,13 +3348,14 @@
       ],
       "tokens": 233541,
       "output_tokens": 1513,
-      "cost_usd": 0.0903
+      "cost_usd": 0.0903,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
       "n": 193,
       "ts": "2026-11-22T17:20:21.534Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Write the story, issue, Payments section, article page and draft PR",
       "models": [
@@ -3063,13 +3363,16 @@
       ],
       "tokens": 2166581,
       "output_tokens": 13672,
-      "cost_usd": 1.2458
+      "cost_usd": 1.2458,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "story, issue and article page"
     },
     {
       "session": "fdd431bb",
       "n": 203,
       "ts": "2026-11-22T17:51:50.628Z",
-      "area": "MVP1-E0-48",
+      "area": "01SCALE-V1-E0-48",
       "kind": "build",
       "summary": "Propose a side menu for app pages",
       "models": [
@@ -3077,7 +3380,8 @@
       ],
       "tokens": 471918,
       "output_tokens": 2533,
-      "cost_usd": 0.1485
+      "cost_usd": 0.1485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3091,13 +3395,14 @@
       ],
       "tokens": 477852,
       "output_tokens": 1463,
-      "cost_usd": 0.11
+      "cost_usd": 0.11,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 205,
       "ts": "2026-11-22T18:05:38.421Z",
-      "area": "MVP1-E0-48",
+      "area": "01SCALE-V1-E0-48",
       "kind": "build",
       "summary": "Write and build the app side menu",
       "models": [
@@ -3105,13 +3410,16 @@
       ],
       "tokens": 3332945,
       "output_tokens": 15958,
-      "cost_usd": 1.1369
+      "cost_usd": 1.1369,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the app side menu"
     },
     {
       "session": "cd3f30e4",
       "n": 194,
       "ts": "2026-11-22T18:08:44.372Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Add the article text; restructure to one Payments heading (mixed: mostly build, some rework)",
       "models": [
@@ -3119,13 +3427,16 @@
       ],
       "tokens": 1042867,
       "output_tokens": 14153,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "article text, restructured page"
     },
     {
       "session": "cd3f30e4",
       "n": 195,
       "ts": "2026-11-22T18:11:31.492Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Add the rest of the article with the agreed formatting and wording fixes",
       "models": [
@@ -3133,13 +3444,14 @@
       ],
       "tokens": 1341935,
       "output_tokens": 12289,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 206,
       "ts": "2026-11-22T18:20:33.119Z",
-      "area": "MVP1-E0-49",
+      "area": "01SCALE-V1-E0-49",
       "kind": "build",
       "summary": "Propose a phone section menu",
       "models": [
@@ -3147,13 +3459,14 @@
       ],
       "tokens": 275587,
       "output_tokens": 973,
-      "cost_usd": 0.1359
+      "cost_usd": 0.1359,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 207,
       "ts": "2026-11-22T18:22:18.513Z",
-      "area": "MVP1-E0-49",
+      "area": "01SCALE-V1-E0-49",
       "kind": "build",
       "summary": "Write and build the Sections button and Previous / Next",
       "models": [
@@ -3161,13 +3474,16 @@
       ],
       "tokens": 4296591,
       "output_tokens": 11686,
-      "cost_usd": 1.05
+      "cost_usd": 1.05,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the Sections button"
     },
     {
       "session": "cd3f30e4",
       "n": 196,
       "ts": "2026-11-22T18:25:23.110Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "build",
       "summary": "Add the original post link and record token costs",
       "models": [
@@ -3175,7 +3491,8 @@
       ],
       "tokens": 1608416,
       "output_tokens": 5507,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "engineering"
     },
     {
       "session": "cd3f30e4",
@@ -3189,7 +3506,8 @@
       ],
       "tokens": 183925,
       "output_tokens": 745,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
@@ -3203,13 +3521,14 @@
       ],
       "tokens": 1513465,
       "output_tokens": 5464,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
       "n": 199,
       "ts": "2026-11-22T18:34:26.024Z",
-      "area": "MVP1-E0-47",
+      "area": "01SCALE-V1-E0-47",
       "kind": "rework",
       "summary": "Review: collapsible article sections and full-width text across the site",
       "models": [
@@ -3217,7 +3536,8 @@
       ],
       "tokens": 2208872,
       "output_tokens": 7903,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3231,7 +3551,8 @@
       ],
       "tokens": 593073,
       "output_tokens": 1108,
-      "cost_usd": 0.1572
+      "cost_usd": 0.1572,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3245,7 +3566,10 @@
       ],
       "tokens": 4284384,
       "output_tokens": 9418,
-      "cost_usd": 0.9492
+      "cost_usd": 0.9492,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
@@ -3260,7 +3584,8 @@
       "tokens": 967219,
       "output_tokens": 1340,
       "cost_usd": null,
-      "estimated_usd": 0.3019
+      "estimated_usd": 0.3019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3275,7 +3600,8 @@
       "tokens": 4048449,
       "output_tokens": 9548,
       "cost_usd": null,
-      "estimated_usd": 1.1525
+      "estimated_usd": 1.1525,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3290,7 +3616,8 @@
       "tokens": 4663215,
       "output_tokens": 17464,
       "cost_usd": null,
-      "estimated_usd": 1.4804
+      "estimated_usd": 1.4804,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3305,13 +3632,14 @@
       "tokens": 2269454,
       "output_tokens": 9574,
       "cost_usd": null,
-      "estimated_usd": 0.7378
+      "estimated_usd": 0.7378,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
       "n": 214,
       "ts": "2026-11-22T19:23:16.953Z",
-      "area": "MVP1-E8",
+      "area": "CORE-V1-E8",
       "kind": "build",
       "summary": "Write the human cost script story and the four-tab cost page story",
       "models": [
@@ -3320,7 +3648,8 @@
       "tokens": 1943987,
       "output_tokens": 6399,
       "cost_usd": null,
-      "estimated_usd": 0.5642
+      "estimated_usd": 0.5642,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3335,13 +3664,14 @@
       "tokens": 392447,
       "output_tokens": 420,
       "cost_usd": null,
-      "estimated_usd": 0.678
+      "estimated_usd": 0.678,
+      "phase": "product"
     },
     {
       "session": "43ccd0e7",
       "n": 1,
       "ts": "2026-11-22T19:27:48.924Z",
-      "area": "MVP1-E8-09",
+      "area": "CORE-V1-E8-09",
       "kind": "build",
       "summary": "Human cost script, cost model, tests and estimate-human-cost skill",
       "models": [
@@ -3350,13 +3680,14 @@
       "tokens": 3588547,
       "output_tokens": 23376,
       "cost_usd": null,
-      "estimated_usd": 1.79
+      "estimated_usd": 1.79,
+      "phase": "engineering"
     },
     {
       "session": "eb0039a2",
       "n": 1,
       "ts": "2026-11-22T19:28:43.942Z",
-      "area": "MVP1-E8-10",
+      "area": "01SCALE-V1-E8-10",
       "kind": "build",
       "summary": "Total Projected Cost: four tabs with their own addresses, human cost tables, phone tab picker, docs",
       "models": [
@@ -3365,13 +3696,14 @@
       "tokens": 3386558,
       "output_tokens": 17315,
       "cost_usd": null,
-      "estimated_usd": 1.6096
+      "estimated_usd": 1.6096,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
       "n": 2,
       "ts": "2026-11-22T19:35:03.303Z",
-      "area": "MVP1-E8-09",
+      "area": "CORE-V1-E8-09",
       "kind": "rework",
       "summary": "Review: count E8 in the totals; AutoRep stories stay not done",
       "models": [
@@ -3380,7 +3712,8 @@
       "tokens": 1322068,
       "output_tokens": 5573,
       "cost_usd": null,
-      "estimated_usd": 0.429
+      "estimated_usd": 0.429,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
@@ -3395,7 +3728,8 @@
       "tokens": 607746,
       "output_tokens": 1482,
       "cost_usd": null,
-      "estimated_usd": 0.1735
+      "estimated_usd": 0.1735,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
@@ -3410,13 +3744,16 @@
       "tokens": 309055,
       "output_tokens": 358,
       "cost_usd": null,
-      "estimated_usd": 0.0769
+      "estimated_usd": 0.0769,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "4f156423",
       "n": 1,
       "ts": "2026-11-22T19:51:57.763Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "build",
       "summary": "Build packages/ui-core (tokens and base components) and the DocFlow V1 clickable prototype on a mock of each service API; a mid-request scope change from design system only to a full prototype",
       "models": [
@@ -3424,13 +3761,14 @@
       ],
       "tokens": 11931983,
       "output_tokens": 97110,
-      "cost_usd": 5.6768
+      "cost_usd": 5.6768,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 2,
       "ts": "2026-11-22T20:23:04.700Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "build",
       "summary": "Move the prototype components into six service UI packages (MVP1-E0-07 AC6) and place Try it in the User Journey section with an Overview link; mostly new build, part rework of the placement",
       "models": [
@@ -3438,7 +3776,8 @@
       ],
       "tokens": 7919930,
       "output_tokens": 45689,
-      "cost_usd": 2.9193
+      "cost_usd": 2.9193,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3452,7 +3791,8 @@
       ],
       "tokens": 2730952,
       "output_tokens": 2531,
-      "cost_usd": 0.7176
+      "cost_usd": 0.7176,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3466,7 +3806,8 @@
       ],
       "tokens": 8878126,
       "output_tokens": 15982,
-      "cost_usd": 2.4079
+      "cost_usd": 2.4079,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3480,13 +3821,14 @@
       ],
       "tokens": 3580049,
       "output_tokens": 3461,
-      "cost_usd": 0.8555
+      "cost_usd": 0.8555,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 6,
       "ts": "2026-11-22T21:19:43.903Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "build",
       "summary": "Build E0-19 AC5: live component galleries on module pages, plus ten components and hooks a DocFlow user meets; scope question asked first",
       "models": [
@@ -3494,13 +3836,14 @@
       ],
       "tokens": 17035768,
       "output_tokens": 51395,
-      "cost_usd": 5.0265
+      "cost_usd": 5.0265,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 7,
       "ts": "2026-11-22T22:35:24.552Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "rework",
       "summary": "Rework the DocFlow prototype after review: one page scroll, flagged fields first, four-field preview before payment (MVP1-E5-03 changed); fix a wide CSV widening the page (ui-core 0.1.1)",
       "models": [
@@ -3508,13 +3851,14 @@
       ],
       "tokens": 12324483,
       "output_tokens": 26894,
-      "cost_usd": 3.4347
+      "cost_usd": 3.4347,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 8,
       "ts": "2026-11-22T23:00:04.137Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "rework",
       "summary": "Rework: before payment, show only the flagged fields in Edit values, extraction and review (MVP1-E5-03 AC4; ui-review 0.1.2)",
       "models": [
@@ -3522,13 +3866,14 @@
       ],
       "tokens": 6594220,
       "output_tokens": 11893,
-      "cost_usd": 1.7235
+      "cost_usd": 1.7235,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 9,
       "ts": "2026-11-22T23:12:06.430Z",
-      "area": "MVP1-E0-19",
+      "area": "CORE-V1-E0-19",
       "kind": "rework",
       "summary": "Rework: fix a lone button stretched to fill a tall column while extraction runs (align-content in stacks)",
       "models": [
@@ -3536,7 +3881,8 @@
       ],
       "tokens": 5274608,
       "output_tokens": 3223,
-      "cost_usd": 1.2349
+      "cost_usd": 1.2349,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3550,7 +3896,8 @@
       ],
       "tokens": 4868068,
       "output_tokens": 5386,
-      "cost_usd": 1.1809
+      "cost_usd": 1.1809,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3564,13 +3911,14 @@
       ],
       "tokens": 17017749,
       "output_tokens": 17299,
-      "cost_usd": 4.0544
+      "cost_usd": 4.0544,
+      "phase": "product"
     },
     {
       "session": "4f156423",
       "n": 12,
       "ts": "2026-11-22T23:32:55.250Z",
-      "area": "MVP1-E1-09-E4-05",
+      "area": "IDENTITY-V1-E1-09-E4-05",
       "kind": "build",
       "summary": "Build the account and admin UI components (E1-09, E3-07, E4-05) with every state in the galleries",
       "models": [
@@ -3578,7 +3926,8 @@
       ],
       "tokens": 16678321,
       "output_tokens": 36273,
-      "cost_usd": 4.4578
+      "cost_usd": 4.4578,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3592,7 +3941,8 @@
       ],
       "tokens": 7751884,
       "output_tokens": 3357,
-      "cost_usd": 1.7215
+      "cost_usd": 1.7215,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3606,7 +3956,8 @@
       ],
       "tokens": 3273959,
       "output_tokens": 3199,
-      "cost_usd": 0.7478
+      "cost_usd": 0.7478,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3620,13 +3971,14 @@
       ],
       "tokens": 5956911,
       "output_tokens": 3050,
-      "cost_usd": 1.3396
+      "cost_usd": 1.3396,
+      "phase": "product"
     },
     {
       "session": "4f156423",
       "n": 16,
       "ts": "2026-11-23T00:22:37.594Z",
-      "area": "MVP1-E8-11",
+      "area": "01SCALE-V1-E8-11",
       "kind": "build",
       "summary": "Find every reference to the Total Projected Cost item (interrupted to narrow the scope to the navigation)",
       "models": [
@@ -3634,13 +3986,14 @@
       ],
       "tokens": 2684653,
       "output_tokens": 2071,
-      "cost_usd": 0.6288
+      "cost_usd": 0.6288,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 17,
       "ts": "2026-11-23T00:23:46.617Z",
-      "area": "MVP1-E8-11",
+      "area": "01SCALE-V1-E8-11",
       "kind": "build",
       "summary": "Rename the navigation item to Total Cost (menu, tab bar, heading), story and issue #171",
       "models": [
@@ -3648,13 +4001,14 @@
       ],
       "tokens": 13047576,
       "output_tokens": 11212,
-      "cost_usd": 3.0548
+      "cost_usd": 3.0548,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
       "n": 1,
       "ts": "2026-11-23T00:48:05.213Z",
-      "area": "MVP1-E0-50",
+      "area": "01SCALE-V1-E0-50",
       "kind": "build",
       "summary": "Write stories E0-50 and E0-51, create their issues, refresh human costs and STATUS",
       "models": [
@@ -3662,13 +4016,14 @@
       ],
       "tokens": 1542090,
       "output_tokens": 9592,
-      "cost_usd": 1.0819
+      "cost_usd": 1.0819,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
       "n": 2,
       "ts": "2026-11-23T00:49:35Z",
-      "area": "MVP1-E0-50",
+      "area": "01SCALE-V1-E0-50",
       "kind": "build",
       "summary": "Write stories E0-50 and E0-51 (after the split at the story commit)",
       "models": [
@@ -3676,13 +4031,14 @@
       ],
       "tokens": 121794,
       "output_tokens": 1005,
-      "cost_usd": 0.0505
+      "cost_usd": 0.0505,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
       "n": 3,
       "ts": "2026-11-23T00:52:34.810Z",
-      "area": "MVP1-E0-50",
+      "area": "01SCALE-V1-E0-50",
       "kind": "build",
       "summary": "Build E0-50: shared app Overview, DocFlow and AutoRep content, design card, checks at 320 and 1440; open PR #175",
       "models": [
@@ -3690,7 +4046,8 @@
       ],
       "tokens": 3308560,
       "output_tokens": 18559,
-      "cost_usd": 1.335
+      "cost_usd": 1.335,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3704,7 +4061,8 @@
       ],
       "tokens": 1404733,
       "output_tokens": 362,
-      "cost_usd": 0.2912
+      "cost_usd": 0.2912,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3718,7 +4076,8 @@
       ],
       "tokens": 4949601,
       "output_tokens": 1595,
-      "cost_usd": 1.0937
+      "cost_usd": 1.0937,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
@@ -3732,7 +4091,8 @@
       ],
       "tokens": 482084,
       "output_tokens": 1283,
-      "cost_usd": 0.1758
+      "cost_usd": 0.1758,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
@@ -3746,13 +4106,14 @@
       ],
       "tokens": 1186411,
       "output_tokens": 5202,
-      "cost_usd": 0.3742
+      "cost_usd": 0.3742,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
       "n": 6,
       "ts": "2026-11-23T01:09:39.147Z",
-      "area": "MVP1-E0-51",
+      "area": "01SCALE-V1-E0-51",
       "kind": "build",
       "summary": "Build E0-51: DocFlow diagram from the PRD and architecture, shared diagram parts, phone overflow fix, checks at 320, 1440 and 1920",
       "models": [
@@ -3761,7 +4122,8 @@
       "tokens": 5368106,
       "output_tokens": 13585,
       "cost_usd": null,
-      "estimated_usd": 1.6287
+      "estimated_usd": 1.6287,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3775,7 +4137,8 @@
       ],
       "tokens": 1426197,
       "output_tokens": 1270,
-      "cost_usd": 0.3145
+      "cost_usd": 0.3145,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3789,7 +4152,8 @@
       ],
       "tokens": 14561271,
       "output_tokens": 12519,
-      "cost_usd": 3.369
+      "cost_usd": 3.369,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3803,13 +4167,14 @@
       ],
       "tokens": 8989044,
       "output_tokens": 5978,
-      "cost_usd": 2.036
+      "cost_usd": 2.036,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
       "n": 23,
       "ts": "2026-11-23T01:41:31.522Z",
-      "area": "MVP1-E3-08-E5-05",
+      "area": "EXTRACTION-V1-E3-08-E5-05",
       "kind": "build",
       "summary": "Design the results hold: three stories and issues, Extraction, Review and DocFlow API and data designs, architecture docs, decision log",
       "models": [
@@ -3817,7 +4182,8 @@
       ],
       "tokens": 30132017,
       "output_tokens": 31911,
-      "cost_usd": 7.202
+      "cost_usd": 7.202,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3831,13 +4197,16 @@
       ],
       "tokens": 830344,
       "output_tokens": 1785,
-      "cost_usd": 0.2142
+      "cost_usd": 0.2142,
+      "phase": "mixed",
+      "productShare": 0.75,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "4f156423",
       "n": 25,
       "ts": "2026-11-23T03:02:42.025Z",
-      "area": "MVP1-E3-09",
+      "area": "EXTRACTION-V1-E3-09",
       "kind": "build",
       "summary": "Design the direct-use quota (story, issue #181, Extraction API and data, E0-28 AC6, decision log)",
       "models": [
@@ -3845,7 +4214,8 @@
       ],
       "tokens": 13541286,
       "output_tokens": 14378,
-      "cost_usd": 3.2049
+      "cost_usd": 3.2049,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3859,13 +4229,14 @@
       ],
       "tokens": 5170771,
       "output_tokens": 5709,
-      "cost_usd": 1.188
+      "cost_usd": 1.188,
+      "phase": "product"
     },
     {
       "session": "c0e55f60",
       "n": 1,
       "ts": "2026-11-23T03:18:05.492Z",
-      "area": "MVP1-E0-52",
+      "area": "01SCALE-V1-E0-52",
       "kind": "build",
       "summary": "Build the Design system page: ui-core base components live with a theme switch, service package cards read from package.json and design data; ui-core 0.1.2 scoped themes",
       "models": [
@@ -3873,7 +4244,8 @@
       ],
       "tokens": 7202246,
       "output_tokens": 31282,
-      "cost_usd": 2.9752
+      "cost_usd": 2.9752,
+      "phase": "engineering"
     },
     {
       "session": "c0e55f60",
@@ -3888,13 +4260,14 @@
       "tokens": 3211348,
       "output_tokens": 11028,
       "cost_usd": null,
-      "estimated_usd": 1.0282
+      "estimated_usd": 1.0282,
+      "phase": "product"
     },
     {
       "session": "ab8f0638",
       "n": 1,
       "ts": "2026-11-23T11:34:42.653Z",
-      "area": "MVP1-E0-53",
+      "area": "01SCALE-V1-E0-53",
       "kind": "build",
       "summary": "Write story E0-53 and its issue, hide the flow bands on module pages behind one switch, build and check at three widths",
       "models": [
@@ -3903,7 +4276,10 @@
       "tokens": 1726216,
       "output_tokens": 6555,
       "cost_usd": null,
-      "estimated_usd": 0.8392
+      "estimated_usd": 0.8392,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write story E0-53 and build the switch"
     },
     {
       "session": "ab8f0638",
@@ -3918,13 +4294,14 @@
       "tokens": 223737,
       "output_tokens": 521,
       "cost_usd": null,
-      "estimated_usd": 0.1047
+      "estimated_usd": 0.1047,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "n": 1,
       "ts": "2026-11-25T04:28:18.493Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "build",
       "summary": "Product planning: order the open stories by dependency, size and value (became docs/process/ROADMAP.md)",
       "models": [
@@ -3932,13 +4309,14 @@
       ],
       "tokens": 806028,
       "output_tokens": 6741,
-      "cost_usd": 0.7489
+      "cost_usd": 0.7489,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "n": 2,
       "ts": "2026-11-25T04:36:07.596Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "build",
       "summary": "Commit ROADMAP.md, link it from STATUS, write story E0-54 and its issue, refresh the human cost projection",
       "models": [
@@ -3946,13 +4324,14 @@
       ],
       "tokens": 1087619,
       "output_tokens": 7403,
-      "cost_usd": 0.4625
+      "cost_usd": 0.4625,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "n": 3,
       "ts": "2026-11-25T04:41:32.875Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "build",
       "summary": "Build the Roadmap tab: generator script with day-count checks, page, styles, docs; screenshots at four widths",
       "models": [
@@ -3960,12 +4339,13 @@
       ],
       "tokens": 5083802,
       "output_tokens": 26361,
-      "cost_usd": 1.9211
+      "cost_usd": 1.9211,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-25T19:31:55.061Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "rework",
       "summary": "Rework from review on PR #189: documentation moved to a wave 0 before development; roadmap shown as a vertical timeline (includes a cache reload after a long break)",
       "n": 4,
@@ -3974,12 +4354,15 @@
       ],
       "tokens": 2816237,
       "output_tokens": 18753,
-      "cost_usd": 2.196
+      "cost_usd": 2.196,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "plan change (wave 0) and the timeline view"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-25T19:36:50.307Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "rework",
       "summary": "Rework from Nikhil's answer on PR #189: only the business steps wait for the documentation; Starts after column, parallel lanes and a Jira-style lane chart",
       "n": 5,
@@ -3988,12 +4371,15 @@
       ],
       "tokens": 2407091,
       "output_tokens": 14275,
-      "cost_usd": 0.9055
+      "cost_usd": 0.9055,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "plan change (business steps) and new columns and lanes"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-25T19:44:05.680Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "rework",
       "summary": "Rework from Nikhil on PR #189: documentation done within a month, wave 0 split into two 30-day lanes",
       "n": 6,
@@ -4002,12 +4388,13 @@
       ],
       "tokens": 2321802,
       "output_tokens": 11204,
-      "cost_usd": 0.8144
+      "cost_usd": 0.8144,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-25T19:47:22.134Z",
-      "area": "MVP1-E0-54",
+      "area": "01SCALE-V1-E0-54",
       "kind": "rework",
       "summary": "Rework from Nikhil on PR #189: plan for 3 engineers and 1 product manager; story dependencies, team scheduler, monthly roadmap with milestones and a team chart",
       "n": 7,
@@ -4016,12 +4403,15 @@
       ],
       "tokens": 6333805,
       "output_tokens": 41789,
-      "cost_usd": 2.5653
+      "cost_usd": 2.5653,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "team plan and dependencies (product), scheduler and view (engineering)"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T15:12:04.325Z",
-      "area": "MVP1-E8-12",
+      "area": "CORE-V1-E8-12",
       "kind": "build",
       "summary": "Spike stories for idle engineer time, four estimates per story, the plan without and with Claude Code, estimates CSV; closing comment on #188",
       "n": 8,
@@ -4030,7 +4420,8 @@
       ],
       "tokens": 10868292,
       "output_tokens": 45348,
-      "cost_usd": 5.5535
+      "cost_usd": 5.5535,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4044,12 +4435,13 @@
       ],
       "tokens": 778527,
       "output_tokens": 3052,
-      "cost_usd": 2.7276
+      "cost_usd": 2.7276,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T16:52:36.869Z",
-      "area": "MVP1-E8-12",
+      "area": "CORE-V1-E8-12",
       "kind": "rework",
       "summary": "Rework from Nikhil on PR #193: explain the assumptions; 10% sprint product work, 25% joint design sessions, same Claude Code factor; plan tasks instead of stories",
       "n": 10,
@@ -4058,7 +4450,8 @@
       ],
       "tokens": 4965406,
       "output_tokens": 26602,
-      "cost_usd": 1.8069
+      "cost_usd": 1.8069,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4072,12 +4465,13 @@
       ],
       "tokens": 428250,
       "output_tokens": 172,
-      "cost_usd": 0.0893
+      "cost_usd": 0.0893,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T17:11:50.378Z",
-      "area": "MVP1-E8-12",
+      "area": "CORE-V1-E8-12",
       "kind": "build",
       "summary": "Freeze the roadmap as v1: versioned folder, script, data and view, a page per version with what it adds and the gaps found",
       "n": 12,
@@ -4086,12 +4480,13 @@
       ],
       "tokens": 16471731,
       "output_tokens": 57375,
-      "cost_usd": 5.0953
+      "cost_usd": 5.0953,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T18:31:26.143Z",
-      "area": "MVP1-E8-12",
+      "area": "CORE-V1-E8-12",
       "kind": "build",
       "summary": "Roadmap v3: epic E9 go-live and operations (stories and issues), half-sprint rollovers, v1 correction note, v2 frozen with its gaps",
       "n": 13,
@@ -4100,12 +4495,15 @@
       ],
       "tokens": 10864663,
       "output_tokens": 38693,
-      "cost_usd": 3.3335
+      "cost_usd": 3.3335,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "epic E9 stories and roadmap v3"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T18:53:17.808Z",
-      "area": "MVP1-E8-12",
+      "area": "CORE-V1-E8-12",
       "kind": "build",
       "summary": "Roadmap v4: six business readiness epics E10 to E15 (stories and issues), joint time beyond documentation, charts end with their plan; v3 frozen with its gaps",
       "n": 14,
@@ -4114,7 +4512,10 @@
       ],
       "tokens": 14654406,
       "output_tokens": 51205,
-      "cost_usd": 4.504
+      "cost_usd": 4.504,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "six business readiness epics and roadmap v4"
     },
     {
       "session": "c5c5ca89",
@@ -4128,12 +4529,13 @@
       ],
       "tokens": 1284010,
       "output_tokens": 2785,
-      "cost_usd": 0.3506
+      "cost_usd": 0.3506,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-26T19:15:24.590Z",
-      "area": "MVP1-E8-13",
+      "area": "CORE-V1-E8-13",
       "kind": "build",
       "summary": "Roadmap v5: second product manager, eight PM stories and epic E16, E11-03 as an AI agent, the cost of each plan; v4 frozen; #192 closed with its costs",
       "n": 16,
@@ -4142,7 +4544,10 @@
       ],
       "tokens": 13399399,
       "output_tokens": 35659,
-      "cost_usd": 3.7235
+      "cost_usd": 3.7235,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "second product manager, PM stories and roadmap v5"
     },
     {
       "session": "c5c5ca89",
@@ -4156,7 +4561,8 @@
       "cost_usd": 5.149,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4170,7 +4576,8 @@
       "cost_usd": 0.7706,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4184,7 +4591,8 @@
       "cost_usd": 0.3725,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4196,9 +4604,12 @@
       "tokens": 13820535,
       "output_tokens": 31480,
       "cost_usd": 3.7032,
-      "area": "MVP1-E8-14",
+      "area": "CORE-V1-E8-14",
       "kind": "build",
-      "summary": "Roadmap v6: PM work two sprints ahead, environments early, business readiness on staging, PM rollovers, tokens in the cost; v5 frozen with Nikhil's observations"
+      "summary": "Roadmap v6: PM work two sprints ahead, environments early, business readiness on staging, PM rollovers, tokens in the cost; v5 frozen with Nikhil's observations",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "PM work two sprints ahead and roadmap v6"
     },
     {
       "session": "c5c5ca89",
@@ -4212,7 +4623,8 @@
       "cost_usd": 0.8767,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions on the Total Cost tab: scope, tabs, version, pricing of built stories; whether AutoRep stories are written"
+      "summary": "Questions on the Total Cost tab: scope, tabs, version, pricing of built stories; whether AutoRep stories are written",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4224,9 +4636,10 @@
       "tokens": 13160360,
       "output_tokens": 24871,
       "cost_usd": 3.4106,
-      "area": "MVP1-E8-15",
+      "area": "CORE-V1-E8-15",
       "kind": "build",
-      "summary": "Total Cost tab: So Far and Projected from the latest roadmap version; generator scripts/costs/total_cost.py"
+      "summary": "Total Cost tab: So Far and Projected from the latest roadmap version; generator scripts/costs/total_cost.py",
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
@@ -4240,7 +4653,8 @@
       ],
       "tokens": 791515,
       "output_tokens": 1300,
-      "cost_usd": 5.826
+      "cost_usd": 5.826,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4254,12 +4668,13 @@
       ],
       "tokens": 3182807,
       "output_tokens": 3071,
-      "cost_usd": 0.7536
+      "cost_usd": 0.7536,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-27T19:02:12.860Z",
-      "area": "MVP1-E8-15",
+      "area": "CORE-V1-E8-15",
       "kind": "rework",
       "summary": "Rework from Nikhil's review on PR #253: cost by story on the Projected tab, a chart by epic and a table of every story",
       "n": 25,
@@ -4268,12 +4683,13 @@
       ],
       "tokens": 13016662,
       "output_tokens": 16303,
-      "cost_usd": 3.156
+      "cost_usd": 3.156,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
       "ts": "2026-11-27T19:23:36.500Z",
-      "area": "MVP1-E8-15",
+      "area": "CORE-V1-E8-15",
       "kind": "rework",
       "summary": "Rework from Nikhil's second review on PR #253: product management and cost tooling planned and priced (roadmap v6), So Far renamed Actuals (so far), four cards, story lists folded",
       "n": 26,
@@ -4282,7 +4698,10 @@
       ],
       "tokens": 9258938,
       "output_tokens": 15367,
-      "cost_usd": 2.3377
+      "cost_usd": 2.3377,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "product management and cost tooling planned and priced, tab changes"
     },
     {
       "session": "c5c5ca89",
@@ -4296,7 +4715,899 @@
       ],
       "tokens": 1707419,
       "output_tokens": 2569,
-      "cost_usd": 0.4063
+      "cost_usd": 0.4063,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 1,
+      "ts": "2026-11-27T19:43:16.714Z",
+      "area": "CORE-V1-E8-16",
+      "kind": "build",
+      "summary": "Token Costs tab by Product and Engineering: classification file, split in the cost script, tab sections, story #256, decision log, tests, checks at eight widths",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 10946977,
+      "output_tokens": 49494,
+      "cost_usd": 4.3421,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "classification rules (product), split in the script and tab (engineering)"
+    },
+    {
+      "session": "bca467e6",
+      "n": 2,
+      "ts": "2026-11-27T20:14:29.112Z",
+      "area": "CORE-V1-E8-16",
+      "kind": "rework",
+      "summary": "Rework from Nikhil's review on PR #257: weigh in on a table by epic (diagram, where the data lives), no build",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 448903,
+      "output_tokens": 3435,
+      "cost_usd": 0.1772,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 3,
+      "ts": "2026-11-27T20:31:27.201Z",
+      "area": "CORE-V1-E8-16",
+      "kind": "rework",
+      "summary": "Rework from Nikhil's review on PR #257: answer whether pre-requisite work has stories; plan the table by epic",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 454866,
+      "output_tokens": 2184,
+      "cost_usd": 0.1444,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 4,
+      "ts": "2026-11-27T20:40:47.269Z",
+      "area": "CORE-V1-E8-16",
+      "kind": "rework",
+      "summary": "Rework from Nikhil's review on PR #257: one row per epic, actuals and projected by side, wide screens only; story MVP1-E8-17 (#258)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5755372,
+      "output_tokens": 25469,
+      "cost_usd": 1.9381,
+      "phase": "engineering"
+    },
+    {
+      "session": "bca467e6",
+      "n": 5,
+      "ts": "2026-11-27T20:53:25.688Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Questions on PR #257: whether the home page and app Overview work has stories (it does, in E0)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 532300,
+      "output_tokens": 856,
+      "cost_usd": 0.1286,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 6,
+      "ts": "2026-11-27T20:55:20.221Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Questions: how story sizes split product and engineering work in the roadmap; recommend one rule",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 537545,
+      "output_tokens": 1992,
+      "cost_usd": 0.1633,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 7,
+      "ts": "2026-11-27T21:03:18.781Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Questions on the real-world process: product phase then engineering phase; eight questions for Nikhil",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 272253,
+      "output_tokens": 1945,
+      "cost_usd": 0.0941,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 8,
+      "ts": "2026-11-27T21:26:52.681Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Close MVP1-E8-16 (#256) with its costs; record Nikhil's answers; write story MVP1-E8-18 and issue #259",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4204613,
+      "output_tokens": 11112,
+      "cost_usd": 1.1742,
+      "phase": "product"
+    },
+    {
+      "session": "bca467e6",
+      "n": 9,
+      "ts": "2026-11-27T21:51:50.597Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Plan the E8-18 size proposal; ask about an XS size and stories whose design is already done",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1169927,
+      "output_tokens": 4323,
+      "cost_usd": 0.3652,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 1,
+      "ts": "2026-11-28T14:33:24.618Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Plan the ID rename for E0-44: recount issues, references and paths; propose the old-to-new mapping, epic issues and folder tree",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1817704,
+      "output_tokens": 20819,
+      "cost_usd": 1.7529,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 2,
+      "ts": "2026-11-28T15:17:18.926Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Answer Nikhil's layering and PRD decisions; ask the open questions (agent access split, cost tooling, epic issues, labels)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 351144,
+      "output_tokens": 7433,
+      "cost_usd": 0.3253,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 3,
+      "ts": "2026-11-28T15:30:16.284Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Write the naming-conventions story (E0-55) and update E0-44 with Nikhil's answers; recount stories per epic",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1125351,
+      "output_tokens": 9981,
+      "cost_usd": 0.521,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 4,
+      "ts": "2026-11-28T15:37:07.021Z",
+      "area": "CORE-V1-E0-44",
+      "kind": "build",
+      "summary": "Build E0-44: freeze roadmap v6, rename IDs and move documents by script, split epics and decision logs, fix generators and cost scripts, draft three PRDs, link check, retitle 191 GitHub issues and attach sub-issues",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 52402397,
+      "output_tokens": 284450,
+      "cost_usd": 22.2993,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename by script, fix generators, draft three PRDs"
+    },
+    {
+      "session": "3837e261",
+      "n": 5,
+      "ts": "2026-11-28T16:15:31.363Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "build",
+      "summary": "Write the Expensive Mistakes article on the ID rename, with its story",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 8910399,
+      "output_tokens": 14312,
+      "cost_usd": 1.8487,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 6,
+      "ts": "2026-11-28T16:23:27.929Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "rework",
+      "summary": "Nikhil's review on PR #275: his reason in Why it happened; add the human-team cost and tokens to the article",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4834688,
+      "output_tokens": 7503,
+      "cost_usd": 0.9177,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 7,
+      "ts": "2026-11-28T16:57:14.419Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Read Nikhil's review on PR #275 (folders per product, v1 and v2, evals, architecture); ask about service PRDs, IDs, Core, evals",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1343757,
+      "output_tokens": 4220,
+      "cost_usd": 0.337,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 8,
+      "ts": "2026-11-28T17:21:53.416Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Propose the final prefixes, folders, evals split and story mapping; list the discrepancies to confirm",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 916735,
+      "output_tokens": 6286,
+      "cost_usd": 0.3201,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 9,
+      "ts": "2026-11-28T17:27:53.973Z",
+      "area": "CORE-V1-E0-57",
+      "kind": "build",
+      "summary": "Build CORE-V1-E0-57: amend the naming rules, rename 108 stories and 20 epics by script, folders per service and core component with v1 and v2, PRD drafts, evals and decisions split, 54 GitHub issues updated",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 20588635,
+      "output_tokens": 108483,
+      "cost_usd": 8.3664,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename by script, folders, PRD drafts"
+    },
+    {
+      "session": "3837e261",
+      "n": 10,
+      "ts": "2026-11-28T17:56:55.134Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "rework",
+      "summary": "Rewrite the article after both renames: recalculate across CORE-V1-E0-44 and CORE-V1-E0-57, and name the decisions that caused the rework",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 7750482,
+      "output_tokens": 12886,
+      "cost_usd": 1.6204,
+      "phase": "product"
+    },
+    {
+      "session": "3837e261",
+      "n": 11,
+      "ts": "2026-11-28T18:06:03.498Z",
+      "area": "01SCALE-V1-E0-56",
+      "kind": "rework",
+      "summary": "Nikhil on PR #279: show the total tokens in the article's cost line",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4537241,
+      "output_tokens": 3018,
+      "cost_usd": null,
+      "estimated_usd": 1.0188,
+      "phase": "engineering"
+    },
+    {
+      "session": "3837e261",
+      "n": 12,
+      "ts": "2026-11-28T18:09:31.585Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Update STATUS.md for the handoff of session 3837e261 and record its last costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1716098,
+      "output_tokens": 2473,
+      "cost_usd": null,
+      "estimated_usd": 0.418,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "total tokens in the article's cost line (code)"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 1,
+      "ts": "2026-11-28T18:11:30.172Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Check for conflicts, read the story and decisions, ask about the designed stories, and propose two-phase sizes for every V1 story in a CSV (PR 1 of 3)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3653742,
+      "output_tokens": 24139,
+      "cost_usd": 1.9704,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 2,
+      "ts": "2026-11-28T18:58:04.323Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "summary": "Give the direct link to the proposal CSV",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 167207,
+      "output_tokens": 243,
+      "cost_usd": 0.0384,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 3,
+      "ts": "2026-11-28T19:05:10.118Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "summary": "Explain that the issue fields are filled in PR 3, not in this PR",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 167531,
+      "output_tokens": 308,
+      "cost_usd": 0.0397,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 4,
+      "ts": "2026-11-28T19:07:47.709Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "summary": "Acknowledge that the issue fields wait for PR 3",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 167582,
+      "output_tokens": 43,
+      "cost_usd": 0.0344,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 5,
+      "ts": "2026-11-28T19:13:05.828Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "Requirement change: every story carries its full effort; ask how to size designed stories, measure actual time and place epic-level design rows (rework, cause: requirement change)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 338752,
+      "output_tokens": 2249,
+      "cost_usd": 0.1222,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 6,
+      "ts": "2026-11-28T19:14:29.474Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "Requirement change: add 42 design stories, 2 Core stories and 33 PRD-and-epic stories to the proposal, record the issue field rules and decisions (rework, cause: requirement change)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3400776,
+      "output_tokens": 20519,
+      "cost_usd": 1.3498,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 7,
+      "ts": "2026-11-28T19:40:34.056Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Check which MCP design exists in each product and propose MCP design stories",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 617317,
+      "output_tokens": 2002,
+      "cost_usd": 0.1856,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 8,
+      "ts": "2026-11-28T19:42:54.529Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Add nine MCP design stories (Core fundamentals, each service, DocFlow, AutoRep) with equal product and engineering sizes; update the README and decisions",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1707313,
+      "output_tokens": 8343,
+      "cost_usd": 0.5768,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 9,
+      "ts": "2026-11-28T19:53:56.383Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "Put the design-mcp skill inside CORE-V1-E0-60 in the proposal, README and decisions",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1323781,
+      "output_tokens": 5112,
+      "cost_usd": 0.4113,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 10,
+      "ts": "2026-11-28T19:55:45.464Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Start the README update (interrupted to say which README)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 223841,
+      "output_tokens": 277,
+      "cost_usd": 0.0505,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 11,
+      "ts": "2026-11-28T19:56:12.763Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Bring the repository README and STATUS.md up to date with PRs #273, #275, #279 and this PR",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2638735,
+      "output_tokens": 12623,
+      "cost_usd": 0.9378,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 12,
+      "ts": "2026-11-29T22:45:35.267Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2a: ask how to split PR 2; two sizes into every V1 epics file, headings without the old size, 86 new stories, 79 issues as sub-issues (by a helper agent), parsers, decisions, STATUS and README",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 18397848,
+      "output_tokens": 106470,
+      "cost_usd": 7.5249,
+      "phase": "product"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 13,
+      "ts": "2026-11-29T23:35:37.174Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2b: roadmap v7 on two sizes (wave file on the final IDs, script, model, view with the work done so far by week); hypercare now follows the business readiness",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 20344977,
+      "output_tokens": 60604,
+      "cost_usd": 6.0846,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "PR 2b: roadmap v7 plan (product), script, model and view (engineering)"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 14,
+      "ts": "2026-11-30T00:42:05.652Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2c: human cost and Total Cost on two sizes, projected tokens per phase, epic design rows allocated; 71 backfilled issues closed with their costs (by a helper agent) and epic #270",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 22704963,
+      "output_tokens": 80409,
+      "cost_usd": 6.206,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 15,
+      "ts": "2026-11-30T01:05:10.973Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost tables: Product effort and Engineering effort columns instead of one combined size (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3573868,
+      "output_tokens": 6545,
+      "cost_usd": 0.9872,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 16,
+      "ts": "2026-11-30T01:09:05.849Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost, tokens table: Product and Engineering tokens and cost per story, from the Token Costs classification (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 6280846,
+      "output_tokens": 10174,
+      "cost_usd": 1.5896,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 17,
+      "ts": "2026-11-30T01:13:53.992Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Cost tables at the epic level, grouped by product with subtotals; epics open to their stories on Total Cost (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 10481599,
+      "output_tokens": 21747,
+      "cost_usd": 2.7996,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 18,
+      "ts": "2026-11-30T01:28:19.010Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Collapsible What I actually pay, matching section headings; story 01SCALE-V1-E8-19 written, its issue created and closed; decisions comment on PR #363",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 8108422,
+      "output_tokens": 15061,
+      "cost_usd": 2.0758,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "collapsible sections (engineering), story and decisions comment (product)"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 19,
+      "ts": "2026-11-30T01:41:31.011Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Usage cost and Cost of reading one document fold under What I actually pay; combined ledger entries shared over their stories by size, each in its own epic (AC6, AC8; Nikhil on PR #363)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 12633312,
+      "output_tokens": 17891,
+      "cost_usd": 3.1019,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 20,
+      "ts": "2026-11-30T01:50:47.417Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "Check why combined rows still showed on the preview (an older deploy) and reword a share to name the stories it was built with (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4360809,
+      "output_tokens": 5114,
+      "cost_usd": 1.0509,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 21,
+      "ts": "2026-11-30T01:54:47.057Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "A shared story note on its own line under the story name (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1896865,
+      "output_tokens": 2649,
+      "cost_usd": 0.4742,
+      "phase": "engineering"
+    },
+    {
+      "session": "310b4d6f",
+      "n": 22,
+      "ts": "2026-11-30T01:57:40.311Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Handoff of session 310b4d6f: PR 3 plan and decisions in STATUS.md and the decision log; last token costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3190058,
+      "output_tokens": 6203,
+      "cost_usd": 0.806,
+      "phase": "product"
+    },
+    {
+      "session": "09150571",
+      "n": 1,
+      "ts": "2026-11-30T02:04:11.867Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3a: ask how to split PR 3; tag all 333 ledger requests with a phase (one-off script), cost script and tests read the phase, token-classes.json keeps only epics, skill, decision log and STATUS",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 7459005,
+      "output_tokens": 37425,
+      "cost_usd": 3.2759,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "asked how to split PR 3 and set the tagging rules (product); the tagging script, cost script, tests and skill (engineering)"
+    },
+    {
+      "session": "09150571",
+      "n": 2,
+      "ts": "2026-11-30T02:18:45.598Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Handoff of session 09150571 after PR #366 (3a) merged: last token costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 198673,
+      "output_tokens": 622,
+      "cost_usd": null,
+      "estimated_usd": 0.105,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 1,
+      "ts": "2026-11-30T02:20:14.460Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: projected tokens per phase at measured product and engineering rates from done stories (roadmap v7, Total Cost), v6's x3 engineering multiplier dropped; test, skill step, roadmap method and STATUS",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5162423,
+      "output_tokens": 17830,
+      "cost_usd": 2.5558,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 2,
+      "ts": "2026-11-30T02:30:44.866Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain where the projected rates come from and why the x3 was dropped (the decision log said so); human rates unchanged",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 341648,
+      "output_tokens": 1605,
+      "cost_usd": 0.1169,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 3,
+      "ts": "2026-11-30T02:33:50.418Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain that ledger costs are API-priced and propose separating tokens from the price; cause: Nikhil wants projected cost to read as tokens x API price",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 346677,
+      "output_tokens": 1398,
+      "cost_usd": 0.1162,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 4,
+      "ts": "2026-11-30T02:37:30.776Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: propose tokens per story from done stories of the same size, by phase, priced at the API; cause: Nikhil rejected a per-day calculation",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 352865,
+      "output_tokens": 2350,
+      "cost_usd": 0.1484,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 5,
+      "ts": "2026-11-30T02:40:59.971Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework after Nikhil's answers (average, published API prices, L scaled from M, keep 25%): per-story averages by size and phase priced at api-prices.json, input mix from the ledger, size table on roadmap v7, decision log, test",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5018087,
+      "output_tokens": 19783,
+      "cost_usd": 2.3433,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 6,
+      "ts": "2026-11-30T02:52:41.629Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: record Nikhil's answer that engineering needs no x3 (the estimate is based on historical token burn) in the decision log, STATUS and the PR",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1297545,
+      "output_tokens": 3391,
+      "cost_usd": 0.3595,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 7,
+      "ts": "2026-11-30T02:56:09.206Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework: fill the Token Costs table's projected Tokens, Build and Rework columns (each size's build and rework averages from done stories, at API prices); cause: Nikhil found them empty on the preview",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4122134,
+      "output_tokens": 12060,
+      "cost_usd": 1.2957,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 8,
+      "ts": "2026-11-30T03:06:18.913Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain how rework is measured and that build is a kind of work, not the engineering phase; cause: Nikhil's question on the projected columns",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 285693,
+      "output_tokens": 439,
+      "cost_usd": 0.058,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 9,
+      "ts": "2026-11-30T03:08:13.235Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: notes under the Token Costs table on how the projection is worked out (averages by size, build and rework, API prices, input mix, 25%, no multiplier), every figure from costs.ts",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2621692,
+      "output_tokens": 7144,
+      "cost_usd": 0.7403,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 10,
+      "ts": "2026-11-30T03:18:08.028Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: Actuals and Projected stat rows on Token Costs with the same fields (total, tokens, build, rework, scaffolding, token yield); projected build and rework tokens carried from roadmap v7",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3029123,
+      "output_tokens": 7294,
+      "cost_usd": 0.8474,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 11,
+      "ts": "2026-11-30T03:24:44.605Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework: show the Actuals and Projected token totals in billions; cause: Nikhil's review",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 930539,
+      "output_tokens": 1528,
+      "cost_usd": 0.2122,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 12,
+      "ts": "2026-11-30T03:26:54.492Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3c: npm run issue-fields computes the six issue fields of every story and epic issue (active time from request timestamps, measured and projected token cost); applied to all 275 issues through the GitHub tools (a subagent for 274); skill step, decision log, STATUS, test",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tokens": 12059674,
+      "output_tokens": 104149,
+      "cost_usd": 4.1476,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 13,
+      "ts": "2026-11-30T10:38:48.975Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3c rework after Nikhil's answers on #369: the last request of a session counts 30 minutes and questions-and-process time is shared over each session's stories; npm run issue-fields --apply writes changed values with gh api REST (the GitHub MCP tools were retired), 92 issues updated",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2525356,
+      "output_tokens": 8804,
+      "cost_usd": null,
+      "estimated_usd": 2.9678,
+      "phase": "engineering"
     }
   ]
 }

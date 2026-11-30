@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { appHref, appLabel, type AppKey, type Version } from "./apps";
 import { flows } from "./flow";
 
-// One Overview for every app (MVP1-E0-50). An app supplies only its content, in one file under
+// One Overview for every app (01SCALE-V1-E0-50). An app supplies only its content, in one file under
 // app/products/overview/; this component decides the sections, their order and their look, so the
 // Overviews of DocFlow, AutoRep and every later app cannot drift apart.
 
@@ -117,7 +117,7 @@ export function AppOverview({ app, version, data }: { app: AppKey; version: Vers
 
       <section id="design">
         <h2 className="group-title">High-level design</h2>
-        {/* Closed by default (MVP1-E0-50 AC1): a details element works without JavaScript and by keyboard. */}
+        {/* Closed by default (01SCALE-V1-E0-50 AC1): a details element works without JavaScript and by keyboard. */}
         <details className="design-card">
           <summary>
             <span className="design-card-title">{data.design.title}</span>

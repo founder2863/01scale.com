@@ -3,9 +3,9 @@ import { serviceHref, serviceLabel, type ServiceKey } from "./apps";
 import { DiagramNode, Down, type Accent } from "./app-diagram";
 import { flowSteps } from "./flow";
 
-// DocFlow V1 at a glance (MVP1-E0-51), laid out like AutoRep's diagram (AUTOREP-E6-03) and built from
-// the same parts. Content from docs/prd/MVP1-PRD.md (§6, §7, §8, §10, §12) and
-// docs/architecture/ARCHITECTURE.md ("How it runs", §12.2 and §12.4).
+// DocFlow V1 at a glance (01SCALE-V1-E0-51), laid out like AutoRep's diagram (AUTOREP-V1-E6-03) and built from
+// the same parts. Content from docs/apps/docflow/v1/PRD.md (§6, §7, §8, §10, §12) and
+// docs/platform/architecture/ARCHITECTURE.md ("How it runs", §12.2 and §12.4).
 
 const inputs = [
   {

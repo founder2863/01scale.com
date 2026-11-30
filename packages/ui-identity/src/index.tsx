@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-identity: Identity's components (docs/services/identity/UI-COMPONENTS.md).
+// @01scale/ui-identity: Identity's components (docs/services/identity/v1/UI-COMPONENTS.md).
 // Version 1 signs in on AWS Cognito's hosted page through OIDC; the sign-in page itself is
 // Cognito's, not a component here.
 
@@ -46,7 +46,7 @@ export type IdentityClient = {
   loginUrl: (returnTo: string) => string;
   /** Sends the browser to an address. Default: a full page load. An app or a demo can replace it. */
   navigate?: (url: string) => void;
-  // Account management (MVP1-E1-05, MVP1-E0-06); optional so a sign-in-only app need not supply them.
+  // Account management (IDENTITY-V1-E1-05, CORE-V1-E0-06); optional so a sign-in-only app need not supply them.
   /** GET /me */
   getMe?: () => Promise<Me>;
   /** POST /me/password-change: returns Cognito's address for changing the password. */
@@ -238,7 +238,7 @@ export function SignInError({ code, returnTo = "/" }: { code: string; returnTo?:
   );
 }
 
-// ---- Account management (MVP1-E1-09)
+// ---- Account management (IDENTITY-V1-E1-09)
 
 /** AccountDetails: the person's email and the date they joined. */
 export function AccountDetails() {

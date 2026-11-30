@@ -1,6 +1,6 @@
 "use client";
 
-// DocFlow's own page sections (docs/services/docflow/UI-COMPONENTS.md). They belong to the app,
+// DocFlow's own page sections (docs/apps/docflow/v1/UI-COMPONENTS.md). They belong to the app,
 // not to a platform package: everything else on DocFlow's pages comes from the services' packages.
 
 import { useEffect, useMemo, useState } from "react";
@@ -188,7 +188,7 @@ export function ResultsFieldEditor({ taskId, checks, onSaved, locked = false }: 
   }, [taskId]);
 
   if (!fields) return <Skeleton height={200} />;
-  // Before payment, only the flagged fields; the ones read with high confidence unlock after payment (MVP1-E5-03 AC4).
+  // Before payment, only the flagged fields; the ones read with high confidence unlock after payment (DOCFLOW-V1-E5-03 AC4).
   const shown = locked ? fields.filter((f) => f.flagged) : fields;
   const hidden = fields.length - shown.length;
   const failedFields = new Set(checks.filter((c) => !c.passed).flatMap((c) => c.fields));

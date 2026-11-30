@@ -56,7 +56,7 @@ for path in sorted(glob.glob(os.path.join(HERE, "*_design.py"))):
         defined[(e["method"], norm(e["path"]))] = mod.KEY
 
 # Login predates the renderer: read its endpoints from the generated spec.
-for line in open("docs/services/identity/API-SPEC.md"):
+for line in open("docs/services/identity/v1/API-SPEC.md"):
     m = re.match(r"^### (GET|POST|PUT|PATCH|DELETE) (/\S+)", line)
     if m:
         defined[(m.group(1), norm("/api/identity/v1" + m.group(2)))] = "login"

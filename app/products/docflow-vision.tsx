@@ -17,7 +17,7 @@ const whyComponents = [
   },
 ];
 
-// DocFlow V1's User Journey and Built On sections (MVP1-E0-48). Its Overview is in overview/docflow.tsx (MVP1-E0-50).
+// DocFlow V1's User Journey and Built On sections (01SCALE-V1-E0-48). Its Overview is in overview/docflow.tsx (01SCALE-V1-E0-50).
 
 export function DocflowJourney() {
   return (
@@ -25,7 +25,7 @@ export function DocflowJourney() {
     <section id="try-it">
       <h2 className="group-title">Try it</h2>
       <p className="note">
-        The journey, clickable (MVP1-E0-18). The written step for where you are is highlighted beside the screens,
+        The journey, clickable (01SCALE-V1-E0-18). The written step for where you are is highlighted beside the screens,
         with every API call the step makes. <Link href="/products/docflow/try">Open it full screen →</Link>
       </p>
       <DocFlowPrototype />

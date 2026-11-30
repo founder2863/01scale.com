@@ -10,14 +10,17 @@
     "costs": "python3 scripts/costs/build_costs.py",
     "human-costs": "python3 scripts/costs/human_costs.py",
     "total-cost": "python3 scripts/costs/total_cost.py",
+    "issue-fields": "python3 scripts/costs/issue_fields.py",
     "roadmap:v1": "python3 scripts/site/roadmap_v1.py",
     "roadmap:v2": "python3 scripts/site/roadmap_v2.py",
     "roadmap:v3": "python3 scripts/site/roadmap_v3.py",
     "roadmap:v4": "python3 scripts/site/roadmap_v4.py",
     "roadmap:v5": "python3 scripts/site/roadmap_v5.py",
     "roadmap:v6": "python3 scripts/site/roadmap_v6.py",
+    "roadmap:v7": "python3 scripts/site/roadmap_v7.py",
     "test:costs": "python3 -m pytest -q scripts/costs",
-    "schema:check": "node scripts/site/check_schema.mjs"
+    "schema:check": "node scripts/site/check_schema.mjs",
+    "links:check": "python3 scripts/repo/check_links.py"
   },
   "dependencies": {
     "@01scale/ui-core": "0.1.2",

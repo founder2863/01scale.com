@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-delivery: Delivery's component (docs/services/delivery/UI-COMPONENTS.md).
+// @01scale/ui-delivery: Delivery's component (docs/services/delivery/v1/UI-COMPONENTS.md).
 
 import { useEffect, useState } from "react";
 import { Badge, Spinner, createClientContext } from "@01scale/ui-core";

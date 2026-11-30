@@ -1,0 +1,116 @@
+{
+  "about": "Roadmap v7's model (CORE-V1-E8-18, 29 Nov 2026): v6's sprint rules, rates, Claude Code factor and token rule; each story's product and engineering days are its two sizes, so v6's product and joint shares are retired. Read only by scripts/site/roadmap_v7.py.",
+  "person_days_per_size": {
+    "XS": 1,
+    "S": 3,
+    "M": 8,
+    "L": 15,
+    "none": 0
+  },
+  "estimates": {
+    "about": "Each story's product and engineering work in person-days are its two sizes (CORE-V1-E8-18); with Claude Code both are scaled by the same factor as v6.",
+    "source": "Nikhil, 27 Nov 2026 (CORE-V1-E8-18): two sizes per story, joint time inside them. The factor 0.4 is v6's (Nikhil on PR #193).",
+    "with_claude_code_factor": {
+      "product": 0.4,
+      "development": 0.4
+    },
+    "with_claude_code_why": "Product and development work are assumed to speed up the same: 2.5 times (0.4). People still review every pull request and document, test the work and make the decisions, so the work does not disappear.",
+    "round_to_days": 0.25
+  },
+  "sprint": {
+    "days": 5,
+    "why": "One-week sprints of 5 working days (Nikhil, 26 Nov 2026).",
+    "max_crew": 3,
+    "swarm_overhead": 0.15,
+    "swarm_why": "A story longer than a sprint gets several engineers so it fits one (up to the 3 on the team); working on one story together costs 15% more time for hand-offs and reviews (Nikhil, 26 Nov 2026).",
+    "rollover_rates": {
+      "once": 0.2,
+      "twice": 0.05
+    },
+    "rollover_why": "20% of stories roll over once and 5% twice (assumptions accepted by Nikhil, 26 Nov 2026). Each rollover costs the story's crew half a sprint more (Nikhil, 26 Nov 2026; in v2 it was a full sprint).",
+    "runs": 300,
+    "seed": 196,
+    "decision_days": 1,
+    "decision_why": "A story with an open question is not ready. Before it can be pulled, the product manager and an engineer decide it together in a session of one day (assumption).",
+    "rollover_sprint_fraction": 0.5,
+    "pm_lead_days": 10,
+    "pm_lead_why": "A story's product work is ready at least two sprints (ten working days) before the engineering sprint that pulls its engineering work (Nikhil, 27 Nov 2026; v7: for every story with both phases).",
+    "pm_rollover_rate": 0.2,
+    "pm_rollover_why": "Product manager stories run in sprints and can roll over without a limit (Nikhil, 27 Nov 2026): at the end of each sprint a product manager story still open rolls over with a 20% chance (the engineering rate), half a sprint each time, again and again."
+  },
+  "rates": {
+    "product_manager": 1000,
+    "engineer": 1000,
+    "source": "docs/process/cost-model.json (Nikhil, 26 Nov 2026: a product manager costs the same as an engineer for now; no other roles yet)"
+  },
+  "tokens": {
+    "overhead": 0.25,
+    "why": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens."
+  },
+  "dates": {
+    "plan_start": "2026-11-30",
+    "first_week": "2026-11-09",
+    "why": "The plan for the remaining work starts on Monday 30 Nov 2026; the done stories are shown from the week of the first recorded work (15 Nov 2026), the week of 9 Nov (Nikhil, 29 Nov 2026)."
+  },
+  "epic_written": {
+    "dates": {
+      "01SCALE-V1-E0": "2026-11-28",
+      "01SCALE-V1-E8": "2026-11-28",
+      "CORE-V1-E0": "2026-11-15",
+      "CORE-V1-E8": "2026-11-28",
+      "DELIVERY-V1-E7": "2026-11-15",
+      "DOCFLOW-V1-E0": "2026-11-28",
+      "DOCFLOW-V1-E10": "2026-11-26",
+      "DOCFLOW-V1-E11": "2026-11-26",
+      "DOCFLOW-V1-E12": "2026-11-26",
+      "DOCFLOW-V1-E13": "2026-11-26",
+      "DOCFLOW-V1-E14": "2026-11-26",
+      "DOCFLOW-V1-E15": "2026-11-26",
+      "DOCFLOW-V1-E16": "2026-11-26",
+      "DOCFLOW-V1-E2": "2026-11-28",
+      "DOCFLOW-V1-E5": "2026-11-15",
+      "DOCFLOW-V1-E7": "2026-11-28",
+      "DOCFLOW-V1-E9": "2026-11-26",
+      "EXTRACTION-V1-E0": "2026-11-28",
+      "EXTRACTION-V1-E3": "2026-11-15",
+      "GATEWAY-V1-E0": "2026-11-28",
+      "GATEWAY-V1-E1": "2026-11-28",
+      "IDENTITY-V1-E1": "2026-11-15",
+      "PAYMENT-V1-E6": "2026-11-15",
+      "REVIEW-V1-E4": "2026-11-15",
+      "SERVICEKIT-V1-E0": "2026-11-28",
+      "SVC-V1-E9": "2026-11-28",
+      "UPLOAD-V1-E2": "2026-11-15",
+      "AUTOREP-V1-E1": "2026-11-21",
+      "AUTOREP-V1-E2": "2026-11-21",
+      "AUTOREP-V1-E3": "2026-11-21",
+      "AUTOREP-V1-E4": "2026-11-21",
+      "AUTOREP-V1-E5": "2026-11-21",
+      "AUTOREP-V1-E6": "2026-11-21"
+    },
+    "why": "When each epic issue was opened (GitHub, read 29 Nov 2026). A 00 story is dated the earlier of this and its epic's first done story, because some epic issues were opened again when the IDs were renamed (28 Nov 2026). AutoRep's epics have no issues: they take 21 Nov 2026, when AutoRep's stories were written (Nikhil, 21 Nov 2026)."
+  },
+  "backfilled_ledger_areas": {
+    "design": {
+      "IDENTITY": "IDENTITY-V1-E1",
+      "UPLOAD": "UPLOAD-V1-E2",
+      "EXTRACTION": "EXTRACTION-V1-E3",
+      "REVIEW": "REVIEW-V1-E4",
+      "PAYMENT": "PAYMENT-V1-E6",
+      "DELIVERY": "DELIVERY-V1-E7",
+      "DOCFLOW": "DOCFLOW-V1-E5"
+    },
+    "stories": {
+      "CORE-V1-E0-58": "DESIGN-ALL",
+      "CORE-V1-E0-59": "ARCH-REVIEW"
+    },
+    "why": "A backfilled story is dated by the last ledger row of the work it records (Nikhil, 29 Nov 2026)."
+  },
+  "done_without_issue": {
+    "stories": {
+      "AUTOREP-V1-E1-04": "2026-11-21",
+      "AUTOREP-V1-E6-03": "2026-11-22"
+    },
+    "why": "AutoRep stories have no issues (Nikhil, 21 Nov 2026); these two are built (docs/process/STATUS.md). AUTOREP-V1-E6-03 is dated by its ledger rows; AUTOREP-V1-E1-04 has none, so it takes the day AutoRep's stories were written."
+  }
+}

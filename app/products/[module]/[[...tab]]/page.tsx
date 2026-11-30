@@ -11,7 +11,7 @@ import { DEFAULT_TAB, tabGroups, tabHref, tabs, type TabSlug } from "../../tabs"
 
 type Params = { module: string; tab?: string[] };
 
-// The app flow bands (MVP1-E0-35) are hidden on every module page for now (MVP1-E0-53,
+// The app flow bands (01SCALE-V1-E0-35) are hidden on every module page for now (01SCALE-V1-E0-53,
 // Nikhil, 23 Nov 2026): they took the whole first screen. Set to true to bring them back.
 const SHOW_FLOW_BANDS = false;
 
@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      {/* One band per app that uses this module, its step highlighted in each (MVP1-E0-35). */}
+      {/* One band per app that uses this module, its step highlighted in each (01SCALE-V1-E0-35). */}
       {SHOW_FLOW_BANDS &&
         appsUsing(product.slug).map(({ app, version }) => (
         <section

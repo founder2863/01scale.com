@@ -1,5 +1,5 @@
 :root {
-  /* Colours, type, radius and shadows come from @01scale/ui-core/tokens.css (MVP1-E0-19 AC4),
+  /* Colours, type, radius and shadows come from @01scale/ui-core/tokens.css (CORE-V1-E0-19 AC4),
      imported in app/layout.tsx. Only the site's own layout values live here. */
   --gutter: 16px;
   --header-height: 59px;
@@ -749,7 +749,7 @@ section[id] {
   }
 }
 
-/* Business apps in one row from tablet width up, with smaller cards (MVP1-E0-43). */
+/* Business apps in one row from tablet width up, with smaller cards (01SCALE-V1-E0-43). */
 .diagram-row-apps {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -764,7 +764,7 @@ section[id] {
   }
 }
 
-/* What the services run on (MVP1-E0-43). */
+/* What the services run on (01SCALE-V1-E0-43). */
 .node-infra {
   border: 1px solid var(--border);
   background: var(--chip-bg);
@@ -934,7 +934,7 @@ section[id] {
   color: #ffffff;
 }
 
-/* Section groups (MVP1-E0-21): on a phone the bar keeps one line, and each group's
+/* Section groups (01SCALE-V1-E0-21): on a phone the bar keeps one line, and each group's
    heading is a small label before its first section; on a desktop, a heading per group. */
 .side-tabs-group {
   display: flex;
@@ -959,7 +959,7 @@ section[id] {
   border-left: 1px solid var(--border);
 }
 
-/* Phones and tablets (MVP1-E0-49): one "Sections" button that stays in view and opens the
+/* Phones and tablets (01SCALE-V1-E0-49): one "Sections" button that stays in view and opens the
    whole grouped list, instead of a long row to swipe. The side menu is for desktops only. */
 .side-tabs {
   display: none;
@@ -1067,7 +1067,7 @@ section[id] {
   color: #ffffff;
 }
 
-/* Previous / Next at the end of each section (MVP1-E0-49). */
+/* Previous / Next at the end of each section (01SCALE-V1-E0-49). */
 .section-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1109,7 +1109,7 @@ section[id] {
   overflow-wrap: anywhere;
 }
 
-/* Read Me link blocks (MVP1-E0-21 AC5): "At a glance" and "Go deeper". */
+/* Read Me link blocks (01SCALE-V1-E0-21 AC5): "At a glance" and "Go deeper". */
 .section-links {
   margin: 0 0 24px;
   padding: 14px 16px;
@@ -2179,7 +2179,7 @@ section[id] {
   color: #ffffff;
 }
 
-/* Token yield: the formula on one line; selecting it opens how it is calculated (MVP1-E0-17). */
+/* Token yield: the formula on one line; selecting it opens how it is calculated (01SCALE-V1-E0-17). */
 .yield-explainer {
   margin: 16px 0 28px;
   border: 1px solid var(--border);
@@ -2256,7 +2256,7 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Platform Core catalogue (MVP1-E0-22): one card per shared component. */
+/* Platform Core catalogue (01SCALE-V1-E0-22): one card per shared component. */
 .core-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -2314,13 +2314,13 @@ section[id] {
   list-style: none;
 }
 
-/* Products menu items with a "Coming soon" chip (MVP1-E0-32 AC3). */
+/* Products menu items with a "Coming soon" chip (01SCALE-V1-E0-32 AC3). */
 .menu-panel-products .menu-items a {
   justify-content: space-between;
   align-items: center;
 }
 
-/* Home page cover (MVP1-E0-36): apps and platforms launched, enabled and scaled.
+/* Home page cover (01SCALE-V1-E0-36): apps and platforms launched, enabled and scaled.
    Phones: everything stacks. 900px+: intro on top, three areas side by side.
    1280px+: intro and three areas in one row. */
 .cover {
@@ -2519,7 +2519,7 @@ section[id] {
   }
 }
 
-/* Name strip above the cover (MVP1-E0-36). */
+/* Name strip above the cover (01SCALE-V1-E0-36). */
 .name-strip {
   display: flex;
   flex-wrap: wrap;
@@ -2533,7 +2533,7 @@ section[id] {
   color: var(--muted);
 }
 
-/* Home page sections (MVP1-E0-37 to E0-42). */
+/* Home page sections (01SCALE-V1-E0-37 to 01SCALE-V1-E0-42). */
 .home-snapshot {
   padding-bottom: 8px;
 }
@@ -2640,7 +2640,7 @@ section[id] {
   font-size: 0.75rem;
 }
 
-/* Companies worked for (MVP1-E0-38, E0-39): role and dates, then one card per category. */
+/* Companies worked for (01SCALE-V1-E0-38, 01SCALE-V1-E0-39): role and dates, then one card per category. */
 .company-role {
   margin: 4px 0 12px;
 }
@@ -2866,7 +2866,7 @@ section[id] {
   }
 }
 
-/* AutoRep overview diagram (AUTOREP-E6-03), laid out like Nikhil's reference image.
+/* AutoRep overview diagram (AUTOREP-V1-E6-03), laid out like Nikhil's reference image.
    Phones: everything stacks. 1100px+: inputs | orchestration | outputs side by side. */
 .ar {
   --ar-purple: #7c3aed;
@@ -2917,7 +2917,7 @@ section[id] {
 
 .ar-main {
   display: grid;
-  /* One column on a phone that never grows past the screen (MVP1-E0-51). */
+  /* One column on a phone that never grows past the screen (01SCALE-V1-E0-51). */
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
@@ -3173,7 +3173,7 @@ section[id] {
   }
 }
 
-/* Expensive Mistakes (MVP1-E0-46): a card per mistake, then one article page each,
+/* Expensive Mistakes (01SCALE-V1-E0-46): a card per mistake, then one article page each,
    using the full width of the screen. */
 .mistake-list {
   display: grid;
@@ -3219,7 +3219,7 @@ section[id] {
   overflow-wrap: anywhere;
 }
 
-/* Published articles on Expensive Mistakes (MVP1-E0-47), shown verbatim from Markdown. */
+/* Published articles on Expensive Mistakes (01SCALE-V1-E0-47), shown verbatim from Markdown. */
 .lesson-body img {
   max-width: 100%;
   height: auto;
@@ -3290,7 +3290,7 @@ section[id] {
   padding-bottom: 8px;
 }
 
-/* DocFlow Overview: the Try it call-out (MVP1-E0-18). */
+/* DocFlow Overview: the Try it call-out (01SCALE-V1-E0-18). */
 .try-callout {
   display: flex;
   flex-wrap: wrap;
@@ -3323,8 +3323,8 @@ section[id] {
   margin-top: 0;
 }
 
-/* Total Projected Cost: four tabs (MVP1-E8-10). On a desktop, one row under the page's own tabs.
-   On a phone or tablet, the Sections pattern of MVP1-E0-49; not sticky here, because the
+/* Total Projected Cost: four tabs (01SCALE-V1-E8-10). On a desktop, one row under the page's own tabs.
+   On a phone or tablet, the Sections pattern of 01SCALE-V1-E0-49; not sticky here, because the
    page's own tab bar already stays in view at the top. */
 .sub-tabs {
   display: none;
@@ -3379,7 +3379,7 @@ section[id] {
   }
 }
 
-/* Live component galleries on module pages (MVP1-E0-19 AC5). */
+/* Live component galleries on module pages (CORE-V1-E0-19 AC5). */
 .gallery {
   margin-top: 16px;
   padding-top: 12px;
@@ -3422,7 +3422,7 @@ section[id] {
   margin: 16px 0 0;
 }
 
-/* App Overview: the High-level design card, closed by default (MVP1-E0-50). */
+/* App Overview: the High-level design card, closed by default (01SCALE-V1-E0-50). */
 .design-card {
   border: 1px solid var(--border);
   border-left: 4px solid var(--brand);
@@ -3486,12 +3486,12 @@ section[id] {
   margin: 0 0 4px;
 }
 
-/* Service links in a diagram can be long ("LLM Extraction V1: ..."): let them wrap on a phone (MVP1-E0-51). */
+/* Service links in a diagram can be long ("LLM Extraction V1: ..."): let them wrap on a phone (01SCALE-V1-E0-51). */
 .ar .link-list .status {
   white-space: normal;
 }
 
-/* Design system page (MVP1-E0-52): ui-core's base components live, with a theme switch that
+/* Design system page (01SCALE-V1-E0-52): ui-core's base components live, with a theme switch that
    sets data-theme on the showcase only. */
 .ds-toolbar {
   display: flex;
@@ -3592,7 +3592,7 @@ section[id] {
   list-style: none;
 }
 
-/* ------------------------------------------------------------ Roadmap (MVP1-E0-54) */
+/* ------------------------------------------------------------ Roadmap (01SCALE-V1-E0-54) */
 /* A monthly roadmap for the team (Nikhil, PR #189): months side by side, what each achieves,
    a team chart, then the waves in detail. Wide parts scroll sideways inside their own box on
    small screens, so the page itself never does. */
@@ -4288,7 +4288,7 @@ section[id] {
   white-space: nowrap;
 }
 
-/* Total Cost (MVP1-E8-15): detail tables folded under a summary. */
+/* Total Cost (CORE-V1-E8-15): detail tables folded under a summary. */
 .cost-more {
   margin: 8px 0 16px;
 }
@@ -4304,7 +4304,7 @@ section[id] {
 }
 
 
-/* Cost by epic chart (MVP1-E8-15). Series colours: the dataviz palette's slots 1 and 2,
+/* Cost by epic chart (CORE-V1-E8-15). Series colours: the dataviz palette's slots 1 and 2,
    validated against this site's light and dark surfaces. */
 :root {
   --cbe-without: #257de0;
@@ -4435,4 +4435,231 @@ section[id] {
 .cost-more-title {
   margin: 12px 0 6px;
   font-size: 0.95rem;
+}
+
+/* Token Costs by epic (CORE-V1-E8-16): a wide grid, shown on wide screens only (Nikhil, 27 Nov 2026). */
+.token-grid-narrow {
+  display: none;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.token-grid-wrap {
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+
+.token-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.token-grid th,
+.token-grid td {
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.token-grid thead th {
+  color: var(--link);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.token-grid thead tr:last-child th {
+  text-align: right;
+}
+
+.token-grid .grid-epic {
+  text-align: left;
+  white-space: normal;
+  min-width: 9rem;
+  font-weight: 600;
+}
+
+.token-grid .grid-start {
+  border-left: 1px solid var(--border);
+}
+
+.token-grid .grid-sum {
+  font-weight: 600;
+}
+
+.token-grid tbody tr:hover {
+  background: var(--surface);
+}
+
+.token-grid tfoot th,
+.token-grid tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+}
+
+@media (max-width: 1439px) {
+  .token-grid {
+    font-size: 0.72rem;
+  }
+
+  .token-grid thead th {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+
+  .token-grid .grid-epic {
+    min-width: 7rem;
+  }
+
+  .token-grid th,
+  .token-grid td {
+    padding: 5px 4px;
+  }
+}
+
+/* Too many columns for a narrower screen: a short message instead (Nikhil, 27 Nov 2026). */
+@media (max-width: 1279px) {
+  .token-grid-narrow {
+    display: block;
+  }
+
+  .token-grid-wrap,
+  .token-grid-note {
+    display: none;
+  }
+}
+
+/* Cost tables at the epic level (Nikhil on PR #363): a heading row per product group, one row per
+   epic that opens to show its stories, and a subtotal per group. */
+.epic-table .epic-group th {
+  padding-top: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-align: left;
+}
+
+.epic-table .epic-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.epic-table .epic-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.epic-table .epic-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.epic-table .epic-story th {
+  padding-left: 28px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.epic-table .epic-subtotal th,
+.epic-table .epic-subtotal td {
+  font-weight: 700;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 719px) {
+  .epic-table .epic-group {
+    border: 0;
+    background: none;
+    padding: 12px 0 0;
+  }
+
+  .epic-table .epic-story {
+    margin-left: 16px;
+  }
+
+  .epic-table .epic-story th {
+    padding-left: 0;
+  }
+
+  .epic-table .epic-subtotal td,
+  .epic-table .epic-subtotal th {
+    border-top: 0;
+  }
+}
+
+/* Token Costs by epic: a heading and a total per product group (Nikhil on PR #363). */
+.token-grid .grid-group th {
+  padding-top: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.token-grid .grid-subtotal th,
+.token-grid .grid-subtotal td {
+  font-weight: 700;
+}
+
+/* A collapsible section whose summary is a section heading (Nikhil on PR #363): it looks exactly
+   like the other section headings on the tab, with the disclosure arrow before it. */
+.cost-section {
+  margin: 0;
+}
+
+.cost-section > summary {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.cost-section > summary::marker {
+  color: var(--muted);
+}
+
+.cost-section > summary > .section-subtitle {
+  display: inline;
+}
+
+.cost-section > summary {
+  margin: 24px 0 10px;
+}
+
+/* A note under a story's name in an epic table, on its own line (Nikhil on PR #363). */
+.epic-table .epic-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The assumptions behind the projected token columns (Nikhil on PR #368): shown at every width. */
+.projection-notes {
+  margin-top: 24px;
+}
+
+.projection-notes ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.projection-notes li {
+  margin-bottom: 8px;
+  line-height: 1.6;
 }

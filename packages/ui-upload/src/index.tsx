@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-upload: Upload's components (docs/services/upload/UI-COMPONENTS.md). The app supplies
+// @01scale/ui-upload: Upload's components (docs/services/upload/v1/UI-COMPONENTS.md). The app supplies
 // its own create and complete functions to wrap Upload in its own process; the components still
 // know nothing about the app.
 

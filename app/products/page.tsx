@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "The apps built on the 01scale platform, and the platform services they are assembled from.",
 };
 
-// The same apps and services as the Products menu (MVP1-E0-32, E0-33 AC4). Versions are on each page.
+// The same apps and services as the Products menu (01SCALE-V1-E0-32, 01SCALE-V1-E0-33 AC4). Versions are on each page.
 export default function Products() {
   return (
     <>

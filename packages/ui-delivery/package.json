@@ -2,7 +2,7 @@
   "name": "@01scale/ui-delivery",
   "version": "0.1.2",
   "private": true,
-  "description": "UI components of the 01scale Delivery service (MVP1-E0-07 AC6). They call only the Delivery API, through a client the app supplies.",
+  "description": "UI components of the 01scale Delivery service (SERVICEKIT-V1-E0-07 AC6). They call only the Delivery API, through a client the app supplies.",
   "type": "module",
   "main": "src/index.tsx",
   "types": "src/index.tsx",

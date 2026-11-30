@@ -1,9 +1,9 @@
 """Design of the Payment service, version 1 (Stripe Checkout, test mode).
 
-Data only: scripts/site/render.py turns MODULE into docs/services/payment/*.md and
+Data only: scripts/site/render.py turns MODULE into docs/services/payment/v1/*.md and
 app/products/payment.ts. Run `npm run site:data` after any change.
-Stories: MVP1-E6-01 to MVP1-E6-03. DocFlow's checkout endpoint in MVP1-E6-01 is
-designed with the DocFlow app shell, MVP1-E0-09.
+Stories: PAYMENT-V1-E6-01 to PAYMENT-V1-E6-03. DocFlow's checkout endpoint in PAYMENT-V1-E6-01 is
+designed with the DocFlow app shell, DOCFLOW-V1-E0-09.
 """
 import json
 
@@ -31,7 +31,7 @@ STRIPE_DOWN = error("503", "stripe_unavailable", "Stripe could not be reached. N
 
 ENDPOINTS = [
     endpoint(
-        "create-order", "POST", f"{BASE}/orders", "Service", "MVP1-E6-01",
+        "create-order", "POST", f"{BASE}/orders", "Service", "PAYMENT-V1-E6-01",
         "Create an order and a checkout page",
         "An app's server asks for payment for something it sells, acting for the user who will pay. Payment records an order and returns the address of Stripe's checkout page. Only a delegated token is accepted (an app acting for a user, with `act`), so a browser session can never set a price.",
         [
@@ -62,7 +62,7 @@ ENDPOINTS = [
         json.dumps({"order": ORDER_PENDING, "checkout_url": CHECKOUT}, indent=2),
     ),
     endpoint(
-        "stripe-webhook", "POST", f"{BASE}/webhooks/stripe", "Service", "MVP1-E6-02",
+        "stripe-webhook", "POST", f"{BASE}/webhooks/stripe", "Service", "PAYMENT-V1-E6-02",
         "Receive Stripe's events",
         "Stripe tells Payment what happened on its checkout page. This, not the browser, is what marks an order paid.",
         [
@@ -84,7 +84,7 @@ ENDPOINTS = [
         "HTTP/1.1 200 OK",
     ),
     endpoint(
-        "get-order", "GET", f"{BASE}/orders/{{orderId}}", "Signed in", "MVP1-E6-03",
+        "get-order", "GET", f"{BASE}/orders/{{orderId}}", "Signed in", "PAYMENT-V1-E6-03",
         "Get one order",
         "An order and its status. The success page polls it until the payment is confirmed.",
         [param("orderId", "path", "uuid", "Yes", "A UUID.", "The order.")],
@@ -95,7 +95,7 @@ ENDPOINTS = [
         json.dumps({"order": ORDER_PAID}, indent=2),
     ),
     endpoint(
-        "list-orders", "GET", f"{BASE}/orders", "Signed in", "MVP1-E6-03",
+        "list-orders", "GET", f"{BASE}/orders", "Signed in", "PAYMENT-V1-E6-03",
         "List my orders",
         "The caller's orders, newest first. Used on the account page and to find an order by its reference.",
         [
@@ -110,14 +110,14 @@ ENDPOINTS = [
         json.dumps({"data": [ORDER_PAID], "next_cursor": None}, indent=2),
     ),
     endpoint(
-        "events", "POST", f"{BASE}/events", "Service", "MVP1-E1-05",
+        "events", "POST", f"{BASE}/events", "Service", "IDENTITY-V1-E1-05",
         "Receive platform events",
         "Where other services' signed events arrive. In version 1 Payment acts on one: a user's account was deleted.",
         [
             param("X-01scale-Signature", "header", "string", "Yes", "HMAC-SHA256 of the raw body, compared in constant time.", "Proves the event came from the platform."),
             param("event_id, type, data", "body", "uuid, string, object", "Yes", "Processed once per `event_id`; acts on `identity.user.deleted` with `{user_id}`.", "The event."),
         ],
-        ["Keeps the user's orders as payment records (`MVP1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty."],
+        ["Keeps the user's orders as payment records (`IDENTITY-V1-E1-05`: orders are kept, anonymized) but removes the link to the person: `owner_id` becomes empty."],
         [response("200", "Accepted, including a repeat or an ignored type", "No body.")],
         [error("401", "invalid_signature", "The signature is missing or wrong.")],
         "POST /api/payment/v1/events HTTP/1.1\nX-01scale-Signature: sha256=8c1f...\nContent-Type: application/json\n\n"
@@ -235,22 +235,22 @@ grant select, insert on payment.audit_events to payment_service;
 
 # ------------------------------------------------------------------ journeys and components
 JOURNEYS = [
-    journey("Pay for a document", "Someone whose results are ready", "Taps 'Pay $5.00'.", ["MVP1-E6-01", "MVP1-E6-02", "MVP1-E6-03"], [
+    journey("Pay for a document", "Someone whose results are ready", "Taps 'Pay $5.00'.", ["PAYMENT-V1-E6-01", "PAYMENT-V1-E6-02", "PAYMENT-V1-E6-03"], [
         ("Sees the order summary, the price and a banner: 'Test mode — use card 4242 4242 4242 4242, any future date, any CVC'.", "The app's page shows what is being bought."),
         ("Taps Pay $5.00.", "The app's server asks Payment for an order; Payment creates it and a Stripe checkout page."),
         ("On Stripe's page (not 01scale's), enters the test card and pays.", "Stripe takes the payment and sends the person back to the app's success address."),
         ("Sees 'Confirming payment…', then the downloads unlock.", "Stripe's signed event reaches Payment, which marks the order paid and tells the app. The browser's return alone never unlocks anything."),
     ], "The order is paid, recorded once, and the app has been told."),
-    journey("Change your mind", "Someone on Stripe's page", "Taps back or Cancel on Stripe's page.", ["MVP1-E6-03"], [
+    journey("Change your mind", "Someone on Stripe's page", "Taps back or Cancel on Stripe's page.", ["PAYMENT-V1-E6-03"], [
         ("Returns to the app.", "Stripe sends them to the cancel address. The order stays `pending`."),
         ("Sees 'Payment cancelled — you haven't been charged' and a Pay button.", "Nothing was charged."),
         ("Taps Pay again within the hour.", "Payment returns the same order and the same checkout page. No second order is made."),
     ], "No duplicate orders, no charge until the person completes payment."),
-    journey("Come back after the page expired", "Someone who left for more than an hour", "Taps Pay again.", ["MVP1-E6-01", "MVP1-E6-02"], [
+    journey("Come back after the page expired", "Someone who left for more than an hour", "Taps Pay again.", ["PAYMENT-V1-E6-01", "PAYMENT-V1-E6-02"], [
         ("Taps Pay $5.00.", "Stripe had expired the old page and told Payment, which marked that order `expired`. Payment creates a new order and page."),
         ("Pays as usual.", "Only the new order becomes paid."),
     ], "The expired attempt stays in the history; the person pays once."),
-    journey("Card is declined", "Someone whose card fails", "Enters a declined test card on Stripe's page.", ["MVP1-E6-02"], [
+    journey("Card is declined", "Someone whose card fails", "Enters a declined test card on Stripe's page.", ["PAYMENT-V1-E6-02"], [
         ("Sees Stripe's message on Stripe's page and tries another card.", "Stripe handles the decline itself; nothing reaches 01scale until a payment succeeds or the page expires."),
     ], "The person can retry on the same page."),
 ]
@@ -260,7 +260,7 @@ EDGE_CASES = [
     {"situation": "The checkout page expired", "sees": "A new checkout page when tapping Pay again.", "code": "Order `expired`"},
     {"situation": "An async payment method fails later", "sees": "'Your payment didn't go through. Try again.'", "code": "Order `failed`"},
     {"situation": "Stripe is unavailable when starting", "sees": "'Payments are unavailable for a moment. You haven't been charged.'", "code": "`stripe_unavailable`"},
-    {"situation": "Stripe's confirmation is slow to arrive", "sees": "'Confirming payment…' for a few seconds (the success page's job, `MVP1-E7-01`).", "code": "Order still `pending`"},
+    {"situation": "Stripe's confirmation is slow to arrive", "sees": "'Confirming payment…' for a few seconds (the success page's job, `DOCFLOW-V1-E7-01`).", "code": "Order still `pending`"},
     {"situation": "Follows a link to someone else's order", "sees": "'Not found.'", "code": "`order_not_found`"},
     {"situation": "A forged or replayed Stripe event", "sees": "Nothing: it is rejected and changes no order.", "code": "`invalid_stripe_signature`"},
 ]
@@ -303,7 +303,7 @@ for _e in ENDPOINTS:
 
 MODULE = {
     "slug": "payment",
-    "docsPath": "docs/services/payment",
+    "docsPath": "docs/services/payment/v1",
     "extraDocs": [],
     "labels": {"flow": "How a payment works", "hosted": "Pages provided by Stripe in version 1"},
     "notes": {
@@ -327,8 +327,8 @@ MODULE = {
             {"title": "No card data to protect", "text": "Stripe's hosted page takes the card, which keeps 01scale out of most of the card-security rules."},
         ],
         "scope_in": ["One-time payment for one item, in USD, through Stripe Checkout in test mode", "Reuse the open checkout page when Pay is clicked again", "Mark orders paid, expired or failed from Stripe's signed events, once each", "Tell the app when an order changes", "List a person's orders; keep them, anonymized, if the account is deleted"],
-        "scope_out": ["Saved cards and one-tap payment: `MVP2-E13`", "Paying for a batch of documents: `MVP2-E13-04`", "Refunds: not designed", "Live (real-money) payments: not planned for the portfolio", "Currencies other than USD"],
-        "stories": ["MVP1-E6-01", "MVP1-E6-02", "MVP1-E6-03"],
+        "scope_out": ["Saved cards and one-tap payment: `PAYMENT-V2-E13`", "Paying for a batch of documents: `PAYMENT-V2-E13-04`", "Refunds: not designed", "Live (real-money) payments: not planned for the portfolio", "Currencies other than USD"],
+        "stories": ["PAYMENT-V1-E6-01", "PAYMENT-V1-E6-02", "PAYMENT-V1-E6-03"],
     },
     "flow": [
         {"who": "App's server", "what": "Calls `POST /orders` with the user, a reference, a description and the price. In DocFlow, when the person taps Pay."},
@@ -363,17 +363,17 @@ MODULE = {
     ],
     "openQuestions": [
         "Decided by Nikhil on 20 Nov 2026 (#67): a Stripe Checkout page stays open for 1 hour (Stripe allows 30 minutes to 24 hours).",
-        "Refunds are pending: story `MVP1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.",
+        "Refunds are pending: story `PAYMENT-V1-E6-04` (decided on #67). This version has no refund endpoint; a refund made in Stripe's dashboard is not reflected on the order.",
         "Rate limits are starting values.",
     ],
     "errorSample": problem("already_paid", "Already paid", 409, "This item is already paid for."),
     "endpoints": ENDPOINTS,
     "noEndpoint": [
         {"topic": "Events Payment announces", "how": "`payment.order.paid`, `payment.order.expired` and `payment.order.failed`, with `{order_id, app, reference, amount, currency}`, signed and delivered with retries from the outbox to the app that created the order."},
-        {"topic": "The checkout page (MVP1-E6-01)", "how": "Stripe's hosted page. 01scale never receives card details."},
-        {"topic": "DocFlow's checkout endpoint", "how": "`POST /api/docflow/v1/documents/{documentId}/checkout` belongs to the DocFlow app, which sets the $5.00 price and calls `POST /orders` from its server. Designed with the DocFlow app shell (`MVP1-E0-09`)."},
+        {"topic": "The checkout page (PAYMENT-V1-E6-01)", "how": "Stripe's hosted page. 01scale never receives card details."},
+        {"topic": "DocFlow's checkout endpoint", "how": "`POST /api/docflow/v1/documents/{documentId}/checkout` belongs to the DocFlow app, which sets the $5.00 price and calls `POST /orders` from its server. Designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`)."},
         {"topic": "AI agents", "how": "Each read endpoint is a tool on Payment's MCP server, `POST /api/payment/mcp`. An agent can receive a checkout address to hand to the person, but can never complete a payment itself."},
-        {"topic": "Health and contract", "how": "`GET /health` and `GET /openapi.json` from the service template (`MVP1-E0-05`)."},
+        {"topic": "Health and contract", "how": "`GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."},
     ],
     "tables": [ORDERS, STRIPE_EVENTS, INBOUND],
     "entities": [

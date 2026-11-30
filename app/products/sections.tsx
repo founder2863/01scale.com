@@ -6,6 +6,7 @@ import { ComponentGallery } from "./gallery/gallery";
 import { hasGallery } from "./gallery/modules";
 import { DEFAULT_TAB, tabGroups, tabHref, type Tab, type TabSlug } from "./tabs";
 
+
 const REPO = "https://github.com/founder2863/01scale.com/blob/main";
 
 // Renders `code` spans written with backticks in the content.
@@ -240,7 +241,7 @@ function Requirements({ product }: { product: Product }) {
             <code>{story.id}</code> {story.title}
           </h3>
           <p className="story-meta">
-            <span className="chip">Size {story.size}</span>
+            <span className="chip">{story.size.includes("·") ? story.size : `Size ${story.size}`}</span>
             <span className="chip">{story.service}</span>
             {story.pending && <span className="chip chip-pending">Pending</span>}
           </p>
@@ -262,10 +263,10 @@ function Requirements({ product }: { product: Product }) {
         </article>
       ))}
 
-      <DocLink
-        path={`docs/epics/${product.group}-EPICS.md`}
-        label={`All ${product.group} epics and stories on GitHub`}
-      />
+      {/* One link per product version whose stories this module holds (CORE-V1-E0-44). */}
+      {product.epicsLinks.map((link) => (
+        <DocLink key={link.path} path={link.path} label={link.label} />
+      ))}
     </>
   );
 }
@@ -366,7 +367,7 @@ function UiComponents({ product }: { product: Product }) {
       {hasGallery(product.slug) ? (
         <p className="note">
           Each built component is shown live, from its package, in each of its states. Pick a state to
-          see it; every state has its own stand-in for the service&apos;s API, with made-up data (MVP1-E0-19).
+          see it; every state has its own stand-in for the service&apos;s API, with made-up data (CORE-V1-E0-19).
         </p>
       ) : null}
       <ul className="plain-list">
@@ -862,48 +863,48 @@ function Schema({ product }: { product: Product }) {
   );
 }
 
-// Sections whose stories are written but not built yet (MVP1-E0-21 AC1). Each says what will
+// Sections whose stories are written but not built yet (01SCALE-V1-E0-21 AC1). Each says what will
 // appear and which story brings it; nothing is invented to fill it.
 const PLANNED: Partial<Record<TabSlug, { title: string; what: string; story: string }>> = {
   "market-outlook": {
     title: "Market Outlook",
     what: "How big the market is, with sourced figures; why I am building this component; where I have used it in my own work; and the key market players and where this component sits against them.",
-    story: "MVP1-E0-14",
+    story: "01SCALE-V1-E0-14",
   },
   "prd-reference": {
     title: "PRD Reference",
     what: "The sections of the product requirements this module implements, each with the stories that deliver it, and any requirement not covered yet.",
-    story: "MVP1-E0-15",
+    story: "01SCALE-V1-E0-15",
   },
   metrics: {
     title: "Metrics",
     what: "The one metric that defines success and the few that drive it, service health against its targets, quality from the evals and cost per use, with live numbers once the module ships.",
-    story: "MVP1-E0-27",
+    story: "01SCALE-V1-E0-27",
   },
   monetization: {
     title: "Monetization",
     what: "The pricing model and price, the cost of one use broken down by provider, the margin, and a comparison with the public prices of the market players.",
-    story: "MVP1-E0-28",
+    story: "01SCALE-V1-E0-28",
   },
   gtm: {
     title: "GTM",
     what: "Who buys and who uses it, how it is positioned against the market players, how developers and agents find and adopt it, and the launch plan.",
-    story: "MVP1-E0-29",
+    story: "01SCALE-V1-E0-29",
   },
   support: {
     title: "Support",
     what: "An FAQ, a guide to every error code and how to fix it, live status, how to get help, and the support level of this demo.",
-    story: "MVP1-E0-30",
+    story: "01SCALE-V1-E0-30",
   },
   architecture: {
     title: "Architecture & System Design",
     what: "Who calls this module and what it calls, its inside, sequence diagrams of its key flows, how it is deployed, its targets for speed and availability, and its decisions and how it evolves.",
-    story: "MVP1-E0-20",
+    story: "01SCALE-V1-E0-20",
   },
   mcp: {
     title: "MCP",
     what: "The MCP tools this module exposes to AI agents, each with its inputs and outputs, matching the API one for one.",
-    story: "MVP1-E0-16",
+    story: "01SCALE-V1-E0-16",
   },
 };
 

@@ -1,22 +1,33 @@
 // Loads every service's schema.sql and sample-data.sql into PGlite (Postgres
 // running in-process) and reports whether the SQL runs and every sample row
 // passes every constraint. Run with `npm run schema:check` after `npm run site:data`.
-// A sub-folder (for example docs/services/identity/account) holds a later part of
+// A sub-folder (for example docs/services/identity/v1/account) holds a later part of
 // the same service: its schema.sql is loaded after the parent's, in the same database.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 
-const root = "docs/services";
+// Each module's documents sit in its product's folder, by version (CORE-V1-E0-55):
+// docs/services/<service>/v<N>, docs/apps/<app>/v<N> and docs/platform/core/<component>/v<N>.
+const units = [];
+for (const root of ["docs/services", "docs/apps", "docs/platform/core"]) {
+  for (const module of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    for (const version of readdirSync(join(root, module.name)).filter((v) => /^v\d+$/.test(v))) {
+      units.push(join(root, module.name, version));
+    }
+  }
+}
 let failed = 0;
 
-for (const service of readdirSync(root).sort()) {
+for (const unit of units.sort()) {
+  const root = unit.slice(0, unit.lastIndexOf("/", unit.lastIndexOf("/") - 1));
+  const service = unit.slice(root.length + 1);
   const schemaFile = join(root, service, "schema.sql");
   if (!existsSync(schemaFile)) continue;
   const db = new PGlite();
   const schema = readFileSync(schemaFile, "utf8");
   const name = (schema.match(/create schema if not exists (\w+)/) ?? [])[1] ?? service;
-  // Stand-ins for what the service template (MVP1-E0-07) provides, so the grants run.
+  // Stand-ins for what the service template (SERVICEKIT-V1-E0-07) provides, so the grants run.
   const ownsAudit = new RegExp(`create table ${name}\\.audit_events`).test(schema);
   await db.exec(`
     create schema if not exists ${name};

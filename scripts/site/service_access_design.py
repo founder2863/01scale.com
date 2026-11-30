@@ -1,10 +1,10 @@
 """Design of Service access: Identity service, version 1, third part.
 
 How a platform service or an app proves who it is, and how it acts for a user
-when no person is present (decision on issue #24, docs/decisions/MVP1-E1.md).
-Data only: scripts/site/render.py turns MODULE into docs/services/identity/service-access/*.md.
+when no person is present (decision on issue #24, docs/services/shared/v1/DECISIONS.md).
+Data only: scripts/site/render.py turns MODULE into docs/services/identity/v1/service-access/*.md.
 No product page of its own (slug ""): it extends Login's `POST /token`.
-Stories: MVP1-E1-03 (POST /token), MVP1-E0-07 (service template), MVP1-E0-09 (DocFlow).
+Stories: IDENTITY-V1-E1-03 (POST /token), SERVICEKIT-V1-E0-07 (service template), DOCFLOW-V1-E0-09 (DocFlow).
 """
 import json
 
@@ -20,7 +20,7 @@ EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange"
 SERVICES = ["identity", "upload", "extraction", "review", "payment", "delivery", "docflow"]
 
 ENDPOINTS = [
-    endpoint("service-token", "POST", f"{BASE}/token", "Public (client credentials)", "MVP1-E1-03", "Sign in as a service",
+    endpoint("service-token", "POST", f"{BASE}/token", "Public (client credentials)", "IDENTITY-V1-E1-03", "Sign in as a service",
              "A service or app proves who it is with its client ID and secret, and gets a 5-minute service token.",
              [param("grant_type", "body", "string", "Yes", "`client_credentials`.", "Which kind of token."),
               param("client_id", "body", "string", "Yes", "A registered client's name, such as `docflow`.", "Who is asking."),
@@ -35,7 +35,7 @@ ENDPOINTS = [
               error("429", "rate_limited", "Too many failures; see `Retry-After`.")],
              f"POST {BASE}/token HTTP/1.1\nHost: 01scale.com\nContent-Type: application/json\n\n" + json.dumps({"grant_type": "client_credentials", "client_id": "delivery", "client_secret": "cs_01s_…", "scope": "identity:users.read"}, indent=2),
              json.dumps({"access_token": TOKEN, "token_type": "Bearer", "expires_in": 300, "scope": "identity:users.read"}, indent=2)),
-    endpoint("delegated-token", "POST", f"{BASE}/token", "Service", "MVP1-E1-03", "Act for a user",
+    endpoint("delegated-token", "POST", f"{BASE}/token", "Service", "IDENTITY-V1-E1-03", "Act for a user",
              "A service that may act for users exchanges its service token for a 5-minute token for one user, so the work it does with no person present is still that user's.",
              [param("Authorization", "header", "string", "Yes", "`Bearer <service token>`.", "The service asking."),
               param("grant_type", "body", "string", "Yes", f"`{EXCHANGE}`.", "Token exchange, as in RFC 8693."),
@@ -92,7 +92,7 @@ CLIENTS = {"name": "identity.service_clients", "purpose": "One row per service o
 
 SVC = "|".join(SERVICES)
 DDL = f"""-- Identity service, version 1, Service access. Schema: identity.
--- Loaded after Login's schema (docs/services/identity/schema.sql).
+-- Loaded after Login's schema (docs/services/identity/v1/schema.sql).
 -- Checked with `npm run schema:check`: runs on PGlite, and every sample row passes every constraint.
 
 create table identity.service_clients (
@@ -118,12 +118,12 @@ grant select, update on identity.service_clients to identity_service;
 """
 
 JOURNEYS = [
-    journey("DocFlow moves a document on after extraction", "DocFlow, with no person present", "Receives `extraction.job.completed`.", ["MVP1-E0-09", "MVP1-E1-03"], [
+    journey("DocFlow moves a document on after extraction", "DocFlow, with no person present", "Receives `extraction.job.completed`.", ["DOCFLOW-V1-E0-09", "IDENTITY-V1-E1-03"], [
         ("Reads the document's owner from its process record.", "Nothing is sent yet."),
         ("Asks Identity for a token for that owner (`on_behalf_of`).", "Identity checks DocFlow may act for users and signs a 5-minute token with `act: service:docflow`."),
         ("Reads the fields from Extraction and creates the Review task with that token.", "Extraction and Review check ownership as for any user, and audit the user and DocFlow."),
     ], "The same rules apply as when the person clicks, and the audit says DocFlow did it for them."),
-    journey("Delivery looks up an email", "Delivery, sending a paid-order email", "Has a queued message for a user.", ["MVP1-E7-01", "MVP1-E1-03"], [
+    journey("Delivery looks up an email", "Delivery, sending a paid-order email", "Has a queued message for a user.", ["DOCFLOW-V1-E7-01", "IDENTITY-V1-E1-03"], [
         ("Signs in as itself with its client secret.", "Identity returns a service token with `identity:users.read`."),
         ("Calls `GET /users/{userId}`.", "Identity returns the verified email."),
     ], "Delivery knows the address at send time and stores none."),
@@ -138,7 +138,7 @@ EDGE_CASES = [
 
 MODULE = {
     "slug": "",
-    "docsPath": "docs/services/identity/service-access",
+    "docsPath": "docs/services/identity/v1/service-access",
     "extraDocs": [],
     "notes": {"journey": "Service journeys: no person is on a screen.", "ui": "", "hosted": "", "token": "Claims added to Login's access token by this part.",
               "schema": "One table, added to the `identity` schema after Login's tables."},
@@ -156,7 +156,7 @@ MODULE = {
         ],
         "scope_in": ["Client-credentials sign-in for services and apps", "Delegated tokens for one user (`on_behalf_of`)", "Claims `auth: service|delegated`, `app`, `act`", "The `service_clients` table, filled by migrations"],
         "scope_out": ["OAuth for third-party agents: later", "Rotating secrets without a deployment: later", "Delegated tokens with Identity scopes: never"],
-        "stories": ["MVP1-E1-03", "MVP1-E0-07", "MVP1-E0-09"],
+        "stories": ["IDENTITY-V1-E1-03", "SERVICEKIT-V1-E0-07", "DOCFLOW-V1-E0-09"],
     },
     "flow": [
         {"who": "Service", "what": "Signs in with its client ID and secret; gets a 5-minute service token."},
@@ -177,7 +177,7 @@ MODULE = {
         {"name": "<CLIENT>_CLIENT_SECRET", "value": "`cs_01s_` and 43 base64url characters, one per service or app", "secret": "Yes"},
     ],
     "openQuestions": [
-        "Decided by Nikhil on 20 Nov 2026 (#73): in MVP1 a client secret changes only with a migration and a deployment. Rotation without downtime (two overlapping secrets per client) is MVP2 story `MVP2-E8-12`.",
+        "Decided by Nikhil on 20 Nov 2026 (#73): in MVP1 a client secret changes only with a migration and a deployment. Rotation without downtime (two overlapping secrets per client) is MVP2 story `IDENTITY-V2-E8-12`.",
         "Starting scopes for each client are in the sample rows; each service's spec still has to name the scope of each endpoint (review finding M3).",
     ],
     "errorSample": problem("delegation_not_allowed", "Delegation not allowed", 403, "This client may not act for users."),

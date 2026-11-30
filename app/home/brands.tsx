@@ -25,7 +25,7 @@ function Chips({ items }: { items: NonNullable<OwnershipGroup["items"]> }) {
   );
 }
 
-// Companies worked for (MVP1-E0-38, E0-39, merged on PR #119): a logo tile per company; the open
+// Companies worked for (01SCALE-V1-E0-38, 01SCALE-V1-E0-39, merged on PR #119): a logo tile per company; the open
 // tab shows the role and dates, then what Nikhil owned there, by category.
 export function Companies() {
   const [open, setOpen] = useState<string>(companies[0].key);

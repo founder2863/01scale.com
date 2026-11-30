@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 
-// Published articles on the Expensive Mistakes tab (MVP1-E0-47), one heading per domain, shown
+// Published articles on the Expensive Mistakes tab (01SCALE-V1-E0-47), one heading per domain, shown
 // verbatim from one Markdown file each in content/articles/. The text is his; never edit it here.
 
 export type Article = {

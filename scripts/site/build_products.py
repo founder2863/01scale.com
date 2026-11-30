@@ -1,8 +1,8 @@
 """Builds the site's product page data and the per-service design docs.
 
-- runs scripts/site/identity_design.py (docs/services/identity/README, API-SPEC, DATA-MODEL)
-- writes docs/services/identity/USER-JOURNEYS.md, UI-COMPONENTS.md, SCHEMA.md
-- writes app/products/data.ts (every module, read from docs/epics/*.md)
+- runs scripts/site/identity_design.py (docs/services/identity/v1/README, API-SPEC, DATA-MODEL)
+- writes docs/services/identity/v1/USER-JOURNEYS.md, UI-COMPONENTS.md, SCHEMA.md
+- writes app/products/data.ts (every module, read from every product version's EPICS.md)
 - writes app/products/identity.ts (the detailed content for Login using AWS)
 
 Run from the repo root:  npm run site:data
@@ -10,6 +10,7 @@ Run from the repo root:  npm run site:data
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "identity_design.py")).read()
@@ -31,7 +32,7 @@ def table(headers, rows):
 JOURNEYS = [
     {
         "name": "Create an account", "who": "A new visitor", "trigger": "Taps Create account on any 01scale page.",
-        "stories": ["MVP1-E1-02", "MVP1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-02", "IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Create account.", "Identity starts a login and sends the browser to the sign-up page hosted by AWS Cognito."),
             ("Enters an email and a password of 12 or more characters.", "Cognito checks the password rules and emails a 6-digit code."),
@@ -42,7 +43,7 @@ JOURNEYS = [
     },
     {
         "name": "Sign in", "who": "A returning user", "trigger": "Taps Sign in.",
-        "stories": ["MVP1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Sign in.", "Identity sends the browser to Cognito's sign-in page."),
             ("Enters email and password.", "Cognito checks them and sends the browser back with a one-time code."),
@@ -52,7 +53,7 @@ JOURNEYS = [
     },
     {
         "name": "Open a protected page while signed out", "who": "Anyone following a link", "trigger": "Opens a page such as `/documents` without being signed in.",
-        "stories": ["MVP1-E1-06"],
+        "stories": ["GATEWAY-V1-E1-06"],
         "steps": [
             ("Opens the link.", "The gateway sees there is no session and redirects to sign-in, remembering the page as `return_to`."),
             ("Signs in (or creates an account).", "As in the journeys above."),
@@ -62,7 +63,7 @@ JOURNEYS = [
     },
     {
         "name": "Forgot password", "who": "A user who cannot sign in", "trigger": "Taps Forgot your password? on the sign-in page.",
-        "stories": ["MVP1-E1-04"],
+        "stories": ["IDENTITY-V1-E1-04"],
         "steps": [
             ("Enters their email.", "Cognito answers the same way whether or not the account exists, and emails a reset code if it does."),
             ("Enters the code and a new password.", "Cognito changes the password."),
@@ -72,7 +73,7 @@ JOURNEYS = [
     },
     {
         "name": "Sign out", "who": "A signed-in user", "trigger": "Opens the user menu and taps Sign out.",
-        "stories": ["MVP1-E1-03"],
+        "stories": ["IDENTITY-V1-E1-03"],
         "steps": [
             ("Taps Sign out.", "Identity revokes the session, clears the cookie and records `auth.signout`."),
             ("Is returned to the home page, signed out.", "The browser is sent through Cognito's logout address so Cognito's own session ends too."),
@@ -261,25 +262,33 @@ SAMPLE_QUERIES = [
      "update identity.sessions\nset revoked_at = now()\nwhere user_id = $1\n  and created_at < $2      -- the sign-in time reported by Cognito\n  and revoked_at is null;"),
 ]
 
-os.makedirs("docs/services/identity", exist_ok=True)
+os.makedirs("docs/services/identity/v1", exist_ok=True)
 jm = [f"# Identity service — user journeys\n\n{HEAD}\nWhat a person sees and what the system does, for login in version 1.\n"]
 for j in JOURNEYS:
     jm.append(f"## {j['name']}\n\n**Who:** {j['who']} · **Starts when:** {j['trigger']} · **Stories:** " + ", ".join(f"`{s}`" for s in j["stories"]) + "\n\n" + table(["Step", "The person", "The system"], [(i + 1, a, b) for i, (a, b) in enumerate(j["steps"])]) + f"\n\n**Result:** {j['outcome']}\n")
 jm.append("## When something goes wrong\n\n" + table(["Situation", "What the person sees", "Error code"], EDGE_CASES) + "\n")
-open("docs/services/identity/USER-JOURNEYS.md", "w").write("\n".join(jm))
+open("docs/services/identity/v1/USER-JOURNEYS.md", "w").write("\n".join(jm))
 
-UI_HEAD = HEAD.replace("Status: designed, not built.", "Status: UI components built in `@01scale/ui-identity` 0.3.0 (MVP1-E0-19 AC5), against a stand-in client; the service is designed, not built.")
+UI_HEAD = HEAD.replace("Status: designed, not built.", "Status: UI components built in `@01scale/ui-identity` 0.3.0 (CORE-V1-E0-19 AC5), against a stand-in client; the service is designed, not built.")
 um = [f"# Identity service — UI components\n\n{UI_HEAD}\nThe components the Identity service ships for apps to use, as the package `packages/ui-identity`. Built: every component is shown live, in each of its states, on the module's UI Components page.\n", "## Rules\n\n" + "\n".join(f"- {r}" for r in UI_RULES) + "\n"]
 for c in COMPONENTS:
     um.append(f"## {c['name']}\n\n*{c['kind']}.* {c['purpose']}\n\n" + table(["Input", "Type", "Meaning"], [(f"`{a}`", b, d) for a, b, d in c["props"]]) + "\n\n**States:** " + "; ".join(c["states"]) + ".\n\n**Calls:** " + ", ".join(c["calls"]) + ".\n")
 um.append("## Pages provided by AWS Cognito in version 1\n\nThese are not 01scale components. They are replaced by 01scale's own pages in version 2.\n\n" + table(["Page", "What it does"], HOSTED_PAGES) + "\n")
-open("docs/services/identity/UI-COMPONENTS.md", "w").write("\n".join(um))
+open("docs/services/identity/v1/UI-COMPONENTS.md", "w").write("\n".join(um))
 
 sm = f"# Identity service — schema\n\n{HEAD}\nThe SQL for the tables login uses. What each field means is in [`DATA-MODEL.md`](DATA-MODEL.md). In the build this is produced by Drizzle migrations; the SQL below is the target.\n\n```sql\n{DDL}```\n\n## Common queries\n\n" + "\n".join(f"**{t}**\n\n```sql\n{q}\n```\n" for t, q in SAMPLE_QUERIES)
-open("docs/services/identity/SCHEMA.md", "w").write(sm)
+open("docs/services/identity/v1/SCHEMA.md", "w").write(sm)
 
 # ------------------------------------------------------------------ parse the epics
-STORY_RE = re.compile(r"^### ((MVP\d)-E(\d+)-(\d+)) · (.+?) — ([SML])$")
+# Story IDs follow CORE-V1-E0-55: <PRODUCT>-V<N>-E<epic>-<NN>. Module pages still group stories by
+# version and epic number, as before the IDs carried a product (CORE-V1-E0-44), so no page changes.
+# The size is in the heading (V2) or, since CORE-V1-E8-18, on a Sizes line with a product and an engineering size (V1).
+STORY_RE = re.compile(r"^### (([0-9A-Z]+)-(V\d)-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?$")
+SIZES_RE = re.compile(r"^- \*\*Sizes:\*\* product (XS|S|M|L|none) · engineering (XS|S|M|L|none)$")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "costs"))
+import products as PRODUCTS  # noqa: E402  (prefixes and folders, CORE-V1-E0-55)
+ID_MAP = json.load(open("docs/process/id-map.json"))
+GROUP = {"MVP1": "V1", "MVP2": "V2"}
 
 
 def parse(path):
@@ -298,7 +307,7 @@ def parse(path):
             continue
         m = STORY_RE.match(line)
         if m:
-            cur = {"id": m.group(1), "phase": m.group(2), "epic": "E" + m.group(3), "title": m.group(5), "size": m.group(6),
+            cur = {"id": m.group(1), "product": m.group(2), "version": m.group(3), "epic": "E" + m.group(4), "title": m.group(6), "size": m.group(7),
                    "pending": "", "story": "", "acs": [], "evals": "", "service": "", "api": [], "db": ""}
             stories[cur["id"]] = cur
             mode = None
@@ -314,6 +323,9 @@ def parse(path):
             m2 = re.match(r"^- \*\*(AC\d+):\*\* (.*)$", line)
             cur["acs"].append({"label": m2.group(1), "text": m2.group(2)})
             mode = None
+        elif SIZES_RE.match(line):
+            m2 = SIZES_RE.match(line)
+            cur["size"] = f"Product {m2.group(1)} · Engineering {m2.group(2)}"
         elif line.startswith("- **Evals:**"):
             cur["evals"] = line.replace("- **Evals:**", "").strip()
         elif line.startswith("- **Service:**"):
@@ -333,17 +345,31 @@ def parse(path):
     return stories, epics
 
 
-S1, E1 = parse("docs/epics/MVP1-EPICS.md")
-S2, E2 = parse("docs/epics/MVP2-EPICS.md")
-STORIES = {**S1, **S2}
-EPICS = {**E1, **E2}
+STORIES, EPICS = {}, {}
+for version in ("V1", "V2"):
+    for prod, path in PRODUCTS.epics_files(version, include=[p for p in PRODUCTS.PRODUCTS if p != "AUTOREP"]):
+        s, e = parse(path)
+        STORIES.update(s)
+        for n, epic in e.items():
+            # An epic split between products keeps its title from the product holding most of its stories.
+            main = ID_MAP["epics"].get(f"{'MVP1' if version == 'V1' else 'MVP2'}-{n}", "")
+            if main.startswith(prod + "-") or (version, n) not in EPICS:
+                EPICS[(version, n)] = epic
+
+
+def epics_link(path):
+    """The Requirement EPIC section's link to a product's epics file."""
+    prod = next(p for p in PRODUCTS.PRODUCTS if path.startswith(PRODUCTS.PRODUCTS[p][0] + "/"))
+    version = path.rsplit("/", 2)[1].upper()
+    return {"path": path, "label": f"All {PRODUCTS.PRODUCTS[prod][1]} {version} epics and stories on GitHub"}
+
 
 # slug, title, group, service, description, epic, story ids
 MODULES = [
     ("login-using-aws", "Login using AWS", "MVP1", "Identity", "Sign up, sign in and password reset with AWS Cognito, integrated through standard OIDC.", "E1",
-     ["MVP1-E1-01", "MVP1-E1-02", "MVP1-E1-03", "MVP1-E1-04", "MVP1-E1-06", "MVP1-E1-07", "MVP1-E1-08"]),
+     ["IDENTITY-V1-E1-01", "IDENTITY-V1-E1-02", "IDENTITY-V1-E1-03", "IDENTITY-V1-E1-04", "GATEWAY-V1-E1-06", "IDENTITY-V1-E1-07", "IDENTITY-V1-E1-08"]),
     ("account-management", "Account management", "MVP1", "Identity", "An account page to view and update your details, delete your account, and create API keys for AI agents.", "E1",
-     ["MVP1-E1-05", "MVP1-E0-06", "MVP1-E1-09"]),
+     ["IDENTITY-V1-E1-05", "IDENTITY-V1-E1-10", "CORE-V1-E0-06", "IDENTITY-V1-E1-09"]),
     ("document-upload", "Document upload", "MVP1", "Upload", "Upload a file from the browser straight to a private AWS S3 bucket.", "E2", None),
     ("extraction-with-claude", "Extraction with Claude", "MVP1", "LLM Extraction", "Claude turns a document into structured data, with a confidence score and evidence for every field.", "E3", None),
     ("human-review", "Human review", "MVP1", "Human Review", "Review only the fields the system is unsure about, with the evidence beside each one.", "E4", None),
@@ -387,7 +413,7 @@ API_LINE = re.compile(r"^`(GET|POST|PUT|PATCH|DELETE) ([^`]+)` \(([^)]+)\) — (
 products = []
 for n, (slug, title, group, service, desc, epic, ids) in enumerate(MODULES, start=1):
     if ids is None:
-        ids = sorted((s for s in STORIES if s.startswith(group) and STORIES[s]["epic"] == epic), key=lambda s: int(s.rsplit("-", 1)[1]))
+        ids = sorted((s for s in STORIES if STORIES[s]["version"] == GROUP[group] and STORIES[s]["epic"] == epic), key=lambda s: int(s.rsplit("-", 1)[1]))
     assert ids and all(i in STORIES for i in ids), (slug, ids)
     stories = [STORIES[i] for i in ids]
     endpoints, notes = [], []
@@ -403,7 +429,8 @@ for n, (slug, title, group, service, desc, epic, ids) in enumerate(MODULES, star
         "slug": slug, "number": n, "title": title, "group": group, "service": service, "description": desc,
         "status": "Designed" if slug in DESIGNED else "In design" if slug in IN_DESIGN else "Planned",
         "detailed": slug in DESIGNED or slug in IN_DESIGN,
-        "epic": EPICS[epic],
+        "epic": EPICS[(GROUP[group], epic)],
+        "epicsLinks": [epics_link(p) for p in sorted({PRODUCTS.epics_file(*st["id"].split("-")[:2]) for st in stories})],
         "stories": [{k: st[k] for k in ("id", "title", "size", "pending", "story", "acs", "evals", "service")} for st in stories],
         "endpoints": endpoints, "apiNotes": notes,
         "dbNotes": [{"story": st["id"], "title": st["title"], "text": st["db"]} for st in stories if st["db"]],
@@ -411,14 +438,14 @@ for n, (slug, title, group, service, desc, epic, ids) in enumerate(MODULES, star
 
 os.makedirs("app/products", exist_ok=True)
 open("app/products/data.ts", "w").write(
-    "// Generated from docs/epics/*.md. One entry per product module. Design only: nothing here is built yet.\n"
+    "// Generated from the EPICS.md file of every product version (docs/<product>/v<N>/). One entry per product module. Design only: nothing here is built yet.\n"
     "export const products = " + json.dumps(products, indent=2, ensure_ascii=False) + ";\n\n"
     "export type Product = (typeof products)[number];\n")
 
 guide = json.loads(json.dumps({
     # Which product page this content fills, and where its documents live.
     "slug": "login-using-aws",
-    "docsPath": "docs/services/identity",
+    "docsPath": "docs/services/identity/v1",
     "extraDocs": [{"path": "docs/infra/cognito.md", "label": "AWS Cognito setup steps"}],
     "labels": {
         "flow": "How login works",
@@ -473,7 +500,7 @@ guide = json.loads(json.dumps({
     "queries": [{"title": a, "sql": b} for a, b in SAMPLE_QUERIES],
 }))
 open("app/products/identity.ts", "w").write(
-    "// Generated together with docs/services/identity/*.md from one source. Design only: not built yet.\n"
+    "// Generated together with docs/services/identity/v1/*.md from one source. Design only: not built yet.\n"
     "export const identity = " + json.dumps(guide, indent=2, ensure_ascii=False) + ";\n")
 print("products", len(products), "stories", len(STORIES), [(p["slug"], len(p["stories"]), len(p["endpoints"])) for p in products])
 
@@ -491,5 +518,5 @@ with open("app/products/details.generated.ts", "w") as f:
 # Identity's SQL, for `npm run schema:check` (the other modules' is written by render.py).
 render.write_sql(guide)
 
-# Platform Core pages (MVP1-E0-22).
+# Platform Core pages (01SCALE-V1-E0-22).
 exec(open(os.path.join(HERE, "platform_core.py")).read(), {"__name__": "platform_core"})

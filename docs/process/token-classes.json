@@ -1,0 +1,41 @@
+{
+  "about": "Places each token-ledger area that carries no epic ID on a row of the Token Costs table (CORE-V1-E8-16); an area with one, such as IDENTITY-V1-E1-09-E4-05, goes to the first epic it names. Which side a request counts toward, Product or Engineering, is no longer here: since CORE-V1-E8-18 (PR 3a, 30 Nov 2026) every request in docs/process/token-ledger.json carries its own phase. The per-area and per-request shares this file held until then were turned into those phases by scripts/repo/ledger_phases.py (pre-requisites kept their share by subject).",
+  "epics": {
+    "P0-SITE": {
+      "epic": "01SCALE-V1-E0",
+      "why": "Site launch: the 01scale site"
+    },
+    "DESIGN-ALL": {
+      "epic": "CORE-V1-E0",
+      "why": "Design for every story: foundation"
+    },
+    "ARCH": {
+      "epic": "CORE-V1-E0",
+      "why": "Architecture: foundation"
+    },
+    "ARCH-REVIEW": {
+      "epic": "CORE-V1-E0",
+      "why": "Architecture review: foundation"
+    },
+    "DECISIONS-1117": {
+      "epic": "CORE-V1-E0",
+      "why": "Design decisions across services: foundation"
+    },
+    "SITE-ANALYTICS": {
+      "epic": "01SCALE-V1-E0",
+      "why": "Site set-up: the 01scale site"
+    },
+    "APPS-AUTOREP": {
+      "epic": "AUTOREP",
+      "why": "AutoRep V1 PRD and epics"
+    },
+    "AUTOREP-V1-E6-03": {
+      "epic": "AUTOREP",
+      "why": "AutoRep V1 story"
+    },
+    "MVP2-STORIES": {
+      "epic": "MVP2",
+      "why": "MVP2 stories"
+    }
+  }
+}

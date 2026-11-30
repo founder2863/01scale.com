@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EpicTable } from "../epic-table";
+import { humanByEpic, projectedByEpic, tokensByEpic } from "../cost-epics";
 import { notFound } from "next/navigation";
 import { costs } from "../costs";
 import { constraints, paid, perExtraction, providers, providersTotal } from "../running-costs";
@@ -10,6 +12,7 @@ import { CostPager, CostTabs } from "../cost-tabs";
 import { findMistake, mistakes } from "../mistakes";
 import { articleBody, articleDomains, articles, findArticle } from "../articles";
 import YieldExplainer from "../yield-explainer";
+import { TokenGrid } from "../token-grid";
 import { findRoadmapVersion, roadmapVersions, RoadmapVersion } from "../roadmap-versions";
 
 const REPO = "https://github.com/founder2863/01scale.com/blob/main";
@@ -18,7 +21,7 @@ function usd(value: number | null) {
   return value === null ? "pending" : `$${value.toFixed(2)}`;
 }
 
-// Days with at most one decimal (MVP1-E8-15).
+// Days with at most one decimal (CORE-V1-E8-15).
 function num(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
@@ -27,11 +30,20 @@ function dollars(value: number) {
   return `$${value.toLocaleString("en-US")}`;
 }
 
+function btok(value: number) {
+  return `${(value / 1_000_000_000).toFixed(2)}B`;
+}
+
 function mtok(value: number) {
   return `${(value / 1_000_000).toFixed(1)}M`;
 }
 
 type Params = { tab?: string[] };
+
+// Projected token costs of the remaining stories (CORE-V1-E8-18 PR 3b), shown beside the actuals.
+const projected = (costs.split as unknown as {
+  projection: { totals: { cost: number; tokens: number; buildCost: number; reworkCost: number; storyYield: number | null }; overhead: number } | null;
+}).projection;
 
 // The per-token rates Claude Code used, one row per model, fitted from its own cost snapshots.
 const RATES = [
@@ -40,11 +52,11 @@ const RATES = [
 ];
 
 // One address per tab (Roadmap, the default, is /how-its-built), plus one per expensive mistake
-// and one per published article (MVP1-E0-47).
+// and one per published article (01SCALE-V1-E0-47).
 export const dynamicParams = false;
 
 // Each expensive mistake also has its own article page: /how-its-built/expensive-mistakes/<slug>.
-// Total Cost has four tabs; the first is the tab's own address (MVP1-E8-10; label from MVP1-E8-11).
+// Total Cost has four tabs; the first is the tab's own address (01SCALE-V1-E8-10; label from 01SCALE-V1-E8-11).
 export function generateStaticParams(): Params[] {
   return [
     { tab: [] },
@@ -199,10 +211,13 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             Token Costs <span className="status">Updated {costs.updated}</span>
           </h2>
           <p className="note">
-            A running total of what each story cost to build with Claude Code,
-            split into build, rework and scaffolding. The numbers are measured
-            from the session record, using the cost Claude Code computes
-            itself; only the assignment of each request to a story is mine.
+            What building with Claude Code has cost so far and what the rest
+            will cost, by epic, read the way a product leader reads it:
+            Product and Engineering, each actual and projected, then the
+            total. The numbers so far are measured from the
+            session record, using the cost Claude Code computes itself; only
+            the assignment of each request to a story, and to Product or
+            Engineering, is mine.
           </p>
 
           <div className="card cost-baseline">
@@ -232,14 +247,15 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             ))}
           </div>
 
+          <h3 className="section-subtitle">Actuals</h3>
           <div className="stat-row">
             <div className="stat">
               <span className="stat-value">{usd(costs.totals.cost)}</span>
-              <span className="stat-label">Total so far</span>
+              <span className="stat-label">Total</span>
             </div>
             <div className="stat">
-              <span className="stat-value">{mtok(costs.totals.tokens)}</span>
-              <span className="stat-label">Total tokens so far</span>
+              <span className="stat-value">{btok(costs.totals.tokens)}</span>
+              <span className="stat-label">Tokens</span>
             </div>
             <div className="stat">
               <span className="stat-value">{usd(costs.totals.buildCost)}</span>
@@ -259,84 +275,41 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             </div>
           </div>
 
+          {projected ? (
+            <>
+              <h3 className="section-subtitle">Projected (the remaining stories of the roadmap)</h3>
+              <div className="stat-row">
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.cost)}</span>
+                  <span className="stat-label">Total</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{btok(projected.totals.tokens)}</span>
+                  <span className="stat-label">Tokens</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.buildCost)}</span>
+                  <span className="stat-label">Build</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.reworkCost)}</span>
+                  <span className="stat-label">Rework</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">+{Math.round(projected.overhead * 100)}%</span>
+                  <span className="stat-label">Scaffolding: questions and process, inside Build and Rework</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{projected.totals.storyYield}%</span>
+                  <span className="stat-label">Token yield across stories</span>
+                </div>
+              </div>
+            </>
+          ) : null}
+
           <YieldExplainer />
 
-          <h3 className="section-subtitle">Per story</h3>
-          <table className="cost-table">
-            <thead>
-              <tr>
-                <th scope="col">Story</th>
-                <th scope="col">Tokens</th>
-                <th scope="col">Build cost</th>
-                <th scope="col">Rework cost</th>
-                <th scope="col">Total</th>
-                <th scope="col">Token yield</th>
-              </tr>
-            </thead>
-            <tbody>
-              {costs.stories.map((story) => (
-                <tr key={story.key}>
-                  <th scope="row">{story.name}</th>
-                  <td data-label="Tokens">{mtok(story.buildTokens + story.reworkTokens)}</td>
-                  <td data-label="Build cost">{usd(story.buildCost)}</td>
-                  <td data-label="Rework cost">{usd(story.reworkCost)}</td>
-                  <td data-label="Total">
-                    {usd(story.totalCost)}
-                    {story.pending && <span className="cost-pending"> + pending</span>}
-                  </td>
-                  <td data-label="Token yield">
-                    <span className="yield">
-                      <span className="yield-bar" style={{ width: `${story.yield ?? 0}%` }} />
-                    </span>
-                    {story.yield}%
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Total</th>
-                <td data-label="Tokens">{mtok(costs.storyTotals.tokens)}</td>
-                <td data-label="Build cost">{usd(costs.storyTotals.buildCost)}</td>
-                <td data-label="Rework cost">{usd(costs.storyTotals.reworkCost)}</td>
-                <td data-label="Total">
-                  {usd(costs.storyTotals.cost)}
-                  {costs.storyTotals.pending && <span className="cost-pending"> + pending</span>}
-                </td>
-                <td data-label="Token yield">{costs.storyTotals.yield}%</td>
-              </tr>
-            </tfoot>
-          </table>
-
-          <h3 className="section-subtitle">Scaffolding, not tied to a story</h3>
-          <table className="cost-table cost-table-small">
-            <thead>
-              <tr>
-                <th scope="col">Area</th>
-                <th scope="col">Requests</th>
-                <th scope="col">Tokens</th>
-                <th scope="col">Cost</th>
-              </tr>
-            </thead>
-            <tbody>
-              {costs.scaffolding.map((area) => (
-                <tr key={area.name}>
-                  <th scope="row">{area.name}</th>
-                  <td data-label="Requests">{area.requests}</td>
-                  <td data-label="Tokens">{mtok(area.tokens)}</td>
-                  <td data-label="Cost">{usd(area.cost)}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Total</th>
-                <td data-label="Requests">{costs.scaffoldingTotals.requests}</td>
-                <td data-label="Tokens">{mtok(costs.scaffoldingTotals.tokens)}</td>
-                <td data-label="Cost">{usd(costs.scaffoldingTotals.cost)}</td>
-              </tr>
-            </tfoot>
-          </table>
+          <TokenGrid />
 
           <h3 className="section-subtitle">What the numbers show</h3>
           <div className="cards">
@@ -381,8 +354,30 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               </dd>
             </div>
             <div>
-              <dt>Scaffolding</dt>
-              <dd>Work tied to no story: questions, discovery, tooling and process.</dd>
+              <dt>Pre-requisites</dt>
+              <dd>
+                Work tied to no story (scaffolding): questions, discovery,
+                tooling and process, split by subject: product topics to
+                Product, scripts and site set-up to Engineering.
+              </dd>
+            </div>
+            <div>
+              <dt>Product and Engineering</dt>
+              <dd>
+                Product: PRDs, epics and stories, business functions, cost and
+                roadmap work, non-technical documents and UX design.
+                Engineering: code, architecture and sequence diagrams. API
+                specs, data models and schemas count 75% Product, 25%
+                Engineering.
+              </dd>
+            </div>
+            <div>
+              <dt>Projected</dt>
+              <dd>
+                The remaining stories of the latest roadmap: each story&apos;s
+                product phase on the Product side and its engineering phase on
+                the Engineering side, priced by the roadmap&apos;s token rule.
+              </dd>
             </div>
             <div>
               <dt>Token yield</dt>
@@ -567,105 +562,49 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <span className="stat-value">
                   {num(totalCost.soFar.productDays)} + {num(totalCost.soFar.devDays)}
                 </span>
-                <span className="stat-label">Product + development days they would take</span>
+                <span className="stat-label">Product + engineering days they would take</span>
               </div>
             </div>
             <p className="note">
               Tokens are what Claude Code&apos;s work would cost an API customer; it is not what I
               pay, since building runs on my Claude Pro subscription. Build and rework, request by
               request, are in <Link href="/how-its-built/token-costs">Token Costs</Link>. The human
-              team is priced like the roadmap prices planned stories: product days at the product
-              manager rate ({dollars(totalCost.rates.productManager)} a day), development days at the
-              engineer rate ({dollars(totalCost.rates.engineer)} a day); a built story the roadmap does
-              not plan is engineering work, its size plus {Math.round(totalCost.productShare * 100)}% for
-              the product manager&apos;s sprint work. Rates are an assumption (Nikhil, 27 Nov 2026).
+              team is priced on each story&apos;s two sizes: its product days at the product manager rate
+              ({dollars(totalCost.rates.productManager)} a day) and its engineering days at the engineer
+              rate ({dollars(totalCost.rates.engineer)} a day). Rates are an assumption (Nikhil, 27 Nov 2026).
             </p>
 
-            <details className="cost-more">
-              <summary>Each story built</summary>
-              <h4 className="cost-more-title">Tokens, by story</h4>
-              <table className="cost-table cost-table-small">
-                <thead>
-                  <tr>
-                    <th scope="col">Story</th>
-                    <th scope="col">Tokens</th>
-                    <th scope="col">Cost</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {costs.stories.map((story) => (
-                    <tr key={story.key}>
-                      <th scope="row">{story.name}</th>
-                      <td data-label="Tokens">{mtok(story.buildTokens + story.reworkTokens)}</td>
-                      <td data-label="Cost">
-                        {usd(story.totalCost)}
-                        {story.pending && <span className="cost-pending"> + pending</span>}
-                      </td>
-                    </tr>
-                  ))}
-                  <tr>
-                    <th scope="row">Scaffolding, not tied to a story</th>
-                    <td data-label="Tokens">{mtok(costs.scaffoldingTotals.tokens)}</td>
-                    <td data-label="Cost">{usd(costs.scaffoldingTotals.cost)}</td>
-                  </tr>
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th scope="row">Total</th>
-                    <td data-label="Tokens">{mtok(costs.totals.tokens)}</td>
-                    <td data-label="Cost">{usd(costs.totals.cost)}</td>
-                  </tr>
-                </tfoot>
-              </table>
-              <h4 className="cost-more-title">A human team, by story</h4>
-              <table className="cost-table cost-table-small">
-                <thead>
-                  <tr>
-                    <th scope="col">Story</th>
-                    <th scope="col">Size</th>
-                    <th scope="col">Product days</th>
-                    <th scope="col">Development days</th>
-                    <th scope="col">Human cost</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {totalCost.soFar.built.map((story) => (
-                    <tr key={story.id}>
-                      <th scope="row">
-                        {story.id} {story.title}
-                      </th>
-                      <td data-label="Size">{story.size}</td>
-                      <td data-label="Product days">{num(story.productDays)}</td>
-                      <td data-label="Development days">{num(story.devDays)}</td>
-                      <td data-label="Human cost">{dollars(story.cost)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th scope="row">Total</th>
-                    <td className="cost-empty" />
-                    <td data-label="Product days">{num(totalCost.soFar.productDays)}</td>
-                    <td data-label="Development days">{num(totalCost.soFar.devDays)}</td>
-                    <td data-label="Human cost">{dollars(totalCost.soFar.humanCost)}</td>
-                  </tr>
-                </tfoot>
-              </table>
+            <details className="cost-more cost-section">
+              <summary>
+                <h3 className="section-subtitle">By epic: each story built</h3>
+              </summary>
+              <h4 className="cost-more-title">Tokens, by epic</h4>
+              <p className="note">
+                Product and Engineering as on the <Link href="/how-its-built/token-costs">Token Costs</Link> table:
+                each request counts toward the phase it was tagged with in the token ledger. Open
+                an epic to see its stories.
+              </p>
+              <EpicTable {...tokensByEpic()} />
+              <h4 className="cost-more-title">A human team, by epic</h4>
+              <EpicTable {...humanByEpic()} />
             </details>
 
-            <h3 className="section-subtitle">What I actually pay</h3>
-            <dl className="decisions cost-paid">
-              {paid.map((row) => (
-                <div key={row.item}>
-                  <dt>
-                    {row.item} · {row.amount}
-                  </dt>
-                  <dd>{row.covers}</dd>
-                </div>
-              ))}
-            </dl>
+            <details className="cost-more cost-section">
+              <summary>
+                <h3 className="section-subtitle">What I actually pay</h3>
+              </summary>
+              <dl className="decisions cost-paid">
+                {paid.map((row) => (
+                  <div key={row.item}>
+                    <dt>
+                      {row.item} · {row.amount}
+                    </dt>
+                    <dd>{row.covers}</dd>
+                  </div>
+                ))}
+              </dl>
 
-            <h3 className="section-subtitle">Usage cost, by provider</h3>
+              <h4 className="cost-more-title">Usage cost, by provider</h4>
             <table className="cost-table cost-table-text">
               <thead>
                 <tr>
@@ -694,7 +633,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               </tfoot>
             </table>
 
-            <h3 className="section-subtitle">Cost of reading one document</h3>
+              <h4 className="cost-more-title">Cost of reading one document</h4>
             <div className="cards">
               {perExtraction.map((row) => (
                 <div className="card" key={row.model}>
@@ -712,6 +651,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               job. The month starts on Opus 5.5; when its $5 is used, Haiku 5.5
               takes over and the extraction page says so.
             </p>
+            </details>
           </div>
           )}
 
@@ -775,7 +715,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Product + development days the stories take</th>
+                  <th scope="row">Product + engineering days the stories take</th>
                   <td data-label="Without Claude Code">
                     {num(totalCost.projected.without.productDays)} + {num(totalCost.projected.without.devDays)}
                   </td>
@@ -812,40 +752,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             </p>
             <CostByEpicChart />
             <details className="cost-more">
-              <summary>Each story ({totalCost.projected.byStoryTotal.stories})</summary>
-              <table className="cost-table cost-table-small">
-                <thead>
-                  <tr>
-                    <th scope="col">Story</th>
-                    <th scope="col">Size</th>
-                    <th scope="col">Without Claude Code</th>
-                    <th scope="col">With Claude Code</th>
-                    <th scope="col">Of which tokens</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {totalCost.projected.byStory.map((story) => (
-                    <tr key={story.id}>
-                      <th scope="row">
-                        {story.id} {story.title}
-                      </th>
-                      <td data-label="Size">{story.size}</td>
-                      <td data-label="Without Claude Code">{dollars(story.without)}</td>
-                      <td data-label="With Claude Code">{dollars(story.with)}</td>
-                      <td data-label="Of which tokens">{usd(story.tokens)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th scope="row">Total</th>
-                    <td className="cost-empty" />
-                    <td data-label="Without Claude Code">{dollars(totalCost.projected.byStoryTotal.without)}</td>
-                    <td data-label="With Claude Code">{dollars(totalCost.projected.byStoryTotal.with)}</td>
-                    <td data-label="Of which tokens">{usd(totalCost.projected.byStoryTotal.tokens)}</td>
-                  </tr>
-                </tfoot>
-              </table>
+              <summary>By epic ({totalCost.projected.byStoryTotal.stories} stories)</summary>
+              <EpicTable {...projectedByEpic()} />
             </details>
 
             <h3 className="section-subtitle">Not in the plan</h3>
@@ -912,7 +820,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
   );
 }
 
-// Cost by epic, without and with Claude Code (MVP1-E8-15; Nikhil on PR #253). Horizontal bars on
+// Cost by epic, without and with Claude Code (CORE-V1-E8-15; Nikhil on PR #253). Horizontal bars on
 // one scale, blue for without and orange for with (the dataviz palette's first two slots,
 // validated against this site's surfaces); every bar carries its value, a hover title, and the
 // story table above is the table view.

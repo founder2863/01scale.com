@@ -1,4 +1,4 @@
-"""Build the data behind the Total Cost tab (MVP1-E8-15): so far and projected, from the latest
+"""Build the data behind the Total Cost tab (CORE-V1-E8-15): so far and projected, from the latest
 roadmap version (Nikhil, 27 Nov 2026).
 
 Reads:
@@ -15,11 +15,9 @@ Writes:
 Rules (Nikhil, 27 Nov 2026):
 - Scope is the latest roadmap's: the stories it plans. Stories in scope that it does not plan are
   listed with their size, not priced.
-- So far: tokens actually spent, and what a human team would have cost for the stories built,
-  priced like the roadmap prices planned stories: a story the roadmap knows uses its product and
-  development days; any other built story is engineering work, its size plus the product
-  manager's sprint share. Product days at the product manager rate, development days at the
-  engineer rate.
+- So far: tokens actually spent, and what a human team would have cost for the stories built:
+  each story's product size at the product manager rate and its engineering size at the engineer
+  rate (CORE-V1-E8-18, from human-costs.ts).
 - Projected: without Claude Code, the team for the plan's length; with Claude Code, the team for
   its shorter plan plus the projected tokens of the remaining stories.
 - No figure is typed by hand.
@@ -31,6 +29,10 @@ import glob
 import json
 import re
 from datetime import date
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import products  # noqa: E402  (naming rules: CORE-V1-E0-55)
 
 HUMAN = "app/how-its-built/human-costs.ts"
 LEDGER = "docs/process/token-ledger.json"
@@ -62,36 +64,28 @@ def main():
     n = latest_version()
     slug = f"v{n}"
     roadmap = read_ts(f"app/how-its-built/roadmap-{slug}.ts")
-    rmodel = json.load(open(f"docs/process/roadmap/{slug}/model.json", encoding="utf-8"))
     human = read_ts(HUMAN)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
     rates_cfg = json.load(open(MODEL, encoding="utf-8"))["rates_usd_per_person_day"]
     pm_rate = rates_cfg["product_manager"]["rate"]
     eng_rate = rates_cfg["engineer"]["rate"]
-    share = rmodel["estimates"]["product_share_of_engineering_story"]
-    step = rmodel["estimates"]["round_to_days"]
-
-    def step_round(x):
-        return 0.0 if x <= 0 else max(step, round(x / step) * step)
-
+    epic_names = products.epic_names()
     # Every story the roadmap knows, with its estimates.
-    known = {s["id"]: s for g in roadmap["groups"] for r in g["rows"] for s in r["stories"]}
-    planned = {s["id"] for s in roadmap["plan"]["stories"]}
+    # Roadmap v1 to v6 are frozen with the old IDs (MVP1-E3-02): read them under today's IDs.
+    known = {products.new_id(s["id"]): s for g in roadmap["groups"] for r in g["rows"] for s in r["stories"]}
+    planned = {products.new_id(s["id"]) for s in roadmap["plan"]["stories"]}
 
     # So far: the stories built, priced like the roadmap prices them.
     built = []
     for s in human["stories"]:
         if not s["done"] or not s["personDays"]:
             continue
-        if s["id"] in known:
-            e = known[s["id"]]["estimates"]
-            product, dev = e["productWithout"], e["devWithout"]
-            basis = f"roadmap {slug}"
-        else:
-            product, dev = step_round(s["personDays"] * share), float(s["personDays"])
-            basis = "engineering, size plus sprint product work"
+        # CORE-V1-E8-18: the story's two sizes (roadmap v7 plans only the work left).
+        product, dev = float(s["productDays"]), float(s["engineeringDays"])
+        basis = "two sizes"
         built.append({
             "id": s["id"], "title": s["title"], "size": s["size"], "issue": s["issue"],
+            "epic": s["id"].rsplit("-", 1)[0],
             "productDays": product, "devDays": dev,
             "cost": round(product * pm_rate + dev * eng_rate),
             "tokenCost": s.get("tokenCost"), "basis": basis,
@@ -108,30 +102,33 @@ def main():
     # development days at the engineer rate. With: the same with Claude Code's days, plus the
     # story's projected tokens (the roadmap's rule). These add up to the work, not the team: the
     # team total also pays for idle days.
-    tk_rate = cost["tokens"]["ratePerPersonDay"]
-    tmodel = rmodel["tokens"]
-    owner = {s["id"]: ("product" if s["person"].startswith("Product") else "engineering") for s in roadmap["plan"]["stories"]}
-    epic_names = {}
-    for path in ("docs/epics/MVP1-EPICS.md",):
-        for m in re.finditer(r"^## (E\d+) · (.+)$", open(path, encoding="utf-8").read(), re.M):
-            epic_names[f"MVP1-{m.group(1)}"] = re.sub(r'\s*\(MVP1 "[a-z]"\)|\s*—\s*`llm`', "", m.group(2)).strip()
+    tk = cost["tokens"]
     by_story = []
     for sid in sorted(planned):
         st = known.get(sid)
         if not st or st["done"]:
             continue
         e = st["estimates"]
-        days = st["days"] or 0
-        mult = tmodel["engineering_multiplier"] if owner.get(sid) == "engineering" else tmodel["product_multiplier"]
-        story_tokens = round(days * tk_rate * mult * (1 + tmodel["overhead"]), 2)
+        # Per phase (roadmap v7, CORE-V1-E8-18 PR 3b): the story's projected tokens in each phase
+        # (the average of done stories of its size) at the published API price, from the roadmap.
+        story = tk["byStory"][sid]
+        tk_product, tk_eng = story["usd"]["product"], story["usd"]["engineering"]
+        story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
         by_story.append({"id": sid, "title": st["title"], "size": st["size"], "issue": st["issue"],
-                         "epic": sid.rsplit("-", 1)[0], "owner": owner.get(sid, "engineering"),
+                         "epic": sid.rsplit("-", 1)[0],
                          "without": story_without, "with": story_with, "tokens": story_tokens,
+                         "tokensBySide": {"product": tk_product, "engineering": tk_eng},
+                         # Tokens, build and rework per phase (CORE-V1-E8-18 PR 3b), for the Token Costs table.
+                         "tokenDetail": {side: {"tokens": story["tokens"][side], "build": story["build"][side],
+                                                "rework": story["rework"][side],
+                                                "buildTokens": story["buildTokens"][side],
+                                                "reworkTokens": story["reworkTokens"][side]}
+                                         for side in ("product", "engineering")},
                          "daysWithout": e["productWithout"] + e["devWithout"], "daysWith": e["productWith"] + e["devWith"]})
     epics = []
-    for ep in sorted({b["epic"] for b in by_story}, key=lambda x: int(x.split("-E")[1])):
+    for ep in sorted({b["epic"] for b in by_story}, key=products.epic_sort_key):
         rows = [b for b in by_story if b["epic"] == ep]
         epics.append({"epic": ep, "name": epic_names.get(ep, ""), "stories": len(rows),
                       "without": sum(b["without"] for b in rows), "with": sum(b["with"] for b in rows),
@@ -151,7 +148,7 @@ def main():
                     "title": re.sub(r"^# Roadmap v\d+:\s*", "", open(f"docs/process/roadmap/{slug}/ROADMAP.md",
                                                                        encoding="utf-8").readline().strip())},
         "rates": {"productManager": pm_rate, "engineer": eng_rate},
-        "productShare": share,
+        "epicNames": epic_names,
         "soFar": {
             "tokensSpent": spent,
             "tokensPending": pending,
@@ -172,7 +169,10 @@ def main():
                      "tokens": tokens["projected"], "tokensProduct": tokens["projectedProduct"],
                      "tokensEngineering": tokens["projectedEngineering"], "total": with_cc["total"]},
             "saved": without["total"] - with_cc["total"],
-            "tokenRate": tokens["ratePerPersonDay"],
+            "tokenPrices": tokens["prices"],
+            # How the token projection is worked out (CORE-V1-E8-18 PR 3b), for the notes on Token Costs.
+            "tokenModel": {k: tokens[k] for k in ("bySize", "prices", "inputMix", "inputMixTokens", "overhead",
+                                                  "projectedTokens", "projected")},
             "tokensWhy": roadmap.get("tokensModel", {}).get("why", ""),
             "milestones": [
                 {"name": m["name"],
@@ -189,7 +189,7 @@ def main():
         },
     }
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write("// Generated by scripts/costs/total_cost.py (MVP1-E8-15). Do not edit: run `npm run total-cost`.\n\n")
+        f.write("// Generated by scripts/costs/total_cost.py (CORE-V1-E8-15). Do not edit: run `npm run total-cost`.\n\n")
         f.write("export const totalCost = ")
         f.write(json.dumps(data, indent=2, ensure_ascii=False))
         f.write(" as const;\n")

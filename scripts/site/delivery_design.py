@@ -1,9 +1,9 @@
 """Design of the Delivery service, version 1 (email through Resend).
 
-Data only: scripts/site/render.py turns MODULE into docs/services/delivery/*.md and
+Data only: scripts/site/render.py turns MODULE into docs/services/delivery/v1/*.md and
 app/products/delivery.ts. Run `npm run site:data` after any change.
-Stories: MVP1-E7-03 (Delivery). The success page and secure downloads in
-MVP1-E7-01 and MVP1-E7-02 belong to the DocFlow app (MVP1-E0-09) and are noted here.
+Stories: DELIVERY-V1-E7-03 (Delivery). The success page and secure downloads in
+DOCFLOW-V1-E7-01 and DOCFLOW-V1-E7-02 belong to the DocFlow app (DOCFLOW-V1-E0-09) and are noted here.
 """
 import json
 
@@ -25,7 +25,7 @@ NOT_AUTH = error("401", "not_authenticated", "No valid access token.")
 
 ENDPOINTS = [
     endpoint(
-        "send-message", "POST", f"{BASE}/messages", "Service", "MVP1-E7-03",
+        "send-message", "POST", f"{BASE}/messages", "Service", "DELIVERY-V1-E7-03",
         "Send a templated email to a user",
         "An app's server asks Delivery to email one of its users, acting for that user. Delivery looks up the address, fills the template, sends it through Resend and retries if needed. Only a delegated token is accepted, so a browser can never send email in 01scale's name.",
         [
@@ -54,7 +54,7 @@ ENDPOINTS = [
         "HTTP/1.1 202 Accepted\nContent-Type: application/json\n\n" + json.dumps({"message": {**MSG_SENT, "status": "queued", "attempts": 0, "sent_at": None}}, indent=2),
     ),
     endpoint(
-        "list-messages", "GET", f"{BASE}/messages", "Signed in", "MVP1-E7-03",
+        "list-messages", "GET", f"{BASE}/messages", "Signed in", "DELIVERY-V1-E7-03",
         "My messages and their status",
         "The signed-in person's messages, newest first. The success page uses it to show 'Email couldn't be sent' when a send failed.",
         [
@@ -68,7 +68,7 @@ ENDPOINTS = [
         json.dumps({"data": [MSG_SENT], "next_cursor": None}, indent=2),
     ),
     endpoint(
-        "events", "POST", f"{BASE}/events", "Service", "MVP1-E1-05",
+        "events", "POST", f"{BASE}/events", "Service", "IDENTITY-V1-E1-05",
         "Receive platform events",
         "Where other services' signed events arrive. In version 1 Delivery acts on one: a user's account was deleted.",
         [
@@ -173,16 +173,16 @@ grant select, insert on delivery.inbound_events, delivery.audit_events to delive
 """
 
 JOURNEYS = [
-    journey("Get the receipt email", "Someone who has just paid", "Stripe confirms the payment.", ["MVP1-E7-03"], [
+    journey("Get the receipt email", "Someone who has just paid", "Stripe confirms the payment.", ["DELIVERY-V1-E7-03"], [
         ("Is on the success page; nothing to do.", "Payment tells DocFlow the order is paid; DocFlow's server asks Delivery to send `order_paid`, using the payment event's ID so it is sent once."),
         ("Within a minute, receives 'Your DocFlow results are ready' with the document name, the amount paid and a 'View your results' button.", "Delivery looks up the verified address, sends the email through Resend from receipts@01scale.com, signed so it passes SPF and DKIM."),
         ("Taps 'View your results'.", "The link goes to the success page on 01scale.com, which asks them to sign in if needed. The email never contains a file link."),
     ], "The person has a record of the payment and a way back to the results, without any file being reachable from the email itself."),
-    journey("Confirmation is slow", "Someone on the success page", "Stripe's confirmation takes longer than 30 seconds.", ["MVP1-E7-01", "MVP1-E7-03"], [
-        ("Sees 'Confirming payment…', then after 30 seconds 'We'll email you when it's ready.'", "DocFlow's success page stops polling the order (its own job, `MVP1-E7-01`)."),
+    journey("Confirmation is slow", "Someone on the success page", "Stripe's confirmation takes longer than 30 seconds.", ["DOCFLOW-V1-E7-01", "DELIVERY-V1-E7-03"], [
+        ("Sees 'Confirming payment…', then after 30 seconds 'We'll email you when it's ready.'", "DocFlow's success page stops polling the order (its own job, `DOCFLOW-V1-E7-01`)."),
         ("Receives the email a little later and opens the results from it.", "When the payment is confirmed, the email is sent as usual: it never depended on the page staying open."),
     ], "Closing the page never loses the results."),
-    journey("The email cannot be sent", "Someone whose mailbox rejects the email", "Resend reports a failure.", ["MVP1-E7-03"], [
+    journey("The email cannot be sent", "Someone whose mailbox rejects the email", "Resend reports a failure.", ["DELIVERY-V1-E7-03"], [
         ("Is on the success page, downloads working.", "Delivery retries 3 times; all fail; the message is `failed`."),
         ("Sees 'Email couldn't be sent. Your files are here to download.'", "The success page reads the message's status from Delivery."),
     ], "The person still has the files; nothing else depends on the email."),
@@ -217,7 +217,7 @@ for _e in ENDPOINTS:
 
 MODULE = {
     "slug": "download-and-email-delivery",
-    "docsPath": "docs/services/delivery",
+    "docsPath": "docs/services/delivery/v1",
     "extraDocs": [],
     "labels": {"flow": "How an email is delivered", "hosted": "Pages provided by an outside service"},
     "notes": {
@@ -240,8 +240,8 @@ MODULE = {
             {"title": "Trustworthy mail", "text": "Fixed templates, links that can only point at 01scale.com, and a verified sending domain keep the email out of spam and out of phishing."},
         ],
         "scope_in": ["Send the `order_paid` email, in plain text and HTML, through Resend", "Look up the verified address at send time", "Retry 3 times with backoff, then record the failure and announce it", "Show a person the status of their messages", "Cancel and delete a deleted account's messages"],
-        "scope_out": ["The success page and secure downloads: the DocFlow app (`MVP1-E7-01`, `MVP1-E7-02`), designed with the DocFlow app shell", "SMS, push and notification preferences: `MVP2-E14`", "Marketing email: not planned"],
-        "stories": ["MVP1-E7-01", "MVP1-E7-02", "MVP1-E7-03"],
+        "scope_out": ["The success page and secure downloads: the DocFlow app (`DOCFLOW-V1-E7-01`, `DOCFLOW-V1-E7-02`), designed with the DocFlow app shell", "SMS, push and notification preferences: `DELIVERY-V2-E14`", "Marketing email: not planned"],
+        "stories": ["DOCFLOW-V1-E7-01", "DOCFLOW-V1-E7-02", "DELIVERY-V1-E7-03"],
     },
     "flow": [
         {"who": "Payment", "what": "Marks the order paid from Stripe's verified event and tells DocFlow."},
@@ -271,18 +271,18 @@ MODULE = {
         {"name": "EVENTS_SIGNING_KEY", "value": "32 random bytes, base64", "secret": "Yes"},
     ],
     "openQuestions": [
-        "Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`MVP1-E1-05`, PR #70). The event that triggers an email never carries the address.",
+        "Decided by Nikhil on 20 Nov 2026 (#68): Delivery reads the verified address with Identity `GET /api/identity/v1/users/{userId}`, a service-only endpoint that needs the scope `identity:users.read`. It is designed with Account management (`IDENTITY-V1-E1-05`, PR #70). The event that triggers an email never carries the address.",
         "Resend can report bounces and complaints by webhook. Version 1 records only whether Resend accepted the email; should a later bounce mark it failed?",
     ],
     "errorSample": problem("unknown_template", "Unknown template", 422, "There is no template called order_shipped."),
     "endpoints": ENDPOINTS,
     "noEndpoint": [
-        {"topic": "The success page (MVP1-E7-01)", "how": "DocFlow's page polls the Payment order for up to 30 seconds, then says 'We'll email you when it's ready'. It reads the email's status from `GET /messages`. Designed with the DocFlow app shell."},
-        {"topic": "Secure downloads (MVP1-E7-02)", "how": "DocFlow's download endpoint checks ownership and the paid order, then redirects to a 5-minute Upload link and records `delivery.downloaded`. Designed with the DocFlow app shell."},
+        {"topic": "The success page (DOCFLOW-V1-E7-01)", "how": "DocFlow's page polls the Payment order for up to 30 seconds, then says 'We'll email you when it's ready'. It reads the email's status from `GET /messages`. Designed with the DocFlow app shell."},
+        {"topic": "Secure downloads (DOCFLOW-V1-E7-02)", "how": "DocFlow's download endpoint checks ownership and the paid order, then redirects to a 5-minute Upload link and records `delivery.downloaded`. Designed with the DocFlow app shell."},
         {"topic": "Events Delivery announces", "how": "`delivery.message.sent` and `delivery.message.failed`, with `{message_id, app, reference}`."},
-        {"topic": "Sending domain (MVP1-E7-03 AC3)", "how": "01scale.com is verified in Resend with its SPF and DKIM DNS records. Setup steps belong in `docs/infra/` when the service is built."},
+        {"topic": "Sending domain (DELIVERY-V1-E7-03 AC3)", "how": "01scale.com is verified in Resend with its SPF and DKIM DNS records. Setup steps belong in `docs/infra/` when the service is built."},
         {"topic": "AI agents", "how": "`GET /messages` is a tool on Delivery's MCP server. Sending is never offered to agents."},
-        {"topic": "Health and contract", "how": "`GET /health` and `GET /openapi.json` from the service template (`MVP1-E0-05`)."},
+        {"topic": "Health and contract", "how": "`GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."},
     ],
     "tables": [MESSAGES, INBOUND],
     "entities": [

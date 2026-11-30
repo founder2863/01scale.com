@@ -1,9 +1,9 @@
 """Design of the Human Review service, version 1 (a person checks flagged fields).
 
-Data only: scripts/site/render.py turns MODULE into docs/services/review/*.md and
+Data only: scripts/site/render.py turns MODULE into docs/services/review/v1/*.md and
 app/products/review.ts. Run `npm run site:data` after any change.
-Stories: MVP1-E4-01 to MVP1-E4-04, and MVP1-E4-06 (fields held for an app). DocFlow's complete-review endpoint in
-MVP1-E4-03 is designed with the DocFlow app shell, MVP1-E0-09.
+Stories: REVIEW-V1-E4-01 to REVIEW-V1-E4-04, and REVIEW-V1-E4-06 (fields held for an app). DocFlow's complete-review endpoint in
+REVIEW-V1-E4-03 is designed with the DocFlow app shell, DOCFLOW-V1-E0-09.
 """
 import json
 
@@ -30,7 +30,7 @@ NOT_AUTH = error("401", "not_authenticated", "No valid access token.")
 
 ENDPOINTS = [
     endpoint(
-        "create-task", "POST", f"{BASE}/tasks", "Signed in", "MVP1-E4-01",
+        "create-task", "POST", f"{BASE}/tasks", "Signed in", "REVIEW-V1-E4-01",
         "Create a review task",
         "Takes a set of fields that need a person's check and keeps its own copy of them. Review never reads another service's data: whatever it needs is sent here.",
         [
@@ -43,10 +43,10 @@ ENDPOINTS = [
             param("fields[].confidence", "body", "number", "Yes", "0 to 1.", "How sure the system was; orders the queue."),
             param("fields[].source_page, fields[].source_quote", "body", "integer, string", "No", "Page 1 or more; quote 1 to 500 characters.", "The evidence shown beside the value."),
             param("fields[].flagged, fields[].flag_reasons", "body", "boolean, string[]", "Yes", "Flagged exactly when there is at least one reason.", "Whether a person must decide on this field, and why."),
-            param("hold", "body", "boolean", "No", "Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false.", "Hold the unflagged fields for the app until it releases them (`MVP1-E4-06`). The owner still sees and decides every flagged field."),
+            param("hold", "body", "boolean", "No", "Only with a delegated token: the acting app (its `act` claim) becomes the holder. Default false.", "Hold the unflagged fields for the app until it releases them (`REVIEW-V1-E4-06`). The owner still sees and decides every flagged field."),
             param("Idempotency-Key", "header", "string", "No", "1 to 255 characters.", "Makes a retried request safe."),
         ],
-        ["Validates every field, stores the task as `open` with its own copy of the fields (each `pending`), and records `review.task_created`.", "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`MVP1-E4-06`). A person's own token or an API key cannot place a hold."],
+        ["Validates every field, stores the task as `open` with its own copy of the fields (each `pending`), and records `review.task_created`.", "With `hold: true`, records the acting app from the delegated token's `act` claim as `held_by` (`REVIEW-V1-E4-06`). A person's own token or an API key cannot place a hold."],
         [response("201", "The task was created", "`task`.")],
         [error("422", "validation_failed", "A field is malformed; `errors[]` lists each one."), error("422", "hold_requires_app", "`hold: true` without a delegated token, so there is no app to hold the fields for."), error("422", "duplicate_field", "Two fields share a name and line index."), error("422", "idempotency_key_reused", "Same key, different body."), NOT_AUTH],
         "POST /api/review/v1/tasks HTTP/1.1\nHost: 01scale.com\nAuthorization: Bearer <access token>\nIdempotency-Key: 4d2a-review-1\nContent-Type: application/json\n\n"
@@ -57,21 +57,21 @@ ENDPOINTS = [
         json.dumps({"task": {**TASK_OPEN, "resolved": 0, "total": 2, "flagged": 1}}, indent=2),
     ),
     endpoint(
-        "get-task", "GET", f"{BASE}/tasks/{{taskId}}", "Signed in", "MVP1-E4-01",
+        "get-task", "GET", f"{BASE}/tasks/{{taskId}}", "Signed in", "REVIEW-V1-E4-01",
         "Get the review queue",
         "The task and its fields: flagged fields first, lowest confidence first. Unflagged fields only when asked.",
         [
             param("taskId", "path", "uuid", "Yes", "A UUID.", "The task."),
             param("all", "query", "boolean", "No", "`true` adds the unflagged fields after the flagged ones.", "For 'Show all fields'."),
         ],
-        ["Read only. `resolved` counts flagged fields no longer `pending`; `can_complete` is true when none is pending.", "While the task is held (`MVP1-E4-06`), the owner's own token or API key gets only the flagged fields, even with `all=true`, plus `held: true` and `fields_hidden`; the holding app, with a delegated token naming it in `act`, gets every field. `held_by` and `released_at` are on the task."],
+        ["Read only. `resolved` counts flagged fields no longer `pending`; `can_complete` is true when none is pending.", "While the task is held (`REVIEW-V1-E4-06`), the owner's own token or API key gets only the flagged fields, even with `all=true`, plus `held: true` and `fields_hidden`; the holding app, with a delegated token naming it in `act`, gets every field. `held_by` and `released_at` are on the task."],
         [response("200", "The task is the caller's", "`task` and `fields[]`: `id`, `name`, `line_index`, `type`, `original_value`, `value`, `confidence`, `source_page`, `source_quote`, `flagged`, `flag_reasons[]`, `status` (`pending`, `accepted`, `edited`, `not_present`).")],
         [NOT_FOUND, NOT_AUTH],
         f"GET /api/review/v1/tasks/{T1} HTTP/1.1\nHost: 01scale.com\nAuthorization: Bearer <access token>",
         json.dumps({"task": TASK_OPEN, "fields": [F_TOTAL, F_TAX]}, indent=2),
     ),
     endpoint(
-        "update-field", "PATCH", f"{BASE}/tasks/{{taskId}}/fields/{{fieldId}}", "Signed in", "MVP1-E4-02",
+        "update-field", "PATCH", f"{BASE}/tasks/{{taskId}}/fields/{{fieldId}}", "Signed in", "REVIEW-V1-E4-02",
         "Accept, edit or mark a field as not on the document",
         "Records a person's decision on one field. Any field can be changed again until the task is completed.",
         [
@@ -82,9 +82,9 @@ ENDPOINTS = [
         [
             "`accept` keeps the value; `edit` replaces it; `not_present` empties it.",
             "Writes the old and new value, the action, who and when to the field's history, and records `review.field_updated`.",
-            "When the new value differs from the original, saves an eval candidate (`MVP1-E4-04`).",
+            "When the new value differs from the original, saves an eval candidate (`REVIEW-V1-E4-04`).",
             "Also allowed after the task is completed, including after the app has charged for it (Nikhil's decision on #45): the change is recorded the same way, the task stays `completed`, and the latest values are the final document.",
-            "While the task is held (`MVP1-E4-06`), the owner may decide only flagged fields; an unflagged field answers `404 field_not_found`, as if it were not there.",
+            "While the task is held (`REVIEW-V1-E4-06`), the owner may decide only flagged fields; an unflagged field answers `404 field_not_found`, as if it were not there.",
         ],
         [response("200", "The decision was recorded", "`field`, and the task's new `resolved` and `can_complete`.")],
         [
@@ -100,7 +100,7 @@ ENDPOINTS = [
         json.dumps({"field": {**F_TOTAL, "value": "1230.00", "status": "edited"}, "task": {"resolved": 2, "can_complete": True}}, indent=2),
     ),
     endpoint(
-        "release-task", "POST", f"{BASE}/tasks/{{taskId}}/release", "Service", "MVP1-E4-06",
+        "release-task", "POST", f"{BASE}/tasks/{{taskId}}/release", "Service", "REVIEW-V1-E4-06",
         "Release held fields",
         "The holding app lets the owner see and correct every field, once its own condition is met (for DocFlow, the order is paid). Review never knows why.",
         [param("taskId", "path", "uuid", "Yes", "A held task.", "The task.")],
@@ -114,7 +114,7 @@ ENDPOINTS = [
         json.dumps({"task": {**TASK_OPEN, "held_by": "service:docflow", "released_at": "2026-11-17T09:20:05Z"}}, indent=2),
     ),
     endpoint(
-        "complete-task", "POST", f"{BASE}/tasks/{{taskId}}/complete", "Signed in", "MVP1-E4-03",
+        "complete-task", "POST", f"{BASE}/tasks/{{taskId}}/complete", "Signed in", "REVIEW-V1-E4-03",
         "Complete the review",
         "Marks the review finished and returns the values. Allowed once every flagged field is decided. Values can still be corrected afterwards, and every change is recorded. Re-checking the corrected values against the document's rules is the app's step before this, using the LLM Extraction service.",
         [
@@ -134,7 +134,7 @@ ENDPOINTS = [
                     "final_values": [{"name": "vendor_name", "line_index": None, "value": "Acme Supplies Ltd"}, {"name": "total", "line_index": None, "value": "1230.00"}, {"name": "vendor_tax_id", "line_index": None, "value": None}]}, indent=2),
     ),
     endpoint(
-        "list-candidates", "GET", f"{BASE}/admin/eval-candidates", "Admin", "MVP1-E4-04",
+        "list-candidates", "GET", f"{BASE}/admin/eval-candidates", "Admin", "REVIEW-V1-E4-04",
         "Corrections that could become eval cases",
         "Every value a person corrected, with what the model said, for the owner to approve as a real model mistake. It is shown only inside the app, to the admin; it is never exported (Nikhil's decision on #41).",
         [
@@ -148,7 +148,7 @@ ENDPOINTS = [
         json.dumps({"data": [{"id": "0193b101-aa00-7b01-8c02-0d03e04f05a6", "reference": f"docflow:{D1}", "field_name": "total", "line_index": None, "model_value": "1240.00", "human_value": "1230.00", "status": "candidate", "created_at": "2026-11-17T09:15:30Z"}], "next_cursor": None}, indent=2),
     ),
     endpoint(
-        "decide-candidate", "PATCH", f"{BASE}/admin/eval-candidates/{{candidateId}}", "Admin", "MVP1-E4-04",
+        "decide-candidate", "PATCH", f"{BASE}/admin/eval-candidates/{{candidateId}}", "Admin", "REVIEW-V1-E4-04",
         "Approve or reject a candidate",
         "The manual approval the story requires before any correction becomes ground truth.",
         [param("candidateId", "path", "uuid", "Yes", "A candidate with status `candidate`.", "The candidate."), param("status", "body", "string", "Yes", "`approved` or `rejected`.", "The decision.")],
@@ -160,13 +160,13 @@ ENDPOINTS = [
         json.dumps({"candidate": {"id": "0193b101-aa00-7b01-8c02-0d03e04f05a6", "status": "approved"}}, indent=2),
     ),
     endpoint(
-        "accuracy-report", "GET", f"{BASE}/admin/accuracy", "Admin", "MVP1-E4-04",
+        "accuracy-report", "GET", f"{BASE}/admin/accuracy", "Admin", "REVIEW-V1-E4-04",
         "How often people correct each field",
         "Replaces the export of corrections (Nikhil's decision on #41: a user's data never leaves their account). Numbers only: no values, no references, no user IDs.",
         [param("since", "query", "date", "No", "Default: 30 days ago.", "Start of the period."),
          param("source", "query", "string", "No", "`all` (default) or `approved`.", "All corrections, or only those the admin approved as real model mistakes.")],
         ["Read only. Counts per field name over the period: fields reviewed, flagged, corrected, marked not present, and approved mistakes; with the correction rate and the share of corrections that had been flagged (how well flagging catches mistakes).",
-         "Every count is shown as it is, however small (Nikhil's decision on #81: hiding small counts would make the report hard to test with few users). Rules that hide small groups come in MVP2 (`MVP2-E10-04`)."],
+         "Every count is shown as it is, however small (Nikhil's decision on #81: hiding small counts would make the report hard to test with few users). Rules that hide small groups come in MVP2 (`REVIEW-V2-E10-04`)."],
         [response("200", "The caller is an admin", "`since`, `totals` and `fields[]`, each with its counts and rates.")],
         [error("404", "not_found", "The caller is not an admin."), error("422", "validation_failed", "`since` is not a date."), NOT_AUTH],
         f"GET /api/review/v1/admin/accuracy?since=2026-11-01 HTTP/1.1\nHost: 01scale.com\nAuthorization: Bearer <access token>",
@@ -175,7 +175,7 @@ ENDPOINTS = [
                                {"name": "vendor_tax_id", "reviewed": 42, "flagged": 11, "corrected": 3, "not_present": 8, "approved_mistakes": 2, "correction_rate": 0.071}]}, indent=2),
     ),
     endpoint(
-        "events", "POST", f"{BASE}/events", "Service", "MVP1-E1-05",
+        "events", "POST", f"{BASE}/events", "Service", "IDENTITY-V1-E1-05",
         "Receive platform events",
         "Where other services' signed events arrive. In version 1 Review acts on one: a user's account was deleted.",
         [
@@ -201,7 +201,7 @@ TASKS = {"name": "review.tasks", "purpose": "One row per set of values a person 
     column("created_at", "timestamptz", "No", "now()", "", "When the task was created."),
     column("completed_at", "timestamptz", "Yes", "", "Set exactly when completed", "When the person finished."),
     column("completed_by", "uuid", "Yes", "", "Set exactly when completed", "Who finished it. The owner in version 1; kept separate for later shared reviews."),
-    column("held_by", "text", "Yes", "", "Like `service:docflow`; set only at creation, from the delegated token's `act` claim", "The app holding the unflagged fields until it releases them (`MVP1-E4-06`). Empty: not held."),
+    column("held_by", "text", "Yes", "", "Like `service:docflow`; set only at creation, from the delegated token's `act` claim", "The app holding the unflagged fields until it releases them (`REVIEW-V1-E4-06`). Empty: not held."),
     column("released_at", "timestamptz", "Yes", "", "Set only when `held_by` is set", "When the holder released the fields. Empty while held."),
 ], "constraints": [], "sampleCols": [], "sampleRows": []}
 
@@ -262,7 +262,7 @@ DATA_MODEL_RULES = [
     "A correction (a final value different from the original) creates exactly one eval candidate per field, updated if the person changes it again.",
     "Candidates never leave this database. Reports built from them show counts and rates only, seen by the admin alone.",
     "Deleting a user's account deletes their tasks, fields, history and eval candidates, approved ones included.",
-    "A held task shows its owner only the flagged fields until the holding app releases it (`MVP1-E4-06`): enough to review, nothing more. Only a delegated token can place a hold and only the holder can release it, so a person cannot read held values early or lift a hold themselves. Review never knows the reason for a hold.",
+    "A held task shows its owner only the flagged fields until the holding app releases it (`REVIEW-V1-E4-06`): enough to review, nothing more. Only a delegated token can place a hold and only the holder can release it, so a person cannot read held values early or lift a hold themselves. Review never knows the reason for a hold.",
 ]
 
 DATA_MODEL = {
@@ -494,7 +494,7 @@ SCHEMA_RULES = [
 # ------------------------------------------------------------------ user journeys
 JOURNEYS = [
     journey(
-        "Check the flagged values", "Someone whose document has flagged fields", "Taps 'Review 3 flagged fields'.", ["MVP1-E4-01", "MVP1-E4-02"],
+        "Check the flagged values", "Someone whose document has flagged fields", "Taps 'Review 3 flagged fields'.", ["REVIEW-V1-E4-01", "REVIEW-V1-E4-02"],
         [
             ("Sees the flagged fields first, the least certain at the top, each with its value, the reason and the quote from the document, and '0 of 3 resolved'.", "Review returns the task's queue, flagged first, lowest confidence first."),
             ("Reads 'Total ≠ subtotal + tax' beside the total of 1,240.00 and the quote 'TOTAL DUE $1,240.00'.", "Nothing new is fetched: the evidence came with the task."),
@@ -505,7 +505,7 @@ JOURNEYS = [
         "Every uncertain value has a person's decision, with the history kept.",
     ),
     journey(
-        "Finish the review", "Someone who has decided every flagged field", "Taps Complete review, now enabled.", ["MVP1-E4-03"],
+        "Finish the review", "Someone who has decided every flagged field", "Taps Complete review, now enabled.", ["REVIEW-V1-E4-03"],
         [
             ("Taps Complete review.", "The app re-runs the rule checks on the corrected values through the LLM Extraction service."),
             ("If every check passes: is taken to the results.", "The app completes the task in Review, which marks it finished and announces that the task is completed."),
@@ -515,7 +515,7 @@ JOURNEYS = [
         "The values are ready for the results. The person can still correct them later; the latest values are the final document.",
     ),
     journey(
-        "Correct a value after finishing", "Someone looking at their results, before or after paying", "Spots a wrong value on the results page.", ["MVP1-E4-02", "MVP1-E5-04"],
+        "Correct a value after finishing", "Someone looking at their results, before or after paying", "Spots a wrong value on the results page.", ["REVIEW-V1-E4-02", "DOCFLOW-V1-E5-04"],
         [
             ("Taps Edit beside the value, types the right one and saves.", "Review checks the value by its type and records the change with the old value, as during the review."),
             ("Sees the results with the corrected value.", "The app re-runs the rule checks and rebuilds the results from Review's latest values. No new payment is asked for."),
@@ -523,7 +523,7 @@ JOURNEYS = [
         "The corrected values are the final document, with the full history of changes kept.",
     ),
     journey(
-        "Review on a computer with the keyboard", "Someone checking many fields quickly", "Opens the review queue on a desktop.", ["MVP1-E4-02"],
+        "Review on a computer with the keyboard", "Someone checking many fields quickly", "Opens the review queue on a desktop.", ["REVIEW-V1-E4-02"],
         [
             ("Presses Enter.", "The highlighted field is accepted and the next one is highlighted."),
             ("Presses E, types a value and presses Enter.", "The field is edited and checked."),
@@ -532,7 +532,7 @@ JOURNEYS = [
         "A short invoice is checked in seconds without the mouse. On a phone, every action is a large button instead.",
     ),
     journey(
-        "Approve corrections as test cases", "The owner (admin)", "Opens the eval candidates list.", ["MVP1-E4-04"],
+        "Approve corrections as test cases", "The owner (admin)", "Opens the eval candidates list.", ["REVIEW-V1-E4-04"],
         [
             ("Sees each correction: the field, what the system said and what the person changed it to.", "Review lists candidates waiting for a decision."),
             ("Approves the ones that are real model mistakes and rejects the rest.", "Each decision is recorded with who and when."),
@@ -609,9 +609,9 @@ SCOPE_IN = [
     "Keep corrections as candidate model mistakes; admin approval and an accuracy report of counts only",
 ]
 SCOPE_OUT = [
-    "Fixing values by describing the change in a chat: `MVP2-E11-03`",
-    "Reviewing many documents at once in tabs: `MVP2-E12-01`",
-    "Comparing a judge model's verdicts with people's decisions: `MVP2-E10-03`",
+    "Fixing values by describing the change in a chat: `REVIEW-V2-E11-03`",
+    "Reviewing many documents at once in tabs: `DOCFLOW-V2-E12-01`",
+    "Comparing a judge model's verdicts with people's decisions: `REVIEW-V2-E10-03`",
     "Assigning reviews to other people: not planned",
     "Re-checking values against document rules: the LLM Extraction service does that",
 ]
@@ -647,7 +647,7 @@ ENV = [
 
 MODULE = {
     "slug": "human-review",
-    "docsPath": "docs/services/review",
+    "docsPath": "docs/services/review/v1",
     "extraDocs": [],
     "labels": {"flow": "How a review works", "hosted": "Pages provided by an outside service"},
     "notes": {
@@ -659,7 +659,7 @@ MODULE = {
     "overview": {
         "name": "Human Review", "version": "Version 1 · A person checks flagged fields", "status": "Designed, not built", "uiStatus": "UI components built in `@01scale/ui-review` 0.2.0, against a stand-in client; the service is designed, not built", "base": BASE,
         "what": OVERVIEW_WHAT, "why": OVERVIEW_WHY, "scope_in": SCOPE_IN, "scope_out": SCOPE_OUT,
-        "stories": ["MVP1-E4-01", "MVP1-E4-02", "MVP1-E4-03", "MVP1-E4-04", "MVP1-E4-06"],
+        "stories": ["REVIEW-V1-E4-01", "REVIEW-V1-E4-02", "REVIEW-V1-E4-03", "REVIEW-V1-E4-04", "REVIEW-V1-E4-06"],
     },
     "flow": FLOW,
     "concepts": CONCEPTS,
@@ -679,12 +679,12 @@ MODULE = {
     "components": COMPONENTS,
     "queries": QUERIES,
     "noEndpoint": [
-        {"topic": "Re-checking corrected values (MVP1-E4-03)", "how": "The rule checks belong to the LLM Extraction service. The app calls LLM Extraction `POST /validations` with the corrected values before completing the task here, and passes `checks_overridden` if the person confirms values that still fail. Review itself knows no document rules."},
-        {"topic": "Keyboard and touch (MVP1-E4-02 AC3)", "how": "A design rule of the components: Enter accepts, E edits, ↓ moves to the next field; on phones every action is a large button."},
+        {"topic": "Re-checking corrected values (REVIEW-V1-E4-03)", "how": "The rule checks belong to the LLM Extraction service. The app calls LLM Extraction `POST /validations` with the corrected values before completing the task here, and passes `checks_overridden` if the person confirms values that still fail. Review itself knows no document rules."},
+        {"topic": "Keyboard and touch (REVIEW-V1-E4-02 AC3)", "how": "A design rule of the components: Enter accepts, E edits, ↓ moves to the next field; on phones every action is a large button."},
         {"topic": "Events Review announces", "how": "`review.task.completed` with `{task_id, reference}`, signed and delivered with retries from the outbox."},
-        {"topic": "DocFlow's endpoint", "how": "`POST /api/docflow/v1/documents/{documentId}/complete-review` belongs to the DocFlow app, which calls Extraction's checks and then this service. It is designed with the DocFlow app shell (`MVP1-E0-09`)."},
+        {"topic": "DocFlow's endpoint", "how": "`POST /api/docflow/v1/documents/{documentId}/complete-review` belongs to the DocFlow app, which calls Extraction's checks and then this service. It is designed with the DocFlow app shell (`DOCFLOW-V1-E0-09`)."},
         {"topic": "AI agents", "how": "Each endpoint is a tool on Review's MCP server, `POST /api/review/mcp`. An agent can propose corrections; completing a task on a user's behalf requires a user session, not an API key."},
-        {"topic": "Health and contract", "how": "Like every service, Review serves `GET /health` and `GET /openapi.json` from the service template (`MVP1-E0-05`)."},
+        {"topic": "Health and contract", "how": "Like every service, Review serves `GET /health` and `GET /openapi.json` from the service template (`SERVICEKIT-V1-E0-05`)."},
     ],
     "rules": [
         {"level": "API level: checked on every request before anything is stored", "items": [
@@ -701,6 +701,6 @@ MODULE = {
     ],
     "openQuestions": [
         "Decided by Nikhil on 17 Nov 2026: values can be corrected after completion and after payment, and the latest values are final (#45, #40); corrections are never exported, only counted, and are deleted with the account (#41).",
-        "Decided by Nikhil on 20 Nov 2026 (#81): the accuracy report shows every count as it is in MVP1, so it can be tested with few users; it is seen only by the admin. Rules that hide small groups are MVP2 story `MVP2-E10-04`.",
+        "Decided by Nikhil on 20 Nov 2026 (#81): the accuracy report shows every count as it is in MVP1, so it can be tested with few users; it is seen only by the admin. Rules that hide small groups are MVP2 story `REVIEW-V2-E10-04`.",
     ],
 }

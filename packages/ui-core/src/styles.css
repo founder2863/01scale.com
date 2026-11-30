@@ -1,5 +1,5 @@
 /*
- * 01scale base components (MVP1-E0-19). Every class starts with "ui-" so it never collides with
+ * 01scale base components (CORE-V1-E0-19). Every class starts with "ui-" so it never collides with
  * an app's own styles. Services build on these; they never restyle them (AC6).
  */
 

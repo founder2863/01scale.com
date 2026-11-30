@@ -1,0 +1,20 @@
+# Paths that check_links.py may find missing, each with its reason (one per line: path  # reason).
+docs/services/v2/DECISIONS.md  # written by IDENTITY-V2-E8-08 (the Cognito migration record)
+docs/security/asvs-auth.md  # written by IDENTITY-V2-E8-09 (the ASVS auth checklist)
+scripts/site/autorep_design.py  # written when AutoRep's module page is designed (AUTOREP-V1-E1-04)
+docs/process/estimates.csv  # written by CORE-V1-E8-08 (token estimate for every story)
+docs/process/ROADMAP.md  # history in 01SCALE-V1-E0-54's status: now docs/process/roadmap/v<N>/
+app/how-its-built/roadmap.ts  # history in 01SCALE-V1-E0-54's status: now roadmap-v<N>.ts
+scripts/site/roadmap.py  # history in 01SCALE-V1-E0-54's status: now roadmap_v<N>.py
+DATA-MODEL.md  # a module README links every document type, including ones the module has none of (render.py, known issue)
+SCHEMA.md  # as above
+UI-COMPONENTS.md  # as above
+docs/services/identity/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/services/upload/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/services/extraction/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/services/review/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/services/payment/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/services/delivery/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/apps/docflow/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/apps/autorep/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 added them; rules in CORE-V1-E0-60)
+docs/process/issue-fields.json  # written by PR 3 of CORE-V1-E8-18 (npm run issue-fields)

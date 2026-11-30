@@ -1,6 +1,6 @@
 "use client";
 
-// @01scale/ui-extraction: LLM Extraction's components (docs/services/extraction/UI-COMPONENTS.md).
+// @01scale/ui-extraction: LLM Extraction's components (docs/services/extraction/v1/UI-COMPONENTS.md).
 // They work for any schema: labels come from field names. Confidence is shown by colour and by
 // words and numbers together, never colour alone.
 

@@ -1,7 +1,7 @@
 """Design content for the Identity service, version 1 (login with AWS Cognito).
 
 This file is the single source for that module's design. Running it writes
-docs/services/identity/README.md, API-SPEC.md and DATA-MODEL.md.
+docs/services/identity/v1/README.md, API-SPEC.md and DATA-MODEL.md.
 scripts/site/build_products.py reads the same data to write the remaining docs
 and the site's product page data, so the docs and the site cannot drift apart.
 
@@ -47,13 +47,13 @@ OVERVIEW = {
     ],
     "scope_out": [
         "Account page, change password from the account page, delete account (the Account management module)",
-        "API keys for AI agents (story MVP1-E0-06)",
-        "A branded sign-in page at auth.01scale.com (pending story MVP1-E1-07)",
-        "Sign in with Google (pending story MVP1-E1-08)",
+        "API keys for AI agents (story IDENTITY-V1-E1-10)",
+        "A branded sign-in page at auth.01scale.com (pending story IDENTITY-V1-E1-07)",
+        "Sign in with Google (pending story IDENTITY-V1-E1-08)",
         "Two-step verification",
         "Magic links, passkeys and anything else from version 2",
     ],
-    "stories": ["MVP1-E1-01", "MVP1-E1-02", "MVP1-E1-03", "MVP1-E1-04", "MVP1-E1-06"],
+    "stories": ["IDENTITY-V1-E1-01", "IDENTITY-V1-E1-02", "IDENTITY-V1-E1-03", "IDENTITY-V1-E1-04", "GATEWAY-V1-E1-06"],
 }
 
 FLOW = [
@@ -88,14 +88,14 @@ CLAIMS = [
     ("`iat`, `exp`", "Unix seconds; `exp` = `iat` + 300", "Issued at and expiry (5 minutes)"),
     ("`jti`", "A UUID", "Unique ID of this token, for logs"),
     ("`sid`", f"`{S1}`", "The session it came from"),
-    ("`auth`", "`session`", "How the caller authenticated: `session` here; `api_key` (Account management), `service` and `delegated` (Service access, `docs/services/identity/service-access`)"),
+    ("`auth`", "`session`", "How the caller authenticated: `session` here; `api_key` (Account management), `service` and `delegated` (Service access, `docs/services/identity/v1/service-access`)"),
     ("`scopes`", '`["*"]`', "What the caller may do; a browser session has full access to the user's own data"),
     ("`is_admin`", "`false`", "Whether admin-only endpoints are allowed"),
 ]
 
 ENDPOINTS = [
     {
-        "id": "auth-login", "method": "GET", "path": f"{BASE}/auth/login", "access": "Public", "story": "MVP1-E1-02",
+        "id": "auth-login", "method": "GET", "path": f"{BASE}/auth/login", "access": "Public", "story": "IDENTITY-V1-E1-02",
         "title": "Start sign-in or sign-up",
         "summary": "Redirects the browser to Cognito's hosted page. This is a link the browser follows, not a call made from code.",
         "params": [
@@ -118,7 +118,7 @@ ENDPOINTS = [
         "response": "HTTP/1.1 302 Found\nLocation: https://01scale.auth.us-east-1.amazoncognito.com/oauth2/authorize?response_type=code&client_id=4h8example2k&redirect_uri=https%3A%2F%2F01scale.com%2Fapi%2Fidentity%2Fv1%2Fauth%2Fcallback&scope=openid+email&state=Zk3...&nonce=p9Q...&code_challenge=E9M...&code_challenge_method=S256\nSet-Cookie: __Host-01s_login=eyJhbGciOiJkaXIi...; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax",
     },
     {
-        "id": "auth-callback", "method": "GET", "path": f"{BASE}/auth/callback", "access": "Public", "story": "MVP1-E1-03",
+        "id": "auth-callback", "method": "GET", "path": f"{BASE}/auth/callback", "access": "Public", "story": "IDENTITY-V1-E1-03",
         "title": "Finish sign-in",
         "summary": "Cognito sends the browser here after the user signs in. Identity checks the response, creates the user if new, and creates the session.",
         "params": [
@@ -132,7 +132,7 @@ ENDPOINTS = [
             "Validates the ID token: signature against Cognito's keys, issuer, audience (the client ID), expiry, and `nonce`.",
             "Requires `email_verified` to be true, and an email of at most 254 characters (the longest a mail server accepts). Both are checked before anything is stored.",
             "Finds the user by `cognito_sub`. If none exists, creates one and records `auth.signup`.",
-            "Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story MVP1-E1-04).",
+            "Revokes that user's sessions created before the token's `auth_time` when the password was just reset (story IDENTITY-V1-E1-04).",
             "Creates a session, sets `__Host-01s_session`, deletes `__Host-01s_login`, records `auth.signin` and redirects to `return_to`.",
             "Cognito's tokens are used once here and then discarded. They are never stored or sent to the browser.",
             "On any failure, a browser (a request that accepts `text/html`) is redirected to the friendly page `/sign-in-error?code=<code>`, which explains the problem in plain language with one button to start again. Any other client, such as an app or an AI agent, gets the `application/problem+json` error below.",
@@ -154,7 +154,7 @@ ENDPOINTS = [
         "response": "HTTP/1.1 302 Found\nLocation: /documents\nSet-Cookie: __Host-01s_session=q3ZxT0m8Jd1sV5nH2bK7wY4cR9uE6aLpF0gI3oXtNzM; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=Lax\nSet-Cookie: __Host-01s_login=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax",
     },
     {
-        "id": "session", "method": "GET", "path": f"{BASE}/session", "access": "Signed in", "story": "MVP1-E1-03",
+        "id": "session", "method": "GET", "path": f"{BASE}/session", "access": "Signed in", "story": "IDENTITY-V1-E1-03",
         "title": "Who am I",
         "summary": "Returns the signed-in user and when the session ends. Apps call this to decide whether to show Sign in or the user's email.",
         "params": [("__Host-01s_session", "cookie", "string", "Yes", "43 base64url characters; must match a session that is not revoked and not expired.", "The session token. Sent by the browser automatically.")],
@@ -168,7 +168,7 @@ ENDPOINTS = [
         "response": json.dumps({"user": {"id": U1, "email": "priya@example.com"}, "session": {"id": S1, "expires_at": "2026-11-23T09:14:07Z"}, "auth": "session", "scopes": ["*"]}, indent=2),
     },
     {
-        "id": "auth-logout", "method": "POST", "path": f"{BASE}/auth/logout", "access": "Signed in", "story": "MVP1-E1-03",
+        "id": "auth-logout", "method": "POST", "path": f"{BASE}/auth/logout", "access": "Signed in", "story": "IDENTITY-V1-E1-03",
         "title": "Sign out",
         "summary": "Ends the current session and returns the address that also signs the user out of Cognito.",
         "params": [
@@ -189,7 +189,7 @@ ENDPOINTS = [
         "response": json.dumps({"logout_url": "https://01scale.auth.us-east-1.amazoncognito.com/logout?client_id=4h8example2k&logout_uri=https%3A%2F%2F01scale.com%2F"}, indent=2),
     },
     {
-        "id": "token", "method": "POST", "path": f"{BASE}/token", "access": "Service", "story": "MVP1-E1-03",
+        "id": "token", "method": "POST", "path": f"{BASE}/token", "access": "Service", "story": "IDENTITY-V1-E1-03",
         "title": "Exchange a session for an access token",
         "summary": "Called only by the gateway. Turns the session token from the browser's cookie into a 5-minute access token that the other services accept.",
         "params": [
@@ -211,7 +211,7 @@ ENDPOINTS = [
         "response": json.dumps({"access_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImsyMDI2LTExIn0.eyJpc3MiOiJodHRwczovLzAxc2NhbGUuY29tL2FwaS9pZGVudGl0eS92MSIsInN1YiI6IjAxOTNhNWIyLi4uIn0.MEUCIQ...", "token_type": "Bearer", "expires_in": 300}, indent=2),
     },
     {
-        "id": "jwks", "method": "GET", "path": f"{BASE}/jwks", "access": "Public", "story": "MVP1-E1-03",
+        "id": "jwks", "method": "GET", "path": f"{BASE}/jwks", "access": "Public", "story": "IDENTITY-V1-E1-03",
         "title": "Public keys",
         "summary": "The public keys that verify access tokens. Every service fetches this once and caches it.",
         "params": [],
@@ -237,9 +237,9 @@ ERROR_SAMPLE = json.dumps({
 }, indent=2)
 
 NO_ENDPOINT = [
-    ("Forgot and reset password (MVP1-E1-04)", "Handled entirely on Cognito's hosted page, which answers the same way whether or not the account exists. On the next sign-in, Identity revokes that user's older sessions."),
-    ("Route protection (MVP1-E1-06)", "Not an Identity endpoint. The gateway redirects signed-out visitors to `/auth/login` with `return_to` set, returns `401` for API calls without a session, and each service returns `404` for another user's data."),
-    ("Health and contract", "Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (MVP1-E0-05)."),
+    ("Forgot and reset password (IDENTITY-V1-E1-04)", "Handled entirely on Cognito's hosted page, which answers the same way whether or not the account exists. On the next sign-in, Identity revokes that user's older sessions."),
+    ("Route protection (GATEWAY-V1-E1-06)", "Not an Identity endpoint. The gateway redirects signed-out visitors to `/auth/login` with `return_to` set, returns `401` for API calls without a session, and each service returns `404` for another user's data."),
+    ("Health and contract", "Like every service, Identity also serves `GET /health` and `GET /openapi.json` from the service template (SERVICEKIT-V1-E0-05)."),
 ]
 
 TABLES = [
@@ -422,7 +422,7 @@ OPEN_QUESTIONS = [
 DECISIONS = [
     ("Failed sign-in in a browser", "A browser is sent to a friendly page that explains the problem and offers one button to start again. Apps and AI agents still get the error with its code."),
     ("Session length", "7 days from sign-in, not extended by use."),
-    ("Several ways to sign in for one person", "Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`MVP1-E1-08`), which moves the data then."),
+    ("Several ways to sign in for one person", "Version 1 keeps one Cognito ID on the user. A separate table of logins arrives with Sign in with Google (`IDENTITY-V1-E1-08`), which moves the data then."),
     ("An email longer than 254 characters", "Sign-in checks it before saving and returns the error `email_not_supported`, instead of failing on the database's own check."),
 ]
 
@@ -439,13 +439,13 @@ def is_json(s):
     return s.lstrip().startswith("{")
 
 
-os.makedirs("docs/services/identity", exist_ok=True)
+os.makedirs("docs/services/identity/v1", exist_ok=True)
 HEAD = f"> **{OVERVIEW['version']}.** Status: {OVERVIEW['status'].lower()}. Stories: " + ", ".join(f"`{s}`" for s in OVERVIEW["stories"]) + ".\n"
 
 readme = f"""# Identity service — developer guide
 
 {HEAD}
-This guide covers **login only**, as it works in version 1 with AWS Cognito. The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md), and the [AWS setup](../../infra/cognito.md). The same content is on the site at `/products/login-using-aws/readme`.
+This guide covers **login only**, as it works in version 1 with AWS Cognito. The other documents for this service: [user journeys](USER-JOURNEYS.md), [UI components](UI-COMPONENTS.md), [API specification](API-SPEC.md), [data model](DATA-MODEL.md), [schema](SCHEMA.md), and the [AWS setup](../../../infra/cognito.md). The same content is on the site at `/products/login-using-aws/readme`.
 
 ## What this service is
 
@@ -520,9 +520,9 @@ Set as environment variables on the Identity service's own Vercel project. Secre
 
 {chr(10).join('- ' + q for q in OPEN_QUESTIONS)}
 """
-open("docs/services/identity/README.md", "w").write(readme)
+open("docs/services/identity/v1/README.md", "w").write(readme)
 
-spec = [f"# Identity service — API specification\n\n{HEAD}\nLogin endpoints only. Base address: `https://01scale.com{BASE}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/architecture/API-DESIGN.md`](../../architecture/API-DESIGN.md).\n"]
+spec = [f"# Identity service — API specification\n\n{HEAD}\nLogin endpoints only. Base address: `https://01scale.com{BASE}`. Shared rules for every 01scale API (errors, versioning, tracing) are in [`docs/platform/architecture/API-DESIGN.md`](../../../platform/architecture/API-DESIGN.md).\n"]
 spec.append("## Conventions\n\n" + table(["Topic", "Rule"], [
     ("Format", "JSON responses, `snake_case` names, ISO 8601 UTC timestamps."),
     ("Errors", "`application/problem+json` with `type`, `title`, `status`, `detail`, `code` and `request_id`. Branch on `code`, never on the text."),
@@ -549,9 +549,9 @@ for e in ENDPOINTS:
     spec.append("\n".join(s))
 spec.append("## Behaviour with no endpoint of its own\n\n" + table(["Topic", "How it works"], NO_ENDPOINT) + "\n")
 spec.append("## Constraints at the API level\n\n" + "\n".join(f"- {r}" for r in list(RULES.values())[0]) + "\n")
-open("docs/services/identity/API-SPEC.md", "w").write("\n".join(spec))
+open("docs/services/identity/v1/API-SPEC.md", "w").write("\n".join(spec))
 
-dm = [f"# Identity service — data model\n\n{HEAD}\nOnly the tables login uses, all in the `identity` schema. No other service can read them; other services refer to a user by `id` only. Shared database rules are in [`docs/architecture/DATABASE-DESIGN.md`](../../architecture/DATABASE-DESIGN.md).\n"]
+dm = [f"# Identity service — data model\n\n{HEAD}\nOnly the tables login uses, all in the `identity` schema. No other service can read them; other services refer to a user by `id` only. Shared database rules are in [`docs/platform/architecture/DATABASE-DESIGN.md`](../../../platform/architecture/DATABASE-DESIGN.md).\n"]
 dm.append("""## Diagram
 
 ```mermaid
@@ -596,6 +596,6 @@ dm.append(f"## Other tables in this schema\n\n{OTHER_TABLES}\n")
 for title, rules in list(RULES.items())[1:]:
     dm.append(f"## Constraints at the {title[0].lower() + title[1:]}\n\n" + "\n".join(f"- {r}" for r in rules) + "\n")
 dm.append("## What is deliberately not stored\n\n- Passwords: they live only in Cognito.\n- Cognito's ID, access and refresh tokens: used once at the callback and discarded.\n- The session token itself: only its hash.\n- Access tokens: they are verified by signature, never looked up.\n")
-open("docs/services/identity/DATA-MODEL.md", "w").write("\n".join(dm))
+open("docs/services/identity/v1/DATA-MODEL.md", "w").write("\n".join(dm))
 
 print("endpoints", len(ENDPOINTS), "tables", len(TABLES))

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { serviceHref } from "./apps";
 import { DiagramNode as Agent, Down, type Accent } from "./app-diagram";
 
-// AutoRep V1 at a glance (AUTOREP-E6-03): laid out like Nikhil's reference image, with content from
-// docs/prd/AUTOREP-PRD.md. Where the two differed, the PRD wins: no vector database in V1, the
+// AutoRep V1 at a glance (AUTOREP-V1-E6-03): laid out like Nikhil's reference image, with content from
+// docs/apps/autorep/v1/PRD.md. Where the two differed, the PRD wins: no vector database in V1, the
 // Researcher uses web search, the Critic + risk router + Publisher replace an auto-posting agent.
 
 const steps = ["Analyse", "Research", "Draft", "Critique", "Route", "Publish"];

@@ -12,6 +12,8 @@ import { roadmap as v5 } from "./roadmap-v5";
 import RoadmapV5View from "./roadmap-v5-view";
 import { roadmap as v6 } from "./roadmap-v6";
 import RoadmapV6View from "./roadmap-v6-view";
+import { roadmap as v7 } from "./roadmap-v7";
+import RoadmapV7View from "./roadmap-v7-view";
 
 // The roadmap's versions (Nikhil, 26 Nov 2026): each version is frozen once the next one starts,
 // with its own document, script, data and view, so the evolution from one to the next can be
@@ -85,11 +87,21 @@ export const roadmapVersions: Version[] = [
     slug: "v6",
     label: "v6",
     title: "Product work ready two sprints ahead, and no idle months",
-    status: "Current",
+    status: "Frozen 28 Nov 2026",
     adds: v6.version.adds,
     gaps: v6.version.gaps,
     decisions: ["Environments and staging are planned with the foundation, not last.", "Business readiness is prepared on staging, not on the finished product.", "Product manager work is ready two sprints ahead; product stories run in sprints and can roll over without limit.", "The cost of a plan adds tokens.", "Product management and cost tooling is part of the plan."],
     View: RoadmapV6View,
+  },
+  {
+    slug: "v7",
+    label: "v7",
+    title: "Every story in two phases, and the work done so far",
+    status: "Current, started 29 Nov 2026",
+    adds: v7.version.adds,
+    gaps: v7.version.gaps,
+    decisions: ["Every story has two sizes, product and engineering; the product phase is ready two sprints before engineering starts.", "The work done so far is shown, week by week, from 9 Nov 2026.", "New stories planned: MCP fundamentals and each service's MCP design, API keys, pre-requisites and more go-live epics.", "Hypercare waits for business readiness as well as go-live.", "Tokens per story come from done stories of the same size, at Claude API prices."],
+    View: RoadmapV7View,
   },
 ];
 

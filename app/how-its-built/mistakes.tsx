@@ -1,11 +1,20 @@
 import type { ReactNode } from "react";
 import { costs } from "./costs";
+import { humanCosts } from "./human-costs";
 
-// Expensive Mistakes (MVP1-E0-46): one short article per mistake, each no longer than one A4 page.
+// Expensive Mistakes (01SCALE-V1-E0-46): one short article per mistake, each no longer than one A4 page.
 // Every figure comes from costs.mistakes, which `npm run costs` works out from the token ledger.
 
 const REPO = "https://github.com/founder2863/01scale.com";
 const m = costs.mistakes;
+const n = m.namedByPhase;
+// What a human team would have spent on the rename (CORE-V1-E0-44), from `npm run human-costs`.
+// What a human team would have spent on both renames (CORE-V1-E0-44 and CORE-V1-E0-57), from `npm run human-costs`.
+const renames = humanCosts.stories.filter((story) => story.id === "CORE-V1-E0-44" || story.id === "CORE-V1-E0-57");
+const renameDays = renames.reduce((sum, story) => sum + (story.personDays ?? 0), 0);
+const renameHumanCost = renames.reduce((sum, story) => sum + (story.cost ?? 0), 0);
+const millions = (tokens: number) => `${(tokens / 1e6).toFixed(1)}M`;
+const dollars = (value: number | null | undefined) => (value == null ? "not estimated" : `$${value.toLocaleString("en-US")}`);
 const usd = (value: number | null) => (value === null ? "pending" : `$${value.toFixed(2)}`);
 
 export type Mistake = {
@@ -125,7 +134,7 @@ export const mistakes: Mistake[] = [
         ),
       },
     ],
-    links: [{ label: "Home page stories (MVP1-E0-36 to E0-42)", href: `${REPO}/blob/main/docs/epics/MVP1-EPICS.md` }],
+    links: [{ label: "Home page stories (01SCALE-V1-E0-36 to 01SCALE-V1-E0-42)", href: `${REPO}/blob/main/docs/01scale/v1/EPICS.md` }],
   },
   {
     slug: "the-cold-cache-tax",
@@ -232,6 +241,112 @@ export const mistakes: Mistake[] = [
     links: [
       { label: "Pull request #119", href: `${REPO}/pull/119` },
       { label: "Pull request #121", href: `${REPO}/pull/121` },
+    ],
+  },
+  {
+    slug: "named-by-phase",
+    title: "Named by phase, not by product",
+    oneLine: "I numbered the work by release phase and filed documents by type; making each product the unit took two renames in one day.",
+    cost: `${millions(n.tokens)} tokens, ${usd(n.total)}; about ${dollars(renameHumanCost)} for a human team`,
+    sections: [
+      {
+        heading: "What happened",
+        body: (
+          <>
+            <p>
+              From the first day, stories were named after the release they belonged to, MVP1-E3-02 or
+              MVP2-E8-01, and documents were filed by type: every PRD in one folder, every epics file in
+              another, a decision log per epic number. But 01scale is built as products, each with its
+              own versions. A phase ID says when, not what.
+            </p>
+            <p>
+              On 22 November I decided to put the product and version in every ID and folder. I built it
+              on 28 November: 229 stories, 32 epics, 92 documents moved, 206 files rewritten and all 180
+              GitHub issues, now two levels, an issue per epic with its stories as sub-issues. That first
+              rename still treated the six platform services as one product, SVC. Reviewing it the same
+              afternoon, I made each service and each core component a product of its own, with its own
+              folders and versions: a second rename of 108 stories, 20 epics and 54 issues, hours after the
+              first.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "What it cost",
+        body: (
+          <p>
+            Deciding the first rename cost {usd(n.decide)}, and {usd(n.decideAfterBreak)} of that came from
+            two requests sent after a long break (see <em>The cold-cache tax</em>). Doing it cost{" "}
+            {usd(n.first)}; the second rename cost {usd(n.second)}. In all, {usd(n.total)} for{" "}
+            {millions(n.tokens)} tokens, most of them conversation re-read from the cache. A human team
+            would have needed about {renameDays} person-days for the two changes, about{" "}
+            {dollars(renameHumanCost)} at an assumed {dollars(humanCosts.rate.usdPerPersonDay)} per
+            person-day. Waiting cost too: between the decision and the build, the issues grew from 85 to
+            180 and the references from 2,359 to 3,010, and the estimate rose from $12–25 to $25–45. And
+            it leaves a seam: thousands of old IDs stay in frozen roadmap versions and merged pull
+            requests, linked to the new ones by a map file.
+          </p>
+        ),
+      },
+      {
+        heading: "Why it happened",
+        body: (
+          <>
+            <p>
+              My product thinking evolved. As a platform product manager, I changed the naming strategy
+              as the product strategy changed: first a release plan in phases, then a platform with layers
+              (Core, then services, then apps), with the site as a product of its own. I could have
+              thought about naming conventions at the beginning, and avoided this expensive rework. An ID
+              is repeated by every document, issue, script and page that mentions the work, so changing
+              it later means changing all of them.
+            </p>
+            <p>The decisions that caused it:</p>
+            <ul className="plain-list">
+              <li>
+                <strong>IDs by phase.</strong> The first rule was &quot;MVP1-E3-02 = MVP1, epic 3, story 2&quot;.
+                It named the release, not the product, so every product decision later meant a rename.
+              </li>
+              <li>
+                <strong>Documents by type.</strong> PRDs, epics and decision logs each had their own folder,
+                and one epics file held the stories of every service, the site and DocFlow. Nothing showed
+                which product a file belonged to.
+              </li>
+              <li>
+                <strong>Decided, then left waiting.</strong> The rename was decided on 22 November and built
+                six days later. Every day of new work in between added references to change.
+              </li>
+              <li>
+                <strong>A half-step.</strong> The first rename grouped the six services as one release, SVC,
+                although the architecture already said each service is released, demoed and marketed on its
+                own. The naming did not follow my own principle, so it was redone the same day.
+              </li>
+              <li>
+                <strong>Shared documents named after one app.</strong> The eval plan was titled &quot;LLM outputs
+                in DocFlow&quot;, though nearly all of it belongs to LLM Extraction, and the architecture sat
+                outside the platform&apos;s folder.
+              </li>
+            </ul>
+          </>
+        ),
+      },
+      {
+        heading: "What I do now",
+        body: (
+          <ul className="plain-list">
+            <li>Decide the products and their layers first, then name the work after them: an ID says which product and version, never when it ships.</li>
+            <li>Check a naming or folder rule against the architecture&apos;s principles before applying it: if each service ships on its own, it is named on its own.</li>
+            <li>Write the naming rules down as a requirement, once, in the lowest layer, so every product follows the same rules.</li>
+            <li>Once a rename is decided, do it straight away: every day of new work adds references to change.</li>
+            <li>Rename by script, with a map from every old ID to its final one, and leave history as it was written.</li>
+          </ul>
+        ),
+      },
+    ],
+    links: [
+      { label: "Naming conventions (Platform Core PRD §4)", href: `${REPO}/blob/main/docs/platform/core/shared/v1/PRD.md` },
+      { label: "First rename, pull request #273", href: `${REPO}/pull/273` },
+      { label: "Second rename, pull request #275", href: `${REPO}/pull/275` },
+      { label: "Old to new IDs", href: `${REPO}/blob/main/docs/process/id-map.json` },
     ],
   },
 ];
