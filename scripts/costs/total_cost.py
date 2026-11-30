@@ -70,6 +70,7 @@ def main():
     rates_cfg = json.load(open(MODEL, encoding="utf-8"))["rates_usd_per_person_day"]
     pm_rate = rates_cfg["product_manager"]["rate"]
     eng_rate = rates_cfg["engineer"]["rate"]
+    epic_names = products.epic_names()
     # Every story the roadmap knows, with its estimates.
     # Roadmap v1 to v6 are frozen with the old IDs (MVP1-E3-02): read them under today's IDs.
     known = {products.new_id(s["id"]): s for g in roadmap["groups"] for r in g["rows"] for s in r["stories"]}
@@ -85,6 +86,7 @@ def main():
         basis = "two sizes"
         built.append({
             "id": s["id"], "title": s["title"], "size": s["size"], "issue": s["issue"],
+            "epic": s["id"].rsplit("-", 1)[0],
             "productDays": product, "devDays": dev,
             "cost": round(product * pm_rate + dev * eng_rate),
             "tokenCost": s.get("tokenCost"), "basis": basis,
@@ -103,7 +105,6 @@ def main():
     # team total also pays for idle days.
     tk_rate = cost["tokens"]["ratePerPersonDay"]
     tmodel = rmodel["tokens"]
-    epic_names = products.epic_names()
     by_story = []
     for sid in sorted(planned):
         st = known.get(sid)
@@ -142,6 +143,7 @@ def main():
                     "title": re.sub(r"^# Roadmap v\d+:\s*", "", open(f"docs/process/roadmap/{slug}/ROADMAP.md",
                                                                        encoding="utf-8").readline().strip())},
         "rates": {"productManager": pm_rate, "engineer": eng_rate},
+        "epicNames": epic_names,
         "soFar": {
             "tokensSpent": spent,
             "tokensPending": pending,

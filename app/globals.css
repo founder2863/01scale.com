@@ -4506,3 +4506,84 @@ section[id] {
     display: none;
   }
 }
+
+/* Cost tables at the epic level (Nikhil on PR #363): a heading row per product group, one row per
+   epic that opens to show its stories, and a subtotal per group. */
+.epic-table .epic-group th {
+  padding-top: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-align: left;
+}
+
+.epic-table .epic-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.epic-table .epic-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.epic-table .epic-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.epic-table .epic-story th {
+  padding-left: 28px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.epic-table .epic-subtotal th,
+.epic-table .epic-subtotal td {
+  font-weight: 700;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 719px) {
+  .epic-table .epic-group {
+    border: 0;
+    background: none;
+    padding: 12px 0 0;
+  }
+
+  .epic-table .epic-story {
+    margin-left: 16px;
+  }
+
+  .epic-table .epic-story th {
+    padding-left: 0;
+  }
+
+  .epic-table .epic-subtotal td,
+  .epic-table .epic-subtotal th {
+    border-top: 0;
+  }
+}
+
+/* Token Costs by epic: a heading and a total per product group (Nikhil on PR #363). */
+.token-grid .grid-group th {
+  padding-top: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.token-grid .grid-subtotal th,
+.token-grid .grid-subtotal td {
+  font-weight: 700;
+}

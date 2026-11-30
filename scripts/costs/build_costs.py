@@ -362,6 +362,7 @@ def main():
     # PR #363): the same figures as the Token Costs table, by the classification in token-classes.json
     # (per request phase tags from CORE-V1-E8-18's PR 3 on).
     for s in stories:
+        s["epic"] = epic_of(s["key"], classes)  # the epic row it rolls up to (Nikhil on PR #363)
         for side in SIDES:
             mine = next((x for x in sides[side]["stories"] if x["key"] == s["key"]), None)
             s[f"{side}Tokens"] = mine["tokens"] if mine else 0
@@ -385,6 +386,7 @@ def main():
         "scaffoldingTotals": scaffolding_totals,
         "totals": totals,
         "scaffoldingBySide": side_scaffolding,
+        "epicNames": {**products.epic_names(), **EXTRA_ROWS},
         "totalsBySide": side_totals,
         "byKind": by_kind,
         "mistakes": mistakes,

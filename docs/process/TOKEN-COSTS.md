@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-11-30. 327 requests across 12 session(s). Total **$537.90** for 1,246.3 million tokens.
+Updated 2026-11-30. 328 requests across 12 session(s). Total **$540.69** for 1,256.7 million tokens.
 
 ## Per story
 
@@ -66,10 +66,10 @@ Updated 2026-11-30. 327 requests across 12 session(s). Total **$537.90** for 1,2
 | CORE-V1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost | 1 | 13.82M | $3.70 | $0.00 | $3.70 | 100% |
 | CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected | 3 | 35.44M | $3.41 | $5.49 | $8.90 | 37% |
 | CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected | 4 | 17.61M | $4.34 | $2.26 | $6.60 | 62% |
-| CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 16 | 88.00M | $24.89 | $3.74 | $28.63 | 86% |
+| CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 17 | 98.41M | $24.89 | $6.53 | $31.42 | 77% |
 | 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 4 | 26.03M | $1.85 | $2.54 | $4.39 (part pending) | 34% |
 | CORE-V1-E0-57 · One product folder per service and core component | 3 | 22.85M | $9.02 | $0.00 | $9.02 | 100% |
-| **Total** | **207** | **1014.74M** | **$277.14** | **$155.29** | **$432.43** (part pending) | **66%** |
+| **Total** | **208** | **1025.15M** | **$277.14** | **$158.08** | **$435.22** (part pending) | **65%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -90,7 +90,7 @@ Each ledger row counts toward Product, Engineering or both (`docs/process/token-
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CORE-V1-E0 · Foundation | 123.3M | $36.66 | $26.32 | $62.98 | $17.24 | 161.3M | $67.34 | $19.63 | $86.97 | $97.44 | $149.95 | $114.68 | $264.63 |
-| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 251.0M | $68.93 | $22.27 | $91.20 | $47.69 | — | — | — | — | $100.50 | $91.20 | $148.19 | $239.39 |
+| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 261.4M | $68.93 | $25.06 | $93.99 | $47.69 | — | — | — | — | $100.50 | $93.99 | $148.19 | $242.18 |
 | GATEWAY-V1-E0 · Foundation | — | — | — | — | $3.04 | — | — | — | — | $24.36 | — | $27.40 | $27.40 |
 | GATEWAY-V1-E1 · Route protection | — | — | — | — | $1.02 | — | — | — | — | $9.14 | — | $10.16 | $10.16 |
 | SERVICEKIT-V1-E0 · Foundation | 1.0M | $0.71 | $0.00 | $0.71 | $6.10 | 0.3M | $0.24 | $0.00 | $0.24 | $97.45 | $0.95 | $103.55 | $104.50 |
@@ -118,15 +118,15 @@ Each ledger row counts toward Product, Engineering or both (`docs/process/token-
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 19.1M | $3.68 | $0.00 | $3.68 | — | — | — | — | — | — | $3.68 | — | $3.68 |
 | AutoRep V1 | 7.6M | $1.60 | $0.92 | $2.52 | — | 8.6M | $1.75 | $0.00 | $1.75 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 134.6M | — | — | $66.04 | — | 97.0M | — | — | $39.43 | — | $105.47 | — | $105.47 |
-| **Total** | 758.5M | $163.17 | $89.80 | $319.04 | $439.53 | 487.8M | $113.96 | $65.50 | $218.86 | $1,498.28 | $537.90 | $1,937.81 | $2,475.71 |
+| Pre-requisites | 134.6M | — | — | $66.05 | — | 97.0M | — | — | $39.42 | — | $105.47 | — | $105.47 |
+| **Total** | 768.9M | $163.17 | $92.59 | $321.84 | $439.53 | 487.8M | $113.96 | $65.50 | $218.86 | $1,498.28 | $540.70 | $1,937.81 | $2,478.51 |
 
 ## Totals
 
-- Build $277.14, rework $155.29, scaffolding $105.47.
-- Token yield across stories (build ÷ build + rework): 66%.
+- Build $277.14, rework $158.08, scaffolding $105.47.
+- Token yield across stories (build ÷ build + rework): 65%.
 - 17 pending request(s) were never priced by the tool; estimated at about $14.03 from their measured tokens at list prices (an upper bound), not included in the totals above.
-- Share of all tokens that went into kept story work: 54%.
+- Share of all tokens that went into kept story work: 53%.
 
 ## Definitions
 

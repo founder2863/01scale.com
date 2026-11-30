@@ -1,4 +1,5 @@
 import { costs } from "./costs";
+import { groupByEpic } from "./epic-groups";
 
 // Token Costs by epic (CORE-V1-E8-16, Nikhil's layout of 27 Nov 2026): one row per epic, then the
 // pre-requisites and the total. Product and Engineering each have Actuals and Projected, each with
@@ -19,6 +20,28 @@ function mtok(value: number | null | undefined) {
 }
 
 const SIDES = ["product", "engineering"] as const;
+
+// The sum of several epic rows, for a product group's subtotal (Nikhil on PR #363). A part with no
+// data in any row stays "—".
+function addUp(key: string, name: string, rows: Row[]): Row {
+  const add = (xs: (number | null | undefined)[]) => (xs.some((x) => x !== null && x !== undefined) ? xs.reduce<number>((a, x) => a + (x ?? 0), 0) : null);
+  const side = (s: (typeof SIDES)[number]): Cell => {
+    const actuals = rows.map((r) => r[s].actual).filter((a): a is NonNullable<Cell["actual"]> => a !== null);
+    return {
+      actual: actuals.length
+        ? { tokens: add(actuals.map((a) => a.tokens)) ?? 0, build: add(actuals.map((a) => a.build)), rework: add(actuals.map((a) => a.rework)), total: add(actuals.map((a) => a.total)) ?? 0 }
+        : null,
+      projected: add(rows.map((r) => r[s].projected)),
+    };
+  };
+  return {
+    key,
+    name,
+    product: side("product"),
+    engineering: side("engineering"),
+    grand: { actual: add(rows.map((r) => r.grand.actual)), projected: add(rows.map((r) => r.grand.projected)), total: add(rows.map((r) => r.grand.total)) ?? 0 },
+  };
+}
 const PARTS = ["Tokens", "Build", "Rework", "Total"];
 
 function Cells({ row }: { row: Row }) {
@@ -46,6 +69,8 @@ function Cells({ row }: { row: Row }) {
 
 export function TokenGrid() {
   const { rows, prereq, total } = costs.split as unknown as { rows: Row[]; prereq: Row; total: Row };
+  // Epics grouped by product (Nikhil on PR #363); rows in no group (V2 stories) follow with the pre-requisites.
+  const { groups, other } = groupByEpic(rows, (r) => r.key);
   return (
     <section aria-labelledby="token-grid-title">
       <h3 className="section-subtitle" id="token-grid-title">
@@ -80,8 +105,25 @@ export function TokenGrid() {
               )}
             </tr>
           </thead>
+          {groups.map((g) => (
+            <tbody key={g.id}>
+              <tr className="grid-group">
+                <th scope="colgroup" colSpan={20} className="grid-epic">{g.label}</th>
+              </tr>
+              {g.epics.map(({ items: [row] }) => (
+                <tr key={row.key}>
+                  <th scope="row" className="grid-epic">{row.name}</th>
+                  <Cells row={row} />
+                </tr>
+              ))}
+              <tr className="grid-subtotal">
+                <th scope="row" className="grid-epic">{g.label} total</th>
+                <Cells row={addUp(`${g.id}-total`, `${g.label} total`, g.epics.map((e) => e.items[0]))} />
+              </tr>
+            </tbody>
+          ))}
           <tbody>
-            {[...rows, prereq].map((row) => (
+            {[...other, prereq].map((row) => (
               <tr key={row.key}>
                 <th scope="row" className="grid-epic">{row.name}</th>
                 <Cells row={row} />
@@ -100,8 +142,9 @@ export function TokenGrid() {
         Actuals are measured from the session record; each request counts toward Product,
         Engineering or both. Projected is the remaining stories of{" "}
         {costs.split.roadmap ? <a href={costs.split.roadmap.href}>roadmap {costs.split.roadmap.slug}</a> : "the latest roadmap"},
-        on the side of each story&apos;s owner; the roadmap gives one figure per story, so its tokens,
-        build and rework show —. Pre-requisites (work tied to no story) have no build or rework split,
+        each story&apos;s product phase on the Product side and its engineering phase on the Engineering
+        side; the roadmap gives one figure per phase, so its tokens, build and rework show —. Epics are
+        grouped by product, each group with its total. Pre-requisites (work tied to no story) have no build or rework split,
         so a side&apos;s Total is more than its Build plus Rework.
       </p>
     </section>
