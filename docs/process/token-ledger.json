@@ -282,7 +282,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 0,
+      "tool_total_usd": 3.2759,
       "rates_usd_per_million": {},
       "id": "09150571-095e-52c2-8def-665bc7902165",
       "splits": []
@@ -5376,12 +5376,28 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 5906091,
-      "output_tokens": 31229,
-      "cost_usd": null,
+      "tokens": 7459005,
+      "output_tokens": 37425,
+      "cost_usd": 3.2759,
       "phase": "mixed",
       "productShare": 0.5,
       "phaseNote": "asked how to split PR 3 and set the tagging rules (product); the tagging script, cost script, tests and skill (engineering)"
+    },
+    {
+      "session": "09150571",
+      "n": 2,
+      "ts": "2026-11-30T02:18:45.598Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Handoff of session 09150571 after PR #366 (3a) merged: last token costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 198673,
+      "output_tokens": 622,
+      "cost_usd": null,
+      "estimated_usd": 0.105,
+      "phase": "product"
     }
   ]
 }
