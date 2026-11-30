@@ -571,10 +571,18 @@ def token_projection(stories_by_id, needs, epics, model, done):
     stories = [{"id": sid, "productDays": per[st["product"]], "engineeringDays": per[st["engineering"]],
                 "personDays": per[st["product"]] + per[st["engineering"]]} for sid, st in epics.items()]
     alloc = model.get("token_allocation", {}).get("areas", {})
+    m = {(kind, field): human_costs.measured_by_phase(ledger, stories, alloc, field, (kind,))
+         for kind in ("build", "rework") for field in ("tokens", "output_tokens")}
     tokens = human_costs.measured_by_phase(ledger, stories, alloc, "tokens")
-    output = human_costs.measured_by_phase(ledger, stories, alloc, "output_tokens")
     mix, mix_tokens = input_mix(ledger)
     input_price = sum(mix[k] * price[k] for k in INPUT_KINDS)
+
+    def usd(toks, out):
+        return ((toks - out) * input_price + out * price["output"]) / 1e6
+
+    def got(kind, field, side, sid):
+        return (m[(kind, field)][side].get(sid, {}).get("cost") or 0)
+
     sizes = [z for z in ("XS", "S", "M", "L") if z in per]
     by_size = {}
     for side in ("product", "engineering"):
@@ -582,10 +590,14 @@ def token_projection(stories_by_id, needs, epics, model, done):
         for z in sizes:
             ids = [sid for sid, t in tokens[side].items()
                    if sid in done and (t["cost"] or 0) > 0 and epics[sid][side] == z]
-            if ids:
-                tk = sum(tokens[side][i]["cost"] for i in ids) / len(ids)
-                out = sum(output[side][i]["cost"] or 0 for i in ids) / len(ids)
-                rows[z] = {"stories": len(ids), "tokens": round(tk), "outputTokens": round(out), "basis": "average"}
+            if not ids:
+                continue
+            r = {"stories": len(ids), "basis": "average"}
+            for kind in ("build", "rework"):
+                tk = sum(got(kind, "tokens", side, i) for i in ids) / len(ids)
+                out = sum(got(kind, "output_tokens", side, i) for i in ids) / len(ids)
+                r[kind] = {"tokens": round(tk), "outputTokens": round(out), "usd": round(usd(tk, out), 4)}
+            rows[z] = r
         for i, z in enumerate(sizes):
             if z in rows:
                 continue
@@ -593,20 +605,28 @@ def token_projection(stories_by_id, needs, epics, model, done):
             if not smaller:
                 fail(f"no done story with a {side} size of {z} or smaller to project from")
             f = per[z] / per[smaller]
-            rows[z] = {"stories": 0, "tokens": round(rows[smaller]["tokens"] * f),
-                       "outputTokens": round(rows[smaller]["outputTokens"] * f), "basis": f"scaled from {smaller}"}
-        for z, r in rows.items():
-            r["usd"] = round(((r["tokens"] - r["outputTokens"]) * input_price + r["outputTokens"] * price["output"]) / 1e6, 4)
+            rows[z] = {"stories": 0, "basis": f"scaled from {smaller}"}
+            for kind in ("build", "rework"):
+                b = rows[smaller][kind]
+                rows[z][kind] = {"tokens": round(b["tokens"] * f), "outputTokens": round(b["outputTokens"] * f),
+                                 "usd": round(b["usd"] * f, 4)}
+        for r in rows.values():
+            r["tokens"] = r["build"]["tokens"] + r["rework"]["tokens"]
+            r["outputTokens"] = r["build"]["outputTokens"] + r["rework"]["outputTokens"]
+            r["usd"] = round(r["build"]["usd"] + r["rework"]["usd"], 4)
         by_size[side] = rows
     overhead = model["tokens"]["overhead"]
     by_story = {}
     for sid in needs:
         st = epics[sid]
-        sides = {side: (round(by_size[side][st[side]]["usd"] * (1 + overhead), 2) if st[side] != "none" else 0.0)
-                 for side in ("product", "engineering")}
-        toks = {side: (round(by_size[side][st[side]]["tokens"] * (1 + overhead)) if st[side] != "none" else 0)
-                for side in ("product", "engineering")}
-        by_story[sid] = {"usd": sides, "tokens": toks}
+        b = {"usd": {}, "tokens": {}, "build": {}, "rework": {}}
+        for side in ("product", "engineering"):
+            r = by_size[side][st[side]] if st[side] != "none" else None
+            b["tokens"][side] = round(r["tokens"] * (1 + overhead)) if r else 0
+            b["build"][side] = round(r["build"]["usd"] * (1 + overhead), 2) if r else 0.0
+            b["rework"][side] = round(r["rework"]["usd"] * (1 + overhead), 2) if r else 0.0
+            b["usd"][side] = round(b["build"][side] + b["rework"][side], 2)
+        by_story[sid] = b
     product = sum(b["usd"]["product"] for b in by_story.values())
     engineering = sum(b["usd"]["engineering"] for b in by_story.values())
     so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])

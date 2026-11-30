@@ -914,19 +914,19 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 21,
-      "buildTokens": 88345181,
-      "reworkTokens": 9798805,
+      "requests": 22,
+      "buildTokens": 89385552,
+      "reworkTokens": 13350992,
       "buildCost": 28.16,
       "reworkCost": 1.47,
       "totalCost": 29.63,
-      "yield": 90,
+      "yield": 87,
       "pending": true,
       "sharedFrom": [],
       "epic": "CORE-V1-E8",
-      "productTokens": 51356522,
+      "productTokens": 52396893,
       "productCost": 18.75,
-      "engineeringTokens": 46787464,
+      "engineeringTokens": 50339651,
       "engineeringCost": 10.89
     },
     {
@@ -1647,8 +1647,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 354,
-    "tokens": 1072227217,
+    "requests": 355,
+    "tokens": 1076819775,
     "buildCost": 290.97,
     "reworkCost": 154.54,
     "cost": 445.52,
@@ -1699,17 +1699,17 @@ export const costs = {
     "cost": 106.27
   },
   "totals": {
-    "requests": 341,
-    "tokens": 1307192384,
+    "requests": 342,
+    "tokens": 1311784942,
     "cost": 551.79,
     "buildCost": 290.97,
     "reworkCost": 154.54,
     "scaffoldingCost": 106.27,
     "storyYield": 67,
     "overallYield": 55,
-    "pendingRequests": 30,
-    "pendingEstimate": 18.72,
-    "pendingEstimated": 24
+    "pendingRequests": 31,
+    "pendingEstimate": 20.07,
+    "pendingEstimated": 25
   },
   "scaffoldingBySide": {
     "product": {
@@ -1760,11 +1760,11 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 648722644,
+      "tokens": 649763015,
       "cost": 345.41
     },
     "engineering": {
-      "tokens": 658469741,
+      "tokens": 662021928,
       "cost": 206.38
     }
   },
@@ -1823,7 +1823,12 @@ export const costs = {
             "rework": 32.07,
             "total": 97.37
           },
-          "projected": 8.63
+          "projected": 8.63,
+          "projectedParts": {
+            "tokens": 24788965,
+            "build": 5.67,
+            "rework": 2.96
+          }
         },
         "engineering": {
           "actual": {
@@ -1832,7 +1837,12 @@ export const costs = {
             "rework": 14.11,
             "total": 54.46
           },
-          "projected": 22.36
+          "projected": 22.36,
+          "projectedParts": {
+            "tokens": 65368328,
+            "build": 13.32,
+            "rework": 9.04
+          }
         },
         "grand": {
           "actual": 151.83,
@@ -1845,21 +1855,31 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 121366962,
+            "tokens": 122407334,
             "build": 42.34,
             "rework": 13.73,
             "total": 56.07
           },
-          "projected": 22.81
+          "projected": 22.81,
+          "projectedParts": {
+            "tokens": 66256418,
+            "build": 15.2,
+            "rework": 7.61
+          }
         },
         "engineering": {
           "actual": {
-            "tokens": 139808472,
+            "tokens": 143360660,
             "build": 29.87,
             "rework": 6.26,
             "total": 36.13
           },
-          "projected": 36.26
+          "projected": 36.26,
+          "projectedParts": {
+            "tokens": 112192941,
+            "build": 24.55,
+            "rework": 11.71
+          }
         },
         "grand": {
           "actual": 92.2,
@@ -1877,11 +1897,21 @@ export const costs = {
             "rework": 0.0,
             "total": 0.36
           },
-          "projected": 1.68
+          "projected": 1.68,
+          "projectedParts": {
+            "tokens": 4730259,
+            "build": 1.08,
+            "rework": 0.6
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 5.59
+          "projected": 5.59,
+          "projectedParts": {
+            "tokens": 16342082,
+            "build": 3.33,
+            "rework": 2.26
+          }
         },
         "grand": {
           "actual": 0.36,
@@ -1894,11 +1924,21 @@ export const costs = {
         "name": "GATEWAY-V1-E1 · Route protection",
         "product": {
           "actual": null,
-          "projected": 0.49
+          "projected": 0.49,
+          "projectedParts": {
+            "tokens": 1537146,
+            "build": 0.38,
+            "rework": 0.11
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 4.08
+          "projected": 4.08,
+          "projectedParts": {
+            "tokens": 12839241,
+            "build": 2.95,
+            "rework": 1.13
+          }
         },
         "grand": {
           "actual": null,
@@ -1916,11 +1956,21 @@ export const costs = {
             "rework": 0.0,
             "total": 0.59
           },
-          "projected": 3.15
+          "projected": 3.15,
+          "projectedParts": {
+            "tokens": 9341697,
+            "build": 2.22,
+            "rework": 0.93
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 30.2
+          "projected": 30.2,
+          "projectedParts": {
+            "tokens": 87611303,
+            "build": 24.55,
+            "rework": 5.65
+          }
         },
         "grand": {
           "actual": 0.59,
@@ -1933,11 +1983,17 @@ export const costs = {
         "name": "SVC-V1-E9 · Go-live and operations for developers",
         "product": {
           "actual": null,
-          "projected": 3.59
+          "projected": 3.59,
+          "projectedParts": {
+            "tokens": 10598188,
+            "build": 2.43,
+            "rework": 1.16
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "grand": {
           "actual": null,
@@ -1955,7 +2011,12 @@ export const costs = {
             "rework": 25.53,
             "total": 36.22
           },
-          "projected": 5.11
+          "projected": 5.11,
+          "projectedParts": {
+            "tokens": 15490281,
+            "build": 3.74,
+            "rework": 1.37
+          }
         },
         "engineering": {
           "actual": {
@@ -1964,7 +2025,12 @@ export const costs = {
             "rework": 0.0,
             "total": 2.49
           },
-          "projected": 42.76
+          "projected": 42.76,
+          "projectedParts": {
+            "tokens": 129564533,
+            "build": 28.07,
+            "rework": 14.69
+          }
         },
         "grand": {
           "actual": 38.71,
@@ -1982,11 +2048,21 @@ export const costs = {
             "rework": 2.23,
             "total": 7.24
           },
-          "projected": 3.15
+          "projected": 3.15,
+          "projectedParts": {
+            "tokens": 9341697,
+            "build": 2.22,
+            "rework": 0.93
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 23.42
+          "projected": 23.42,
+          "projectedParts": {
+            "tokens": 71201887,
+            "build": 15.51,
+            "rework": 7.91
+          }
         },
         "grand": {
           "actual": 7.24,
@@ -1999,11 +2075,21 @@ export const costs = {
         "name": "EXTRACTION-V1-E0 · Eval harness (Extraction)",
         "product": {
           "actual": null,
-          "projected": 0.49
+          "projected": 0.49,
+          "projectedParts": {
+            "tokens": 1537146,
+            "build": 0.38,
+            "rework": 0.11
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 5.59
+          "projected": 5.59,
+          "projectedParts": {
+            "tokens": 16342082,
+            "build": 3.33,
+            "rework": 2.26
+          }
         },
         "grand": {
           "actual": null,
@@ -2021,7 +2107,12 @@ export const costs = {
             "rework": 0.0,
             "total": 10.47
           },
-          "projected": 8.47
+          "projected": 8.47,
+          "projectedParts": {
+            "tokens": 24950799,
+            "build": 5.9,
+            "rework": 2.57
+          }
         },
         "engineering": {
           "actual": {
@@ -2030,7 +2121,12 @@ export const costs = {
             "rework": 0.0,
             "total": 1.49
           },
-          "projected": 61.91
+          "projected": 61.91,
+          "projectedParts": {
+            "tokens": 178725447,
+            "build": 49.48,
+            "rework": 12.43
+          }
         },
         "grand": {
           "actual": 11.96,
@@ -2048,7 +2144,12 @@ export const costs = {
             "rework": 2.52,
             "total": 6.65
           },
-          "projected": 4.13
+          "projected": 4.13,
+          "projectedParts": {
+            "tokens": 12415989,
+            "build": 2.98,
+            "rework": 1.15
+          }
         },
         "engineering": {
           "actual": {
@@ -2057,7 +2158,12 @@ export const costs = {
             "rework": 0.0,
             "total": 1.49
           },
-          "projected": 27.5
+          "projected": 27.5,
+          "projectedParts": {
+            "tokens": 84041128,
+            "build": 18.46,
+            "rework": 9.04
+          }
         },
         "grand": {
           "actual": 8.14,
@@ -2075,11 +2181,21 @@ export const costs = {
             "rework": 8.01,
             "total": 9.52
           },
-          "projected": 4.13
+          "projected": 4.13,
+          "projectedParts": {
+            "tokens": 12415989,
+            "build": 2.98,
+            "rework": 1.15
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 27.5
+          "projected": 27.5,
+          "projectedParts": {
+            "tokens": 84041128,
+            "build": 18.46,
+            "rework": 9.04
+          }
         },
         "grand": {
           "actual": 9.52,
@@ -2097,11 +2213,21 @@ export const costs = {
             "rework": 1.94,
             "total": 2.81
           },
-          "projected": 2.17
+          "projected": 2.17,
+          "projectedParts": {
+            "tokens": 6267405,
+            "build": 1.46,
+            "rework": 0.71
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 9.67
+          "projected": 9.67,
+          "projectedParts": {
+            "tokens": 29181323,
+            "build": 6.28,
+            "rework": 3.39
+          }
         },
         "grand": {
           "actual": 2.81,
@@ -2114,11 +2240,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E0 · DocFlow app shell",
         "product": {
           "actual": null,
-          "projected": 0.49
+          "projected": 0.49,
+          "projectedParts": {
+            "tokens": 1537146,
+            "build": 0.38,
+            "rework": 0.11
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 5.59
+          "projected": 5.59,
+          "projectedParts": {
+            "tokens": 16342082,
+            "build": 3.33,
+            "rework": 2.26
+          }
         },
         "grand": {
           "actual": null,
@@ -2131,11 +2267,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E2 · Documents list",
         "product": {
           "actual": null,
-          "projected": 0.49
+          "projected": 0.49,
+          "projectedParts": {
+            "tokens": 1537146,
+            "build": 0.38,
+            "rework": 0.11
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 4.08
+          "projected": 4.08,
+          "projectedParts": {
+            "tokens": 12839241,
+            "build": 2.95,
+            "rework": 1.13
+          }
         },
         "grand": {
           "actual": null,
@@ -2153,11 +2299,21 @@ export const costs = {
             "rework": 0.0,
             "total": 3.34
           },
-          "projected": 4.13
+          "projected": 4.13,
+          "projectedParts": {
+            "tokens": 12415989,
+            "build": 2.98,
+            "rework": 1.15
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 25.99
+          "projected": 25.99,
+          "projectedParts": {
+            "tokens": 80538287,
+            "build": 18.08,
+            "rework": 7.91
+          }
         },
         "grand": {
           "actual": 3.34,
@@ -2170,11 +2326,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E7 · Success page and secure downloads",
         "product": {
           "actual": null,
-          "projected": 0.98
+          "projected": 0.98,
+          "projectedParts": {
+            "tokens": 3074292,
+            "build": 0.76,
+            "rework": 0.22
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 9.67
+          "projected": 9.67,
+          "projectedParts": {
+            "tokens": 29181323,
+            "build": 6.28,
+            "rework": 3.39
+          }
         },
         "grand": {
           "actual": null,
@@ -2187,11 +2353,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E9 · Go-live and operations",
         "product": {
           "actual": null,
-          "projected": 15.63
+          "projected": 15.63,
+          "projectedParts": {
+            "tokens": 45128326,
+            "build": 10.43,
+            "rework": 5.2
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 46.98
+          "projected": 46.98,
+          "projectedParts": {
+            "tokens": 141516877,
+            "build": 29.21,
+            "rework": 17.77
+          }
         },
         "grand": {
           "actual": null,
@@ -2204,11 +2380,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E10 · CRO function enablement: sales",
         "product": {
           "actual": null,
-          "projected": 19.63
+          "projected": 19.63,
+          "projectedParts": {
+            "tokens": 57721199,
+            "build": 13.23,
+            "rework": 6.4
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 2.34
+          "projected": 2.34,
+          "projectedParts": {
+            "tokens": 7656286,
+            "build": 1.57,
+            "rework": 0.77
+          }
         },
         "grand": {
           "actual": null,
@@ -2221,11 +2407,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E11 · CMO function enablement: marketing",
         "product": {
           "actual": null,
-          "projected": 14.36
+          "projected": 14.36,
+          "projectedParts": {
+            "tokens": 42392752,
+            "build": 9.72,
+            "rework": 4.64
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 5.59
+          "projected": 5.59,
+          "projectedParts": {
+            "tokens": 16342082,
+            "build": 3.33,
+            "rework": 2.26
+          }
         },
         "grand": {
           "actual": null,
@@ -2238,11 +2434,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E12 · COO function enablement: operations and support",
         "product": {
           "actual": null,
-          "projected": 15.58
+          "projected": 15.58,
+          "projectedParts": {
+            "tokens": 44847671,
+            "build": 10.26,
+            "rework": 5.32
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 5.59
+          "projected": 5.59,
+          "projectedParts": {
+            "tokens": 16342082,
+            "build": 3.33,
+            "rework": 2.26
+          }
         },
         "grand": {
           "actual": null,
@@ -2255,11 +2461,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E13 · CFO function enablement: finance",
         "product": {
           "actual": null,
-          "projected": 15.81
+          "projected": 15.81,
+          "projectedParts": {
+            "tokens": 45985341,
+            "build": 10.53,
+            "rework": 5.28
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 4.08
+          "projected": 4.08,
+          "projectedParts": {
+            "tokens": 12839241,
+            "build": 2.95,
+            "rework": 1.13
+          }
         },
         "grand": {
           "actual": null,
@@ -2272,11 +2488,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success",
         "product": {
           "actual": null,
-          "projected": 15.81
+          "projected": 15.81,
+          "projectedParts": {
+            "tokens": 45985341,
+            "build": 10.53,
+            "rework": 5.28
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 4.08
+          "projected": 4.08,
+          "projectedParts": {
+            "tokens": 12839241,
+            "build": 2.95,
+            "rework": 1.13
+          }
         },
         "grand": {
           "actual": null,
@@ -2289,11 +2515,21 @@ export const costs = {
         "name": "DOCFLOW-V1-E15 · Chief Security Officer function: security requirements",
         "product": {
           "actual": null,
-          "projected": 10.54
+          "projected": 10.54,
+          "projectedParts": {
+            "tokens": 30656894,
+            "build": 7.02,
+            "rework": 3.52
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": 8.76
+          "projected": 8.76,
+          "projectedParts": {
+            "tokens": 28151813,
+            "build": 6.09,
+            "rework": 2.67
+          }
         },
         "grand": {
           "actual": null,
@@ -2306,11 +2542,17 @@ export const costs = {
         "name": "DOCFLOW-V1-E16 · General Counsel function enablement: legal",
         "product": {
           "actual": null,
-          "projected": 3.59
+          "projected": 3.59,
+          "projectedParts": {
+            "tokens": 10598188,
+            "build": 2.43,
+            "rework": 1.16
+          }
         },
         "engineering": {
           "actual": null,
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "grand": {
           "actual": null,
@@ -2328,7 +2570,12 @@ export const costs = {
             "rework": 22.93,
             "total": 36.01
           },
-          "projected": 25.65
+          "projected": 25.65,
+          "projectedParts": {
+            "tokens": 74986268,
+            "build": 17.23,
+            "rework": 8.42
+          }
         },
         "engineering": {
           "actual": {
@@ -2337,7 +2584,12 @@ export const costs = {
             "rework": 22.75,
             "total": 54.79
           },
-          "projected": 45.98
+          "projected": 45.98,
+          "projectedParts": {
+            "tokens": 138731974,
+            "build": 35.35,
+            "rework": 10.63
+          }
         },
         "grand": {
           "actual": 90.8,
@@ -2355,7 +2607,8 @@ export const costs = {
             "rework": 0.0,
             "total": 1.04
           },
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "engineering": {
           "actual": {
@@ -2364,7 +2617,8 @@ export const costs = {
             "rework": 1.53,
             "total": 14.72
           },
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "grand": {
           "actual": 15.76,
@@ -2382,7 +2636,8 @@ export const costs = {
             "rework": 0.92,
             "total": 2.76
           },
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "engineering": {
           "actual": {
@@ -2391,7 +2646,8 @@ export const costs = {
             "rework": 0.0,
             "total": 1.51
           },
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "grand": {
           "actual": 4.27,
@@ -2409,11 +2665,13 @@ export const costs = {
             "rework": 0.0,
             "total": 7.99
           },
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "engineering": {
           "actual": null,
-          "projected": null
+          "projected": null,
+          "projectedParts": null
         },
         "grand": {
           "actual": 7.99,
@@ -2432,7 +2690,8 @@ export const costs = {
           "rework": null,
           "total": 66.97
         },
-        "projected": null
+        "projected": null,
+        "projectedParts": null
       },
       "engineering": {
         "actual": {
@@ -2441,7 +2700,8 @@ export const costs = {
           "rework": null,
           "total": 39.3
         },
-        "projected": null
+        "projected": null,
+        "projectedParts": null
       },
       "grand": {
         "actual": 106.27,
@@ -2454,21 +2714,31 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 648722644,
+          "tokens": 649763016,
           "build": 168.51,
           "rework": 109.88,
           "total": 345.41
         },
-        "projected": 210.69
+        "projected": 210.69,
+        "projectedParts": {
+          "tokens": 616538532,
+          "build": 142.52,
+          "rework": 68.17
+        }
       },
       "engineering": {
         "actual": {
-          "tokens": 658469738,
+          "tokens": 662021926,
           "build": 122.45,
           "rework": 44.64,
           "total": 206.38
         },
-        "projected": 465.57
+        "projected": 465.57,
+        "projectedParts": {
+          "tokens": 1400771952,
+          "build": 323.71,
+          "rework": 141.86
+        }
       },
       "grand": {
         "actual": 551.79,

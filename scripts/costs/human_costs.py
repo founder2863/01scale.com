@@ -139,12 +139,12 @@ def measured_token_costs(ledger, stories, allocation=None):
     return per_story, unassigned
 
 
-def measured_by_phase(ledger, stories, allocation=None, field="cost_usd"):
+def measured_by_phase(ledger, stories, allocation=None, field="cost_usd", kinds=("build", "rework")):
     """Measured build + rework per story and phase (CORE-V1-E8-18): each ledger request's `field`
     (cost_usd, tokens or output_tokens) goes to Product and Engineering by its phase (a mixed
     request by its productShare, read by build_costs.product_share), then to its stories as in
-    measured_token_costs. Returns {"product": per_story, "engineering": per_story}, each story's
-    amount under "cost". Pure: the ledger is not changed."""
+    measured_token_costs. `kinds` picks build, rework or both. Returns {"product": per_story,
+    "engineering": per_story}, each story's amount under "cost". Pure: the ledger is not changed."""
     import build_costs  # noqa: E402  (same folder: the phase rule of a ledger request)
     out = {}
     for side in ("product", "engineering"):
@@ -153,7 +153,7 @@ def measured_by_phase(ledger, stories, allocation=None, field="cost_usd"):
             return p if side == "product" else 1 - p
         scaled = {**ledger, "requests": [
             {**r, "cost_usd": None if r.get(field) is None else r[field] * part(r)}
-            for r in ledger["requests"] if r["kind"] in ("build", "rework")]}
+            for r in ledger["requests"] if r["kind"] in kinds]}
         out[side], _ = measured_token_costs(scaled, stories, allocation)
     return out
 

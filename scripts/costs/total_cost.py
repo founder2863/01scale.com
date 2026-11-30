@@ -111,8 +111,8 @@ def main():
         e = st["estimates"]
         # Per phase (roadmap v7, CORE-V1-E8-18 PR 3b): the story's projected tokens in each phase
         # (the average of done stories of its size) at the published API price, from the roadmap.
-        story_tk = tk["byStory"][sid]["usd"]
-        tk_product, tk_eng = story_tk["product"], story_tk["engineering"]
+        story = tk["byStory"][sid]
+        tk_product, tk_eng = story["usd"]["product"], story["usd"]["engineering"]
         story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
@@ -120,6 +120,9 @@ def main():
                          "epic": sid.rsplit("-", 1)[0],
                          "without": story_without, "with": story_with, "tokens": story_tokens,
                          "tokensBySide": {"product": tk_product, "engineering": tk_eng},
+                         # Tokens, build and rework per phase (CORE-V1-E8-18 PR 3b), for the Token Costs table.
+                         "tokenDetail": {side: {"tokens": story["tokens"][side], "build": story["build"][side],
+                                                "rework": story["rework"][side]} for side in ("product", "engineering")},
                          "daysWithout": e["productWithout"] + e["devWithout"], "daysWith": e["productWith"] + e["devWith"]})
     epics = []
     for ep in sorted({b["epic"] for b in by_story}, key=products.epic_sort_key):
