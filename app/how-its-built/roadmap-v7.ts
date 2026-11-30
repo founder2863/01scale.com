@@ -14138,7 +14138,7 @@ export const roadmap = {
       },
       "inputMixTokens": 423300000,
       "projectedTokens": 2017310484,
-      "soFar": 554.51,
+      "soFar": 560.97,
       "projectedProduct": 210.69,
       "projectedEngineering": 465.57,
       "projected": 676.26
