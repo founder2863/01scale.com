@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-11-30. 334 requests across 13 session(s). Total **$548.52** for 1,294.0 million tokens.
+Updated 2026-11-30. 335 requests across 13 session(s). Total **$551.79** for 1,295.7 million tokens.
 
 ## Per story
 
@@ -58,7 +58,7 @@ Updated 2026-11-30. 334 requests across 13 session(s). Total **$548.52** for 1,2
 | CORE-V1-E8-14 · Roadmap v6: product work two sprints ahead, environments early, and tokens in the cost | 1 | 13.82M | $3.70 | $0.00 | $3.70 | 100% |
 | CORE-V1-E8-15 · Total Cost from the latest roadmap: so far and projected | 3 | 35.44M | $3.41 | $5.49 | $8.90 | 37% |
 | CORE-V1-E8-16 · Token Costs by Product and Engineering, so far and projected | 4 | 17.61M | $4.34 | $2.26 | $6.60 | 62% |
-| CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 15 | 85.11M | $24.89 | $1.47 | $26.36 (part pending) | 96% |
+| CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions) | 15 | 86.67M | $28.16 | $1.47 | $29.63 | 96% |
 | 01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product | 4 | 26.03M | $1.85 | $2.54 | $4.39 (part pending) | 34% |
 | CORE-V1-E0-57 · One product folder per service and core component | 3 | 22.85M | $9.02 | $0.00 | $9.02 | 100% |
 | 01SCALE-V1-E8-19 · Cost tables by epic, grouped by product | 7 | 47.34M | $10.55 | $1.53 | $12.08 | 87% |
@@ -95,7 +95,7 @@ Updated 2026-11-30. 334 requests across 13 session(s). Total **$548.52** for 1,2
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **348** | **1059.20M** | **$287.70** | **$154.54** | **$442.24** (part pending) | **67%** |
+| **Total** | **348** | **1060.75M** | **$290.97** | **$154.54** | **$445.52** (part pending) | **68%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -105,9 +105,9 @@ Updated 2026-11-30. 334 requests across 13 session(s). Total **$548.52** for 1,2
 | Planning documents | 2 | 1.35M | $0.72 |
 | Questions and explanations | 28 | 19.57M | $21.69 |
 | Product discovery | 17 | 7.28M | $15.87 |
-| Process | 67 | 198.71M | $62.34 |
+| Process | 68 | 198.91M | $62.34 |
 | Tool overhead (background calls) | 0 | 0.00M | $3.76 |
-| **Total** | **121** | **234.77M** | **$106.27** |
+| **Total** | **122** | **234.97M** | **$106.27** |
 
 ## By epic: Product and Engineering
 
@@ -116,7 +116,7 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CORE-V1-E0 · Foundation | 135.2M | $65.30 | $32.07 | $97.37 | $17.95 | 152.0M | $40.35 | $14.11 | $54.46 | $101.28 | $151.83 | $119.23 | $271.06 |
-| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 119.3M | $40.70 | $13.73 | $54.43 | $49.60 | 128.9M | $28.23 | $6.26 | $34.50 | $104.48 | $88.93 | $154.08 | $243.01 |
+| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 120.1M | $42.34 | $13.73 | $56.07 | $49.60 | 129.6M | $29.87 | $6.26 | $36.13 | $104.48 | $92.20 | $154.08 | $246.28 |
 | GATEWAY-V1-E0 · Foundation | 0.5M | $0.36 | $0.00 | $0.36 | $3.17 | — | — | — | — | $25.32 | $0.36 | $28.49 | $28.85 |
 | GATEWAY-V1-E1 · Route protection | — | — | — | — | $1.05 | — | — | — | — | $9.50 | — | $10.55 | $10.55 |
 | SERVICEKIT-V1-E0 · Foundation | 0.9M | $0.59 | $0.00 | $0.59 | $6.32 | — | — | — | — | $101.29 | $0.59 | $107.61 | $108.20 |
@@ -144,14 +144,14 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 4.1M | $1.04 | $0.00 | $1.04 | — | 62.4M | $13.20 | $1.53 | $14.72 | — | $15.76 | — | $15.76 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 137.8M | — | — | $66.98 | — | 97.0M | — | — | $39.30 | — | $106.28 | — | $106.28 |
-| **Total** | 646.4M | $166.88 | $109.88 | $343.77 | $456.78 | 647.5M | $120.81 | $44.64 | $204.74 | $1,557.46 | $548.51 | $2,014.24 | $2,562.75 |
+| Pre-requisites | 138.0M | — | — | $66.97 | — | 97.0M | — | — | $39.30 | — | $106.27 | — | $106.27 |
+| **Total** | 647.4M | $168.51 | $109.88 | $345.41 | $456.78 | 648.3M | $122.45 | $44.64 | $206.38 | $1,557.46 | $551.79 | $2,014.24 | $2,566.03 |
 
 ## Totals
 
-- Build $287.70, rework $154.54, scaffolding $106.27.
-- Token yield across stories (build ÷ build + rework): 67%.
-- 17 pending request(s) were never priced by the tool; estimated at about $14.03 from their measured tokens at list prices (an upper bound), not included in the totals above.
+- Build $290.97, rework $154.54, scaffolding $106.27.
+- Token yield across stories (build ÷ build + rework): 68%.
+- 18 pending request(s) were never priced by the tool; estimated at about $14.14 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 55%.
 
 ## Definitions

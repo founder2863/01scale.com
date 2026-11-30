@@ -915,19 +915,19 @@ export const costs = {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
       "requests": 15,
-      "buildTokens": 81372670,
+      "buildTokens": 82925584,
       "reworkTokens": 3739528,
-      "buildCost": 24.89,
+      "buildCost": 28.16,
       "reworkCost": 1.47,
-      "totalCost": 26.36,
+      "totalCost": 29.63,
       "yield": 96,
-      "pending": true,
+      "pending": false,
       "sharedFrom": [],
       "epic": "CORE-V1-E8",
-      "productTokens": 49281701,
-      "productCost": 17.11,
-      "engineeringTokens": 35830497,
-      "engineeringCost": 9.25
+      "productTokens": 50058158,
+      "productCost": 18.75,
+      "engineeringTokens": 36606954,
+      "engineeringCost": 10.89
     },
     {
       "key": "01SCALE-V1-E0-56",
@@ -1648,11 +1648,11 @@ export const costs = {
   ],
   "storyTotals": {
     "requests": 348,
-    "tokens": 1059195429,
-    "buildCost": 287.7,
+    "tokens": 1060748343,
+    "buildCost": 290.97,
     "reworkCost": 154.54,
-    "cost": 442.24,
-    "yield": 67,
+    "cost": 445.52,
+    "yield": 68,
     "pending": true
   },
   "scaffolding": [
@@ -1682,8 +1682,8 @@ export const costs = {
     },
     {
       "name": "Process",
-      "requests": 67,
-      "tokens": 198712926,
+      "requests": 68,
+      "tokens": 198911599,
       "cost": 62.34
     },
     {
@@ -1694,27 +1694,27 @@ export const costs = {
     }
   ],
   "scaffoldingTotals": {
-    "requests": 121,
-    "tokens": 234766494,
+    "requests": 122,
+    "tokens": 234965167,
     "cost": 106.27
   },
   "totals": {
-    "requests": 334,
-    "tokens": 1293961923,
-    "cost": 548.52,
-    "buildCost": 287.7,
+    "requests": 335,
+    "tokens": 1295713510,
+    "cost": 551.79,
+    "buildCost": 290.97,
     "reworkCost": 154.54,
     "scaffoldingCost": 106.27,
-    "storyYield": 67,
+    "storyYield": 68,
     "overallYield": 55,
     "pendingRequests": 24,
-    "pendingEstimate": 14.03,
-    "pendingEstimated": 17
+    "pendingEstimate": 14.14,
+    "pendingEstimated": 18
   },
   "scaffoldingBySide": {
     "product": {
-      "tokens": 137766057,
-      "cost": 66.98
+      "tokens": 137964729,
+      "cost": 66.97
     },
     "engineering": {
       "tokens": 97000437,
@@ -1760,12 +1760,12 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 646449151,
-      "cost": 343.77
+      "tokens": 647424280,
+      "cost": 345.41
     },
     "engineering": {
-      "tokens": 647512774,
-      "cost": 204.74
+      "tokens": 648289231,
+      "cost": 206.38
     }
   },
   "byKind": {
@@ -1845,26 +1845,26 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 119292142,
-            "build": 40.7,
+            "tokens": 120068598,
+            "build": 42.34,
             "rework": 13.73,
-            "total": 54.43
+            "total": 56.07
           },
           "projected": 49.6
         },
         "engineering": {
           "actual": {
-            "tokens": 128851506,
-            "build": 28.23,
+            "tokens": 129627962,
+            "build": 29.87,
             "rework": 6.26,
-            "total": 34.5
+            "total": 36.13
           },
           "projected": 104.48
         },
         "grand": {
-          "actual": 88.93,
+          "actual": 92.2,
           "projected": 154.08,
-          "total": 243.01
+          "total": 246.28
         }
       },
       {
@@ -2427,10 +2427,10 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 137766057,
+          "tokens": 137964729,
           "build": null,
           "rework": null,
-          "total": 66.98
+          "total": 66.97
         },
         "projected": null
       },
@@ -2444,9 +2444,9 @@ export const costs = {
         "projected": null
       },
       "grand": {
-        "actual": 106.28,
+        "actual": 106.27,
         "projected": null,
-        "total": 106.28
+        "total": 106.27
       }
     },
     "total": {
@@ -2454,26 +2454,26 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 646449152,
-          "build": 166.88,
+          "tokens": 647424280,
+          "build": 168.51,
           "rework": 109.88,
-          "total": 343.77
+          "total": 345.41
         },
         "projected": 456.78
       },
       "engineering": {
         "actual": {
-          "tokens": 647512772,
-          "build": 120.81,
+          "tokens": 648289228,
+          "build": 122.45,
           "rework": 44.64,
-          "total": 204.74
+          "total": 206.38
         },
         "projected": 1557.46
       },
       "grand": {
-        "actual": 548.51,
+        "actual": 551.79,
         "projected": 2014.24,
-        "total": 2562.75
+        "total": 2566.03
       }
     },
     "roadmap": {
