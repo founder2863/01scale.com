@@ -598,4 +598,4 @@ As a visitor, I want How It's Built to open on the latest roadmap, with the tabs
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: built, 30 Nov 2026, at Nikhil's request.**
+Issue #371. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request.**

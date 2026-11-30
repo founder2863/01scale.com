@@ -25,16 +25,16 @@ export const humanCosts = {
     "productDays": 363,
     "engineeringDays": 201,
     "cost": 564000,
-    "tokenCost": 320.35,
+    "tokenCost": 322.52,
     "tbd": []
   },
   "projected": {
-    "stories": 275,
-    "personDays": 1657,
+    "stories": 276,
+    "personDays": 1658,
     "productDays": 860,
-    "engineeringDays": 797,
-    "cost": 1657000,
-    "tokenCost": 383.34,
+    "engineeringDays": 798,
+    "cost": 1658000,
+    "tokenCost": 403.25,
     "tbd": []
   },
   "excludedSoFar": {
@@ -87,7 +87,7 @@ export const humanCosts = {
         "productDays": 86,
         "engineeringDays": 66,
         "cost": 152000,
-        "tokenCost": 69.57,
+        "tokenCost": 85.78,
         "tbd": []
       },
       "soFar": {
@@ -764,12 +764,12 @@ export const humanCosts = {
       "epic": "01SCALE-V1-E8",
       "inScope": true,
       "projected": {
-        "stories": 5,
-        "personDays": 24,
+        "stories": 6,
+        "personDays": 25,
         "productDays": 9,
-        "engineeringDays": 15,
-        "cost": 24000,
-        "tokenCost": 13.59,
+        "engineeringDays": 16,
+        "cost": 25000,
+        "tokenCost": 17.29,
         "tbd": []
       },
       "soFar": {
@@ -778,7 +778,7 @@ export const humanCosts = {
         "productDays": 9,
         "engineeringDays": 15,
         "cost": 24000,
-        "tokenCost": 13.59,
+        "tokenCost": 15.76,
         "tbd": []
       }
     }
@@ -1273,9 +1273,9 @@ export const humanCosts = {
       "done": false,
       "issue": null,
       "closed": null,
-      "tokenCost": 26.36,
+      "tokenCost": 42.57,
       "tokenCostShared": false,
-      "tokenCostPending": false
+      "tokenCostPending": true
     },
     {
       "id": "GATEWAY-V1-E0-00",
@@ -5455,7 +5455,24 @@ export const humanCosts = {
       "done": true,
       "issue": 364,
       "closed": "2026-11-30",
-      "tokenCost": 9.91,
+      "tokenCost": 12.08,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "01SCALE-V1-E8-20",
+      "title": "How It's Built tab order, Roadmap as the default page, and a versions table",
+      "product": "01SCALE",
+      "epic": "01SCALE-V1-E8",
+      "size": "product none · engineering XS",
+      "personDays": 1,
+      "productDays": 0,
+      "engineeringDays": 1,
+      "cost": 1000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 1.53,
       "tokenCostShared": false,
       "tokenCostPending": false
     }
