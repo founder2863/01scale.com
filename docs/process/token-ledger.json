@@ -4938,9 +4938,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 1263074,
-      "output_tokens": 2385,
-      "cost_usd": 0.3339
+      "tokens": 1896865,
+      "output_tokens": 2649,
+      "cost_usd": 0.4742
+    },
+    {
+      "session": "310b4d6f",
+      "n": 22,
+      "ts": "2026-11-30T01:57:40.311Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Handoff of session 310b4d6f: PR 3 plan and decisions in STATUS.md and the decision log; last token costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3190058,
+      "output_tokens": 6203,
+      "cost_usd": 0.806
     }
   ]
 }

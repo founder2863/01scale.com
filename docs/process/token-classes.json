@@ -660,6 +660,10 @@
     "310b4d6f#11": {
       "product": 1.0,
       "why": "README and STATUS.md: non-technical documents"
+    },
+    "310b4d6f#22": {
+      "product": 1.0,
+      "why": "Handoff (STATUS.md, decisions): process and product decisions"
     }
   },
   "epics": {
