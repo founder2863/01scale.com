@@ -609,9 +609,14 @@ As a visitor, I want the Roadmap tab to show the latest version's decisions, the
 - **AC5:** Headings use the site's styles: page sections like the other How It's Built headings, the collapsed sections like Total Cost's collapsible headings (01SCALE-V1-E8-19 AC6).
 - **AC6:** Only the current version's view (v7) changes; the frozen v1 to v6 views keep their layout. The versions table and Details are shared, so they appear on every version's page.
 - **AC7:** The page works from 320 to 1920 pixels wide in light and dark mode.
+- **AC8:** Each row of the versions table names its version on one line, "v1: Dependency, size and value, for a team", without the Frozen or Current line (Nikhil, 30 Nov 2026).
+- **AC9:** The month-by-month Roadmap shows every month of the plan, up to hypercare done, never combined into "and later". It wraps up to six months to a row, so it does not scroll sideways. It is the best case, the plan with no story rolling over; Timeline's **Best Case** and the stat cards use the same no-rollover month, and **Worst Case** stays the month nine in ten simulated plans finish by.
+- **AC10:** Every month shows a milestone achieved. Roadmap v7 adds five milestones so that no month is without one, approved by Nikhil: build pipeline ready (SERVICEKIT-V1-E0-01, -03), agent access groundwork (CORE-V1-E0-60), every module page has Market Outlook and Metrics (01SCALE-V1-E0-14, -27), support processes ready (DOCFLOW-V1-E12-02 to -04) and support and customer success teams trained (DOCFLOW-V1-E12-01, -05, DOCFLOW-V1-E14-02, -04).
+- **AC11:** In each month, the stories are folded under their wave's name, and each shows its name as a link instead of its ID.
+- **AC12:** With Claude Code comes first wherever both plans are shown: the month-by-month switch (open by default), the stat cards, the Cost table, the Timeline table, the "Who does what" charts and the notes.
 - **Sizes:** product XS · engineering S
 - **Service:** Site (`apps/web`)
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request.**
+Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to AC12 added the same day.**

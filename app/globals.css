@@ -4205,16 +4205,19 @@ section[id] {
   font-weight: 400;
 }
 
-.rm-versions-table tbody th a {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 6px;
+.rm-versions-table tbody th a.rm-version-name {
   color: var(--text);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.rm-versions-table tbody th a:hover .rm-version-title {
+.rm-versions-table tbody th a.rm-version-name:hover {
   text-decoration: underline;
+}
+
+.rm-versions-table .rm-version-label {
+  font-size: inherit;
+  font-weight: 800;
 }
 
 .rm-versions-table tr[aria-current="page"] th,
@@ -4265,6 +4268,57 @@ section[id] {
   .rm-versions-table tbody th {
     border-bottom: 0;
   }
+}
+
+/* Month by month: every month, six to a row on wide screens, never scrolling sideways; each wave's
+   stories fold under its name (01SCALE-V1-E8-21). */
+.rm-months.rm-months-wrap {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+@media (max-width: 1279px) {
+  .rm-months.rm-months-wrap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .rm-months.rm-months-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .rm-months.rm-months-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rm-months-wrap .rm-month {
+  min-width: 0;
+}
+
+.rm-months-wrap .rm-month-wave > summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.rm-months-wrap .rm-month-wave-count {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.rm-months-wrap .rm-chip {
+  grid-template-columns: 1fr auto;
+}
+
+.rm-months-wrap .rm-chip a {
+  font-family: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Done so far: each week's stories as linked names only. */

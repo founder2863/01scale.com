@@ -215,6 +215,9 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 
 | Milestone | Done when |
 |---|---|
+| Build pipeline ready: database, migrations and CI | SERVICEKIT-V1-E0-01, SERVICEKIT-V1-E0-03 |
+| Agent access groundwork: MCP fundamentals | CORE-V1-E0-60 |
+| Every module page has Market Outlook and Metrics | 01SCALE-V1-E0-14, 01SCALE-V1-E0-27 |
 | Product documentation complete | Wave 0 |
 | Platform foundation live: service template and gateway | SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 |
 | People can sign up and sign in | IDENTITY-V1-E1-03, GATEWAY-V1-E1-06 |
@@ -223,6 +226,8 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 | A person reviews low-confidence fields | REVIEW-V1-E4-03 |
 | Pay with Stripe (test mode) | PAYMENT-V1-E6-03 |
 | DocFlow works end to end: results by download and email | DELIVERY-V1-E7-03, DOCFLOW-V1-E2-05, EXTRACTION-V1-E3-04, REVIEW-V1-E4-03 |
+| Support processes ready: categories, escalation and resolution times | DOCFLOW-V1-E12-02, DOCFLOW-V1-E12-03, DOCFLOW-V1-E12-04 |
+| Support and customer success teams trained | DOCFLOW-V1-E12-01, DOCFLOW-V1-E12-05, DOCFLOW-V1-E14-02, DOCFLOW-V1-E14-04 |
 | The business is ready: sales, marketing, operations, finance, customer success and security | Wave 8 |
 | DocFlow is live in production | Wave 8, DOCFLOW-V1-E9-01, DOCFLOW-V1-E9-02, DOCFLOW-V1-E9-03, DOCFLOW-V1-E9-04, DOCFLOW-V1-E9-05, DOCFLOW-V1-E9-06, DOCFLOW-V1-E9-07, DOCFLOW-V1-E9-08, DOCFLOW-V1-E9-09, DOCFLOW-V1-E9-10, DOCFLOW-V1-E9-11, DELIVERY-V1-E7-03, DOCFLOW-V1-E2-05, EXTRACTION-V1-E3-04, REVIEW-V1-E4-03 |
 | Hypercare done and first post-launch review | DOCFLOW-V1-E9-12, DOCFLOW-V1-E9-13, DOCFLOW-V1-E9-14 |

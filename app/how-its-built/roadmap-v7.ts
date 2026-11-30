@@ -6265,6 +6265,21 @@ export const roadmap = {
     ],
     "milestones": [
       {
+        "name": "Build pipeline ready: database, migrations and CI",
+        "day": 18,
+        "month": 1
+      },
+      {
+        "name": "Agent access groundwork: MCP fundamentals",
+        "day": 35,
+        "month": 2
+      },
+      {
+        "name": "Every module page has Market Outlook and Metrics",
+        "day": 48,
+        "month": 3
+      },
+      {
         "name": "Product documentation complete",
         "day": 70,
         "month": 4
@@ -6303,6 +6318,16 @@ export const roadmap = {
         "name": "DocFlow works end to end: results by download and email",
         "day": 205,
         "month": 11
+      },
+      {
+        "name": "Support processes ready: categories, escalation and resolution times",
+        "day": 238,
+        "month": 12
+      },
+      {
+        "name": "Support and customer success teams trained",
+        "day": 258,
+        "month": 13
       },
       {
         "name": "The business is ready: sales, marketing, operations, finance, customer success and security",
@@ -10354,6 +10379,21 @@ export const roadmap = {
     ],
     "milestones": [
       {
+        "name": "Build pipeline ready: database, migrations and CI",
+        "day": 15,
+        "month": 1
+      },
+      {
+        "name": "Agent access groundwork: MCP fundamentals",
+        "day": 24,
+        "month": 2
+      },
+      {
+        "name": "Every module page has Market Outlook and Metrics",
+        "day": 34,
+        "month": 2
+      },
+      {
         "name": "Product documentation complete",
         "day": 34,
         "month": 2
@@ -10394,6 +10434,16 @@ export const roadmap = {
         "month": 5
       },
       {
+        "name": "Support processes ready: categories, escalation and resolution times",
+        "day": 74,
+        "month": 4
+      },
+      {
+        "name": "Support and customer success teams trained",
+        "day": 84,
+        "month": 5
+      },
+      {
         "name": "The business is ready: sales, marketing, operations, finance, customer success and security",
         "day": 109,
         "month": 6
@@ -10414,6 +10464,33 @@ export const roadmap = {
   "forecast": {
     "Without": {
       "milestones": [
+        {
+          "name": "Build pipeline ready: database, migrations and CI",
+          "day": 18,
+          "month": 1,
+          "p50": 21,
+          "p50Month": 2,
+          "p90": 28,
+          "p90Month": 2
+        },
+        {
+          "name": "Agent access groundwork: MCP fundamentals",
+          "day": 35,
+          "month": 2,
+          "p50": 38,
+          "p50Month": 2,
+          "p90": 50,
+          "p90Month": 3
+        },
+        {
+          "name": "Every module page has Market Outlook and Metrics",
+          "day": 48,
+          "month": 3,
+          "p50": 50,
+          "p50Month": 3,
+          "p90": 58,
+          "p90Month": 3
+        },
         {
           "name": "Product documentation complete",
           "day": 70,
@@ -10487,6 +10564,24 @@ export const roadmap = {
           "p90Month": 14
         },
         {
+          "name": "Support processes ready: categories, escalation and resolution times",
+          "day": 238,
+          "month": 12,
+          "p50": 283,
+          "p50Month": 15,
+          "p90": 303,
+          "p90Month": 16
+        },
+        {
+          "name": "Support and customer success teams trained",
+          "day": 258,
+          "month": 13,
+          "p50": 304,
+          "p50Month": 16,
+          "p90": 323,
+          "p90Month": 17
+        },
+        {
           "name": "The business is ready: sales, marketing, operations, finance, customer success and security",
           "day": 278,
           "month": 14,
@@ -10526,6 +10621,33 @@ export const roadmap = {
     },
     "With": {
       "milestones": [
+        {
+          "name": "Build pipeline ready: database, migrations and CI",
+          "day": 15,
+          "month": 1,
+          "p50": 17,
+          "p50Month": 1,
+          "p90": 22,
+          "p90Month": 2
+        },
+        {
+          "name": "Agent access groundwork: MCP fundamentals",
+          "day": 24,
+          "month": 2,
+          "p50": 24,
+          "p50Month": 2,
+          "p90": 29,
+          "p90Month": 2
+        },
+        {
+          "name": "Every module page has Market Outlook and Metrics",
+          "day": 34,
+          "month": 2,
+          "p50": 36,
+          "p50Month": 2,
+          "p90": 42,
+          "p90Month": 3
+        },
         {
           "name": "Product documentation complete",
           "day": 34,
@@ -10592,6 +10714,24 @@ export const roadmap = {
         {
           "name": "DocFlow works end to end: results by download and email",
           "day": 94,
+          "month": 5,
+          "p50": 124,
+          "p50Month": 7,
+          "p90": 139,
+          "p90Month": 7
+        },
+        {
+          "name": "Support processes ready: categories, escalation and resolution times",
+          "day": 74,
+          "month": 4,
+          "p50": 104,
+          "p50Month": 6,
+          "p90": 122,
+          "p90Month": 7
+        },
+        {
+          "name": "Support and customer success teams trained",
+          "day": 84,
           "month": 5,
           "p50": 124,
           "p50Month": 7,

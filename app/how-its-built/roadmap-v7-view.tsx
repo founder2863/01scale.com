@@ -8,7 +8,6 @@ import { roadmap } from "./roadmap-v7";
 // docs/process/roadmap/v7/model.json by `npm run roadmap:v7`.
 
 const REPO = "https://github.com/founder2863/01scale.com/blob/main";
-const HORIZON = 5; // months shown one by one; the rest share a last column
 
 type Estimates = { productWithout: number; productWith: number; devWithout: number; devWith: number };
 type PlanStory = {
@@ -88,12 +87,12 @@ const notReady = roadmap.readiness as unknown as { id: string; module: string | 
 type Crew = { id: string; crew: number; days: number; sprints: number };
 type Long = { id: string; who: string; days: number; sprints: number };
 
-// Best Case is the likely month (half the simulated plans finish by it), Worst Case the month nine
-// in ten finish by (01SCALE-V1-E8-21, Nikhil, 30 Nov 2026); the no-rollover month is not shown.
-function Cases({ m, plan }: { m: { p50Month: number; p90Month: number }; plan: string }) {
+// Best Case is the plan with no rollovers, the same plan the month-by-month roadmap draws; Worst
+// Case the month nine in ten simulated plans finish by (01SCALE-V1-E8-21, Nikhil, 30 Nov 2026).
+function Cases({ m, plan }: { m: { month: number; p90Month: number }; plan: string }) {
   return (
     <>
-      <td data-label={`${plan}: Best Case`}>Month {m.p50Month}</td>
+      <td data-label={`${plan}: Best Case`}>Month {m.month}</td>
       <td data-label={`${plan}: Worst Case`}>Month {m.p90Month}</td>
     </>
   );
@@ -116,9 +115,10 @@ function Fold({ title, id, children }: { title: string; id: string; children: Re
 }
 
 const groups = roadmap.groups as unknown as Group[];
+// With Claude Code comes first everywhere on the page (01SCALE-V1-E8-21, Nikhil, 30 Nov 2026).
 const plans: { key: string; label: string; plan: Plan }[] = [
-  { key: "without", label: "Without Claude Code", plan: roadmap.plan as unknown as Plan },
   { key: "with", label: "With Claude Code", plan: roadmap.planWithClaudeCode as unknown as Plan },
+  { key: "without", label: "Without Claude Code", plan: roadmap.plan as unknown as Plan },
 ];
 const model = roadmap.estimatesModel;
 const estimateTotals = roadmap.estimateTotals as Estimates;
@@ -242,11 +242,10 @@ function pmLoad(plan: Plan) {
   return { work, length: plan.endDay, percent: Math.round((work / Math.max(1, plan.endDay)) * 100), blocked: plan.pmBlocked.length, blockedDays };
 }
 
+// Every month of the plan, from the first to hypercare done, never combined; the board wraps six
+// months to a row so it does not scroll sideways (01SCALE-V1-E8-21).
 function columnsFor(plan: Plan) {
-  const cols: { from: number; to: number; label: string }[] = [];
-  for (let m = 1; m <= Math.min(HORIZON, plan.months); m += 1) cols.push({ from: m, to: m, label: `Month ${m}` });
-  if (plan.months > HORIZON) cols.push({ from: HORIZON + 1, to: plan.months, label: `Month ${HORIZON + 1} and later` });
-  return cols;
+  return Array.from({ length: plan.months }, (_, i) => ({ from: i + 1, to: i + 1, label: `Month ${i + 1}` }));
 }
 
 function MonthColumn({ plan, from, to, label }: { plan: Plan; from: number; to: number; label: string }) {
@@ -257,55 +256,46 @@ function MonthColumn({ plan, from, to, label }: { plan: Plan; from: number; to: 
     <section className="rm-month" aria-label={label}>
       <h4 className="rm-month-title">{label}</h4>
       <div className="rm-achieved">
-        <p className="rm-achieved-label">Achieved</p>
-        {achieved.length ? (
-          <ul>
-            {achieved.map((m) => (
-              <li key={m.name}>{m.name}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="rm-achieved-none">Work in progress, no milestone yet</p>
-        )}
+        <p className="rm-achieved-label">Milestone achieved</p>
+        <ul>
+          {achieved.map((m) => (
+            <li key={m.name}>{m.name}</li>
+          ))}
+        </ul>
       </div>
-      {waves.map((wave) => (
-        <div key={wave} className={`rm-month-wave ${tone(wave)}`}>
-          <p className="rm-month-wave-name">{split(wave).name}</p>
-          <ul className="rm-chips">
-            {active
-              .filter((s) => s.wave === wave)
-              .map((s) => {
+      {waves.map((wave) => {
+        const mine = active.filter((s) => s.wave === wave);
+        return (
+          <details key={wave} className={`rm-month-wave ${tone(wave)}`}>
+            <summary className="rm-month-wave-name">
+              {split(wave).name} <span className="rm-month-wave-count">({mine.length})</span>
+            </summary>
+            <ul className="rm-chips">
+              {mine.map((s) => {
                 const finishes = s.endMonth <= to;
                 return (
-                  <li
-                    key={s.id}
-                    className={finishes ? "rm-chip" : "rm-chip is-ongoing"}
-                    title={`${s.title} · ${s.person} · day ${s.start} to ${s.end}`}
-                  >
-                    <a href={s.href}>{shortId(s.id)}</a>
-                    <span className="rm-chip-title">{s.title}</span>
+                  <li key={s.id} className={finishes ? "rm-chip" : "rm-chip is-ongoing"} title={`${s.id} · ${s.person} · day ${s.start} to ${s.end}`}>
+                    <a href={s.href}>{s.title}</a>
                     <span className="rm-chip-state" aria-label={finishes ? "finishes" : "carries on"}>
                       {finishes ? "✓" : "→"}
                     </span>
                   </li>
                 );
               })}
-          </ul>
-        </div>
-      ))}
+            </ul>
+          </details>
+        );
+      })}
     </section>
   );
 }
 
 function MonthBoard({ plan }: { plan: Plan }) {
-  const cols = columnsFor(plan);
   return (
-    <div className="rm-scroll" tabIndex={0} aria-label="Monthly roadmap, scrolls sideways on small screens">
-      <div className="rm-months" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(200px, 1fr))` }}>
-        {cols.map((c) => (
-          <MonthColumn key={c.label} plan={plan} {...c} />
-        ))}
-      </div>
+    <div className="rm-months rm-months-wrap">
+      {columnsFor(plan).map((c) => (
+        <MonthColumn key={c.label} plan={plan} {...c} />
+      ))}
     </div>
   );
 }
@@ -368,7 +358,7 @@ function TeamChart({ plan, months, label }: { plan: Plan; months: number; label:
 
 function Wave({ row, group }: { row: Row; group: Group }) {
   const { number, name } = split(row.name);
-  const mine = plans[0].plan.stories.filter((s) => s.wave === row.name);
+  const mine = plans[1].plan.stories.filter((s) => s.wave === row.name);
   const when = mine.length
     ? (() => {
         const a = Math.min(...mine.map((s) => s.startMonth));
@@ -440,7 +430,7 @@ function Wave({ row, group }: { row: Row; group: Group }) {
 
 export default function RoadmapV7View() {
   const { totals, method, risks } = roadmap;
-  const [without, withCc] = plans;
+  const [withCc, without] = plans;
   const engineers = without.plan.people.filter((p) => !p.pm).length;
   const pms = without.plan.people.length - engineers;
   const loads = { without: pmLoad(without.plan), with: pmLoad(withCc.plan) };
@@ -453,26 +443,26 @@ export default function RoadmapV7View() {
         Roadmap
       </h2>
       <p className="note">
-        Each month: what is achieved by its end, then the stories worked on, by wave. ✓ finishes that
-        month; → carries on into the next.
+        Each month: the milestone achieved by its end, then the stories worked on, by wave (open a wave
+        to see them). ✓ finishes that month; → carries on into the next. This is the best case: no story rolls over.
       </p>
       <div className="rm-switch">
-        <input type="radio" name="rm-plan" id="rm-plan-without" className="rm-switch-input" defaultChecked />
-        <label htmlFor="rm-plan-without">{without.label}</label>
-        <input type="radio" name="rm-plan" id="rm-plan-with" className="rm-switch-input" />
+        <input type="radio" name="rm-plan" id="rm-plan-with" className="rm-switch-input" defaultChecked />
         <label htmlFor="rm-plan-with">{withCc.label}</label>
-        <div className="rm-panel rm-panel-without">
-          <MonthBoard plan={without.plan} />
-        </div>
+        <input type="radio" name="rm-plan" id="rm-plan-without" className="rm-switch-input" />
+        <label htmlFor="rm-plan-without">{without.label}</label>
         <div className="rm-panel rm-panel-with">
           <MonthBoard plan={withCc.plan} />
+        </div>
+        <div className="rm-panel rm-panel-without">
+          <MonthBoard plan={without.plan} />
         </div>
       </div>
 
       <h2 className="group-title">The plan</h2>
       <p className="note">
         What is left to build from {dayMonth(done.planStart)}, month by month, for a team of {engineers} engineers and {pms} product
-        manager{pms === 1 ? "" : "s"}, in one-week sprints, planned twice: without Claude Code and with it, all the way to live in
+        manager{pms === 1 ? "" : "s"}, in one-week sprints, planned twice: with Claude Code and without it, all the way to live in
         production and the weeks after. Engineers pull only ready stories, several engineers share a story
         longer than a sprint, and the dates come with a best and a worst case. Every story is its product work, done by a
         product manager two sprints ahead, then its engineering work. Each person takes the most urgent task that is
@@ -490,15 +480,15 @@ export default function RoadmapV7View() {
           <span className="stat-label">Engineers + product managers</span>
         </div>
         <div className="stat">
-          <span className="stat-value">Month {live(forecast.Without)?.p50Month}</span>
+          <span className="stat-value">Month {live(forecast.With)?.month}</span>
           <span className="stat-label">
-            Live in production without Claude Code (Best Case; Worst Case month {live(forecast.Without)?.p90Month})
+            Live in production with Claude Code (Best Case; Worst Case month {live(forecast.With)?.p90Month})
           </span>
         </div>
         <div className="stat">
-          <span className="stat-value">Month {live(forecast.With)?.p50Month}</span>
+          <span className="stat-value">Month {live(forecast.Without)?.month}</span>
           <span className="stat-label">
-            Live in production with Claude Code (Best Case; Worst Case month {live(forecast.With)?.p90Month})
+            Live in production without Claude Code (Best Case; Worst Case month {live(forecast.Without)?.p90Month})
           </span>
         </div>
         <div className="stat">
@@ -528,63 +518,63 @@ export default function RoadmapV7View() {
             <thead>
               <tr>
                 <th scope="col">Cost</th>
-                <th scope="col">Without Claude Code</th>
                 <th scope="col">With Claude Code</th>
+                <th scope="col">Without Claude Code</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Product work</th>
-                <td data-label="Without Claude Code">{num(cost.Without.productDays)} days</td>
                 <td data-label="With Claude Code">{num(cost.With.productDays)} days</td>
+                <td data-label="Without Claude Code">{num(cost.Without.productDays)} days</td>
               </tr>
               <tr>
                 <th scope="row">Development work</th>
-                <td data-label="Without Claude Code">{num(cost.Without.devDays)} days</td>
                 <td data-label="With Claude Code">{num(cost.With.devDays)} days</td>
+                <td data-label="Without Claude Code">{num(cost.Without.devDays)} days</td>
               </tr>
               <tr>
                 <th scope="row">The work</th>
-                <td data-label="Without Claude Code">{dollars(cost.Without.work)}</td>
                 <td data-label="With Claude Code">{dollars(cost.With.work)}</td>
+                <td data-label="Without Claude Code">{dollars(cost.Without.work)}</td>
               </tr>
               <tr>
                 <th scope="row">
                   The team ({cost.Without.engineers} engineers, {cost.Without.productManagers} product managers)
                 </th>
-                <td data-label="Without Claude Code">
-                  {dollars(cost.Without.team)} <span className="rm-range">· {cost.Without.teamDays} working days</span>
-                </td>
                 <td data-label="With Claude Code">
                   {dollars(cost.With.team)} <span className="rm-range">· {cost.With.teamDays} working days</span>
+                </td>
+                <td data-label="Without Claude Code">
+                  {dollars(cost.Without.team)} <span className="rm-range">· {cost.Without.teamDays} working days</span>
                 </td>
               </tr>
               <tr>
                 <th scope="row">Tokens, projected for the remaining stories</th>
-                <td data-label="Without Claude Code">-</td>
                 <td data-label="With Claude Code">
                   {dollars(cost.tokens.projected)}{" "}
                   <span className="rm-range">
                     · product {dollars(cost.tokens.projectedProduct)}, engineering {dollars(cost.tokens.projectedEngineering)}
                   </span>
                 </td>
+                <td data-label="Without Claude Code">-</td>
               </tr>
               <tr>
                 <th scope="row">Total: the team plus tokens</th>
-                <td data-label="Without Claude Code">
-                  <strong>{dollars(cost.Without.total)}</strong>
-                </td>
                 <td data-label="With Claude Code">
                   <strong>{dollars(cost.With.total)}</strong>
+                </td>
+                <td data-label="Without Claude Code">
+                  <strong>{dollars(cost.Without.total)}</strong>
                 </td>
               </tr>
               <tr>
                 <th scope="row">Saved with Claude Code</th>
-                <td data-label="Without Claude Code">-</td>
                 <td data-label="With Claude Code">
                   {dollars(cost.Without.total - cost.With.total)} (
                   {Math.round(((cost.Without.total - cost.With.total) / cost.Without.total) * 100)}%)
                 </td>
+                <td data-label="Without Claude Code">-</td>
               </tr>
             </tbody>
           </table>
@@ -631,8 +621,9 @@ export default function RoadmapV7View() {
 
       <Fold title="Timeline" id="rm-timeline">
         <p className="note">
-          Each milestone&apos;s month in two cases: <strong>Best Case</strong>, the likely month (half of{" "}
-          {forecast.Without.runs} simulated plans finish by it), and <strong>Worst Case</strong> (nine in ten finish by it). In
+          Each milestone&apos;s month in two cases: <strong>Best Case</strong>, the plan with no story rolling over (the
+          month-by-month Roadmap above), and <strong>Worst Case</strong>, the month nine in ten of {forecast.Without.runs}{" "}
+          simulated plans finish by. In
           the simulation {Math.round(sprint.rollover_rates.once * 100)}% of stories roll over once and{" "}
           {Math.round(sprint.rollover_rates.twice * 100)}% twice, keeping their crew{" "}
           {sprint.rollover_sprint_fraction === 0.5 ? "half a sprint" : `${sprint.rollover_sprint_fraction} of a sprint`} more each
@@ -646,10 +637,10 @@ export default function RoadmapV7View() {
                   Milestone
                 </th>
                 <th scope="colgroup" colSpan={2}>
-                  Without Claude Code
+                  With Claude Code
                 </th>
                 <th scope="colgroup" colSpan={2}>
-                  With Claude Code
+                  Without Claude Code
                 </th>
               </tr>
               <tr>
@@ -663,14 +654,14 @@ export default function RoadmapV7View() {
               {forecast.Without.milestones.map((m, i) => (
                 <tr key={m.name}>
                   <th scope="row">{m.name}</th>
-                  <Cases m={m} plan="Without Claude Code" />
                   <Cases m={forecast.With.milestones[i]} plan="With Claude Code" />
+                  <Cases m={m} plan="Without Claude Code" />
                 </tr>
               ))}
               <tr>
                 <th scope="row">Everything planned</th>
-                <Cases m={forecast.Without.end} plan="Without Claude Code" />
                 <Cases m={forecast.With.end} plan="With Claude Code" />
+                <Cases m={forecast.Without.end} plan="Without Claude Code" />
               </tr>
             </tbody>
           </table>
@@ -693,12 +684,12 @@ export default function RoadmapV7View() {
           <span className="rm-legend-joint">Striped: product manager and engineer together</span>
         </p>
         <p className="note">
-          <strong>Where product work was not ready two sprints ahead:</strong> {loads.without.blocked} stories,{" "}
-          {num(Math.round(loads.without.blockedDays))} days in all without Claude Code; {loads.with.blocked} stories,{" "}
-          {num(Math.round(loads.with.blockedDays))} days with it. A story is held up when everything else it waits for is
+          <strong>Where product work was not ready two sprints ahead:</strong> {loads.with.blocked} stories,{" "}
+          {num(Math.round(loads.with.blockedDays))} days in all with Claude Code; {loads.without.blocked} stories,{" "}
+          {num(Math.round(loads.without.blockedDays))} days without it. A story is held up when everything else it waits for is
           done but its product work was not ready ten working days earlier. Most of it is the first two sprints, when
-          nothing has been refined yet. The product manager is busy {loads.without.percent}% of the plan without Claude Code and{" "}
-          {loads.with.percent}% with it.{" "}
+          nothing has been refined yet. The product manager is busy {loads.with.percent}% of the plan with Claude Code and{" "}
+          {loads.without.percent}% without it.{" "}
           {loads.without.percent >= 90
             ? "The product managers now set the end date: the product phase of every story, technical design included, fills their time, while engineers have gaps."
             : "What sets the end date is the chain of dependencies (review, then results, then delivery), which leaves engineers with gaps late in the plan for spikes and extras."}{" "}

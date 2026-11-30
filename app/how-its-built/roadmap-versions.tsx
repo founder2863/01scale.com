@@ -151,11 +151,10 @@ export function RoadmapVersion({ version }: { version: Version }) {
                   <Fragment key={v.slug}>
                     <tr aria-current={open ? "page" : undefined}>
                       <th scope="row">
-                        <Link href={`/how-its-built/roadmap/${v.slug}`}>
-                          <span className="rm-version-label">{v.label}</span>
-                          <span className="rm-version-title">{v.title}</span>
+                        {/* One line, "v1: Dependency, size and value, for a team", no status (Nikhil, 30 Nov 2026). */}
+                        <Link href={`/how-its-built/roadmap/${v.slug}`} className="rm-version-name">
+                          <span className="rm-version-label">{v.label}:</span> {v.title}
                         </Link>
-                        <span className="status">{v.status}</span>
                       </th>
                       <td>
                         {open ? (
