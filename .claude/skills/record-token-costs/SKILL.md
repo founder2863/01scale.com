@@ -15,6 +15,7 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
 | `docs/process/token-ledger.json` | The ledger: one row per request, with the story, kind and phase assigned by hand |
 | `docs/process/token-classes.json` | The Token Costs row of each ledger area whose key names no epic (CORE-V1-E8-16) |
 | `scripts/costs/build_costs.py` (`npm run costs`) | Rolls the ledger up into `app/how-its-built/costs.ts` and `docs/process/TOKEN-COSTS.md` |
+| `scripts/costs/issue_fields.py` (`npm run issue-fields`) | Every issue's six GitHub issue fields, in `docs/process/issue-fields.json`, with what was last applied |
 
 ## Steps
 
@@ -28,7 +29,8 @@ Keeps a running ledger of what each story cost to build with Claude Code, and sp
    - `phase`: `product`, `engineering` or `mixed` (see "How to tag the phase" below). A `mixed` row also gets `productShare` and a `phaseNote` saying what each part was.
 5. A new story area whose key names no epic (for example `P0-SITE`) needs its row on the table under `epics` in `docs/process/token-classes.json`. `npm run costs` stops on a request with no phase, a mixed request with no share, or an area with no epic.
 6. Run `npm run roadmap:v7 -- --offline` and `npm run total-cost` (the projected tokens are the done stories' average tokens by size and phase, at the API prices in `docs/process/api-prices.json`: CORE-V1-E8-18 PR 3b), then `npm run costs`, then `npm run build`.
-7. In the pull request, state the totals, with Product and Engineering so far, and anything unusual (for example a large context reload).
+7. Fill the GitHub issue fields (CORE-V1-E8-18 PR 3c): run `npm run issue-fields -- --apply`. It works out every story and epic issue's six values (Product Estimate, Eng Estimate, Product Actual, Eng Actual, P&E Actual Token Cost, P&E Proj Token Cost) into `docs/process/issue-fields.json`, writes only the changed ones to GitHub with `gh api` (REST), checks what GitHub stored and records it as applied. Never type a value by hand. Commit the file. Also run it after closing an issue. Without network, `npm run issue-fields -- --offline` lists what is waiting to be applied.
+8. In the pull request, state the totals, with Product and Engineering so far, and anything unusual (for example a large context reload).
 
 ## How to tag the phase
 
