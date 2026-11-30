@@ -4810,10 +4810,23 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "tokens": 17061359,
-      "output_tokens": 102760,
-      "cost_usd": null,
-      "estimated_usd": 5.8192
+      "tokens": 18397848,
+      "output_tokens": 106470,
+      "cost_usd": 7.5219
+    },
+    {
+      "session": "310b4d6f",
+      "n": 13,
+      "ts": "2026-11-29T23:35:37.174Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 2b: roadmap v7 on two sizes (wave file on the final IDs, script, model, view with the work done so far by week); hypercare now follows the business readiness",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 18154886,
+      "output_tokens": 53555,
+      "cost_usd": 5.4471
     }
   ]
 }
