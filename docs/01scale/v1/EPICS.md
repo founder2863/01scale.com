@@ -586,3 +586,16 @@ As a product leader reading the cost pages, I want every cost table rolled up to
 - **Database design:** No tables.
 
 Issue #364. **Status: built (PR #363), 30 Nov 2026, at Nikhil's request.**
+
+### 01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table
+As a visitor, I want How It's Built to open on the latest roadmap, with the tabs in the order Nikhil reads them and every roadmap version summarised in one table, so I see the plan and how it evolved first (Nikhil, 27 Nov 2026).
+- **AC1:** The header's How It's Built menu and the tab pills list Roadmap, Token Costs, Total Cost, Skills, Agents, Constraints and Expensive Mistakes, in that order, from one list (`app/how-its-built/tabs.ts`).
+- **AC2:** `/how-its-built` opens the Roadmap tab at the latest version; `/how-its-built/roadmap` and each version's address still work. Skills moves to `/how-its-built/skills`.
+- **AC3:** On the Roadmap tab, a table with two columns replaces the version pills: the versions, newest first, each linking to its page with its title and status, and a brief list of Nikhil's decisions and changes in that version. The version shown is highlighted. Frozen versions' own files do not change.
+- **AC4:** The page works from 320 to 1920 pixels wide in light and dark mode.
+- **Sizes:** product none · engineering XS
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: built, 30 Nov 2026, at Nikhil's request.**

@@ -63,7 +63,8 @@
     "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
     "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
     "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component",
-    "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product"
+    "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
+    "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table"
   },
   "sessions": [
     {
@@ -298,6 +299,19 @@
       "tool_total_usd": 0,
       "rates_usd_per_million": {},
       "id": "af4e5f1e-be3d-5366-9a3e-5f119cc038a9",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 1.5255,
+      "rates_usd_per_million": {},
+      "id": "5d4482d2-dba9-588e-b05f-ce660607619b",
       "splits": []
     }
   ],
@@ -5607,6 +5621,51 @@
       "output_tokens": 8804,
       "cost_usd": null,
       "estimated_usd": 2.9678,
+      "phase": "engineering"
+    },
+    {
+      "session": "5d4482d2",
+      "n": 1,
+      "ts": "2026-11-27T19:52:13.781Z",
+      "area": "01SCALE-V1-E8-20",
+      "kind": "build",
+      "summary": "Reordered the How It's Built tabs (header menu and tab pills) to Roadmap, Token Costs, Total Cost, Skills, Agents, Constraints, Expensive Mistakes",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 999247,
+      "output_tokens": 3433,
+      "cost_usd": 0.6982,
+      "phase": "engineering"
+    },
+    {
+      "session": "5d4482d2",
+      "n": 2,
+      "ts": "2026-11-27T20:34:43.093Z",
+      "area": "01SCALE-V1-E8-20",
+      "kind": "rework",
+      "summary": "Roadmap made the default page at /how-its-built (Skills moved to /how-its-built/skills); the roadmap version pills became a table of versions with a brief list of decisions per version (new requirement on the delivered reorder)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2063185,
+      "output_tokens": 8388,
+      "cost_usd": 0.8273,
+      "phase": "engineering"
+    },
+    {
+      "session": "5d4482d2",
+      "n": 3,
+      "ts": "2026-11-30T11:07:45.960Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "summary": "Merged main (75 commits): three wording-only conflicts explained and resolved as chosen (main kept, changes re-applied), roadmap v7 row added, token costs recorded and the pull request opened",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2005555,
+      "output_tokens": 5320,
+      "cost_usd": null,
       "phase": "engineering"
     }
   ]
