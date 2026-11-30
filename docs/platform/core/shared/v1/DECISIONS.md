@@ -149,7 +149,7 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | A size with no done story (product L) | Scaled from the next smaller size by its days (L = M × 15/8). |
 | Questions and process | Keep the 25% until CORE-V1-E8-17. |
 | Human cost | Unchanged: $1,000 a day for a product manager and for an engineer (assumptions until CORE-V1-E8-02). The token projection prices tokens, not people. |
-| The ×3 on engineering | Not applied: the averages are measured on engineering work done with Claude Code. Open for Nikhil on PR #368. |
+| The ×3 on engineering | Dropped (Nikhil on PR #368): the engineering estimate is based on the historical token burn of engineering work done with Claude Code, so no multiplier is needed. |
 ### 2026-11-30 · PR 3a: a phase on every ledger request (CORE-V1-E8-18)
 
 **Decided by:** Nikhil (PR 3 split into 3a, 3b and 3c, 30 Nov 2026); the tagging rules are the story's AC2 and AC6, applied by Claude Code in PR 3a for his review.
