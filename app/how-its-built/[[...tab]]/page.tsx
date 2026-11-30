@@ -532,8 +532,10 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               rate ({dollars(totalCost.rates.engineer)} a day). Rates are an assumption (Nikhil, 27 Nov 2026).
             </p>
 
-            <details className="cost-more">
-              <summary>By epic: each story built</summary>
+            <details className="cost-more cost-section">
+              <summary>
+                <h3 className="section-subtitle">By epic: each story built</h3>
+              </summary>
               <h4 className="cost-more-title">Tokens, by epic</h4>
               <p className="note">
                 Product and Engineering as on the <Link href="/how-its-built/token-costs">Token Costs</Link> table:
@@ -545,17 +547,21 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               <EpicTable {...humanByEpic()} />
             </details>
 
-            <h3 className="section-subtitle">What I actually pay</h3>
-            <dl className="decisions cost-paid">
-              {paid.map((row) => (
-                <div key={row.item}>
-                  <dt>
-                    {row.item} · {row.amount}
-                  </dt>
-                  <dd>{row.covers}</dd>
-                </div>
-              ))}
-            </dl>
+            <details className="cost-more cost-section">
+              <summary>
+                <h3 className="section-subtitle">What I actually pay</h3>
+              </summary>
+              <dl className="decisions cost-paid">
+                {paid.map((row) => (
+                  <div key={row.item}>
+                    <dt>
+                      {row.item} · {row.amount}
+                    </dt>
+                    <dd>{row.covers}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
 
             <h3 className="section-subtitle">Usage cost, by provider</h3>
             <table className="cost-table cost-table-text">

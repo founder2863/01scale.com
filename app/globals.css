@@ -4587,3 +4587,26 @@ section[id] {
 .token-grid .grid-subtotal td {
   font-weight: 700;
 }
+
+/* A collapsible section whose summary is a section heading (Nikhil on PR #363): it looks exactly
+   like the other section headings on the tab, with the disclosure arrow before it. */
+.cost-section {
+  margin: 0;
+}
+
+.cost-section > summary {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.cost-section > summary::marker {
+  color: var(--muted);
+}
+
+.cost-section > summary > .section-subtitle {
+  display: inline;
+}
+
+.cost-section > summary {
+  margin: 24px 0 10px;
+}

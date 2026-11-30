@@ -569,3 +569,19 @@ As a visitor, I want the How It's Built item to be called "Total Cost", because 
 
 **Status: built (#171), 23 Nov 2026, at Nikhil's request.**
 
+
+### 01SCALE-V1-E8-19 · Cost tables by epic, grouped by product
+As a product leader reading the cost pages, I want every cost table rolled up to its epics and grouped by product, with Product and Engineering side by side, so I can see where the effort and the tokens go without reading every story (Nikhil on PR #363, 30 Nov 2026).
+- **AC1:** Every cost table on How It's Built is at the epic level: on Total Cost, Actuals' "Tokens, by epic" and "A human team, by epic" and Projected's "By epic"; on Token Costs, the table by epic.
+- **AC2:** Epics are grouped by product: Platform Core (Core shared, Gateway, Service kit), Services (Services shared, then Identity, Upload, Extraction, Human Review, Payment and Delivery, each service's epics together, with no heading per service), DocFlow, AutoRep and 01scale. Each group has a heading row and a total row; a grand total closes the table.
+- **AC3:** On Total Cost, each epic is one row that opens to show its stories. On Token Costs, which is already one row per epic, the rows do not open.
+- **AC4:** Ledger rows from before story IDs sit in the epic the Token Costs table already maps them to (`docs/process/token-classes.json`), so both tabs agree; rows in no group (V2 stories) and the pre-requisites follow the groups, before the total.
+- **AC5:** Effort shows as two columns, **Product effort** and **Engineering effort**, never one combined size: a story as its size and days ("M · 8 days", "—" for none), an epic, a group and the total in days. Tokens show as **Product tokens**, **Product cost**, **Engineering tokens** and **Engineering cost**, then the total, with the same figures as the Token Costs table. "Development" reads "Engineering" everywhere on these tabs.
+- **AC6:** On Total Cost's Actuals tab, "By epic: each story built" and "What I actually pay" are collapsible, and their headings look exactly like "Actuals so far: Claude Code against a human team".
+- **AC7:** The tables work from 320 to 1920 pixels wide in light and dark mode (Token Costs stays wide-screen only); every figure comes from the generated data (`costs.ts`, `total-cost.ts`), never typed by hand.
+- **Sizes:** product XS · engineering S
+- **Service:** Site (`apps/web`) and `scripts/costs/`
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #364. **Status: built (PR #363), 30 Nov 2026, at Nikhil's request.**

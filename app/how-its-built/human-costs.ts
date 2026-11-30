@@ -20,21 +20,21 @@ export const humanCosts = {
   },
   "scope": "V1 of every product (one epics file per product, docs/<product>/v1/EPICS.md): Platform Core (with the cost work itself; Nikhil on PR #159), the gateway and service kit, every platform service and what they share, DocFlow (go-live and business readiness included), 01scale and AutoRep. V2 is out.",
   "soFar": {
-    "stories": 118,
-    "personDays": 560,
-    "productDays": 362,
-    "engineeringDays": 198,
-    "cost": 560000,
-    "tokenCost": 310.44,
+    "stories": 119,
+    "personDays": 564,
+    "productDays": 363,
+    "engineeringDays": 201,
+    "cost": 564000,
+    "tokenCost": 317.57,
     "tbd": []
   },
   "projected": {
-    "stories": 274,
-    "personDays": 1653,
-    "productDays": 859,
-    "engineeringDays": 794,
-    "cost": 1653000,
-    "tokenCost": 366.58,
+    "stories": 275,
+    "personDays": 1657,
+    "productDays": 860,
+    "engineeringDays": 797,
+    "cost": 1657000,
+    "tokenCost": 380.56,
     "tbd": []
   },
   "excludedSoFar": {
@@ -87,7 +87,7 @@ export const humanCosts = {
         "productDays": 86,
         "engineeringDays": 66,
         "cost": 152000,
-        "tokenCost": 62.72,
+        "tokenCost": 69.57,
         "tbd": []
       },
       "soFar": {
@@ -764,21 +764,21 @@ export const humanCosts = {
       "epic": "01SCALE-V1-E8",
       "inScope": true,
       "projected": {
-        "stories": 4,
-        "personDays": 20,
-        "productDays": 8,
-        "engineeringDays": 12,
-        "cost": 20000,
-        "tokenCost": 3.68,
+        "stories": 5,
+        "personDays": 24,
+        "productDays": 9,
+        "engineeringDays": 15,
+        "cost": 24000,
+        "tokenCost": 10.81,
         "tbd": []
       },
       "soFar": {
-        "stories": 4,
-        "personDays": 20,
-        "productDays": 8,
-        "engineeringDays": 12,
-        "cost": 20000,
-        "tokenCost": 3.68,
+        "stories": 5,
+        "personDays": 24,
+        "productDays": 9,
+        "engineeringDays": 15,
+        "cost": 24000,
+        "tokenCost": 10.81,
         "tbd": []
       }
     }
@@ -1273,7 +1273,7 @@ export const humanCosts = {
       "done": false,
       "issue": null,
       "closed": null,
-      "tokenCost": 19.51,
+      "tokenCost": 26.36,
       "tokenCostShared": false,
       "tokenCostPending": false
     },
@@ -5439,6 +5439,23 @@ export const humanCosts = {
       "issue": 171,
       "closed": "2026-11-23",
       "tokenCost": 3.68,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "01SCALE-V1-E8-19",
+      "title": "Cost tables by epic, grouped by product",
+      "product": "01SCALE",
+      "epic": "01SCALE-V1-E8",
+      "size": "product XS · engineering S",
+      "personDays": 4,
+      "productDays": 1,
+      "engineeringDays": 3,
+      "cost": 4000,
+      "done": true,
+      "issue": 364,
+      "closed": "2026-11-30",
+      "tokenCost": 7.13,
       "tokenCostShared": false,
       "tokenCostPending": false
     }

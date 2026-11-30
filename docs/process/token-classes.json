@@ -248,6 +248,10 @@
     "CORE-V1-E0-57": {
       "product": 0.5,
       "why": "Naming rules and PRD drafts (product) with rename scripts, generator changes and the GitHub update (engineering), like CORE-V1-E0-44"
+    },
+    "01SCALE-V1-E8-19": {
+      "product": 0.0,
+      "why": "Site tables and pages: code"
     }
   },
   "prerequisiteDefaults": {

@@ -62,7 +62,8 @@
     "CORE-V1-E8-18": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
     "CORE-V1-E0-55": "CORE-V1-E0-55 · Naming conventions (story)",
     "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
-    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component"
+    "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component",
+    "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product"
   },
   "sessions": [
     {
@@ -4847,9 +4848,9 @@
       "session": "310b4d6f",
       "n": 15,
       "ts": "2026-11-30T01:05:10.973Z",
-      "area": "CORE-V1-E8-18",
-      "kind": "rework",
-      "summary": "Total Cost tables: Product effort and Engineering effort columns instead of one combined size (Nikhil on PR #363; rework, cause: review feedback)",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost tables: Product effort and Engineering effort columns instead of one combined size (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
       "models": [
         "claude-opus-5-5"
       ],
@@ -4861,9 +4862,9 @@
       "session": "310b4d6f",
       "n": 16,
       "ts": "2026-11-30T01:09:05.849Z",
-      "area": "CORE-V1-E8-18",
-      "kind": "rework",
-      "summary": "Total Cost, Each story built: Product and Engineering tokens and cost per story, from the Token Costs classification (Nikhil on PR #363; rework, cause: review feedback)",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Total Cost, tokens table: Product and Engineering tokens and cost per story, from the Token Costs classification (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
       "models": [
         "claude-opus-5-5"
       ],
@@ -4875,15 +4876,29 @@
       "session": "310b4d6f",
       "n": 17,
       "ts": "2026-11-30T01:13:53.992Z",
-      "area": "CORE-V1-E8-18",
-      "kind": "rework",
-      "summary": "Cost tables at the epic level, grouped by product (Core, Services, DocFlow, AutoRep, 01scale) with subtotals; epics open to their stories on Total Cost (Nikhil on PR #363; rework, cause: review feedback)",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Cost tables at the epic level, grouped by product with subtotals; epics open to their stories on Total Cost (Nikhil on PR #363); re-tagged from CORE-V1-E8-18 rework to its own story once the story was written",
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 9345860,
-      "output_tokens": 18878,
-      "cost_usd": 2.4857
+      "tokens": 10481599,
+      "output_tokens": 21747,
+      "cost_usd": 2.7996
+    },
+    {
+      "session": "310b4d6f",
+      "n": 18,
+      "ts": "2026-11-30T01:28:19.010Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "build",
+      "summary": "Collapsible What I actually pay, matching section headings; story 01SCALE-V1-E8-19 written, its issue created and closed; decisions comment on PR #363",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 6931478,
+      "output_tokens": 12189,
+      "cost_usd": 1.7529
     }
   ]
 }
