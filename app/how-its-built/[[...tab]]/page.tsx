@@ -20,6 +20,15 @@ function usd(value: number | null) {
 }
 
 // Days with at most one decimal (CORE-V1-E8-15).
+// A story's two sizes (CORE-V1-E8-18), "product M · engineering S", as one cell per phase:
+// "M · 8 days", or "—" when the story has no work in that phase.
+const DAYS: Record<string, number> = { XS: 1, S: 3, M: 8, L: 15 };
+function effort(size: string, phase: "product" | "engineering") {
+  const m = size.match(new RegExp(`${phase} (XS|S|M|L|none)`));
+  if (!m || m[1] === "none") return "—";
+  return `${m[1]} · ${DAYS[m[1]]} day${DAYS[m[1]] === 1 ? "" : "s"}`;
+}
+
 function num(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
@@ -571,9 +580,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <thead>
                   <tr>
                     <th scope="col">Story</th>
-                    <th scope="col">Size</th>
-                    <th scope="col">Product days</th>
-                    <th scope="col">Engineering days</th>
+                    <th scope="col">Product effort</th>
+                    <th scope="col">Engineering effort</th>
                     <th scope="col">Human cost</th>
                   </tr>
                 </thead>
@@ -583,9 +591,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                       <th scope="row">
                         {story.id} {story.title}
                       </th>
-                      <td data-label="Size">{story.size}</td>
-                      <td data-label="Product days">{num(story.productDays)}</td>
-                      <td data-label="Engineering days">{num(story.devDays)}</td>
+                      <td data-label="Product effort">{effort(story.size, "product")}</td>
+                      <td data-label="Engineering effort">{effort(story.size, "engineering")}</td>
                       <td data-label="Human cost">{dollars(story.cost)}</td>
                     </tr>
                   ))}
@@ -593,9 +600,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <tfoot>
                   <tr>
                     <th scope="row">Total</th>
-                    <td className="cost-empty" />
-                    <td data-label="Product days">{num(totalCost.soFar.productDays)}</td>
-                    <td data-label="Engineering days">{num(totalCost.soFar.devDays)}</td>
+                    <td data-label="Product effort">{num(totalCost.soFar.productDays)} days</td>
+                    <td data-label="Engineering effort">{num(totalCost.soFar.devDays)} days</td>
                     <td data-label="Human cost">{dollars(totalCost.soFar.humanCost)}</td>
                   </tr>
                 </tfoot>
@@ -766,7 +772,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <thead>
                   <tr>
                     <th scope="col">Story</th>
-                    <th scope="col">Size</th>
+                    <th scope="col">Product effort</th>
+                    <th scope="col">Engineering effort</th>
                     <th scope="col">Without Claude Code</th>
                     <th scope="col">With Claude Code</th>
                     <th scope="col">Of which tokens</th>
@@ -778,7 +785,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                       <th scope="row">
                         {story.id} {story.title}
                       </th>
-                      <td data-label="Size">{story.size}</td>
+                      <td data-label="Product effort">{effort(story.size, "product")}</td>
+                      <td data-label="Engineering effort">{effort(story.size, "engineering")}</td>
                       <td data-label="Without Claude Code">{dollars(story.without)}</td>
                       <td data-label="With Claude Code">{dollars(story.with)}</td>
                       <td data-label="Of which tokens">{usd(story.tokens)}</td>
@@ -788,6 +796,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                 <tfoot>
                   <tr>
                     <th scope="row">Total</th>
+                    <td className="cost-empty" />
                     <td className="cost-empty" />
                     <td data-label="Without Claude Code">{dollars(totalCost.projected.byStoryTotal.without)}</td>
                     <td data-label="With Claude Code">{dollars(totalCost.projected.byStoryTotal.with)}</td>

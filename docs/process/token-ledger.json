@@ -4812,7 +4812,7 @@
       ],
       "tokens": 18397848,
       "output_tokens": 106470,
-      "cost_usd": 6.9096
+      "cost_usd": 7.5249
     },
     {
       "session": "310b4d6f",
@@ -4839,9 +4839,23 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "tokens": 20231240,
-      "output_tokens": 76454,
-      "cost_usd": 5.0702
+      "tokens": 22704963,
+      "output_tokens": 80409,
+      "cost_usd": 6.206
+    },
+    {
+      "session": "310b4d6f",
+      "n": 15,
+      "ts": "2026-11-30T01:05:10.973Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "Total Cost tables: Product effort and Engineering effort columns instead of one combined size (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2543434,
+      "output_tokens": 4246,
+      "cost_usd": 0.7113
     }
   ]
 }
