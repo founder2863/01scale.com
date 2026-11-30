@@ -15,7 +15,7 @@ Definitions
 Product and Engineering (CORE-V1-E8-16, Nikhil's rules of 27 Nov 2026): every ledger row is counted
 toward Product, Engineering or both, by docs/process/token-classes.json. So far comes from the
 ledger; projected comes from the latest roadmap's cost by story, read from
-app/how-its-built/total-cost.ts (each remaining story follows the roadmap's owner).
+app/how-its-built/total-cost.ts (each remaining story's product and engineering tokens, from roadmap v7).
 Scaffolding is shown as "pre-requisites" under each side.
 
 Run from the repo root:  npm run costs   (after `npm run total-cost` when the roadmap changes)
@@ -49,6 +49,14 @@ def product_share(row, classes):
     if entry is None:
         raise SystemExit(f"costs: pre-requisite row {row['session']}#{row['n']} ({row['area']}) is not classified in {CLASSES}")
     return entry["product"]
+
+
+def side_tokens(b, side):
+    """A remaining story's projected tokens on one side: per phase since roadmap v7
+    (CORE-V1-E8-18, `tokensBySide`), else all of it on its owner's side (roadmaps up to v6)."""
+    if "tokensBySide" in b:
+        return b["tokensBySide"].get(side, 0)
+    return b["tokens"] if b.get("owner") == side else 0
 
 
 def by_side(rows, names, classes, overhead, projected):
@@ -101,7 +109,7 @@ def by_side(rows, names, classes, overhead, projected):
         prereq_cost = sum(a["cost"] for a in o["prereq"])
         for a in o["prereq"]:
             a["cost"] = money(a["cost"])
-        remaining = sorted((b for b in projected if b["owner"] == side), key=lambda b: b["id"])
+        remaining = sorted((b for b in projected if side_tokens(b, side) > 0), key=lambda b: b["id"])
         o["storyTotals"] = {"tokens": sum(s["tokens"] for s in o["stories"]), "cost": money(story_cost),
                             "buildCost": money(sum(s["buildCost"] for s in o["stories"])),
                             "reworkCost": money(sum(s["reworkCost"] for s in o["stories"])),
@@ -109,9 +117,9 @@ def by_side(rows, names, classes, overhead, projected):
         o["prereqTotals"] = {"requests": sum(a["requests"] for a in o["prereq"]),
                              "tokens": sum(a["tokens"] for a in o["prereq"]), "cost": money(prereq_cost)}
         o["projected"] = [{"id": b["id"], "title": b["title"], "size": b["size"], "issue": b["issue"],
-                           "cost": b["tokens"]} for b in remaining]
+                           "cost": side_tokens(b, side)} for b in remaining]
         o["soFar"] = money(story_cost + prereq_cost)
-        o["projectedCost"] = money(sum(b["tokens"] for b in remaining))
+        o["projectedCost"] = money(sum(side_tokens(b, side) for b in remaining))
         o["projectedStories"] = len(remaining)
         o["total"] = money(story_cost + prereq_cost + sum(b["tokens"] for b in remaining))
     return out
@@ -153,8 +161,9 @@ def by_epic(rows, classes, sides, projected, epic_names):
             a[r["kind"]] += (r["cost_usd"] or 0) * w
             a["any"] = True
     for b in projected:
-        key = (b["epic"], b["owner"])
-        proj[key] = proj.get(key, 0) + b["tokens"]
+        for side in SIDES:
+            if side_tokens(b, side) > 0:
+                proj[(b["epic"], side)] = proj.get((b["epic"], side), 0) + side_tokens(b, side)
 
     def cell(epic, side):
         a = acc.get((epic, side))
@@ -403,7 +412,7 @@ def main():
         return "—" if x is None else f"{x / 1e6:.1f}M"
 
     lines += ["", "## By epic: Product and Engineering", "",
-              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, by owner; the roadmap gives one figure per story, so projected tokens, build and rework show —.", "",
+              "Each ledger row counts toward Product, Engineering or both (`docs/process/token-classes.json`; rules in `docs/platform/core/shared/v1/DECISIONS.md`). Projected: the remaining stories of the latest roadmap, each story's product phase on the Product side and its engineering phase on the Engineering side (CORE-V1-E8-18); the roadmap gives one figure per phase, so projected tokens, build and rework show —.", "",
               "| Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in grid["rows"] + [grid["prereq"], grid["total"]]:

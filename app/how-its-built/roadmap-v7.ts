@@ -2,7 +2,7 @@
 // Do not edit: change ROADMAP.md or the epics files, then run `npm run roadmap:v7`.
 
 export const roadmap = {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "version": {
     "id": "v7",
     "adds": [
@@ -10610,13 +10610,13 @@ export const roadmap = {
       "engineer": 1000
     },
     "tokens": {
-      "ratePerPersonDay": 0.788,
+      "ratePerPersonDay": 0.812,
       "measuredStories": 37,
       "measuredDays": 307,
-      "soFar": 512.06,
-      "projectedProduct": 426.69,
-      "projectedEngineering": 1454.48,
-      "projected": 1881.17
+      "soFar": 525.02,
+      "projectedProduct": 439.29,
+      "projectedEngineering": 1497.45,
+      "projected": 1936.74
     },
     "Without": {
       "productDays": 433.0,
@@ -10636,7 +10636,7 @@ export const roadmap = {
       "teamDays": 125,
       "productManagers": 2,
       "engineers": 3,
-      "total": 626881
+      "total": 626937
     }
   },
   "sprint": {

@@ -1,5 +1,5 @@
 {
-  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rate are Nikhil's decisions (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
+  "about": "The human team's cost model, read by scripts/costs/human_costs.py (npm run human-costs). Sizes and the rates are Nikhil's decisions; since CORE-V1-E8-18 a story's product days are priced at the product manager rate and its engineering days at the engineer rate (docs/platform/core/shared/v1/DECISIONS.md, 22 Nov 2026). The rate is an assumption until CORE-V1-E8-02 sets a loaded rate per role. The done list is written by the script from closed GitHub issues, so the site build needs no network; never edit it by hand.",
   "person_days_per_size": {
     "XS": 1,
     "S": 3,
@@ -279,5 +279,90 @@
         "closed": "2026-11-22"
       }
     ]
+  },
+  "token_allocation": {
+    "why": "Ledger entries recorded per epic before the design had stories of their own go to the backfilled stories that now hold that work, split by product days (Nikhil, 29 Nov 2026, CORE-V1-E8-18): each epic's design rows to its design document stories; DESIGN-ALL to CORE-V1-E0-58 and ARCH-REVIEW to CORE-V1-E0-59. Read by scripts/costs/human_costs.py; the ledger rows themselves are not changed.",
+    "areas": {
+      "IDENTITY-V1-E1": {
+        "stories": [
+          "IDENTITY-V1-E1-11",
+          "IDENTITY-V1-E1-12",
+          "IDENTITY-V1-E1-13",
+          "IDENTITY-V1-E1-14",
+          "IDENTITY-V1-E1-15",
+          "IDENTITY-V1-E1-16"
+        ]
+      },
+      "UPLOAD-V1-E2": {
+        "stories": [
+          "UPLOAD-V1-E2-06",
+          "UPLOAD-V1-E2-07",
+          "UPLOAD-V1-E2-08",
+          "UPLOAD-V1-E2-09",
+          "UPLOAD-V1-E2-10",
+          "UPLOAD-V1-E2-11"
+        ]
+      },
+      "EXTRACTION-V1-E3": {
+        "stories": [
+          "EXTRACTION-V1-E3-11",
+          "EXTRACTION-V1-E3-12",
+          "EXTRACTION-V1-E3-13",
+          "EXTRACTION-V1-E3-14",
+          "EXTRACTION-V1-E3-15",
+          "EXTRACTION-V1-E3-16"
+        ]
+      },
+      "REVIEW-V1-E4": {
+        "stories": [
+          "REVIEW-V1-E4-07",
+          "REVIEW-V1-E4-08",
+          "REVIEW-V1-E4-09",
+          "REVIEW-V1-E4-10",
+          "REVIEW-V1-E4-11",
+          "REVIEW-V1-E4-12"
+        ]
+      },
+      "PAYMENT-V1-E6": {
+        "stories": [
+          "PAYMENT-V1-E6-06",
+          "PAYMENT-V1-E6-07",
+          "PAYMENT-V1-E6-08",
+          "PAYMENT-V1-E6-09",
+          "PAYMENT-V1-E6-10",
+          "PAYMENT-V1-E6-11"
+        ]
+      },
+      "DELIVERY-V1-E7": {
+        "stories": [
+          "DELIVERY-V1-E7-04",
+          "DELIVERY-V1-E7-05",
+          "DELIVERY-V1-E7-06",
+          "DELIVERY-V1-E7-07",
+          "DELIVERY-V1-E7-08",
+          "DELIVERY-V1-E7-09"
+        ]
+      },
+      "DOCFLOW-V1-E5": {
+        "stories": [
+          "DOCFLOW-V1-E5-06",
+          "DOCFLOW-V1-E5-07",
+          "DOCFLOW-V1-E5-08",
+          "DOCFLOW-V1-E5-09",
+          "DOCFLOW-V1-E5-10",
+          "DOCFLOW-V1-E5-11"
+        ]
+      },
+      "DESIGN-ALL": {
+        "stories": [
+          "CORE-V1-E0-58"
+        ]
+      },
+      "ARCH-REVIEW": {
+        "stories": [
+          "CORE-V1-E0-59"
+        ]
+      }
+    }
   }
 }

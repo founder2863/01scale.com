@@ -89,3 +89,11 @@ def test_epic_grid_rows_and_dashes():
 def test_area_without_epic_stops_the_build():
     with pytest.raises(SystemExit):
         bc.epic_of("SOMETHING-NEW", {"epics": {}})
+
+
+def test_projected_split_by_phase():
+    """CORE-V1-E8-18: a story's projected tokens go to each side by phase."""
+    proj = [{"id": "X-3", "title": "Both", "size": "product S · engineering M", "issue": 3, "epic": "X",
+             "tokens": 12.0, "tokensBySide": {"product": 2.0, "engineering": 10.0}}]
+    assert bc.side_tokens(proj[0], "product") == 2.0 and bc.side_tokens(proj[0], "engineering") == 10.0
+    assert bc.side_tokens({"tokens": 5.0, "owner": "product"}, "engineering") == 0

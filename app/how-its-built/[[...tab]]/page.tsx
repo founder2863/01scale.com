@@ -330,9 +330,9 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             <div>
               <dt>Projected</dt>
               <dd>
-                The remaining stories of the latest roadmap, each on the side
-                of its owner there (product manager or engineer), priced by the
-                roadmap&apos;s token rule.
+                The remaining stories of the latest roadmap: each story&apos;s
+                product phase on the Product side and its engineering phase on
+                the Engineering side, priced by the roadmap&apos;s token rule.
               </dd>
             </div>
             <div>
@@ -525,11 +525,9 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               Tokens are what Claude Code&apos;s work would cost an API customer; it is not what I
               pay, since building runs on my Claude Pro subscription. Build and rework, request by
               request, are in <Link href="/how-its-built/token-costs">Token Costs</Link>. The human
-              team is priced like the roadmap prices planned stories: product days at the product
-              manager rate ({dollars(totalCost.rates.productManager)} a day), development days at the
-              engineer rate ({dollars(totalCost.rates.engineer)} a day); a built story the roadmap does
-              not plan is engineering work, its size plus {Math.round(totalCost.productShare * 100)}% for
-              the product manager&apos;s sprint work. Rates are an assumption (Nikhil, 27 Nov 2026).
+              team is priced on each story&apos;s two sizes: its product days at the product manager rate
+              ({dollars(totalCost.rates.productManager)} a day) and its engineering days at the engineer
+              rate ({dollars(totalCost.rates.engineer)} a day). Rates are an assumption (Nikhil, 27 Nov 2026).
             </p>
 
             <details className="cost-more">
@@ -575,7 +573,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                     <th scope="col">Story</th>
                     <th scope="col">Size</th>
                     <th scope="col">Product days</th>
-                    <th scope="col">Development days</th>
+                    <th scope="col">Engineering days</th>
                     <th scope="col">Human cost</th>
                   </tr>
                 </thead>
@@ -587,7 +585,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                       </th>
                       <td data-label="Size">{story.size}</td>
                       <td data-label="Product days">{num(story.productDays)}</td>
-                      <td data-label="Development days">{num(story.devDays)}</td>
+                      <td data-label="Engineering days">{num(story.devDays)}</td>
                       <td data-label="Human cost">{dollars(story.cost)}</td>
                     </tr>
                   ))}
@@ -597,7 +595,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
                     <th scope="row">Total</th>
                     <td className="cost-empty" />
                     <td data-label="Product days">{num(totalCost.soFar.productDays)}</td>
-                    <td data-label="Development days">{num(totalCost.soFar.devDays)}</td>
+                    <td data-label="Engineering days">{num(totalCost.soFar.devDays)}</td>
                     <td data-label="Human cost">{dollars(totalCost.soFar.humanCost)}</td>
                   </tr>
                 </tfoot>

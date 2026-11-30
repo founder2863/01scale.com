@@ -112,3 +112,15 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | Backfilled stories (42 design, 2 Core, 33 PRD and epic) | Written in 2a with open issues; closed in 2c, once human costs price product days at the product manager rate and engineering days at the engineer rate. |
 | Their token cost | Each epic's design rows in the ledger are shared over its document stories by product size; DESIGN-ALL and ARCH-REVIEW go whole to CORE-V1-E0-58 and -59. The 00 stories have no measured cost: the epics were never recorded apart. |
 | Roadmap v7 | Same team as v6 (2 product managers, 3 engineers). It also shows the work already done: the timeline starts at the first story, each done story in the week its issue closed, then the plan for the rest from the week of 30 Nov 2026. |
+
+### 2026-11-30 · Human cost and Total Cost on two sizes (CORE-V1-E8-18, PR 2c)
+
+**Decided by:** Nikhil (27 to 29 Nov 2026); applied in PR 2c.
+
+| Question | Decision |
+|---|---|
+| A story's human cost | Its product days at the product manager rate plus its engineering days at the engineer rate (both $1,000 a day, assumptions until CORE-V1-E8-02). Replaces size × the engineer rate for issue closing (STATUS item 4) and for Total Cost's built stories. |
+| Built stories on Total Cost | Priced on their two sizes, not on the roadmap's estimates: roadmap v7 plans only the work left. |
+| Projected tokens on the Token Costs table | Each remaining story's product-phase tokens on the Product side and its engineering-phase tokens on the Engineering side, from roadmap v7 (no longer the whole story on its owner's side). |
+| Epic-level design rows in the ledger | Allocated in `cost-model.json` (`token_allocation`) to the backfilled stories that hold that work, by product days; the ledger rows are unchanged. |
+| The 71 backfilled issues | Closed with their PRs, measured token cost and human cost; AutoRep's 6 backfilled stories have no issues. |

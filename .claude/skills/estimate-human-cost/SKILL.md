@@ -11,7 +11,7 @@ One script works out the human team's cost from the stories, so the site, the is
 
 | File | What it is |
 |---|---|
-| `docs/process/cost-model.json` | Person-days per size (S 3, M 8, L 15), the rate per role, the scope, and the done stories saved from GitHub |
+| `docs/process/cost-model.json` | Person-days per size (XS 1, S 3, M 8, L 15, none 0), the rate per role, the scope, the token allocation of epic-level ledger rows, and the done stories saved from GitHub |
 | `scripts/costs/human_costs.py` (`npm run human-costs`) | Reads the epics files, the closed issues and the token ledger; writes `app/how-its-built/human-costs.ts` |
 | `scripts/costs/tests/` (`npm run test:costs`) | Tests on a small synthetic epics file |
 | `docs/platform/core/shared/v1/DECISIONS.md` | Where the sizes, the rate and the scope were decided |
@@ -33,9 +33,9 @@ Commit `docs/process/cost-model.json` and `app/how-its-built/human-costs.ts` tog
 
 ## Rules that are easy to get wrong
 
-- **Sizes only from the epics files.** A size is the `— S|M|L` at the end of the story's heading. A story without one is **TBD**: listed, left out of the totals, never guessed. To fix it, size the story in the epics file.
-- **The rate is an assumption** until `CORE-V1-E8-02` sets a loaded rate per role: $1,000 per person-day for an engineer (Nikhil, 22 Nov 2026). Say "assumption" wherever the figure appears: the issue comment, the PR, the page.
+- **Sizes only from the epics files.** Every V1 story has two sizes on one line, `- **Sizes:** product M · engineering S` (`CORE-V1-E8-18`); either can be none. A story is priced as its **product days at the product manager rate plus its engineering days at the engineer rate**. A story with no size (a V2 story still has one `— S|M|L` in its heading, counted as engineering) is **TBD** when it has none: listed, left out of the totals, never guessed.
+- **The rates are assumptions** until `CORE-V1-E8-02` sets a loaded rate per role: $1,000 per person-day for an engineer (Nikhil, 22 Nov 2026) and the same for a product manager (Nikhil, 26 Nov 2026). Say "assumption" wherever the figure appears: the issue comment, the PR, the page. In the closing comment, show the sum: product days × the product manager rate + engineering days × the engineer rate.
 - **Nothing entered by hand.** Never type a cost into `human-costs.ts`, the done list or a page; change the epics file or the cost model and run the script.
 - **Done means the issue was closed as completed.** A story built without an issue (AutoRep stories live in the file only) is not counted as done (Nikhil on PR #159).
 - **Scope:** MVP1 (E0 to E8, the cost work included; Nikhil on PR #159) and AutoRep V1 (E1 to E6). MVP2 is out.
-- **Measured token cost** is the ledger's build + rework cost, the same as the Token Costs table. A ledger entry covering several stories ("01SCALE-V1-E0-36 to 01SCALE-V1-E0-42") is split by person-days and marked shared. An entry naming only an epic or no story is listed as unassigned, not spread over stories.
+- **Measured token cost** is the ledger's build + rework cost, the same as the Token Costs table. A ledger entry covering several stories ("01SCALE-V1-E0-36 to 01SCALE-V1-E0-42") is split by person-days and marked shared. An entry naming only an epic or no story is listed as unassigned, not spread over stories, unless `token_allocation` in the cost model names the stories that now hold that work (the design rows recorded per epic, `CORE-V1-E8-18`): then it is split over them by product days.

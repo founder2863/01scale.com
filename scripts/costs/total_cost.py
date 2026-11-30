@@ -15,11 +15,9 @@ Writes:
 Rules (Nikhil, 27 Nov 2026):
 - Scope is the latest roadmap's: the stories it plans. Stories in scope that it does not plan are
   listed with their size, not priced.
-- So far: tokens actually spent, and what a human team would have cost for the stories built,
-  priced like the roadmap prices planned stories: a story the roadmap knows uses its product and
-  development days; any other built story is engineering work, its size plus the product
-  manager's sprint share. Product days at the product manager rate, development days at the
-  engineer rate.
+- So far: tokens actually spent, and what a human team would have cost for the stories built:
+  each story's product size at the product manager rate and its engineering size at the engineer
+  rate (CORE-V1-E8-18, from human-costs.ts).
 - Projected: without Claude Code, the team for the plan's length; with Claude Code, the team for
   its shorter plan plus the projected tokens of the remaining stories.
 - No figure is typed by hand.
@@ -72,12 +70,6 @@ def main():
     rates_cfg = json.load(open(MODEL, encoding="utf-8"))["rates_usd_per_person_day"]
     pm_rate = rates_cfg["product_manager"]["rate"]
     eng_rate = rates_cfg["engineer"]["rate"]
-    share = rmodel["estimates"]["product_share_of_engineering_story"]
-    step = rmodel["estimates"]["round_to_days"]
-
-    def step_round(x):
-        return 0.0 if x <= 0 else max(step, round(x / step) * step)
-
     # Every story the roadmap knows, with its estimates.
     # Roadmap v1 to v6 are frozen with the old IDs (MVP1-E3-02): read them under today's IDs.
     known = {products.new_id(s["id"]): s for g in roadmap["groups"] for r in g["rows"] for s in r["stories"]}
@@ -88,13 +80,9 @@ def main():
     for s in human["stories"]:
         if not s["done"] or not s["personDays"]:
             continue
-        if s["id"] in known:
-            e = known[s["id"]]["estimates"]
-            product, dev = e["productWithout"], e["devWithout"]
-            basis = f"roadmap {slug}"
-        else:
-            product, dev = step_round(s["personDays"] * share), float(s["personDays"])
-            basis = "engineering, size plus sprint product work"
+        # CORE-V1-E8-18: the story's two sizes (roadmap v7 plans only the work left).
+        product, dev = float(s["productDays"]), float(s["engineeringDays"])
+        basis = "two sizes"
         built.append({
             "id": s["id"], "title": s["title"], "size": s["size"], "issue": s["issue"],
             "productDays": product, "devDays": dev,
@@ -115,7 +103,6 @@ def main():
     # team total also pays for idle days.
     tk_rate = cost["tokens"]["ratePerPersonDay"]
     tmodel = rmodel["tokens"]
-    owner = {products.new_id(s["id"]): ("product" if s["person"].startswith("Product") else "engineering") for s in roadmap["plan"]["stories"]}
     epic_names = products.epic_names()
     by_story = []
     for sid in sorted(planned):
@@ -123,14 +110,16 @@ def main():
         if not st or st["done"]:
             continue
         e = st["estimates"]
-        days = st["days"] or 0
-        mult = tmodel["engineering_multiplier"] if owner.get(sid) == "engineering" else tmodel["product_multiplier"]
-        story_tokens = round(days * tk_rate * mult * (1 + tmodel["overhead"]), 2)
+        # Per phase (roadmap v7): product days at the measured rate, engineering days at three times it.
+        tk_product = round(st["productDays"] * tmodel["product_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
+        tk_eng = round(st["engineeringDays"] * tmodel["engineering_multiplier"] * tk_rate * (1 + tmodel["overhead"]), 2)
+        story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
         by_story.append({"id": sid, "title": st["title"], "size": st["size"], "issue": st["issue"],
-                         "epic": sid.rsplit("-", 1)[0], "owner": owner.get(sid, "engineering"),
+                         "epic": sid.rsplit("-", 1)[0],
                          "without": story_without, "with": story_with, "tokens": story_tokens,
+                         "tokensBySide": {"product": tk_product, "engineering": tk_eng},
                          "daysWithout": e["productWithout"] + e["devWithout"], "daysWith": e["productWith"] + e["devWith"]})
     epics = []
     for ep in sorted({b["epic"] for b in by_story}, key=products.epic_sort_key):
@@ -153,7 +142,6 @@ def main():
                     "title": re.sub(r"^# Roadmap v\d+:\s*", "", open(f"docs/process/roadmap/{slug}/ROADMAP.md",
                                                                        encoding="utf-8").readline().strip())},
         "rates": {"productManager": pm_rate, "engineer": eng_rate},
-        "productShare": share,
         "soFar": {
             "tokensSpent": spent,
             "tokensPending": pending,
