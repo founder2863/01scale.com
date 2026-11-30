@@ -64,7 +64,8 @@
     "01SCALE-V1-E0-56": "01SCALE-V1-E0-56 · Expensive mistake: named by phase, not by product",
     "CORE-V1-E0-57": "CORE-V1-E0-57 · One product folder per service and core component",
     "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
-    "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table"
+    "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table",
+    "01SCALE-V1-E8-21": "01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections"
   },
   "sessions": [
     {
@@ -309,7 +310,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 1.5255,
+      "tool_total_usd": 4.9562,
       "rates_usd_per_million": {},
       "id": "5d4482d2-dba9-588e-b05f-ce660607619b",
       "splits": []
@@ -5635,7 +5636,7 @@
       ],
       "tokens": 999247,
       "output_tokens": 3433,
-      "cost_usd": 0.6982,
+      "cost_usd": 0.7246,
       "phase": "engineering"
     },
     {
@@ -5650,7 +5651,7 @@
       ],
       "tokens": 2063185,
       "output_tokens": 8388,
-      "cost_usd": 0.8273,
+      "cost_usd": 0.8586,
       "phase": "engineering"
     },
     {
@@ -5663,11 +5664,42 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 5939610,
-      "output_tokens": 13735,
+      "tokens": 7127628,
+      "output_tokens": 16908,
+      "cost_usd": 2.8443,
+      "phase": "engineering"
+    },
+    {
+      "session": "5d4482d2",
+      "n": 4,
+      "ts": "2026-11-30T11:42:51.090Z",
+      "area": "01SCALE-V1-E8-21",
+      "kind": "build",
+      "summary": "Roadmap tab redesign: read the page, asked the open questions (which roadmaps, best and worst case, what goes in each section, order and scope), and wrote the proposed outline for review",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2355408,
+      "output_tokens": 7656,
+      "cost_usd": null,
+      "phase": "product",
+      "estimated_usd": 0.8487
+    },
+    {
+      "session": "5d4482d2",
+      "n": 5,
+      "ts": "2026-11-30T12:14:07.292Z",
+      "area": "01SCALE-V1-E8-21",
+      "kind": "build",
+      "summary": "Roadmap tab redesign built from the agreed outline: story written, versions table with one open row and Details, Roadmap then The plan in six collapsed sections, Best Case / Worst Case columns, hidden sections behind one switch, phone layout fixed; issue, ledger and pull request",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 7070872,
+      "output_tokens": 18037,
       "cost_usd": null,
       "phase": "engineering",
-      "estimated_usd": 2.4983
+      "estimated_usd": 2.212
     }
   ]
 }

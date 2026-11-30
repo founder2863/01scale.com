@@ -614,4 +614,4 @@ As a visitor, I want the Roadmap tab to show the latest version's decisions, the
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: in progress, 30 Nov 2026, at Nikhil's request.**
+Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request.**
