@@ -914,20 +914,20 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 24,
-      "buildTokens": 91711493,
+      "requests": 25,
+      "buildTokens": 94727479,
       "reworkTokens": 14206632,
-      "buildCost": 28.16,
-      "reworkCost": 1.47,
-      "totalCost": 29.63,
+      "buildCost": 30.89,
+      "reworkCost": 5.23,
+      "totalCost": 36.12,
       "yield": 87,
       "pending": true,
       "sharedFrom": [],
       "epic": "CORE-V1-E8",
       "productTokens": 52682586,
-      "productCost": 18.75,
-      "engineeringTokens": 53235539,
-      "engineeringCost": 10.89
+      "productCost": 19.44,
+      "engineeringTokens": 56251525,
+      "engineeringCost": 16.68
     },
     {
       "key": "01SCALE-V1-E0-56",
@@ -1647,11 +1647,11 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 357,
-    "tokens": 1080001356,
-    "buildCost": 290.97,
-    "reworkCost": 154.54,
-    "cost": 445.52,
+    "requests": 358,
+    "tokens": 1083017342,
+    "buildCost": 293.7,
+    "reworkCost": 158.3,
+    "cost": 452.0,
     "yield": 67,
     "pending": true
   },
@@ -1699,26 +1699,26 @@ export const costs = {
     "cost": 106.27
   },
   "totals": {
-    "requests": 344,
-    "tokens": 1314966523,
-    "cost": 551.79,
-    "buildCost": 290.97,
-    "reworkCost": 154.54,
+    "requests": 345,
+    "tokens": 1317982509,
+    "cost": 558.27,
+    "buildCost": 293.7,
+    "reworkCost": 158.3,
     "scaffoldingCost": 106.27,
     "storyYield": 67,
     "overallYield": 55,
-    "pendingRequests": 33,
-    "pendingEstimate": 20.79,
-    "pendingEstimated": 27
+    "pendingRequests": 27,
+    "pendingEstimate": 15.71,
+    "pendingEstimated": 21
   },
   "scaffoldingBySide": {
     "product": {
       "tokens": 137964729,
-      "cost": 66.97
+      "cost": 66.95
     },
     "engineering": {
       "tokens": 97000437,
-      "cost": 39.3
+      "cost": 39.32
     }
   },
   "epicNames": {
@@ -1761,11 +1761,11 @@ export const costs = {
   "totalsBySide": {
     "product": {
       "tokens": 650048708,
-      "cost": 345.41
+      "cost": 346.08
     },
     "engineering": {
-      "tokens": 664917816,
-      "cost": 206.38
+      "tokens": 667933802,
+      "cost": 212.2
     }
   },
   "byKind": {
@@ -1856,9 +1856,9 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 122693026,
-            "build": 42.34,
-            "rework": 13.73,
-            "total": 56.07
+            "build": 42.67,
+            "rework": 14.09,
+            "total": 56.76
           },
           "projected": 22.81,
           "projectedParts": {
@@ -1869,10 +1869,10 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 146256548,
-            "build": 29.87,
-            "rework": 6.26,
-            "total": 36.13
+            "tokens": 149272534,
+            "build": 32.26,
+            "rework": 9.66,
+            "total": 41.92
           },
           "projected": 36.26,
           "projectedParts": {
@@ -1882,9 +1882,9 @@ export const costs = {
           }
         },
         "grand": {
-          "actual": 92.2,
+          "actual": 98.68,
           "projected": 59.07,
-          "total": 151.27
+          "total": 157.75
         }
       },
       {
@@ -2688,7 +2688,7 @@ export const costs = {
           "tokens": 137964729,
           "build": null,
           "rework": null,
-          "total": 66.97
+          "total": 66.95
         },
         "projected": null,
         "projectedParts": null
@@ -2698,7 +2698,7 @@ export const costs = {
           "tokens": 97000437,
           "build": null,
           "rework": null,
-          "total": 39.3
+          "total": 39.32
         },
         "projected": null,
         "projectedParts": null
@@ -2715,9 +2715,9 @@ export const costs = {
       "product": {
         "actual": {
           "tokens": 650048708,
-          "build": 168.51,
-          "rework": 109.88,
-          "total": 345.41
+          "build": 168.85,
+          "rework": 110.24,
+          "total": 346.08
         },
         "projected": 210.69,
         "projectedParts": {
@@ -2728,10 +2728,10 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 664917814,
-          "build": 122.45,
-          "rework": 44.64,
-          "total": 206.38
+          "tokens": 667933800,
+          "build": 124.83,
+          "rework": 48.04,
+          "total": 212.2
         },
         "projected": 465.57,
         "projectedParts": {
@@ -2741,9 +2741,9 @@ export const costs = {
         }
       },
       "grand": {
-        "actual": 551.79,
+        "actual": 558.28,
         "projected": 676.26,
-        "total": 1228.05
+        "total": 1234.54
       }
     },
     "roadmap": {
@@ -2754,6 +2754,13 @@ export const costs = {
     },
     "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
     "projection": {
+      "totals": {
+        "cost": 676.26,
+        "tokens": 2017310533,
+        "buildCost": 466.23,
+        "reworkCost": 210.03,
+        "storyYield": 67
+      },
       "prices": {
         "model": "claude-opus-5-5",
         "asOf": "2026-11-03",
@@ -2780,7 +2787,7 @@ export const costs = {
           "projected": 32
         },
         "engineering": {
-          "actual": 27,
+          "actual": 28,
           "projected": 30
         }
       },

@@ -619,10 +619,12 @@ def token_projection(stories_by_id, needs, epics, model, done):
     by_story = {}
     for sid in needs:
         st = epics[sid]
-        b = {"usd": {}, "tokens": {}, "build": {}, "rework": {}}
+        b = {"usd": {}, "tokens": {}, "build": {}, "rework": {}, "buildTokens": {}, "reworkTokens": {}}
         for side in ("product", "engineering"):
             r = by_size[side][st[side]] if st[side] != "none" else None
             b["tokens"][side] = round(r["tokens"] * (1 + overhead)) if r else 0
+            b["buildTokens"][side] = round(r["build"]["tokens"] * (1 + overhead)) if r else 0
+            b["reworkTokens"][side] = round(r["rework"]["tokens"] * (1 + overhead)) if r else 0
             b["build"][side] = round(r["build"]["usd"] * (1 + overhead), 2) if r else 0.0
             b["rework"][side] = round(r["rework"]["usd"] * (1 + overhead), 2) if r else 0.0
             b["usd"][side] = round(b["build"][side] + b["rework"][side], 2)

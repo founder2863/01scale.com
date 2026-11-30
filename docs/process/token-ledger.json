@@ -5424,7 +5424,7 @@
       ],
       "tokens": 5162423,
       "output_tokens": 17830,
-      "cost_usd": null,
+      "cost_usd": 2.3886,
       "estimated_usd": 2.1578,
       "phase": "engineering"
     },
@@ -5440,7 +5440,7 @@
       ],
       "tokens": 341648,
       "output_tokens": 1605,
-      "cost_usd": null,
+      "cost_usd": 0.1093,
       "estimated_usd": 0.1095,
       "phase": "product"
     },
@@ -5456,7 +5456,7 @@
       ],
       "tokens": 346677,
       "output_tokens": 1398,
-      "cost_usd": null,
+      "cost_usd": 0.1086,
       "estimated_usd": 0.1095,
       "phase": "product"
     },
@@ -5472,7 +5472,7 @@
       ],
       "tokens": 352865,
       "output_tokens": 2350,
-      "cost_usd": null,
+      "cost_usd": 0.1387,
       "estimated_usd": 0.1309,
       "phase": "product"
     },
@@ -5488,7 +5488,7 @@
       ],
       "tokens": 5018087,
       "output_tokens": 19783,
-      "cost_usd": null,
+      "cost_usd": 2.1901,
       "estimated_usd": 2.0078,
       "phase": "engineering"
     },
@@ -5504,7 +5504,7 @@
       ],
       "tokens": 1297545,
       "output_tokens": 3391,
-      "cost_usd": null,
+      "cost_usd": 0.336,
       "estimated_usd": 0.3615,
       "phase": "product"
     },
@@ -5520,7 +5520,7 @@
       ],
       "tokens": 4122134,
       "output_tokens": 12060,
-      "cost_usd": null,
+      "cost_usd": 1.211,
       "estimated_usd": 1.0589,
       "phase": "engineering"
     },
@@ -5550,10 +5550,26 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 2325941,
-      "output_tokens": 6510,
+      "tokens": 2621692,
+      "output_tokens": 7144,
       "cost_usd": null,
-      "estimated_usd": 0.6562,
+      "estimated_usd": 0.7394,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 10,
+      "ts": "2026-11-30T03:18:08.028Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: Actuals and Projected stat rows on Token Costs with the same fields (total, tokens, build, rework, scaffolding, token yield); projected build and rework tokens carried from roadmap v7",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2720235,
+      "output_tokens": 6814,
+      "cost_usd": null,
+      "estimated_usd": 0.7656,
       "phase": "engineering"
     }
   ]

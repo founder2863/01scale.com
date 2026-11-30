@@ -36,6 +36,11 @@ function mtok(value: number) {
 
 type Params = { tab?: string[] };
 
+// Projected token costs of the remaining stories (CORE-V1-E8-18 PR 3b), shown beside the actuals.
+const projected = (costs.split as unknown as {
+  projection: { totals: { cost: number; tokens: number; buildCost: number; reworkCost: number; storyYield: number | null }; overhead: number } | null;
+}).projection;
+
 // The per-token rates Claude Code used, one row per model, fitted from its own cost snapshots.
 const RATES = [
   { model: "Claude Opus 5.5", input: "$4", output: "$20", cacheRead: "$0.20", cacheWrite: "$8" },
@@ -238,14 +243,15 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             ))}
           </div>
 
+          <h3 className="section-subtitle">Actuals</h3>
           <div className="stat-row">
             <div className="stat">
               <span className="stat-value">{usd(costs.totals.cost)}</span>
-              <span className="stat-label">Total so far</span>
+              <span className="stat-label">Total</span>
             </div>
             <div className="stat">
               <span className="stat-value">{mtok(costs.totals.tokens)}</span>
-              <span className="stat-label">Total tokens so far</span>
+              <span className="stat-label">Tokens</span>
             </div>
             <div className="stat">
               <span className="stat-value">{usd(costs.totals.buildCost)}</span>
@@ -264,6 +270,38 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               <span className="stat-label">Token yield across stories</span>
             </div>
           </div>
+
+          {projected ? (
+            <>
+              <h3 className="section-subtitle">Projected (the remaining stories of the roadmap)</h3>
+              <div className="stat-row">
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.cost)}</span>
+                  <span className="stat-label">Total</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{mtok(projected.totals.tokens)}</span>
+                  <span className="stat-label">Tokens</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.buildCost)}</span>
+                  <span className="stat-label">Build</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{usd(projected.totals.reworkCost)}</span>
+                  <span className="stat-label">Rework</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">+{Math.round(projected.overhead * 100)}%</span>
+                  <span className="stat-label">Scaffolding: questions and process, inside Build and Rework</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-value">{projected.totals.storyYield}%</span>
+                  <span className="stat-label">Token yield across stories</span>
+                </div>
+              </div>
+            </>
+          ) : null}
 
           <YieldExplainer />
 

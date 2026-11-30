@@ -10780,6 +10780,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "01SCALE-V1-E0-14": {
@@ -10798,6 +10806,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 3769856
           }
         },
         "01SCALE-V1-E0-27": {
@@ -10816,6 +10832,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 7168226
           }
         },
         "01SCALE-V1-E0-28": {
@@ -10834,6 +10858,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 2593944
           }
         },
         "01SCALE-V1-E0-29": {
@@ -10852,6 +10884,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 2593944
           }
         },
         "01SCALE-V1-E0-30": {
@@ -10870,6 +10910,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "01SCALE-V1-E0-20": {
@@ -10888,6 +10936,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 3769856
           }
         },
         "01SCALE-V1-E0-51": {
@@ -10906,6 +10962,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "01SCALE-V1-E0-24": {
@@ -10924,6 +10988,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "01SCALE-V1-E0-16": {
@@ -10942,6 +11014,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "SERVICEKIT-V1-E0-01": {
@@ -10960,6 +11040,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "SERVICEKIT-V1-E0-03": {
@@ -10978,6 +11066,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 3769856
           }
         },
         "SERVICEKIT-V1-E0-07": {
@@ -10996,6 +11092,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 32751498
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "SERVICEKIT-V1-E0-05": {
@@ -11014,6 +11118,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "SERVICEKIT-V1-E0-02": {
@@ -11032,6 +11144,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "GATEWAY-V1-E0-08": {
@@ -11050,6 +11170,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "IDENTITY-V1-E1-01": {
@@ -11068,6 +11196,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-02": {
@@ -11086,6 +11222,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "IDENTITY-V1-E1-03": {
@@ -11104,6 +11248,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "GATEWAY-V1-E1-06": {
@@ -11122,6 +11274,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-04": {
@@ -11140,6 +11300,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-05": {
@@ -11158,6 +11326,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "CORE-V1-E0-06": {
@@ -11176,6 +11352,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E0-09": {
@@ -11194,6 +11378,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "UPLOAD-V1-E2-01": {
@@ -11212,6 +11404,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 3769856
           }
         },
         "UPLOAD-V1-E2-02": {
@@ -11230,6 +11430,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "UPLOAD-V1-E2-03": {
@@ -11248,6 +11456,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "UPLOAD-V1-E2-04": {
@@ -11266,6 +11482,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E2-05": {
@@ -11284,6 +11508,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "EXTRACTION-V1-E0-04": {
@@ -11302,6 +11534,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "CORE-V1-E0-26": {
@@ -11320,6 +11560,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-01": {
@@ -11338,6 +11586,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-02": {
@@ -11356,6 +11612,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 32751498
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 0
           }
         },
         "EXTRACTION-V1-E3-03": {
@@ -11374,6 +11638,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-08": {
@@ -11392,6 +11664,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "EXTRACTION-V1-E3-04": {
@@ -11410,6 +11690,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-05": {
@@ -11428,6 +11716,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "REVIEW-V1-E4-01": {
@@ -11446,6 +11742,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "REVIEW-V1-E4-02": {
@@ -11464,6 +11768,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "REVIEW-V1-E4-03": {
@@ -11482,6 +11794,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "REVIEW-V1-E4-06": {
@@ -11500,6 +11820,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "REVIEW-V1-E4-04": {
@@ -11518,6 +11846,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E5-01": {
@@ -11536,6 +11872,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E5-03": {
@@ -11554,6 +11898,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E5-05": {
@@ -11572,6 +11924,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E5-02": {
@@ -11590,6 +11950,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E5-04": {
@@ -11608,6 +11976,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "PAYMENT-V1-E6-01": {
@@ -11626,6 +12002,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "PAYMENT-V1-E6-02": {
@@ -11644,6 +12028,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "PAYMENT-V1-E6-03": {
@@ -11662,6 +12054,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E7-01": {
@@ -11680,6 +12080,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E7-02": {
@@ -11698,6 +12106,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "DELIVERY-V1-E7-03": {
@@ -11716,6 +12132,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-10": {
@@ -11734,6 +12158,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "PAYMENT-V1-E6-05": {
@@ -11752,6 +12184,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "CORE-V1-E0-25": {
@@ -11770,6 +12210,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "01SCALE-V1-E0-18": {
@@ -11788,6 +12236,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 32751498
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E10-03": {
@@ -11806,6 +12262,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E10-05": {
@@ -11824,6 +12288,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E10-04": {
@@ -11842,6 +12314,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E10-01": {
@@ -11860,6 +12340,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E10-02": {
@@ -11878,6 +12366,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E11-01": {
@@ -11896,6 +12392,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E11-02": {
@@ -11914,6 +12418,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E11-03": {
@@ -11932,6 +12444,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E12-02": {
@@ -11950,6 +12470,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-03": {
@@ -11968,6 +12496,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-04": {
@@ -11986,6 +12522,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-01": {
@@ -12004,6 +12548,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-06": {
@@ -12022,6 +12574,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-05": {
@@ -12040,6 +12600,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E13-01": {
@@ -12058,6 +12626,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E13-03": {
@@ -12076,6 +12652,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E13-02": {
@@ -12094,6 +12678,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E13-04": {
@@ -12112,6 +12704,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E13-05": {
@@ -12130,6 +12730,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E14-01": {
@@ -12148,6 +12756,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E14-02": {
@@ -12166,6 +12782,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E14-03": {
@@ -12184,6 +12808,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E14-04": {
@@ -12202,6 +12834,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E10-06": {
@@ -12220,6 +12860,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E11-04": {
@@ -12238,6 +12886,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E12-07": {
@@ -12256,6 +12912,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E13-06": {
@@ -12274,6 +12938,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E14-05": {
@@ -12292,6 +12964,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E14-06": {
@@ -12310,6 +12990,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E15-04": {
@@ -12328,6 +13016,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E16-01": {
@@ -12346,6 +13042,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E15-01": {
@@ -12364,6 +13068,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E15-02": {
@@ -12382,6 +13094,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E15-03": {
@@ -12400,6 +13120,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E9-01": {
@@ -12418,6 +13146,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E9-02": {
@@ -12436,6 +13172,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-03": {
@@ -12454,6 +13198,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-04": {
@@ -12472,6 +13224,14 @@ export const roadmap = {
           "rework": {
             "product": 0.0,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 0,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 0,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E9-05": {
@@ -12490,6 +13250,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-06": {
@@ -12508,6 +13276,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E9-07": {
@@ -12526,6 +13302,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-08": {
@@ -12544,6 +13328,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E9-09": {
@@ -12562,6 +13354,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "DOCFLOW-V1-E9-10": {
@@ -12580,6 +13380,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E9-11": {
@@ -12598,6 +13406,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-12": {
@@ -12616,6 +13432,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "DOCFLOW-V1-E9-13": {
@@ -12634,6 +13458,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "DOCFLOW-V1-E9-14": {
@@ -12652,6 +13484,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "CORE-V1-E8-02": {
@@ -12670,6 +13510,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 2593944
           }
         },
         "CORE-V1-E8-03": {
@@ -12688,6 +13536,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 3769856
           }
         },
         "CORE-V1-E8-04": {
@@ -12706,6 +13562,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 7168226
           }
         },
         "CORE-V1-E8-05": {
@@ -12724,6 +13588,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "CORE-V1-E8-06": {
@@ -12742,6 +13614,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "CORE-V1-E8-07": {
@@ -12760,6 +13640,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 0.77
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 5062342
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 2593944
           }
         },
         "CORE-V1-E8-08": {
@@ -12778,6 +13666,14 @@ export const roadmap = {
           "rework": {
             "product": 2.18,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 13179300,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 6692301,
+            "engineering": 3769856
           }
         },
         "EXTRACTION-V1-E3-09": {
@@ -12796,6 +13692,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "PAYMENT-V1-E6-04": {
@@ -12814,6 +13718,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-07": {
@@ -12832,6 +13744,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-08": {
@@ -12850,6 +13770,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 7168226
           }
         },
         "EXTRACTION-V1-E3-06": {
@@ -12868,6 +13796,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 32751498
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 0
           }
         },
         "CORE-V1-E0-60": {
@@ -12886,6 +13822,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 7168226
           }
         },
         "IDENTITY-V1-E1-10": {
@@ -12904,6 +13848,14 @@ export const roadmap = {
           "rework": {
             "product": 0.11,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 1151488,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 385659,
+            "engineering": 3769856
           }
         },
         "IDENTITY-V1-E1-17": {
@@ -12922,6 +13874,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "UPLOAD-V1-E2-12": {
@@ -12940,6 +13900,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "EXTRACTION-V1-E3-17": {
@@ -12958,6 +13926,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "REVIEW-V1-E4-13": {
@@ -12976,6 +13952,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "PAYMENT-V1-E6-12": {
@@ -12994,6 +13978,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "DELIVERY-V1-E7-10": {
@@ -13012,6 +14004,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "DOCFLOW-V1-E5-12": {
@@ -13030,6 +14030,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "CORE-V1-E8-17": {
@@ -13048,6 +14056,14 @@ export const roadmap = {
           "rework": {
             "product": 0.6,
             "engineering": 1.13
+          },
+          "buildTokens": {
+            "product": 2952640,
+            "engineering": 9069385
+          },
+          "reworkTokens": {
+            "product": 1777619,
+            "engineering": 3769856
           }
         },
         "SVC-V1-E9-01": {
@@ -13066,6 +14082,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 0.0
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 0
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 0
           }
         },
         "CORE-V1-E8-18": {
@@ -13084,6 +14108,14 @@ export const roadmap = {
           "rework": {
             "product": 1.16,
             "engineering": 2.26
+          },
+          "buildTokens": {
+            "product": 7028960,
+            "engineering": 9173856
+          },
+          "reworkTokens": {
+            "product": 3569228,
+            "engineering": 7168226
           }
         }
       },
@@ -13106,7 +14138,7 @@ export const roadmap = {
       },
       "inputMixTokens": 423300000,
       "projectedTokens": 2017310484,
-      "soFar": 548.03,
+      "soFar": 554.51,
       "projectedProduct": 210.69,
       "projectedEngineering": 465.57,
       "projected": 676.26

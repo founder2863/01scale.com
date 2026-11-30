@@ -122,7 +122,10 @@ def main():
                          "tokensBySide": {"product": tk_product, "engineering": tk_eng},
                          # Tokens, build and rework per phase (CORE-V1-E8-18 PR 3b), for the Token Costs table.
                          "tokenDetail": {side: {"tokens": story["tokens"][side], "build": story["build"][side],
-                                                "rework": story["rework"][side]} for side in ("product", "engineering")},
+                                                "rework": story["rework"][side],
+                                                "buildTokens": story["buildTokens"][side],
+                                                "reworkTokens": story["reworkTokens"][side]}
+                                         for side in ("product", "engineering")},
                          "daysWithout": e["productWithout"] + e["devWithout"], "daysWith": e["productWith"] + e["devWith"]})
     epics = []
     for ep in sorted({b["epic"] for b in by_story}, key=products.epic_sort_key):

@@ -48,8 +48,8 @@ export const totalCost = {
     "01SCALE-V1-E8": "Total Cost pages on How It's Built"
   },
   "soFar": {
-    "tokensSpent": 548.03,
-    "tokensPending": 33,
+    "tokensSpent": 554.51,
+    "tokensPending": 27,
     "stories": 119,
     "productDays": 363.0,
     "devDays": 201.0,
@@ -1936,12 +1936,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 11.0,
@@ -1964,12 +1968,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -1992,12 +2000,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -2020,12 +2032,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 32751498,
             "build": 12.37,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 32751498,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 18.0,
@@ -2048,12 +2064,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 11.0,
@@ -2076,12 +2096,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -2104,12 +2128,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 16.0,
@@ -2132,12 +2160,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 9.0,
@@ -2160,12 +2192,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 9.0,
@@ -2188,12 +2224,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -2216,12 +2256,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -2244,12 +2288,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -2272,12 +2320,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -2300,12 +2352,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -2328,12 +2384,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 16.0,
@@ -2356,12 +2416,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -2384,12 +2448,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 11.0,
@@ -2412,12 +2480,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -2440,12 +2512,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -2468,12 +2544,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -2496,12 +2576,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 2.0,
@@ -2524,12 +2608,16 @@ export const totalCost = {
           "product": {
             "tokens": 19871601,
             "build": 4.56,
-            "rework": 2.18
+            "rework": 2.18,
+            "buildTokens": 13179300,
+            "reworkTokens": 6692301
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 18.0,
@@ -2552,12 +2640,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -2580,12 +2672,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 16.0,
@@ -2608,12 +2704,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -2636,12 +2736,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -2664,12 +2768,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -2692,12 +2800,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 9.0,
@@ -2720,12 +2832,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2748,12 +2864,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -2776,12 +2896,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2804,12 +2928,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2832,12 +2960,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2860,12 +2992,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2888,12 +3024,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2916,12 +3056,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 16.0,
@@ -2944,12 +3088,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -2972,12 +3120,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3000,12 +3152,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3028,12 +3184,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3056,12 +3216,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3084,12 +3248,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3112,12 +3280,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3140,12 +3312,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -3168,12 +3344,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3196,12 +3376,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3224,12 +3408,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3252,12 +3440,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3280,12 +3472,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3308,12 +3504,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -3336,12 +3536,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3364,12 +3568,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3392,12 +3600,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3420,12 +3632,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3448,12 +3664,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -3476,12 +3696,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -3504,12 +3728,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 9.0,
@@ -3532,12 +3760,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -3560,12 +3792,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3588,12 +3824,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -3616,12 +3856,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3644,12 +3888,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3672,12 +3920,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -3700,12 +3952,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3728,12 +3984,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3756,12 +4016,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3784,12 +4048,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3812,12 +4080,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -3840,12 +4112,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -3868,12 +4144,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -3896,12 +4176,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -3924,12 +4208,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 8.0,
@@ -3952,12 +4240,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 8.0,
@@ -3980,12 +4272,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 3.0,
@@ -4008,12 +4304,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4036,12 +4336,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -4064,12 +4368,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4092,12 +4400,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -4120,12 +4432,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -4148,12 +4464,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -4176,12 +4496,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4204,12 +4528,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4232,12 +4560,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 7656286,
             "build": 1.57,
-            "rework": 0.77
+            "rework": 0.77,
+            "buildTokens": 5062342,
+            "reworkTokens": 2593944
           }
         },
         "daysWithout": 4.0,
@@ -4260,12 +4592,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 3.0,
@@ -4288,12 +4624,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4316,12 +4656,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4344,12 +4688,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 32751498,
             "build": 12.37,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 32751498,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 16.0,
@@ -4372,12 +4720,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4400,12 +4752,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4428,12 +4784,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4456,12 +4816,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 32751498,
             "build": 12.37,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 32751498,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 18.0,
@@ -4484,12 +4848,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4512,12 +4880,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4540,12 +4912,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -4568,12 +4944,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -4596,12 +4976,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 11.0,
@@ -4624,12 +5008,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4652,12 +5040,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 3.0,
@@ -4680,12 +5072,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4708,12 +5104,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4736,12 +5136,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4764,12 +5168,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4792,12 +5200,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4820,12 +5232,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4848,12 +5264,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4876,12 +5296,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -4904,12 +5328,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4932,12 +5360,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -4960,12 +5392,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -4988,12 +5424,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5016,12 +5456,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5044,12 +5488,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -5072,12 +5520,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -5100,12 +5552,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -5128,12 +5584,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5156,12 +5616,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5184,12 +5648,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5212,12 +5680,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,
@@ -5240,12 +5712,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5268,12 +5744,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5296,12 +5776,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 3.0,
@@ -5324,12 +5808,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -5352,12 +5840,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 32751498,
             "build": 12.37,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 32751498,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 18.0,
@@ -5380,12 +5872,16 @@ export const totalCost = {
           "product": {
             "tokens": 10598188,
             "build": 2.43,
-            "rework": 1.16
+            "rework": 1.16,
+            "buildTokens": 7028960,
+            "reworkTokens": 3569228
           },
           "engineering": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           }
         },
         "daysWithout": 8.0,
@@ -5408,12 +5904,16 @@ export const totalCost = {
           "product": {
             "tokens": 0,
             "build": 0.0,
-            "rework": 0.0
+            "rework": 0.0,
+            "buildTokens": 0,
+            "reworkTokens": 0
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 3.0,
@@ -5436,12 +5936,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -5464,12 +5968,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 4.0,
@@ -5492,12 +6000,16 @@ export const totalCost = {
           "product": {
             "tokens": 1537146,
             "build": 0.38,
-            "rework": 0.11
+            "rework": 0.11,
+            "buildTokens": 1151488,
+            "reworkTokens": 385659
           },
           "engineering": {
             "tokens": 16342082,
             "build": 3.33,
-            "rework": 2.26
+            "rework": 2.26,
+            "buildTokens": 9173856,
+            "reworkTokens": 7168226
           }
         },
         "daysWithout": 9.0,
@@ -5520,12 +6032,16 @@ export const totalCost = {
           "product": {
             "tokens": 4730259,
             "build": 1.08,
-            "rework": 0.6
+            "rework": 0.6,
+            "buildTokens": 2952640,
+            "reworkTokens": 1777619
           },
           "engineering": {
             "tokens": 12839241,
             "build": 2.95,
-            "rework": 1.13
+            "rework": 1.13,
+            "buildTokens": 9069385,
+            "reworkTokens": 3769856
           }
         },
         "daysWithout": 6.0,

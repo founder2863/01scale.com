@@ -276,7 +276,13 @@ def projection_notes(total_cost, grid):
         }
     sizes = {side: [{"size": z, "stories": r["stories"], "basis": r["basis"], "tokens": r["tokens"]}
                     for z, r in m["bySize"][side].items()] for side in SIDES}
-    return {"prices": m["prices"], "inputMix": m["inputMix"], "inputMixTokens": m["inputMixTokens"],
+    details = [d for b in total_cost["projected"]["byStory"] for d in b.get("tokenDetail", {}).values()]
+    bt = sum(d.get("buildTokens", 0) for d in details)
+    rt = sum(d.get("reworkTokens", 0) for d in details)
+    totals = {"cost": money(sum(d["build"] + d["rework"] for d in details)), "tokens": bt + rt,
+              "buildCost": money(sum(d["build"] for d in details)), "reworkCost": money(sum(d["rework"] for d in details)),
+              "storyYield": round(100 * bt / (bt + rt)) if bt + rt else None}
+    return {"totals": totals, "prices": m["prices"], "inputMix": m["inputMix"], "inputMixTokens": m["inputMixTokens"],
             "overhead": m["overhead"], "projectedTokens": m["projectedTokens"], "projected": m["projected"],
             "reworkShare": share, "sizes": sizes}
 
