@@ -109,10 +109,10 @@ def main():
         if not st or st["done"]:
             continue
         e = st["estimates"]
-        # Per phase (roadmap v7, CORE-V1-E8-18 AC7): product days at the measured product rate,
-        # engineering days at the measured engineering rate, plus the overhead.
-        tk_product = round(st["productDays"] * tk["productRate"] * (1 + tk["overhead"]), 2)
-        tk_eng = round(st["engineeringDays"] * tk["engineeringRate"] * (1 + tk["overhead"]), 2)
+        # Per phase (roadmap v7, CORE-V1-E8-18 PR 3b): the story's projected tokens in each phase
+        # (the average of done stories of its size) at the published API price, from the roadmap.
+        story_tk = tk["byStory"][sid]["usd"]
+        tk_product, tk_eng = story_tk["product"], story_tk["engineering"]
         story_tokens = round(tk_product + tk_eng, 2)
         story_without = round(e["productWithout"] * pm_rate + e["devWithout"] * eng_rate)
         story_with = round(e["productWith"] * pm_rate + e["devWith"] * eng_rate + story_tokens)
@@ -163,7 +163,7 @@ def main():
                      "tokens": tokens["projected"], "tokensProduct": tokens["projectedProduct"],
                      "tokensEngineering": tokens["projectedEngineering"], "total": with_cc["total"]},
             "saved": without["total"] - with_cc["total"],
-            "tokenRates": {"product": tokens["productRate"], "engineering": tokens["engineeringRate"]},
+            "tokenPrices": tokens["prices"],
             "tokensWhy": roadmap.get("tokensModel", {}).get("why", ""),
             "milestones": [
                 {"name": m["name"],

@@ -45,7 +45,7 @@
   },
   "tokens": {
     "overhead": 0.25,
-    "why": "Projected token cost when working with Claude Code, per phase at measured rates (CORE-V1-E8-18, Nikhil, 30 Nov 2026): each remaining story's product days times the measured product cost per product day, plus its engineering days times the measured engineering cost per engineering day, plus 25% for questions and process (kept until CORE-V1-E8-17). Each rate is measured on the done stories with tokens in that phase: their build and rework cost in that phase (each ledger request by its own phase) over their days in that phase. v6's three-times engineering multiplier is dropped."
+    "why": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens."
   },
   "dates": {
     "plan_start": "2026-11-30",

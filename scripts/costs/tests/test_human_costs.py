@@ -184,3 +184,12 @@ def test_measured_by_phase():
     assert m["engineering"]["A-V1-E1-02"]["cost"] == 0.0
     whole, _ = hc.measured_token_costs(ledger, stories)
     assert m["product"]["A-V1-E1-01"]["cost"] + m["engineering"]["A-V1-E1-01"]["cost"] == whole["A-V1-E1-01"]["cost"]
+
+
+def test_measured_by_phase_counts_tokens():
+    stories = [{"id": "A-V1-E1-01", "personDays": 3, "productDays": 3, "engineeringDays": 0}]
+    ledger = {"stories": {"A1": "A-V1-E1-01 · One"}, "requests": [
+        {"session": "s", "n": 1, "area": "A1", "kind": "build", "cost_usd": 1.0, "tokens": 1000,
+         "output_tokens": 10, "phase": "mixed", "productShare": 0.5}]}
+    m = hc.measured_by_phase(ledger, stories, field="tokens")
+    assert m["product"]["A-V1-E1-01"]["cost"] == 500 and m["engineering"]["A-V1-E1-01"]["cost"] == 500

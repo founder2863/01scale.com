@@ -5422,10 +5422,74 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 4162057,
-      "output_tokens": 14090,
+      "tokens": 5162423,
+      "output_tokens": 17830,
       "cost_usd": null,
-      "estimated_usd": 1.8865,
+      "estimated_usd": 2.1578,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 2,
+      "ts": "2026-11-30T02:30:44.866Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain where the projected rates come from and why the x3 was dropped (the decision log said so); human rates unchanged",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 341648,
+      "output_tokens": 1605,
+      "cost_usd": null,
+      "estimated_usd": 0.1095,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 3,
+      "ts": "2026-11-30T02:33:50.418Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain that ledger costs are API-priced and propose separating tokens from the price; cause: Nikhil wants projected cost to read as tokens x API price",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 346677,
+      "output_tokens": 1398,
+      "cost_usd": null,
+      "estimated_usd": 0.1095,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 4,
+      "ts": "2026-11-30T02:37:30.776Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: propose tokens per story from done stories of the same size, by phase, priced at the API; cause: Nikhil rejected a per-day calculation",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 352865,
+      "output_tokens": 2350,
+      "cost_usd": null,
+      "estimated_usd": 0.1309,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 5,
+      "ts": "2026-11-30T02:40:59.971Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b rework after Nikhil's answers (average, published API prices, L scaled from M, keep 25%): per-story averages by size and phase priced at api-prices.json, input mix from the ledger, size table on roadmap v7, decision log, test",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3748982,
+      "output_tokens": 15395,
+      "cost_usd": null,
+      "estimated_usd": 1.6885,
       "phase": "engineering"
     }
   ]

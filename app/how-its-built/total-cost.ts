@@ -49,7 +49,7 @@ export const totalCost = {
   },
   "soFar": {
     "tokensSpent": 548.03,
-    "tokensPending": 25,
+    "tokensPending": 29,
     "stories": 119,
     "productDays": 363.0,
     "devDays": 201.0,
@@ -1503,17 +1503,24 @@ export const totalCost = {
       "work": 384000,
       "productDays": 181.75,
       "devDays": 202.25,
-      "tokens": 867.55,
-      "tokensProduct": 362.64,
-      "tokensEngineering": 504.91,
-      "total": 625868
+      "tokens": 676.26,
+      "tokensProduct": 210.69,
+      "tokensEngineering": 465.57,
+      "total": 625676
     },
-    "saved": 819132,
-    "tokenRates": {
-      "product": 0.67,
-      "engineering": 0.821
+    "saved": 819324,
+    "tokenPrices": {
+      "model": "claude-opus-5-5",
+      "asOf": "2026-11-03",
+      "source": "Anthropic Claude API pricing, first-party API rates (model table cached 3 Nov 2026)",
+      "perMillion": {
+        "input": 4.0,
+        "output": 20.0,
+        "cache_read": 0.2,
+        "cache_write": 8.0
+      }
     },
-    "tokensWhy": "Projected token cost when working with Claude Code, per phase at measured rates (CORE-V1-E8-18, Nikhil, 30 Nov 2026): each remaining story's product days times the measured product cost per product day, plus its engineering days times the measured engineering cost per engineering day, plus 25% for questions and process (kept until CORE-V1-E8-17). Each rate is measured on the done stories with tokens in that phase: their build and rework cost in that phase (each ledger request by its own phase) over their days in that phase. v6's three-times engineering multiplier is dropped.",
+    "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
     "milestones": [
       {
         "name": "DocFlow is live in production",
@@ -1543,208 +1550,208 @@ export const totalCost = {
         "name": "Foundation",
         "stories": 4,
         "without": 49000,
-        "with": 20048,
-        "tokens": 47.07
+        "with": 20030,
+        "tokens": 30.99
       },
       {
         "epic": "CORE-V1-E8",
         "name": "Total projected cost: a human team versus Claude Code",
         "stories": 9,
         "without": 80000,
-        "with": 33076,
-        "tokens": 73.23
+        "with": 33060,
+        "tokens": 59.07
       },
       {
         "epic": "GATEWAY-V1-E0",
         "name": "Foundation",
         "stories": 1,
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72
+        "with": 4507,
+        "tokens": 7.27
       },
       {
         "epic": "GATEWAY-V1-E1",
         "name": "Route protection",
         "stories": 1,
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92
+        "with": 1755,
+        "tokens": 4.57
       },
       {
         "epic": "SERVICEKIT-V1-E0",
         "name": "Foundation",
         "stories": 5,
         "without": 38000,
-        "with": 15788,
-        "tokens": 37.87
+        "with": 15784,
+        "tokens": 33.35
       },
       {
         "epic": "SVC-V1-E9",
         "name": "Go-live and operations for developers",
         "stories": 1,
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7
+        "with": 3254,
+        "tokens": 3.59
       },
       {
         "epic": "IDENTITY-V1-E1",
         "name": "Accounts with AWS Cognito",
         "stories": 9,
         "without": 57000,
-        "with": 24057,
-        "tokens": 56.63
+        "with": 24049,
+        "tokens": 47.87
       },
       {
         "epic": "UPLOAD-V1-E2",
         "name": "Document upload to S3",
         "stories": 5,
         "without": 31000,
-        "with": 13031,
-        "tokens": 30.69
+        "with": 13027,
+        "tokens": 26.57
       },
       {
         "epic": "EXTRACTION-V1-E0",
         "name": "Eval harness (Extraction)",
         "stories": 1,
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05
+        "with": 3756,
+        "tokens": 6.08
       },
       {
         "epic": "EXTRACTION-V1-E3",
         "name": "Extraction with Claude",
         "stories": 10,
         "without": 85000,
-        "with": 35335,
-        "tokens": 84.22
+        "with": 35322,
+        "tokens": 70.38
       },
       {
         "epic": "REVIEW-V1-E4",
         "name": "Human review of low-confidence fields",
         "stories": 6,
         "without": 36000,
-        "with": 15286,
-        "tokens": 35.45
+        "with": 15283,
+        "tokens": 31.63
       },
       {
         "epic": "PAYMENT-V1-E6",
         "name": "Payment",
         "stories": 6,
         "without": 36000,
-        "with": 15286,
-        "tokens": 35.45
+        "with": 15283,
+        "tokens": 31.63
       },
       {
         "epic": "DELIVERY-V1-E7",
         "name": "Success, download and email",
         "stories": 2,
         "without": 15000,
-        "with": 6265,
-        "tokens": 14.64
+        "with": 6262,
+        "tokens": 11.84
       },
       {
         "epic": "DOCFLOW-V1-E0",
         "name": "DocFlow app shell",
         "stories": 1,
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05
+        "with": 3756,
+        "tokens": 6.08
       },
       {
         "epic": "DOCFLOW-V1-E2",
         "name": "Documents list",
         "stories": 1,
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92
+        "with": 1755,
+        "tokens": 4.57
       },
       {
         "epic": "DOCFLOW-V1-E5",
         "name": "JSON review, metadata and CSV",
         "stories": 6,
         "without": 31000,
-        "with": 13281,
-        "tokens": 30.32
+        "with": 13282,
+        "tokens": 30.12
       },
       {
         "epic": "DOCFLOW-V1-E7",
         "name": "Success page and secure downloads",
         "stories": 2,
         "without": 13000,
-        "with": 5513,
-        "tokens": 12.97
+        "with": 5511,
+        "tokens": 10.65
       },
       {
         "epic": "DOCFLOW-V1-E9",
         "name": "Go-live and operations",
         "stories": 14,
         "without": 85000,
-        "with": 35584,
-        "tokens": 81.58
+        "with": 35564,
+        "tokens": 62.61
       },
       {
         "epic": "DOCFLOW-V1-E10",
         "name": "CRO function enablement: sales",
         "stories": 6,
         "without": 44000,
-        "with": 18039,
-        "tokens": 37.04
+        "with": 18024,
+        "tokens": 21.97
       },
       {
         "epic": "DOCFLOW-V1-E11",
         "name": "CMO function enablement: marketing",
         "stories": 4,
         "without": 40000,
-        "with": 16286,
-        "tokens": 35.01
+        "with": 16271,
+        "tokens": 19.95
       },
       {
         "epic": "DOCFLOW-V1-E12",
         "name": "COO function enablement: operations and support",
         "stories": 7,
         "without": 39000,
-        "with": 16037,
-        "tokens": 34.16
+        "with": 16023,
+        "tokens": 21.17
       },
       {
         "epic": "DOCFLOW-V1-E13",
         "name": "CFO function enablement: finance",
         "stories": 6,
         "without": 36000,
-        "with": 14783,
-        "tokens": 30.71
+        "with": 14772,
+        "tokens": 19.89
       },
       {
         "epic": "DOCFLOW-V1-E14",
         "name": "Chief Customer Officer function enablement: customer success",
         "stories": 6,
         "without": 36000,
-        "with": 14783,
-        "tokens": 30.71
+        "with": 14772,
+        "tokens": 19.89
       },
       {
         "epic": "DOCFLOW-V1-E15",
         "name": "Chief Security Officer function: security requirements",
         "stories": 4,
         "without": 27000,
-        "with": 11275,
-        "tokens": 23.56
+        "with": 11270,
+        "tokens": 19.3
       },
       {
         "epic": "DOCFLOW-V1-E16",
         "name": "General Counsel function enablement: legal",
         "stories": 1,
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7
+        "with": 3254,
+        "tokens": 3.59
       },
       {
         "epic": "01SCALE-V1-E0",
         "name": "01scale.com: the site, product pages and How It's Built",
         "stories": 11,
         "without": 94000,
-        "with": 39089,
-        "tokens": 86.29
+        "with": 39073,
+        "tokens": 71.63
       }
     ],
     "byStory": [
@@ -1755,11 +1762,11 @@ export const totalCost = {
         "issue": 84,
         "epic": "01SCALE-V1-E0",
         "without": 11000,
-        "with": 4510,
-        "tokens": 9.78,
+        "with": 4508,
+        "tokens": 7.67,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 3.08
+          "product": 3.59,
+          "engineering": 4.08
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -1772,10 +1779,10 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -1787,11 +1794,11 @@ export const totalCost = {
         "issue": 86,
         "epic": "01SCALE-V1-E0",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -1803,11 +1810,11 @@ export const totalCost = {
         "issue": 95,
         "epic": "01SCALE-V1-E0",
         "without": 18000,
-        "with": 7268,
-        "tokens": 17.9,
+        "with": 7264,
+        "tokens": 14.05,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 15.39
+          "product": 1.68,
+          "engineering": 12.37
         },
         "daysWithout": 18.0,
         "daysWith": 7.25
@@ -1819,11 +1826,11 @@ export const totalCost = {
         "issue": 97,
         "epic": "01SCALE-V1-E0",
         "without": 11000,
-        "with": 4510,
-        "tokens": 9.78,
+        "with": 4508,
+        "tokens": 7.67,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 3.08
+          "product": 3.59,
+          "engineering": 4.08
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -1835,11 +1842,11 @@ export const totalCost = {
         "issue": 101,
         "epic": "01SCALE-V1-E0",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -1851,11 +1858,11 @@ export const totalCost = {
         "issue": 104,
         "epic": "01SCALE-V1-E0",
         "without": 16000,
-        "with": 6515,
-        "tokens": 14.91,
+        "with": 6509,
+        "tokens": 9.18,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 8.21
+          "product": 3.59,
+          "engineering": 5.59
         },
         "daysWithout": 16.0,
         "daysWith": 6.5
@@ -1867,11 +1874,11 @@ export const totalCost = {
         "issue": 105,
         "epic": "01SCALE-V1-E0",
         "without": 9000,
-        "with": 3758,
-        "tokens": 7.73,
+        "with": 3756,
+        "tokens": 5.93,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 1.03
+          "product": 3.59,
+          "engineering": 2.34
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -1883,11 +1890,11 @@ export const totalCost = {
         "issue": 106,
         "epic": "01SCALE-V1-E0",
         "without": 9000,
-        "with": 3758,
-        "tokens": 7.73,
+        "with": 3756,
+        "tokens": 5.93,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 1.03
+          "product": 3.59,
+          "engineering": 2.34
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -1900,10 +1907,10 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -1916,10 +1923,10 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -1931,11 +1938,11 @@ export const totalCost = {
         "issue": 18,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -1947,11 +1954,11 @@ export const totalCost = {
         "issue": 102,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -1963,11 +1970,11 @@ export const totalCost = {
         "issue": 103,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -1979,11 +1986,11 @@ export const totalCost = {
         "issue": 353,
         "epic": "CORE-V1-E0",
         "without": 16000,
-        "with": 6515,
-        "tokens": 14.91,
+        "with": 6509,
+        "tokens": 9.18,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 8.21
+          "product": 3.59,
+          "engineering": 5.59
         },
         "daysWithout": 16.0,
         "daysWith": 6.5
@@ -1996,10 +2003,10 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2011,11 +2018,11 @@ export const totalCost = {
         "issue": 128,
         "epic": "CORE-V1-E8",
         "without": 11000,
-        "with": 4510,
-        "tokens": 9.78,
+        "with": 4508,
+        "tokens": 7.67,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 3.08
+          "product": 3.59,
+          "engineering": 4.08
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -2027,11 +2034,11 @@ export const totalCost = {
         "issue": 129,
         "epic": "CORE-V1-E8",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -2044,10 +2051,10 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2060,10 +2067,10 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2075,11 +2082,11 @@ export const totalCost = {
         "issue": 132,
         "epic": "CORE-V1-E8",
         "without": 2000,
-        "with": 1002,
-        "tokens": 1.87,
+        "with": 1003,
+        "tokens": 2.83,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 1.03
+          "product": 0.49,
+          "engineering": 2.34
         },
         "daysWithout": 2.0,
         "daysWith": 1.0
@@ -2091,11 +2098,11 @@ export const totalCost = {
         "issue": 135,
         "epic": "CORE-V1-E8",
         "without": 18000,
-        "with": 7266,
-        "tokens": 15.64,
+        "with": 7261,
+        "tokens": 10.82,
         "tokensBySide": {
-          "product": 12.56,
-          "engineering": 3.08
+          "product": 6.74,
+          "engineering": 4.08
         },
         "daysWithout": 18.0,
         "daysWith": 7.25
@@ -2108,10 +2115,10 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2123,11 +2130,11 @@ export const totalCost = {
         "issue": 259,
         "epic": "CORE-V1-E8",
         "without": 16000,
-        "with": 6515,
-        "tokens": 14.91,
+        "with": 6509,
+        "tokens": 9.18,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 8.21
+          "product": 3.59,
+          "engineering": 5.59
         },
         "daysWithout": 16.0,
         "daysWith": 6.5
@@ -2139,11 +2146,11 @@ export const totalCost = {
         "issue": 51,
         "epic": "DELIVERY-V1-E7",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2156,10 +2163,10 @@ export const totalCost = {
         "epic": "DELIVERY-V1-E7",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2171,11 +2178,11 @@ export const totalCost = {
         "issue": 19,
         "epic": "DOCFLOW-V1-E0",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2187,11 +2194,11 @@ export const totalCost = {
         "issue": 215,
         "epic": "DOCFLOW-V1-E10",
         "without": 9000,
-        "with": 3758,
-        "tokens": 7.73,
+        "with": 3756,
+        "tokens": 5.93,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 1.03
+          "product": 3.59,
+          "engineering": 2.34
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2203,10 +2210,10 @@ export const totalCost = {
         "issue": 216,
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2219,10 +2226,10 @@ export const totalCost = {
         "issue": 217,
         "epic": "DOCFLOW-V1-E10",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2235,10 +2242,10 @@ export const totalCost = {
         "issue": 218,
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2251,10 +2258,10 @@ export const totalCost = {
         "issue": 219,
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2267,10 +2274,10 @@ export const totalCost = {
         "issue": 243,
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2283,10 +2290,10 @@ export const totalCost = {
         "issue": 220,
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2299,10 +2306,10 @@ export const totalCost = {
         "issue": 221,
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2315,11 +2322,11 @@ export const totalCost = {
         "issue": 222,
         "epic": "DOCFLOW-V1-E11",
         "without": 16000,
-        "with": 6515,
-        "tokens": 14.91,
+        "with": 6509,
+        "tokens": 9.18,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 8.21
+          "product": 3.59,
+          "engineering": 5.59
         },
         "daysWithout": 16.0,
         "daysWith": 6.5
@@ -2331,10 +2338,10 @@ export const totalCost = {
         "issue": 244,
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2347,10 +2354,10 @@ export const totalCost = {
         "issue": 223,
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2363,10 +2370,10 @@ export const totalCost = {
         "issue": 224,
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2379,10 +2386,10 @@ export const totalCost = {
         "issue": 225,
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2395,10 +2402,10 @@ export const totalCost = {
         "issue": 226,
         "epic": "DOCFLOW-V1-E12",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2411,10 +2418,10 @@ export const totalCost = {
         "issue": 227,
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2427,10 +2434,10 @@ export const totalCost = {
         "issue": 228,
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2443,11 +2450,11 @@ export const totalCost = {
         "issue": 245,
         "epic": "DOCFLOW-V1-E12",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -2459,10 +2466,10 @@ export const totalCost = {
         "issue": 229,
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2475,10 +2482,10 @@ export const totalCost = {
         "issue": 230,
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2491,10 +2498,10 @@ export const totalCost = {
         "issue": 231,
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2507,10 +2514,10 @@ export const totalCost = {
         "issue": 232,
         "epic": "DOCFLOW-V1-E13",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2523,10 +2530,10 @@ export const totalCost = {
         "issue": 233,
         "epic": "DOCFLOW-V1-E13",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2540,10 +2547,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2555,10 +2562,10 @@ export const totalCost = {
         "issue": 234,
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2571,10 +2578,10 @@ export const totalCost = {
         "issue": 235,
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2587,10 +2594,10 @@ export const totalCost = {
         "issue": 236,
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2603,10 +2610,10 @@ export const totalCost = {
         "issue": 237,
         "epic": "DOCFLOW-V1-E14",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2620,10 +2627,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2635,10 +2642,10 @@ export const totalCost = {
         "issue": 248,
         "epic": "DOCFLOW-V1-E14",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -2651,11 +2658,11 @@ export const totalCost = {
         "issue": 238,
         "epic": "DOCFLOW-V1-E15",
         "without": 9000,
-        "with": 3758,
-        "tokens": 7.73,
+        "with": 3756,
+        "tokens": 5.93,
         "tokensBySide": {
-          "product": 6.7,
-          "engineering": 1.03
+          "product": 3.59,
+          "engineering": 2.34
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2668,10 +2675,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2683,10 +2690,10 @@ export const totalCost = {
         "issue": 240,
         "epic": "DOCFLOW-V1-E15",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2700,10 +2707,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2715,10 +2722,10 @@ export const totalCost = {
         "issue": 250,
         "epic": "DOCFLOW-V1-E16",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2731,11 +2738,11 @@ export const totalCost = {
         "issue": 32,
         "epic": "DOCFLOW-V1-E2",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2747,11 +2754,11 @@ export const totalCost = {
         "issue": 42,
         "epic": "DOCFLOW-V1-E5",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2763,11 +2770,11 @@ export const totalCost = {
         "issue": 43,
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2779,11 +2786,11 @@ export const totalCost = {
         "issue": 44,
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2795,11 +2802,11 @@ export const totalCost = {
         "issue": 45,
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2811,11 +2818,11 @@ export const totalCost = {
         "issue": 179,
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2828,10 +2835,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -2843,11 +2850,11 @@ export const totalCost = {
         "issue": 49,
         "epic": "DOCFLOW-V1-E7",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2859,11 +2866,11 @@ export const totalCost = {
         "issue": 50,
         "epic": "DOCFLOW-V1-E7",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2875,10 +2882,10 @@ export const totalCost = {
         "issue": 195,
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -2891,11 +2898,11 @@ export const totalCost = {
         "issue": 196,
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
-        "with": 3258,
-        "tokens": 8.21,
+        "with": 3256,
+        "tokens": 5.59,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 8.21
+          "engineering": 5.59
         },
         "daysWithout": 8.0,
         "daysWith": 3.25
@@ -2907,11 +2914,11 @@ export const totalCost = {
         "issue": 197,
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
-        "with": 3258,
-        "tokens": 8.21,
+        "with": 3256,
+        "tokens": 5.59,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 8.21
+          "engineering": 5.59
         },
         "daysWithout": 8.0,
         "daysWith": 3.25
@@ -2923,11 +2930,11 @@ export const totalCost = {
         "issue": 198,
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
-        "with": 1253,
-        "tokens": 3.08,
+        "with": 1254,
+        "tokens": 4.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 3.08
+          "engineering": 4.08
         },
         "daysWithout": 3.0,
         "daysWith": 1.25
@@ -2939,11 +2946,11 @@ export const totalCost = {
         "issue": 199,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2956,10 +2963,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -2971,11 +2978,11 @@ export const totalCost = {
         "issue": 201,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -2988,10 +2995,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3003,10 +3010,10 @@ export const totalCost = {
         "issue": 203,
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -3020,10 +3027,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3035,11 +3042,11 @@ export const totalCost = {
         "issue": 205,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3051,11 +3058,11 @@ export const totalCost = {
         "issue": 206,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3068,10 +3075,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.54,
+        "tokens": 4.02,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 1.03
+          "product": 1.68,
+          "engineering": 2.34
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3083,10 +3090,10 @@ export const totalCost = {
         "issue": 208,
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
-        "with": 1253,
-        "tokens": 2.51,
+        "with": 1252,
+        "tokens": 1.68,
         "tokensBySide": {
-          "product": 2.51,
+          "product": 1.68,
           "engineering": 0.0
         },
         "daysWithout": 3.0,
@@ -3099,11 +3106,11 @@ export const totalCost = {
         "issue": 20,
         "epic": "EXTRACTION-V1-E0",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3115,11 +3122,11 @@ export const totalCost = {
         "issue": 33,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3131,11 +3138,11 @@ export const totalCost = {
         "issue": 34,
         "epic": "EXTRACTION-V1-E3",
         "without": 16000,
-        "with": 6516,
-        "tokens": 16.23,
+        "with": 6513,
+        "tokens": 12.86,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 15.39
+          "product": 0.49,
+          "engineering": 12.37
         },
         "daysWithout": 16.0,
         "daysWith": 6.5
@@ -3147,11 +3154,11 @@ export const totalCost = {
         "issue": 35,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3163,11 +3170,11 @@ export const totalCost = {
         "issue": 36,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3179,11 +3186,11 @@ export const totalCost = {
         "issue": 37,
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3195,11 +3202,11 @@ export const totalCost = {
         "issue": 88,
         "epic": "EXTRACTION-V1-E3",
         "without": 18000,
-        "with": 7268,
-        "tokens": 17.9,
+        "with": 7264,
+        "tokens": 14.05,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 15.39
+          "product": 1.68,
+          "engineering": 12.37
         },
         "daysWithout": 18.0,
         "daysWith": 7.25
@@ -3211,11 +3218,11 @@ export const totalCost = {
         "issue": 177,
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3227,11 +3234,11 @@ export const totalCost = {
         "issue": 181,
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3244,10 +3251,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3260,10 +3267,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3275,11 +3282,11 @@ export const totalCost = {
         "issue": 21,
         "epic": "GATEWAY-V1-E0",
         "without": 11000,
-        "with": 4511,
-        "tokens": 10.72,
+        "with": 4507,
+        "tokens": 7.27,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 8.21
+          "product": 1.68,
+          "engineering": 5.59
         },
         "daysWithout": 11.0,
         "daysWith": 4.5
@@ -3291,11 +3298,11 @@ export const totalCost = {
         "issue": 27,
         "epic": "GATEWAY-V1-E1",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3307,11 +3314,11 @@ export const totalCost = {
         "issue": 22,
         "epic": "IDENTITY-V1-E1",
         "without": 3000,
-        "with": 1253,
-        "tokens": 3.08,
+        "with": 1254,
+        "tokens": 4.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 3.08
+          "engineering": 4.08
         },
         "daysWithout": 3.0,
         "daysWith": 1.25
@@ -3323,11 +3330,11 @@ export const totalCost = {
         "issue": 23,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3339,11 +3346,11 @@ export const totalCost = {
         "issue": 24,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3355,11 +3362,11 @@ export const totalCost = {
         "issue": 25,
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3371,11 +3378,11 @@ export const totalCost = {
         "issue": 26,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3387,11 +3394,11 @@ export const totalCost = {
         "issue": 53,
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3403,11 +3410,11 @@ export const totalCost = {
         "issue": 54,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3419,11 +3426,11 @@ export const totalCost = {
         "issue": 272,
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3436,10 +3443,10 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3451,11 +3458,11 @@ export const totalCost = {
         "issue": 46,
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3467,11 +3474,11 @@ export const totalCost = {
         "issue": 47,
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3483,11 +3490,11 @@ export const totalCost = {
         "issue": 48,
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3499,11 +3506,11 @@ export const totalCost = {
         "issue": 92,
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3515,11 +3522,11 @@ export const totalCost = {
         "issue": 191,
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3532,10 +3539,10 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3547,11 +3554,11 @@ export const totalCost = {
         "issue": 38,
         "epic": "REVIEW-V1-E4",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3563,11 +3570,11 @@ export const totalCost = {
         "issue": 39,
         "epic": "REVIEW-V1-E4",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3579,11 +3586,11 @@ export const totalCost = {
         "issue": 40,
         "epic": "REVIEW-V1-E4",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3595,11 +3602,11 @@ export const totalCost = {
         "issue": 41,
         "epic": "REVIEW-V1-E4",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3611,11 +3618,11 @@ export const totalCost = {
         "issue": 178,
         "epic": "REVIEW-V1-E4",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3628,10 +3635,10 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3643,11 +3650,11 @@ export const totalCost = {
         "issue": 14,
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3659,11 +3666,11 @@ export const totalCost = {
         "issue": 16,
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3675,11 +3682,11 @@ export const totalCost = {
         "issue": 17,
         "epic": "SERVICEKIT-V1-E0",
         "without": 3000,
-        "with": 1253,
-        "tokens": 3.08,
+        "with": 1254,
+        "tokens": 4.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 3.08
+          "engineering": 4.08
         },
         "daysWithout": 3.0,
         "daysWith": 1.25
@@ -3691,11 +3698,11 @@ export const totalCost = {
         "issue": 15,
         "epic": "SERVICEKIT-V1-E0",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3707,11 +3714,11 @@ export const totalCost = {
         "issue": 13,
         "epic": "SERVICEKIT-V1-E0",
         "without": 18000,
-        "with": 7268,
-        "tokens": 17.9,
+        "with": 7264,
+        "tokens": 14.05,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 15.39
+          "product": 1.68,
+          "engineering": 12.37
         },
         "daysWithout": 18.0,
         "daysWith": 7.25
@@ -3723,10 +3730,10 @@ export const totalCost = {
         "issue": 261,
         "epic": "SVC-V1-E9",
         "without": 8000,
-        "with": 3257,
-        "tokens": 6.7,
+        "with": 3254,
+        "tokens": 3.59,
         "tokensBySide": {
-          "product": 6.7,
+          "product": 3.59,
           "engineering": 0.0
         },
         "daysWithout": 8.0,
@@ -3739,11 +3746,11 @@ export const totalCost = {
         "issue": 28,
         "epic": "UPLOAD-V1-E2",
         "without": 3000,
-        "with": 1253,
-        "tokens": 3.08,
+        "with": 1254,
+        "tokens": 4.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 3.08
+          "engineering": 4.08
         },
         "daysWithout": 3.0,
         "daysWith": 1.25
@@ -3755,11 +3762,11 @@ export const totalCost = {
         "issue": 29,
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3771,11 +3778,11 @@ export const totalCost = {
         "issue": 30,
         "epic": "UPLOAD-V1-E2",
         "without": 4000,
-        "with": 1754,
-        "tokens": 3.92,
+        "with": 1755,
+        "tokens": 4.57,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 3.08
+          "product": 0.49,
+          "engineering": 4.08
         },
         "daysWithout": 4.0,
         "daysWith": 1.75
@@ -3787,11 +3794,11 @@ export const totalCost = {
         "issue": 31,
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
-        "with": 3759,
-        "tokens": 9.05,
+        "with": 3756,
+        "tokens": 6.08,
         "tokensBySide": {
-          "product": 0.84,
-          "engineering": 8.21
+          "product": 0.49,
+          "engineering": 5.59
         },
         "daysWithout": 9.0,
         "daysWith": 3.75
@@ -3804,10 +3811,10 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.59,
+        "tokens": 5.76,
         "tokensBySide": {
-          "product": 2.51,
-          "engineering": 3.08
+          "product": 1.68,
+          "engineering": 4.08
         },
         "daysWithout": 6.0,
         "daysWith": 2.5
@@ -3815,8 +3822,8 @@ export const totalCost = {
     ],
     "byStoryTotal": {
       "without": 925000,
-      "with": 384893,
-      "tokens": 867.66,
+      "with": 384699,
+      "tokens": 676.26,
       "stories": 129
     },
     "notPlanned": [

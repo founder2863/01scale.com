@@ -11,7 +11,7 @@ export const roadmap = {
       "**The work done so far is shown.** Every done story (a closed issue, a backfilled story or one built without an issue) sits in the week its work was done, from the week of 9 Nov 2026; the plan for the rest starts on Monday 30 Nov 2026.",
       "**New stories planned.** MCP fundamentals (`CORE-V1-E0-60`) in the foundation, and each service's MCP design before its first endpoint; API keys (`IDENTITY-V1-E1-10`) before agent access; the pre-requisites epic (`CORE-V1-E8-17`), the SVC and AutoRep go-live epics (`SVC-V1-E9-01`) and this story with the product management work. The MCP section (`01SCALE-V1-E0-16`) leaves wave 0: it waits for the MCP designs.",
       "**Hypercare follows go-live.** Hypercare (`DOCFLOW-V1-E9-12`) also needs wave 8, the business readiness that go-live needs: in v6 it only followed the go-live stories, which the plan hid because business readiness happened to finish first.",
-      "**Tokens per phase, at measured rates** (`CORE-V1-E8-18` PR 3b, Nikhil, 30 Nov 2026). The projected token cost uses each remaining story's two sizes: its product days at the measured product cost per product day, plus its engineering days at the measured engineering cost per engineering day, plus 25% for questions and process (kept until `CORE-V1-E8-17`). Each rate is measured on the done stories with tokens in that phase, every ledger request counted by its own phase. v6's three-times engineering multiplier is dropped."
+      "**Tokens per story, from done stories, at API prices** (`CORE-V1-E8-18` PR 3b, Nikhil, 30 Nov 2026). Each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (L, with no done story yet, scaled from M by days), priced at the published Claude API price list (`docs/process/api-prices.json`), plus 25% for questions and process (kept until `CORE-V1-E8-17`)."
     ],
     "gaps": [
       "**Not reviewed yet.** v7 is the current version; reviewing it will list the gaps that v8 addresses."
@@ -10621,27 +10621,1383 @@ export const roadmap = {
       "engineer": 1000
     },
     "tokens": {
-      "productRate": 0.67,
-      "engineeringRate": 0.821,
-      "measured": {
+      "bySize": {
         "product": {
-          "rate": 0.67,
-          "stories": 80,
-          "days": 262,
-          "cost": 175.52
+          "XS": {
+            "stories": 20,
+            "tokens": 1229717,
+            "outputTokens": 3037,
+            "basis": "average",
+            "usd": 0.3927
+          },
+          "S": {
+            "stories": 49,
+            "tokens": 3784207,
+            "outputTokens": 16180,
+            "basis": "average",
+            "usd": 1.3433
+          },
+          "M": {
+            "stories": 12,
+            "tokens": 8478550,
+            "outputTokens": 29384,
+            "basis": "average",
+            "usd": 2.8741
+          },
+          "L": {
+            "stories": 0,
+            "tokens": 15897281,
+            "outputTokens": 55095,
+            "basis": "scaled from M",
+            "usd": 5.389
+          }
         },
         "engineering": {
-          "rate": 0.821,
-          "stories": 43,
-          "days": 181,
-          "cost": 148.67
+          "XS": {
+            "stories": 12,
+            "tokens": 6125029,
+            "outputTokens": 11028,
+            "basis": "average",
+            "usd": 1.8751
+          },
+          "S": {
+            "stories": 20,
+            "tokens": 10271393,
+            "outputTokens": 24617,
+            "basis": "average",
+            "usd": 3.2652
+          },
+          "M": {
+            "stories": 14,
+            "tokens": 13073667,
+            "outputTokens": 47307,
+            "basis": "average",
+            "usd": 4.4712
+          },
+          "L": {
+            "stories": 1,
+            "tokens": 26201198,
+            "outputTokens": 142225,
+            "basis": "average",
+            "usd": 9.8964
+          }
+        }
+      },
+      "byStory": {
+        "01SCALE-V1-E0-15": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "01SCALE-V1-E0-14": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 12839241
+          }
+        },
+        "01SCALE-V1-E0-27": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 16342084
+          }
+        },
+        "01SCALE-V1-E0-28": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 7656286
+          }
+        },
+        "01SCALE-V1-E0-29": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 7656286
+          }
+        },
+        "01SCALE-V1-E0-30": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "01SCALE-V1-E0-20": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 12839241
+          }
+        },
+        "01SCALE-V1-E0-51": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "01SCALE-V1-E0-24": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "01SCALE-V1-E0-16": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "SERVICEKIT-V1-E0-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "SERVICEKIT-V1-E0-03": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 12839241
+          }
+        },
+        "SERVICEKIT-V1-E0-07": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 12.37
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 32751498
+          }
+        },
+        "SERVICEKIT-V1-E0-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "SERVICEKIT-V1-E0-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "GATEWAY-V1-E0-08": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "IDENTITY-V1-E1-01": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "IDENTITY-V1-E1-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "GATEWAY-V1-E1-06": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "CORE-V1-E0-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E0-09": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "UPLOAD-V1-E2-01": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 12839241
+          }
+        },
+        "UPLOAD-V1-E2-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "UPLOAD-V1-E2-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "UPLOAD-V1-E2-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E2-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "EXTRACTION-V1-E0-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "CORE-V1-E0-26": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 12.37
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 32751498
+          }
+        },
+        "EXTRACTION-V1-E3-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-08": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "EXTRACTION-V1-E3-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "REVIEW-V1-E4-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "REVIEW-V1-E4-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "REVIEW-V1-E4-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "REVIEW-V1-E4-06": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "REVIEW-V1-E4-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E5-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E5-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E5-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E5-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E5-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "PAYMENT-V1-E6-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "PAYMENT-V1-E6-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "PAYMENT-V1-E6-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E7-01": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E7-02": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "DELIVERY-V1-E7-03": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-10": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "PAYMENT-V1-E6-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "CORE-V1-E0-25": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "01SCALE-V1-E0-18": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 12.37
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 32751498
+          }
+        },
+        "DOCFLOW-V1-E10-03": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E10-05": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E10-04": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E10-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E10-02": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E11-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E11-02": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E11-03": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E12-02": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-03": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-04": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-01": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-06": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-05": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E13-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E13-03": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E13-02": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E13-04": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E13-05": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E14-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E14-02": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E14-03": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E14-04": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E10-06": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E11-04": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E12-07": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E13-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E14-05": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E14-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E15-04": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E16-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E15-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E15-02": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E15-03": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E9-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E9-02": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-03": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-04": {
+          "usd": {
+            "product": 0.0,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 0,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E9-05": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E9-07": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-08": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E9-09": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "DOCFLOW-V1-E9-10": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E9-11": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-12": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "DOCFLOW-V1-E9-13": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "DOCFLOW-V1-E9-14": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 0
+          }
+        },
+        "CORE-V1-E8-02": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 7656286
+          }
+        },
+        "CORE-V1-E8-03": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 12839241
+          }
+        },
+        "CORE-V1-E8-04": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 16342084
+          }
+        },
+        "CORE-V1-E8-05": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "CORE-V1-E8-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "CORE-V1-E8-07": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 2.34
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 7656286
+          }
+        },
+        "CORE-V1-E8-08": {
+          "usd": {
+            "product": 6.74,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 19871601,
+            "engineering": 12839241
+          }
+        },
+        "EXTRACTION-V1-E3-09": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "PAYMENT-V1-E6-04": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-07": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-08": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 16342084
+          }
+        },
+        "EXTRACTION-V1-E3-06": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 12.37
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 32751498
+          }
+        },
+        "CORE-V1-E0-60": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 16342084
+          }
+        },
+        "IDENTITY-V1-E1-10": {
+          "usd": {
+            "product": 0.49,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 1537146,
+            "engineering": 12839241
+          }
+        },
+        "IDENTITY-V1-E1-17": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "UPLOAD-V1-E2-12": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "EXTRACTION-V1-E3-17": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "REVIEW-V1-E4-13": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "PAYMENT-V1-E6-12": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "DELIVERY-V1-E7-10": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "DOCFLOW-V1-E5-12": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "CORE-V1-E8-17": {
+          "usd": {
+            "product": 1.68,
+            "engineering": 4.08
+          },
+          "tokens": {
+            "product": 4730259,
+            "engineering": 12839241
+          }
+        },
+        "SVC-V1-E9-01": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 0.0
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 0
+          }
+        },
+        "CORE-V1-E8-18": {
+          "usd": {
+            "product": 3.59,
+            "engineering": 5.59
+          },
+          "tokens": {
+            "product": 10598188,
+            "engineering": 16342084
+          }
         }
       },
       "overhead": 0.25,
+      "prices": {
+        "model": "claude-opus-5-5",
+        "asOf": "2026-11-03",
+        "source": "Anthropic Claude API pricing, first-party API rates (model table cached 3 Nov 2026)",
+        "perMillion": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "inputMix": {
+        "input": 0.0001,
+        "cache_read": 0.9909,
+        "cache_write": 0.009
+      },
+      "inputMixTokens": 423300000,
+      "projectedTokens": 2017310554,
       "soFar": 548.03,
-      "projectedProduct": 362.64,
-      "projectedEngineering": 504.91,
-      "projected": 867.55
+      "projectedProduct": 210.69,
+      "projectedEngineering": 465.57,
+      "projected": 676.26
     },
     "Without": {
       "productDays": 433.0,
@@ -10661,7 +12017,7 @@ export const roadmap = {
       "teamDays": 125,
       "productManagers": 2,
       "engineers": 3,
-      "total": 625868
+      "total": 625676
     }
   },
   "sprint": {
@@ -10684,7 +12040,7 @@ export const roadmap = {
     "pm_rollover_why": "Product manager stories run in sprints and can roll over without a limit (Nikhil, 27 Nov 2026): at the end of each sprint a product manager story still open rolls over with a 20% chance (the engineering rate), half a sprint each time, again and again."
   },
   "tokensModel": {
-    "why": "Projected token cost when working with Claude Code, per phase at measured rates (CORE-V1-E8-18, Nikhil, 30 Nov 2026): each remaining story's product days times the measured product cost per product day, plus its engineering days times the measured engineering cost per engineering day, plus 25% for questions and process (kept until CORE-V1-E8-17). Each rate is measured on the done stories with tokens in that phase: their build and rework cost in that phase (each ledger request by its own phase) over their days in that phase. v6's three-times engineering multiplier is dropped.",
+    "why": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
     "overhead": 0.25
   },
   "readiness": [

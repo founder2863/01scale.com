@@ -532,36 +532,89 @@ def team_plan(groups, tables, order, errors, people, needs, wave0, est, key,
     }
 
 
+PRICES = "docs/process/api-prices.json"
+INPUT_KINDS = ("input", "cache_read", "cache_write")
+
+
+def input_mix(ledger):
+    """The share of each kind of input token (fresh input, cache read, cache write), measured on the
+    ledger's sessions whose by-kind charge and rates are recorded for a single model."""
+    tot = dict.fromkeys(INPUT_KINDS, 0.0)
+    for s in ledger["sessions"]:
+        rates = s.get("rates_usd_per_million") or {}
+        if len(rates) != 1:
+            continue
+        rate = next(iter(rates.values()))
+        for k in INPUT_KINDS:
+            if rate.get(k):
+                tot[k] += s["by_kind_usd"][k] / rate[k] * 1e6
+    whole = sum(tot.values())
+    if not whole:
+        fail("no session in the ledger records its tokens by kind, so the input mix cannot be measured")
+    return {k: v / whole for k, v in tot.items()}, round(whole)
+
+
 def token_projection(stories_by_id, needs, epics, model, done):
-    """The projected token cost of the remaining planned stories when working with Claude Code,
-    per phase at measured rates (CORE-V1-E8-18 AC7, Nikhil, 30 Nov 2026): each remaining story's
-    product days times the measured product cost per product day, plus its engineering days times
-    the measured engineering cost per engineering day, plus the overhead for questions and process
-    (kept until CORE-V1-E8-17). A phase's rate is measured on the done stories that have tokens in
-    that phase: their build and rework cost in that phase (each ledger request by its own phase,
-    shared over its stories as on the Token Costs tab) over their days in that phase. v6's
-    engineering multiplier is dropped."""
-    import human_costs  # noqa: E402  (scripts/costs: the measured cost per story and phase)
+    """The projected token cost of the remaining planned stories when working with Claude Code
+    (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the
+    average of the done stories with the same size in that phase (their build and rework tokens,
+    each ledger request by its own phase), priced at the published API price list, plus the
+    overhead for questions and process (kept until CORE-V1-E8-17). A size with no done story yet
+    is scaled from the next smaller size by its days (L from M). Output tokens are priced at the
+    output price; the rest at the input mix measured in the ledger (fresh input, cache reads,
+    cache writes)."""
+    import human_costs  # noqa: E402  (scripts/costs: the measured tokens per story and phase)
     ledger = json.load(open(LEDGER, encoding="utf-8"))
+    prices_cfg = json.load(open(PRICES, encoding="utf-8"))
+    price = prices_cfg["models"][prices_cfg["projection_model"]]
     per = model["person_days_per_size"]
     stories = [{"id": sid, "productDays": per[st["product"]], "engineeringDays": per[st["engineering"]],
                 "personDays": per[st["product"]] + per[st["engineering"]]} for sid, st in epics.items()]
-    days = {s["id"]: s for s in stories}
-    measured = human_costs.measured_by_phase(ledger, stories, model.get("token_allocation", {}).get("areas", {}))
-    rates = {}
+    alloc = model.get("token_allocation", {}).get("areas", {})
+    tokens = human_costs.measured_by_phase(ledger, stories, alloc, "tokens")
+    output = human_costs.measured_by_phase(ledger, stories, alloc, "output_tokens")
+    mix, mix_tokens = input_mix(ledger)
+    input_price = sum(mix[k] * price[k] for k in INPUT_KINDS)
+    sizes = [z for z in ("XS", "S", "M", "L") if z in per]
+    by_size = {}
     for side in ("product", "engineering"):
-        key = f"{side}Days"
-        ids = [sid for sid, t in measured[side].items()
-               if sid in done and (t["cost"] or 0) > 0 and days[sid][key]]
-        cost = sum(measured[side][sid]["cost"] for sid in ids)
-        d = sum(days[sid][key] for sid in ids)
-        rates[side] = {"rate": round(cost / d, 3) if d else 0, "stories": len(ids), "days": d, "cost": round(cost, 2)}
-    so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])
+        rows = {}
+        for z in sizes:
+            ids = [sid for sid, t in tokens[side].items()
+                   if sid in done and (t["cost"] or 0) > 0 and epics[sid][side] == z]
+            if ids:
+                tk = sum(tokens[side][i]["cost"] for i in ids) / len(ids)
+                out = sum(output[side][i]["cost"] or 0 for i in ids) / len(ids)
+                rows[z] = {"stories": len(ids), "tokens": round(tk), "outputTokens": round(out), "basis": "average"}
+        for i, z in enumerate(sizes):
+            if z in rows:
+                continue
+            smaller = next((y for y in reversed(sizes[:i]) if y in rows and rows[y]["basis"] == "average"), None)
+            if not smaller:
+                fail(f"no done story with a {side} size of {z} or smaller to project from")
+            f = per[z] / per[smaller]
+            rows[z] = {"stories": 0, "tokens": round(rows[smaller]["tokens"] * f),
+                       "outputTokens": round(rows[smaller]["outputTokens"] * f), "basis": f"scaled from {smaller}"}
+        for z, r in rows.items():
+            r["usd"] = round(((r["tokens"] - r["outputTokens"]) * input_price + r["outputTokens"] * price["output"]) / 1e6, 4)
+        by_size[side] = rows
     overhead = model["tokens"]["overhead"]
-    product = sum(stories_by_id[sid]["productDays"] for sid in needs) * rates["product"]["rate"] * (1 + overhead)
-    engineering = sum(stories_by_id[sid]["engineeringDays"] for sid in needs) * rates["engineering"]["rate"] * (1 + overhead)
-    return {"productRate": rates["product"]["rate"], "engineeringRate": rates["engineering"]["rate"],
-            "measured": rates, "overhead": overhead,
+    by_story = {}
+    for sid in needs:
+        st = epics[sid]
+        sides = {side: (round(by_size[side][st[side]]["usd"] * (1 + overhead), 2) if st[side] != "none" else 0.0)
+                 for side in ("product", "engineering")}
+        toks = {side: (round(by_size[side][st[side]]["tokens"] * (1 + overhead)) if st[side] != "none" else 0)
+                for side in ("product", "engineering")}
+        by_story[sid] = {"usd": sides, "tokens": toks}
+    product = sum(b["usd"]["product"] for b in by_story.values())
+    engineering = sum(b["usd"]["engineering"] for b in by_story.values())
+    so_far = sum((r["cost_usd"] if r["cost_usd"] is not None else 0) for r in ledger["requests"])
+    return {"bySize": by_size, "byStory": by_story, "overhead": overhead,
+            "prices": {"model": prices_cfg["projection_model"], "asOf": prices_cfg["as_of"],
+                       "source": prices_cfg["source"], "perMillion": price},
+            "inputMix": {k: round(v, 4) for k, v in mix.items()}, "inputMixTokens": mix_tokens,
+            "projectedTokens": sum(b["tokens"]["product"] + b["tokens"]["engineering"] for b in by_story.values()),
             "soFar": round(so_far, 2), "projectedProduct": round(product, 2),
             "projectedEngineering": round(engineering, 2), "projected": round(product + engineering, 2)}
 

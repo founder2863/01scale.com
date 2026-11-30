@@ -131,11 +131,25 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 
 | Question | Decision |
 |---|---|
-| Projected tokens per phase | Measured product and engineering rates (cost per person-day of each phase on done stories), applied to each remaining story's two sizes, plus 25% for questions and process until CORE-V1-E8-17. v6's ×3 engineering multiplier is dropped. |
+| Projected tokens per phase | Measured product and engineering rates (cost per person-day of each phase on done stories), applied to each remaining story's two sizes, plus 25% for questions and process until CORE-V1-E8-17. v6's ×3 engineering multiplier is dropped. **Replaced on PR #368 (below).** |
 | Filling the six issue fields | A script (`npm run issue-fields`) computes the values into a data file; the `record-token-costs` skill has Claude apply the changed ones through the GitHub tools. No GitHub Action for now (it could not be tested from a cloud session and would need a token with issue-field access). |
 | Where PR 3 runs | A fresh session: this one had grown too long, and every step re-reads it. |
 
 
+
+### 2026-11-30 · PR 3b: projected tokens per story at API prices (CORE-V1-E8-18, PR #368)
+
+**Decided by:** Nikhil, on PR #368. Replaces the "Projected tokens per phase" row above: a cost per person-day mixed the token estimate with the price, and read as an average of done work rather than what the API would charge.
+
+| Question | Decision |
+|---|---|
+| How the projected tokens are estimated | Per story and phase, from historical data: a remaining story's tokens in a phase are those of the done stories with the same size in that phase. No per-day calculation. |
+| Average or median | The average, to estimate on the high side. |
+| The price | The published Claude API price list, in `docs/process/api-prices.json` with its date (Opus 5.5, the model most of the work ran on). Output tokens at the output price; the other tokens at the input mix measured in the ledger (cache reads, cache writes, fresh input). |
+| A size with no done story (product L) | Scaled from the next smaller size by its days (L = M × 15/8). |
+| Questions and process | Keep the 25% until CORE-V1-E8-17. |
+| Human cost | Unchanged: $1,000 a day for a product manager and for an engineer (assumptions until CORE-V1-E8-02). The token projection prices tokens, not people. |
+| The ×3 on engineering | Not applied: the averages are measured on engineering work done with Claude Code. Open for Nikhil on PR #368. |
 ### 2026-11-30 · PR 3a: a phase on every ledger request (CORE-V1-E8-18)
 
 **Decided by:** Nikhil (PR 3 split into 3a, 3b and 3c, 30 Nov 2026); the tagging rules are the story's AC2 and AC6, applied by Claude Code in PR 3a for his review.
