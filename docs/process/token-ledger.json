@@ -273,6 +273,19 @@
       "rates_usd_per_million": {},
       "id": "310b4d6f-a6fa-5448-ac05-d8e845794bdd",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "09150571-095e-52c2-8def-665bc7902165",
+      "splits": []
     }
   ],
   "requests": [
@@ -288,7 +301,8 @@
       ],
       "tokens": 936298,
       "output_tokens": 2956,
-      "cost_usd": 0.7558
+      "cost_usd": 0.7558,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -302,7 +316,8 @@
       ],
       "tokens": 1030527,
       "output_tokens": 2114,
-      "cost_usd": 0.4329
+      "cost_usd": 0.4329,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -316,7 +331,8 @@
       ],
       "tokens": 197797,
       "output_tokens": 624,
-      "cost_usd": 0.0798
+      "cost_usd": 0.0798,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -330,7 +346,8 @@
       ],
       "tokens": 198891,
       "output_tokens": 397,
-      "cost_usd": 0.0632
+      "cost_usd": 0.0632,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -344,7 +361,8 @@
       ],
       "tokens": 1000934,
       "output_tokens": 3682,
-      "cost_usd": 0.5916
+      "cost_usd": 0.5916,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -358,7 +376,8 @@
       ],
       "tokens": 347562,
       "output_tokens": 961,
-      "cost_usd": 0.1276
+      "cost_usd": 0.1276,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -372,7 +391,8 @@
       ],
       "tokens": 119287,
       "output_tokens": 691,
-      "cost_usd": 0.0896
+      "cost_usd": 0.0896,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -386,7 +406,8 @@
       ],
       "tokens": 119798,
       "output_tokens": 491,
-      "cost_usd": 0.0548
+      "cost_usd": 0.0548,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -400,7 +421,8 @@
       ],
       "tokens": 119983,
       "output_tokens": 172,
-      "cost_usd": 0.0388
+      "cost_usd": 0.0388,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -414,7 +436,8 @@
       ],
       "tokens": 902025,
       "output_tokens": 6859,
-      "cost_usd": 0.6652
+      "cost_usd": 0.6652,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -428,7 +451,8 @@
       ],
       "tokens": 1134215,
       "output_tokens": 6391,
-      "cost_usd": 0.6997
+      "cost_usd": 0.6997,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -443,7 +467,8 @@
       ],
       "tokens": 909442,
       "output_tokens": 2846,
-      "cost_usd": 0.3344
+      "cost_usd": 0.3344,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -457,7 +482,8 @@
       ],
       "tokens": 808099,
       "output_tokens": 7562,
-      "cost_usd": 0.7481
+      "cost_usd": 0.7481,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -471,7 +497,8 @@
       ],
       "tokens": 2172267,
       "output_tokens": 40101,
-      "cost_usd": 3.0794
+      "cost_usd": 3.0794,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -485,7 +512,8 @@
       ],
       "tokens": 483587,
       "output_tokens": 3090,
-      "cost_usd": 5.8079
+      "cost_usd": 5.8079,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -499,7 +527,8 @@
       ],
       "tokens": 244767,
       "output_tokens": 1034,
-      "cost_usd": 0.1322
+      "cost_usd": 0.1322,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -513,7 +542,8 @@
       ],
       "tokens": 245740,
       "output_tokens": 927,
-      "cost_usd": 0.1031
+      "cost_usd": 0.1031,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -527,7 +557,8 @@
       ],
       "tokens": 495927,
       "output_tokens": 2513,
-      "cost_usd": 0.2428
+      "cost_usd": 0.2428,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -541,7 +572,8 @@
       ],
       "tokens": 250182,
       "output_tokens": 1094,
-      "cost_usd": 2.9804
+      "cost_usd": 2.9804,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -555,7 +587,8 @@
       ],
       "tokens": 251149,
       "output_tokens": 860,
-      "cost_usd": 0.1034
+      "cost_usd": 0.1034,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -569,7 +602,8 @@
       ],
       "tokens": 251987,
       "output_tokens": 782,
-      "cost_usd": 0.096
+      "cost_usd": 0.096,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -583,7 +617,8 @@
       ],
       "tokens": 776642,
       "output_tokens": 9262,
-      "cost_usd": 0.6805
+      "cost_usd": 0.6805,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -597,7 +632,8 @@
       ],
       "tokens": 7630461,
       "output_tokens": 104918,
-      "cost_usd": 8.0874
+      "cost_usd": 8.0874,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -611,7 +647,8 @@
       ],
       "tokens": 414588,
       "output_tokens": 1419,
-      "cost_usd": 0.1418
+      "cost_usd": 0.1418,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -625,7 +662,8 @@
       ],
       "tokens": 1253068,
       "output_tokens": 4274,
-      "cost_usd": 0.4882
+      "cost_usd": 0.4882,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -639,7 +677,8 @@
       ],
       "tokens": 420085,
       "output_tokens": 666,
-      "cost_usd": 0.111
+      "cost_usd": 0.111,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -653,7 +692,8 @@
       ],
       "tokens": 4757231,
       "output_tokens": 16347,
-      "cost_usd": 1.9031
+      "cost_usd": 1.9031,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -667,7 +707,10 @@
       ],
       "tokens": 1322072,
       "output_tokens": 1089,
-      "cost_usd": 6.3209
+      "cost_usd": 6.3209,
+      "phase": "mixed",
+      "productShare": 0.75,
+      "phaseNote": "split the pull request; Architecture page on the site"
     },
     {
       "session": "fdd431bb",
@@ -681,7 +724,8 @@
       ],
       "tokens": 886146,
       "output_tokens": 1838,
-      "cost_usd": 6.2895
+      "cost_usd": 6.2895,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -695,7 +739,8 @@
       ],
       "tokens": 4311270,
       "output_tokens": 46886,
-      "cost_usd": 3.61
+      "cost_usd": 3.61,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -709,7 +754,8 @@
       ],
       "tokens": 504562,
       "output_tokens": 752,
-      "cost_usd": 7.1361
+      "cost_usd": 7.1361,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -723,7 +769,8 @@
       ],
       "tokens": 1520033,
       "output_tokens": 1424,
-      "cost_usd": 0.4159
+      "cost_usd": 0.4159,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -737,7 +784,8 @@
       ],
       "tokens": 1016695,
       "output_tokens": 778,
-      "cost_usd": 0.2485
+      "cost_usd": 0.2485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -751,7 +799,8 @@
       ],
       "tokens": 7750409,
       "output_tokens": 55294,
-      "cost_usd": 4.8655
+      "cost_usd": 4.8655,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -765,7 +814,8 @@
       ],
       "tokens": 6000124,
       "output_tokens": 19678,
-      "cost_usd": 2.4504
+      "cost_usd": 2.4504,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -779,7 +829,8 @@
       ],
       "tokens": 611483,
       "output_tokens": 446,
-      "cost_usd": 0.1403
+      "cost_usd": 0.1403,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -793,7 +844,8 @@
       ],
       "tokens": 2466253,
       "output_tokens": 4890,
-      "cost_usd": 0.8083
+      "cost_usd": 0.8083,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -807,7 +859,8 @@
       ],
       "tokens": 1241913,
       "output_tokens": 892,
-      "cost_usd": 0.3161
+      "cost_usd": 0.3161,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -821,7 +874,8 @@
       ],
       "tokens": 1245300,
       "output_tokens": 942,
-      "cost_usd": 0.2911
+      "cost_usd": 0.2911,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -835,7 +889,8 @@
       ],
       "tokens": 629609,
       "output_tokens": 1425,
-      "cost_usd": 0.2754
+      "cost_usd": 0.2754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -849,7 +904,8 @@
       ],
       "tokens": 630294,
       "output_tokens": 665,
-      "cost_usd": 0.1754
+      "cost_usd": 0.1754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -863,7 +919,8 @@
       ],
       "tokens": 631271,
       "output_tokens": 959,
-      "cost_usd": 0.1752
+      "cost_usd": 0.1752,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -878,7 +935,8 @@
       ],
       "tokens": 1278893,
       "output_tokens": 3004,
-      "cost_usd": 0.3781
+      "cost_usd": 0.3781,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -892,7 +950,8 @@
       ],
       "tokens": 636497,
       "output_tokens": 1878,
-      "cost_usd": 9.2741
+      "cost_usd": 9.2741,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -906,7 +965,8 @@
       ],
       "tokens": 638856,
       "output_tokens": 1092,
-      "cost_usd": 9.293
+      "cost_usd": 9.293,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -920,7 +980,10 @@
       ],
       "tokens": 3911878,
       "output_tokens": 23944,
-      "cost_usd": 2.0955
+      "cost_usd": 2.0955,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "build the design skills, story and How It's Built page"
     },
     {
       "session": "fdd431bb",
@@ -934,7 +997,8 @@
       ],
       "tokens": 9488541,
       "output_tokens": 38191,
-      "cost_usd": 8.4448
+      "cost_usd": 8.4448,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -948,7 +1012,8 @@
       ],
       "tokens": 1320221,
       "output_tokens": 1588,
-      "cost_usd": 0.2202
+      "cost_usd": 0.2202,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -962,7 +1027,8 @@
       ],
       "tokens": 5404666,
       "output_tokens": 10549,
-      "cost_usd": 1.2443
+      "cost_usd": 1.2443,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -976,7 +1042,8 @@
       ],
       "tokens": 20858627,
       "output_tokens": 58241,
-      "cost_usd": 5.0052
+      "cost_usd": 5.0052,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -990,7 +1057,8 @@
       ],
       "tokens": 15653506,
       "output_tokens": 50838,
-      "cost_usd": 4.0256
+      "cost_usd": 4.0256,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1004,7 +1072,8 @@
       ],
       "tokens": 5810683,
       "output_tokens": 26668,
-      "cost_usd": 1.7287
+      "cost_usd": 1.7287,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1018,7 +1087,8 @@
       ],
       "tokens": 5154747,
       "output_tokens": 21440,
-      "cost_usd": 1.5103
+      "cost_usd": 1.5103,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1032,7 +1102,8 @@
       ],
       "tokens": 3491642,
       "output_tokens": 13548,
-      "cost_usd": 0.8691
+      "cost_usd": 0.8691,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1046,7 +1117,8 @@
       ],
       "tokens": 2668470,
       "output_tokens": 17297,
-      "cost_usd": 0.9423
+      "cost_usd": 0.9423,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1060,7 +1132,8 @@
       ],
       "tokens": 1892303,
       "output_tokens": 20689,
-      "cost_usd": 1.7718
+      "cost_usd": 1.7718,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1074,7 +1147,8 @@
       ],
       "tokens": 1391192,
       "output_tokens": 19776,
-      "cost_usd": 0.9485
+      "cost_usd": 0.9485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1088,7 +1162,8 @@
       ],
       "tokens": 1105127,
       "output_tokens": 3689,
-      "cost_usd": 0.305
+      "cost_usd": 0.305,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1102,7 +1177,8 @@
       ],
       "tokens": 4698308,
       "output_tokens": 24280,
-      "cost_usd": 3.0043
+      "cost_usd": 3.0043,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1116,7 +1192,8 @@
       ],
       "tokens": 237395,
       "output_tokens": 1213,
-      "cost_usd": 0.1149
+      "cost_usd": 0.1149,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1130,7 +1207,8 @@
       ],
       "tokens": 1452152,
       "output_tokens": 4351,
-      "cost_usd": 0.3757
+      "cost_usd": 0.3757,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1144,7 +1222,8 @@
       ],
       "tokens": 744217,
       "output_tokens": 3761,
-      "cost_usd": 0.2326
+      "cost_usd": 0.2326,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1158,7 +1237,8 @@
       ],
       "tokens": 13887191,
       "output_tokens": 51661,
-      "cost_usd": 4.0857
+      "cost_usd": 4.0857,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1172,7 +1252,8 @@
       ],
       "tokens": 339878,
       "output_tokens": 1437,
-      "cost_usd": 0.0884
+      "cost_usd": 0.0884,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1186,7 +1267,8 @@
       ],
       "tokens": 2832978,
       "output_tokens": 14115,
-      "cost_usd": 3.8482
+      "cost_usd": 3.8482,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1200,7 +1282,8 @@
       ],
       "tokens": 365607,
       "output_tokens": 2607,
-      "cost_usd": 0.1185
+      "cost_usd": 0.1185,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1214,7 +1297,8 @@
       ],
       "tokens": 2595487,
       "output_tokens": 6818,
-      "cost_usd": 0.6003
+      "cost_usd": 0.6003,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1228,7 +1312,8 @@
       ],
       "tokens": 2671924,
       "output_tokens": 7624,
-      "cost_usd": 0.6592
+      "cost_usd": 0.6592,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1242,7 +1327,8 @@
       ],
       "tokens": 15540941,
       "output_tokens": 45152,
-      "cost_usd": 4.2896
+      "cost_usd": 4.2896,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1256,7 +1342,8 @@
       ],
       "tokens": 12695273,
       "output_tokens": 16808,
-      "cost_usd": 2.4567
+      "cost_usd": 2.4567,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1270,7 +1357,8 @@
       ],
       "tokens": 10875540,
       "output_tokens": 16258,
-      "cost_usd": 2.1901
+      "cost_usd": 2.1901,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1282,7 +1370,8 @@
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1296,7 +1385,8 @@
       ],
       "tokens": 6848352,
       "output_tokens": 8457,
-      "cost_usd": 1.3226
+      "cost_usd": 1.3226,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1310,7 +1400,8 @@
       ],
       "tokens": 5249378,
       "output_tokens": 6031,
-      "cost_usd": 0.9434
+      "cost_usd": 0.9434,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1324,7 +1415,8 @@
       ],
       "tokens": 7810576,
       "output_tokens": 13892,
-      "cost_usd": 7.0606
+      "cost_usd": 7.0606,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1338,7 +1430,8 @@
       ],
       "tokens": 610148,
       "output_tokens": 1346,
-      "cost_usd": 0.1237
+      "cost_usd": 0.1237,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1352,7 +1445,8 @@
       ],
       "tokens": 3707683,
       "output_tokens": 7394,
-      "cost_usd": 0.789
+      "cost_usd": 0.789,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1366,7 +1460,8 @@
       ],
       "tokens": 5007842,
       "output_tokens": 6700,
-      "cost_usd": 0.9301
+      "cost_usd": 0.9301,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1380,7 +1475,8 @@
       ],
       "tokens": 3808365,
       "output_tokens": 5384,
-      "cost_usd": 0.7075
+      "cost_usd": 0.7075,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1394,7 +1490,8 @@
       ],
       "tokens": 3830752,
       "output_tokens": 2339,
-      "cost_usd": 0.5923
+      "cost_usd": 0.5923,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1408,7 +1505,8 @@
       ],
       "tokens": 1927641,
       "output_tokens": 2117,
-      "cost_usd": 0.345
+      "cost_usd": 0.345,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1423,7 +1521,8 @@
       ],
       "tokens": 1312405,
       "output_tokens": 3734,
-      "cost_usd": 0.2617
+      "cost_usd": 0.2617,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1437,7 +1536,8 @@
       ],
       "tokens": 1307609,
       "output_tokens": 1608,
-      "cost_usd": 0.2737
+      "cost_usd": 0.2737,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1451,7 +1551,8 @@
       ],
       "tokens": 654742,
       "output_tokens": 513,
-      "cost_usd": 0.0996
+      "cost_usd": 0.0996,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1465,7 +1566,8 @@
       ],
       "tokens": 3965720,
       "output_tokens": 4079,
-      "cost_usd": 0.7181
+      "cost_usd": 0.7181,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1479,7 +1581,8 @@
       ],
       "tokens": 664568,
       "output_tokens": 503,
-      "cost_usd": 0.1006
+      "cost_usd": 0.1006,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1493,7 +1596,8 @@
       ],
       "tokens": 664944,
       "output_tokens": 354,
-      "cost_usd": 0.0968
+      "cost_usd": 0.0968,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1507,7 +1611,8 @@
       ],
       "tokens": 2005861,
       "output_tokens": 1617,
-      "cost_usd": 0.3596
+      "cost_usd": 0.3596,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1519,7 +1624,8 @@
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1533,7 +1639,8 @@
       ],
       "tokens": 4072016,
       "output_tokens": 8849,
-      "cost_usd": 0.9067
+      "cost_usd": 0.9067,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1547,7 +1654,8 @@
       ],
       "tokens": 2771656,
       "output_tokens": 10350,
-      "cost_usd": 0.7432
+      "cost_usd": 0.7432,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1561,7 +1669,8 @@
       ],
       "tokens": 4213259,
       "output_tokens": 7460,
-      "cost_usd": 0.8378
+      "cost_usd": 0.8378,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1575,7 +1684,8 @@
       ],
       "tokens": 2842397,
       "output_tokens": 4768,
-      "cost_usd": 7.247
+      "cost_usd": 7.247,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1589,7 +1699,8 @@
       ],
       "tokens": 1426392,
       "output_tokens": 1157,
-      "cost_usd": 6.9779
+      "cost_usd": 6.9779,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1603,7 +1714,8 @@
       ],
       "tokens": 2151338,
       "output_tokens": 3506,
-      "cost_usd": 0.413
+      "cost_usd": 0.413,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1617,7 +1729,8 @@
       ],
       "tokens": 1440483,
       "output_tokens": 2210,
-      "cost_usd": 0.266
+      "cost_usd": 0.266,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1631,7 +1744,8 @@
       ],
       "tokens": 722509,
       "output_tokens": 898,
-      "cost_usd": 0.1187
+      "cost_usd": 0.1187,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1645,7 +1759,8 @@
       ],
       "tokens": 3626476,
       "output_tokens": 3147,
-      "cost_usd": 0.6017
+      "cost_usd": 0.6017,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1659,7 +1774,8 @@
       ],
       "tokens": 1455884,
       "output_tokens": 747,
-      "cost_usd": 0.2211
+      "cost_usd": 0.2211,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1673,7 +1789,8 @@
       ],
       "tokens": 2188081,
       "output_tokens": 1042,
-      "cost_usd": 0.3338
+      "cost_usd": 0.3338,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1687,7 +1804,8 @@
       ],
       "tokens": 9622675,
       "output_tokens": 12759,
-      "cost_usd": 1.7769
+      "cost_usd": 1.7769,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1701,7 +1819,8 @@
       ],
       "tokens": 4541588,
       "output_tokens": 6200,
-      "cost_usd": 8.0102
+      "cost_usd": 8.0102,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1715,7 +1834,8 @@
       ],
       "tokens": 6941088,
       "output_tokens": 7059,
-      "cost_usd": 1.2449
+      "cost_usd": 1.2449,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1729,7 +1849,8 @@
       ],
       "tokens": 2338667,
       "output_tokens": 1630,
-      "cost_usd": 0.4019
+      "cost_usd": 0.4019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1743,7 +1864,8 @@
       ],
       "tokens": 3953057,
       "output_tokens": 6430,
-      "cost_usd": 8.2899
+      "cost_usd": 8.2899,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1757,7 +1879,8 @@
       ],
       "tokens": 3195260,
       "output_tokens": 4303,
-      "cost_usd": 8.1928
+      "cost_usd": 8.1928,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1771,7 +1894,8 @@
       ],
       "tokens": 1601428,
       "output_tokens": 820,
-      "cost_usd": 0.2395
+      "cost_usd": 0.2395,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1785,7 +1909,8 @@
       ],
       "tokens": 1604153,
       "output_tokens": 895,
-      "cost_usd": 0.2515
+      "cost_usd": 0.2515,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1799,7 +1924,8 @@
       ],
       "tokens": 1608019,
       "output_tokens": 969,
-      "cost_usd": 0.2647
+      "cost_usd": 0.2647,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1813,7 +1939,8 @@
       ],
       "tokens": 3235913,
       "output_tokens": 2933,
-      "cost_usd": 0.5633
+      "cost_usd": 0.5633,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1827,7 +1954,8 @@
       ],
       "tokens": 2461535,
       "output_tokens": 2267,
-      "cost_usd": 0.5003
+      "cost_usd": 0.5003,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1841,7 +1969,8 @@
       ],
       "tokens": 824771,
       "output_tokens": 2033,
-      "cost_usd": 0.1676
+      "cost_usd": 0.1676,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1855,7 +1984,8 @@
       ],
       "tokens": 1651281,
       "output_tokens": 1237,
-      "cost_usd": 0.2754
+      "cost_usd": 0.2754,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1869,7 +1999,8 @@
       ],
       "tokens": 827080,
       "output_tokens": 809,
-      "cost_usd": 0.1403
+      "cost_usd": 0.1403,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1883,7 +2014,8 @@
       ],
       "tokens": 5841160,
       "output_tokens": 5516,
-      "cost_usd": 1.0345
+      "cost_usd": 1.0345,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1897,7 +2029,8 @@
       ],
       "tokens": 3360812,
       "output_tokens": 2016,
-      "cost_usd": 0.5203
+      "cost_usd": 0.5203,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1911,7 +2044,8 @@
       ],
       "tokens": 2529952,
       "output_tokens": 1237,
-      "cost_usd": 0.4019
+      "cost_usd": 0.4019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1925,7 +2059,8 @@
       ],
       "tokens": 2537395,
       "output_tokens": 1955,
-      "cost_usd": 0.4016
+      "cost_usd": 0.4016,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1939,7 +2074,8 @@
       ],
       "tokens": 847942,
       "output_tokens": 1186,
-      "cost_usd": 0.1509
+      "cost_usd": 0.1509,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1953,7 +2089,8 @@
       ],
       "tokens": 4253164,
       "output_tokens": 3433,
-      "cost_usd": 0.6991
+      "cost_usd": 0.6991,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -1967,7 +2104,8 @@
       ],
       "tokens": 2562649,
       "output_tokens": 1031,
-      "cost_usd": 0.3966
+      "cost_usd": 0.3966,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1981,7 +2119,8 @@
       ],
       "tokens": 2573901,
       "output_tokens": 2147,
-      "cost_usd": 0.4339
+      "cost_usd": 0.4339,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -1995,7 +2134,8 @@
       ],
       "tokens": 5178261,
       "output_tokens": 4018,
-      "cost_usd": 0.8408
+      "cost_usd": 0.8408,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2009,7 +2149,8 @@
       ],
       "tokens": 1742014,
       "output_tokens": 1193,
-      "cost_usd": 0.3304
+      "cost_usd": 0.3304,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2023,7 +2164,8 @@
       ],
       "tokens": 6129748,
       "output_tokens": 5903,
-      "cost_usd": 1.0369
+      "cost_usd": 1.0369,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2037,7 +2179,8 @@
       ],
       "tokens": 4408236,
       "output_tokens": 3631,
-      "cost_usd": 0.7212
+      "cost_usd": 0.7212,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2051,7 +2194,8 @@
       ],
       "tokens": 884497,
       "output_tokens": 1081,
-      "cost_usd": 0.1501
+      "cost_usd": 0.1501,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2065,7 +2209,8 @@
       ],
       "tokens": 1771172,
       "output_tokens": 994,
-      "cost_usd": 0.2806
+      "cost_usd": 0.2806,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2079,7 +2224,8 @@
       ],
       "tokens": 2663343,
       "output_tokens": 1369,
-      "cost_usd": 8.9616
+      "cost_usd": 8.9616,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2093,7 +2239,8 @@
       ],
       "tokens": 3565044,
       "output_tokens": 2848,
-      "cost_usd": 0.5837
+      "cost_usd": 0.5837,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2107,7 +2254,8 @@
       ],
       "tokens": 893537,
       "output_tokens": 1363,
-      "cost_usd": 0.1558
+      "cost_usd": 0.1558,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2121,7 +2269,8 @@
       ],
       "tokens": 4054132,
       "output_tokens": 13560,
-      "cost_usd": 1.5451
+      "cost_usd": 1.5451,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2135,7 +2284,8 @@
       ],
       "tokens": 239746,
       "output_tokens": 3771,
-      "cost_usd": 0.1684
+      "cost_usd": 0.1684,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2149,7 +2299,8 @@
       ],
       "tokens": 124141,
       "output_tokens": 2636,
-      "cost_usd": 0.1085
+      "cost_usd": 0.1085,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2163,7 +2314,8 @@
       ],
       "tokens": 1724987,
       "output_tokens": 20901,
-      "cost_usd": 1.1133
+      "cost_usd": 1.1133,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2177,7 +2329,8 @@
       ],
       "tokens": 849206,
       "output_tokens": 6603,
-      "cost_usd": 0.8724
+      "cost_usd": 0.8724,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2191,7 +2344,8 @@
       ],
       "tokens": 214575,
       "output_tokens": 1504,
-      "cost_usd": 0.0888
+      "cost_usd": 0.0888,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2205,7 +2359,10 @@
       ],
       "tokens": 5076346,
       "output_tokens": 19564,
-      "cost_usd": 1.6607
+      "cost_usd": 1.6607,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "record the Claude budget (product), build the Costs tab (engineering)"
     },
     {
       "session": "fdd431bb",
@@ -2219,7 +2376,8 @@
       ],
       "tokens": 522929,
       "output_tokens": 1030,
-      "cost_usd": 0.1123
+      "cost_usd": 0.1123,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2233,7 +2391,8 @@
       ],
       "tokens": 7335722,
       "output_tokens": 24773,
-      "cost_usd": 2.2089
+      "cost_usd": 2.2089,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2247,7 +2406,8 @@
       ],
       "tokens": 325580,
       "output_tokens": 714,
-      "cost_usd": 0.1242
+      "cost_usd": 0.1242,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2261,7 +2421,8 @@
       ],
       "tokens": 4394188,
       "output_tokens": 12648,
-      "cost_usd": 1.1335
+      "cost_usd": 1.1335,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2275,7 +2436,8 @@
       ],
       "tokens": 347481,
       "output_tokens": 172,
-      "cost_usd": 0.0572
+      "cost_usd": 0.0572,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2289,7 +2451,8 @@
       ],
       "tokens": 710323,
       "output_tokens": 1222,
-      "cost_usd": 0.2171
+      "cost_usd": 0.2171,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2303,7 +2466,8 @@
       ],
       "tokens": 358381,
       "output_tokens": 1258,
-      "cost_usd": 0.0899
+      "cost_usd": 0.0899,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2317,7 +2481,8 @@
       ],
       "tokens": 4048002,
       "output_tokens": 11921,
-      "cost_usd": 1.0362
+      "cost_usd": 1.0362,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2331,7 +2496,8 @@
       ],
       "tokens": 383980,
       "output_tokens": 5684,
-      "cost_usd": 0.2257
+      "cost_usd": 0.2257,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2345,7 +2511,8 @@
       ],
       "tokens": 387240,
       "output_tokens": 3044,
-      "cost_usd": 0.1916
+      "cost_usd": 0.1916,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2359,7 +2526,8 @@
       ],
       "tokens": 389730,
       "output_tokens": 2282,
-      "cost_usd": 0.1446
+      "cost_usd": 0.1446,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2373,7 +2541,8 @@
       ],
       "tokens": 4110939,
       "output_tokens": 26691,
-      "cost_usd": 1.5966
+      "cost_usd": 1.5966,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2387,7 +2556,8 @@
       ],
       "tokens": 3519515,
       "output_tokens": 8281,
-      "cost_usd": 0.9233
+      "cost_usd": 0.9233,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2401,7 +2571,8 @@
       ],
       "tokens": 10344428,
       "output_tokens": 28989,
-      "cost_usd": 2.5818
+      "cost_usd": 2.5818,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2415,7 +2586,10 @@
       ],
       "tokens": 2495957,
       "output_tokens": 3112,
-      "cost_usd": 0.5099
+      "cost_usd": 0.5099,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename a module (engineering), add the AutoRep module page story (product)"
     },
     {
       "session": "fdd431bb",
@@ -2429,7 +2603,8 @@
       ],
       "tokens": 503922,
       "output_tokens": 3237,
-      "cost_usd": 4.7097
+      "cost_usd": 4.7097,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2443,7 +2618,8 @@
       ],
       "tokens": 506012,
       "output_tokens": 2021,
-      "cost_usd": 0.1536
+      "cost_usd": 0.1536,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2457,7 +2633,8 @@
       ],
       "tokens": 11087541,
       "output_tokens": 27897,
-      "cost_usd": 2.6588
+      "cost_usd": 2.6588,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2471,7 +2648,8 @@
       ],
       "tokens": 2233933,
       "output_tokens": 3514,
-      "cost_usd": 0.4884
+      "cost_usd": 0.4884,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2485,7 +2663,8 @@
       ],
       "tokens": 2818814,
       "output_tokens": 3292,
-      "cost_usd": 0.5292
+      "cost_usd": 0.5292,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2499,7 +2678,8 @@
       ],
       "tokens": 1139970,
       "output_tokens": 2129,
-      "cost_usd": 5.4767
+      "cost_usd": 5.4767,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2513,7 +2693,8 @@
       ],
       "tokens": 571249,
       "output_tokens": 618,
-      "cost_usd": 0.1044
+      "cost_usd": 0.1044,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2527,7 +2708,8 @@
       ],
       "tokens": 1743988,
       "output_tokens": 3971,
-      "cost_usd": 0.4683
+      "cost_usd": 0.4683,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2541,7 +2723,8 @@
       ],
       "tokens": 5365563,
       "output_tokens": 10455,
-      "cost_usd": 1.1662
+      "cost_usd": 1.1662,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2556,7 +2739,8 @@
       ],
       "tokens": 1224520,
       "output_tokens": 5823,
-      "cost_usd": 0.321
+      "cost_usd": 0.321,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2570,7 +2754,8 @@
       ],
       "tokens": 1299365,
       "output_tokens": 5147,
-      "cost_usd": 0.8618
+      "cost_usd": 0.8618,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2584,7 +2769,8 @@
       ],
       "tokens": 8175193,
       "output_tokens": 23710,
-      "cost_usd": 2.0225
+      "cost_usd": 2.0225,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2598,7 +2784,8 @@
       ],
       "tokens": 1384775,
       "output_tokens": 1239,
-      "cost_usd": 0.2375
+      "cost_usd": 0.2375,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2612,7 +2799,10 @@
       ],
       "tokens": 3475766,
       "output_tokens": 3093,
-      "cost_usd": 0.5773
+      "cost_usd": 0.5773,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "shorten the degree (content), try to fetch logos (engineering)"
     },
     {
       "session": "fdd431bb",
@@ -2626,7 +2816,8 @@
       ],
       "tokens": 4912504,
       "output_tokens": 5099,
-      "cost_usd": 0.8679
+      "cost_usd": 0.8679,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2640,7 +2831,8 @@
       ],
       "tokens": 5708221,
       "output_tokens": 9343,
-      "cost_usd": 1.1219
+      "cost_usd": 1.1219,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2654,7 +2846,8 @@
       ],
       "tokens": 4345900,
       "output_tokens": 6893,
-      "cost_usd": 0.8564
+      "cost_usd": 0.8564,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2668,7 +2861,8 @@
       ],
       "tokens": 2917197,
       "output_tokens": 1986,
-      "cost_usd": 0.4615
+      "cost_usd": 0.4615,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2682,7 +2876,8 @@
       ],
       "tokens": 6659168,
       "output_tokens": 8498,
-      "cost_usd": 8.2047
+      "cost_usd": 8.2047,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2696,7 +2891,8 @@
       ],
       "tokens": 1496704,
       "output_tokens": 1327,
-      "cost_usd": 0.251
+      "cost_usd": 0.251,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2710,7 +2906,8 @@
       ],
       "tokens": 3013207,
       "output_tokens": 3659,
-      "cost_usd": 0.5639
+      "cost_usd": 0.5639,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2724,7 +2921,8 @@
       ],
       "tokens": 2275239,
       "output_tokens": 2069,
-      "cost_usd": 0.3908
+      "cost_usd": 0.3908,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2738,7 +2936,8 @@
       ],
       "tokens": 4590355,
       "output_tokens": 6375,
-      "cost_usd": 0.8672
+      "cost_usd": 0.8672,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2752,7 +2951,8 @@
       ],
       "tokens": 1539064,
       "output_tokens": 971,
-      "cost_usd": 0.2386
+      "cost_usd": 0.2386,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2766,7 +2966,8 @@
       ],
       "tokens": 7052031,
       "output_tokens": 14326,
-      "cost_usd": 1.5142
+      "cost_usd": 1.5142,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2780,7 +2981,8 @@
       ],
       "tokens": 793087,
       "output_tokens": 1521,
-      "cost_usd": 7.7206
+      "cost_usd": 7.7206,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2794,7 +2996,8 @@
       ],
       "tokens": 793546,
       "output_tokens": 446,
-      "cost_usd": 7.7084
+      "cost_usd": 7.7084,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2808,7 +3011,8 @@
       ],
       "tokens": 5578660,
       "output_tokens": 4698,
-      "cost_usd": 0.9238
+      "cost_usd": 0.9238,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -2822,7 +3026,10 @@
       ],
       "tokens": 6467619,
       "output_tokens": 10523,
-      "cost_usd": 1.35
+      "cost_usd": 1.35,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write the E8 epic (product), build the tab rename and split (engineering)"
     },
     {
       "session": "fdd431bb",
@@ -2836,7 +3043,8 @@
       ],
       "tokens": 6581095,
       "output_tokens": 9901,
-      "cost_usd": 9.0304
+      "cost_usd": 9.0304,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2850,7 +3058,8 @@
       ],
       "tokens": 5041623,
       "output_tokens": 8900,
-      "cost_usd": 8.9633
+      "cost_usd": 8.9633,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2864,7 +3073,8 @@
       ],
       "tokens": 846845,
       "output_tokens": 2291,
-      "cost_usd": 0.1794
+      "cost_usd": 0.1794,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2878,7 +3088,10 @@
       ],
       "tokens": 847078,
       "output_tokens": 225,
-      "cost_usd": 0.141
+      "cost_usd": 0.141,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
@@ -2892,7 +3105,10 @@
       ],
       "tokens": 847227,
       "output_tokens": 143,
-      "cost_usd": 0.1174
+      "cost_usd": 0.1174,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
@@ -2906,7 +3122,8 @@
       ],
       "tokens": 849021,
       "output_tokens": 1734,
-      "cost_usd": 8.262
+      "cost_usd": 8.262,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2918,7 +3135,8 @@
       "models": [],
       "tokens": 0,
       "output_tokens": 0,
-      "cost_usd": 0
+      "cost_usd": 0,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2932,7 +3150,8 @@
       ],
       "tokens": 856907,
       "output_tokens": 2003,
-      "cost_usd": 8.3491
+      "cost_usd": 8.3491,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2946,7 +3165,8 @@
       ],
       "tokens": 5191296,
       "output_tokens": 10789,
-      "cost_usd": 1.1
+      "cost_usd": 1.1,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2960,7 +3180,8 @@
       ],
       "tokens": 8351015,
       "output_tokens": 20794,
-      "cost_usd": 2.7466
+      "cost_usd": 2.7466,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2974,7 +3195,8 @@
       ],
       "tokens": 289300,
       "output_tokens": 1076,
-      "cost_usd": 0.0751
+      "cost_usd": 0.0751,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -2988,7 +3210,8 @@
       ],
       "tokens": 584279,
       "output_tokens": 1665,
-      "cost_usd": 0.1376
+      "cost_usd": 0.1376,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3002,7 +3225,8 @@
       ],
       "tokens": 2579360,
       "output_tokens": 8938,
-      "cost_usd": 0.8028
+      "cost_usd": 0.8028,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3016,7 +3240,10 @@
       ],
       "tokens": 1926762,
       "output_tokens": 5099,
-      "cost_usd": 0.4798
+      "cost_usd": 0.4798,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the total tokens tile"
     },
     {
       "session": "fdd431bb",
@@ -3030,7 +3257,8 @@
       ],
       "tokens": 913026,
       "output_tokens": 2159,
-      "cost_usd": 0.2301
+      "cost_usd": 0.2301,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3044,7 +3272,8 @@
       ],
       "tokens": 185545,
       "output_tokens": 967,
-      "cost_usd": 0.0503
+      "cost_usd": 0.0503,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3058,7 +3287,10 @@
       ],
       "tokens": 3257679,
       "output_tokens": 19640,
-      "cost_usd": 1.2184
+      "cost_usd": 1.2184,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the Expensive Mistakes tab and four articles"
     },
     {
       "session": "fdd431bb",
@@ -3073,7 +3305,8 @@
       ],
       "tokens": 450789,
       "output_tokens": 1452,
-      "cost_usd": 0.1534
+      "cost_usd": 0.1534,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3087,7 +3320,8 @@
       ],
       "tokens": 231946,
       "output_tokens": 1850,
-      "cost_usd": 0.1787
+      "cost_usd": 0.1787,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3101,7 +3335,8 @@
       ],
       "tokens": 233541,
       "output_tokens": 1513,
-      "cost_usd": 0.0903
+      "cost_usd": 0.0903,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
@@ -3115,7 +3350,10 @@
       ],
       "tokens": 2166581,
       "output_tokens": 13672,
-      "cost_usd": 1.2458
+      "cost_usd": 1.2458,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "story, issue and article page"
     },
     {
       "session": "fdd431bb",
@@ -3129,7 +3367,8 @@
       ],
       "tokens": 471918,
       "output_tokens": 2533,
-      "cost_usd": 0.1485
+      "cost_usd": 0.1485,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3143,7 +3382,8 @@
       ],
       "tokens": 477852,
       "output_tokens": 1463,
-      "cost_usd": 0.11
+      "cost_usd": 0.11,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3157,7 +3397,10 @@
       ],
       "tokens": 3332945,
       "output_tokens": 15958,
-      "cost_usd": 1.1369
+      "cost_usd": 1.1369,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the app side menu"
     },
     {
       "session": "cd3f30e4",
@@ -3171,7 +3414,10 @@
       ],
       "tokens": 1042867,
       "output_tokens": 14153,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "article text, restructured page"
     },
     {
       "session": "cd3f30e4",
@@ -3185,7 +3431,8 @@
       ],
       "tokens": 1341935,
       "output_tokens": 12289,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3199,7 +3446,8 @@
       ],
       "tokens": 275587,
       "output_tokens": 973,
-      "cost_usd": 0.1359
+      "cost_usd": 0.1359,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3213,7 +3461,10 @@
       ],
       "tokens": 4296591,
       "output_tokens": 11686,
-      "cost_usd": 1.05
+      "cost_usd": 1.05,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write and build the Sections button"
     },
     {
       "session": "cd3f30e4",
@@ -3227,7 +3478,8 @@
       ],
       "tokens": 1608416,
       "output_tokens": 5507,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "engineering"
     },
     {
       "session": "cd3f30e4",
@@ -3241,7 +3493,8 @@
       ],
       "tokens": 183925,
       "output_tokens": 745,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
@@ -3255,7 +3508,8 @@
       ],
       "tokens": 1513465,
       "output_tokens": 5464,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "product"
     },
     {
       "session": "cd3f30e4",
@@ -3269,7 +3523,8 @@
       ],
       "tokens": 2208872,
       "output_tokens": 7903,
-      "cost_usd": null
+      "cost_usd": null,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3283,7 +3538,8 @@
       ],
       "tokens": 593073,
       "output_tokens": 1108,
-      "cost_usd": 0.1572
+      "cost_usd": 0.1572,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3297,7 +3553,10 @@
       ],
       "tokens": 4284384,
       "output_tokens": 9418,
-      "cost_usd": 0.9492
+      "cost_usd": 0.9492,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "fdd431bb",
@@ -3312,7 +3571,8 @@
       "tokens": 967219,
       "output_tokens": 1340,
       "cost_usd": null,
-      "estimated_usd": 0.3019
+      "estimated_usd": 0.3019,
+      "phase": "engineering"
     },
     {
       "session": "fdd431bb",
@@ -3327,7 +3587,8 @@
       "tokens": 4048449,
       "output_tokens": 9548,
       "cost_usd": null,
-      "estimated_usd": 1.1525
+      "estimated_usd": 1.1525,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3342,7 +3603,8 @@
       "tokens": 4663215,
       "output_tokens": 17464,
       "cost_usd": null,
-      "estimated_usd": 1.4804
+      "estimated_usd": 1.4804,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3357,7 +3619,8 @@
       "tokens": 2269454,
       "output_tokens": 9574,
       "cost_usd": null,
-      "estimated_usd": 0.7378
+      "estimated_usd": 0.7378,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3372,7 +3635,8 @@
       "tokens": 1943987,
       "output_tokens": 6399,
       "cost_usd": null,
-      "estimated_usd": 0.5642
+      "estimated_usd": 0.5642,
+      "phase": "product"
     },
     {
       "session": "fdd431bb",
@@ -3387,7 +3651,8 @@
       "tokens": 392447,
       "output_tokens": 420,
       "cost_usd": null,
-      "estimated_usd": 0.678
+      "estimated_usd": 0.678,
+      "phase": "product"
     },
     {
       "session": "43ccd0e7",
@@ -3402,7 +3667,8 @@
       "tokens": 3588547,
       "output_tokens": 23376,
       "cost_usd": null,
-      "estimated_usd": 1.79
+      "estimated_usd": 1.79,
+      "phase": "engineering"
     },
     {
       "session": "eb0039a2",
@@ -3417,7 +3683,8 @@
       "tokens": 3386558,
       "output_tokens": 17315,
       "cost_usd": null,
-      "estimated_usd": 1.6096
+      "estimated_usd": 1.6096,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
@@ -3432,7 +3699,8 @@
       "tokens": 1322068,
       "output_tokens": 5573,
       "cost_usd": null,
-      "estimated_usd": 0.429
+      "estimated_usd": 0.429,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
@@ -3447,7 +3715,8 @@
       "tokens": 607746,
       "output_tokens": 1482,
       "cost_usd": null,
-      "estimated_usd": 0.1735
+      "estimated_usd": 0.1735,
+      "phase": "engineering"
     },
     {
       "session": "43ccd0e7",
@@ -3462,7 +3731,10 @@
       "tokens": 309055,
       "output_tokens": 358,
       "cost_usd": null,
-      "estimated_usd": 0.0769
+      "estimated_usd": 0.0769,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "4f156423",
@@ -3476,7 +3748,8 @@
       ],
       "tokens": 11931983,
       "output_tokens": 97110,
-      "cost_usd": 5.6768
+      "cost_usd": 5.6768,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3490,7 +3763,8 @@
       ],
       "tokens": 7919930,
       "output_tokens": 45689,
-      "cost_usd": 2.9193
+      "cost_usd": 2.9193,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3504,7 +3778,8 @@
       ],
       "tokens": 2730952,
       "output_tokens": 2531,
-      "cost_usd": 0.7176
+      "cost_usd": 0.7176,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3518,7 +3793,8 @@
       ],
       "tokens": 8878126,
       "output_tokens": 15982,
-      "cost_usd": 2.4079
+      "cost_usd": 2.4079,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3532,7 +3808,8 @@
       ],
       "tokens": 3580049,
       "output_tokens": 3461,
-      "cost_usd": 0.8555
+      "cost_usd": 0.8555,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3546,7 +3823,8 @@
       ],
       "tokens": 17035768,
       "output_tokens": 51395,
-      "cost_usd": 5.0265
+      "cost_usd": 5.0265,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3560,7 +3838,8 @@
       ],
       "tokens": 12324483,
       "output_tokens": 26894,
-      "cost_usd": 3.4347
+      "cost_usd": 3.4347,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3574,7 +3853,8 @@
       ],
       "tokens": 6594220,
       "output_tokens": 11893,
-      "cost_usd": 1.7235
+      "cost_usd": 1.7235,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3588,7 +3868,8 @@
       ],
       "tokens": 5274608,
       "output_tokens": 3223,
-      "cost_usd": 1.2349
+      "cost_usd": 1.2349,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3602,7 +3883,8 @@
       ],
       "tokens": 4868068,
       "output_tokens": 5386,
-      "cost_usd": 1.1809
+      "cost_usd": 1.1809,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3616,7 +3898,8 @@
       ],
       "tokens": 17017749,
       "output_tokens": 17299,
-      "cost_usd": 4.0544
+      "cost_usd": 4.0544,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3630,7 +3913,8 @@
       ],
       "tokens": 16678321,
       "output_tokens": 36273,
-      "cost_usd": 4.4578
+      "cost_usd": 4.4578,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3644,7 +3928,8 @@
       ],
       "tokens": 7751884,
       "output_tokens": 3357,
-      "cost_usd": 1.7215
+      "cost_usd": 1.7215,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3658,7 +3943,8 @@
       ],
       "tokens": 3273959,
       "output_tokens": 3199,
-      "cost_usd": 0.7478
+      "cost_usd": 0.7478,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3672,7 +3958,8 @@
       ],
       "tokens": 5956911,
       "output_tokens": 3050,
-      "cost_usd": 1.3396
+      "cost_usd": 1.3396,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3686,7 +3973,8 @@
       ],
       "tokens": 2684653,
       "output_tokens": 2071,
-      "cost_usd": 0.6288
+      "cost_usd": 0.6288,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3700,7 +3988,8 @@
       ],
       "tokens": 13047576,
       "output_tokens": 11212,
-      "cost_usd": 3.0548
+      "cost_usd": 3.0548,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
@@ -3714,7 +4003,8 @@
       ],
       "tokens": 1542090,
       "output_tokens": 9592,
-      "cost_usd": 1.0819
+      "cost_usd": 1.0819,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
@@ -3728,7 +4018,8 @@
       ],
       "tokens": 121794,
       "output_tokens": 1005,
-      "cost_usd": 0.0505
+      "cost_usd": 0.0505,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
@@ -3742,7 +4033,8 @@
       ],
       "tokens": 3308560,
       "output_tokens": 18559,
-      "cost_usd": 1.335
+      "cost_usd": 1.335,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3756,7 +4048,8 @@
       ],
       "tokens": 1404733,
       "output_tokens": 362,
-      "cost_usd": 0.2912
+      "cost_usd": 0.2912,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3770,7 +4063,8 @@
       ],
       "tokens": 4949601,
       "output_tokens": 1595,
-      "cost_usd": 1.0937
+      "cost_usd": 1.0937,
+      "phase": "product"
     },
     {
       "session": "ba2ff2e6",
@@ -3784,7 +4078,8 @@
       ],
       "tokens": 482084,
       "output_tokens": 1283,
-      "cost_usd": 0.1758
+      "cost_usd": 0.1758,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
@@ -3798,7 +4093,8 @@
       ],
       "tokens": 1186411,
       "output_tokens": 5202,
-      "cost_usd": 0.3742
+      "cost_usd": 0.3742,
+      "phase": "engineering"
     },
     {
       "session": "ba2ff2e6",
@@ -3813,7 +4109,8 @@
       "tokens": 5368106,
       "output_tokens": 13585,
       "cost_usd": null,
-      "estimated_usd": 1.6287
+      "estimated_usd": 1.6287,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3827,7 +4124,8 @@
       ],
       "tokens": 1426197,
       "output_tokens": 1270,
-      "cost_usd": 0.3145
+      "cost_usd": 0.3145,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3841,7 +4139,8 @@
       ],
       "tokens": 14561271,
       "output_tokens": 12519,
-      "cost_usd": 3.369
+      "cost_usd": 3.369,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3855,7 +4154,8 @@
       ],
       "tokens": 8989044,
       "output_tokens": 5978,
-      "cost_usd": 2.036
+      "cost_usd": 2.036,
+      "phase": "engineering"
     },
     {
       "session": "4f156423",
@@ -3869,7 +4169,8 @@
       ],
       "tokens": 30132017,
       "output_tokens": 31911,
-      "cost_usd": 7.202
+      "cost_usd": 7.202,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3883,7 +4184,10 @@
       ],
       "tokens": 830344,
       "output_tokens": 1785,
-      "cost_usd": 0.2142
+      "cost_usd": 0.2142,
+      "phase": "mixed",
+      "productShare": 0.75,
+      "phaseNote": "pre-requisite shared by subject"
     },
     {
       "session": "4f156423",
@@ -3897,7 +4201,8 @@
       ],
       "tokens": 13541286,
       "output_tokens": 14378,
-      "cost_usd": 3.2049
+      "cost_usd": 3.2049,
+      "phase": "product"
     },
     {
       "session": "4f156423",
@@ -3911,7 +4216,8 @@
       ],
       "tokens": 5170771,
       "output_tokens": 5709,
-      "cost_usd": 1.188
+      "cost_usd": 1.188,
+      "phase": "product"
     },
     {
       "session": "c0e55f60",
@@ -3925,7 +4231,8 @@
       ],
       "tokens": 7202246,
       "output_tokens": 31282,
-      "cost_usd": 2.9752
+      "cost_usd": 2.9752,
+      "phase": "engineering"
     },
     {
       "session": "c0e55f60",
@@ -3940,7 +4247,8 @@
       "tokens": 3211348,
       "output_tokens": 11028,
       "cost_usd": null,
-      "estimated_usd": 1.0282
+      "estimated_usd": 1.0282,
+      "phase": "product"
     },
     {
       "session": "ab8f0638",
@@ -3955,7 +4263,10 @@
       "tokens": 1726216,
       "output_tokens": 6555,
       "cost_usd": null,
-      "estimated_usd": 0.8392
+      "estimated_usd": 0.8392,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "write story E0-53 and build the switch"
     },
     {
       "session": "ab8f0638",
@@ -3970,7 +4281,8 @@
       "tokens": 223737,
       "output_tokens": 521,
       "cost_usd": null,
-      "estimated_usd": 0.1047
+      "estimated_usd": 0.1047,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -3984,7 +4296,8 @@
       ],
       "tokens": 806028,
       "output_tokens": 6741,
-      "cost_usd": 0.7489
+      "cost_usd": 0.7489,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -3998,7 +4311,8 @@
       ],
       "tokens": 1087619,
       "output_tokens": 7403,
-      "cost_usd": 0.4625
+      "cost_usd": 0.4625,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4012,7 +4326,8 @@
       ],
       "tokens": 5083802,
       "output_tokens": 26361,
-      "cost_usd": 1.9211
+      "cost_usd": 1.9211,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
@@ -4026,7 +4341,10 @@
       ],
       "tokens": 2816237,
       "output_tokens": 18753,
-      "cost_usd": 2.196
+      "cost_usd": 2.196,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "plan change (wave 0) and the timeline view"
     },
     {
       "session": "c5c5ca89",
@@ -4040,7 +4358,10 @@
       ],
       "tokens": 2407091,
       "output_tokens": 14275,
-      "cost_usd": 0.9055
+      "cost_usd": 0.9055,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "plan change (business steps) and new columns and lanes"
     },
     {
       "session": "c5c5ca89",
@@ -4054,7 +4375,8 @@
       ],
       "tokens": 2321802,
       "output_tokens": 11204,
-      "cost_usd": 0.8144
+      "cost_usd": 0.8144,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4068,7 +4390,10 @@
       ],
       "tokens": 6333805,
       "output_tokens": 41789,
-      "cost_usd": 2.5653
+      "cost_usd": 2.5653,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "team plan and dependencies (product), scheduler and view (engineering)"
     },
     {
       "session": "c5c5ca89",
@@ -4082,7 +4407,8 @@
       ],
       "tokens": 10868292,
       "output_tokens": 45348,
-      "cost_usd": 5.5535
+      "cost_usd": 5.5535,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4096,7 +4422,8 @@
       ],
       "tokens": 778527,
       "output_tokens": 3052,
-      "cost_usd": 2.7276
+      "cost_usd": 2.7276,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4110,7 +4437,8 @@
       ],
       "tokens": 4965406,
       "output_tokens": 26602,
-      "cost_usd": 1.8069
+      "cost_usd": 1.8069,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4124,7 +4452,8 @@
       ],
       "tokens": 428250,
       "output_tokens": 172,
-      "cost_usd": 0.0893
+      "cost_usd": 0.0893,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4138,7 +4467,8 @@
       ],
       "tokens": 16471731,
       "output_tokens": 57375,
-      "cost_usd": 5.0953
+      "cost_usd": 5.0953,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
@@ -4152,7 +4482,10 @@
       ],
       "tokens": 10864663,
       "output_tokens": 38693,
-      "cost_usd": 3.3335
+      "cost_usd": 3.3335,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "epic E9 stories and roadmap v3"
     },
     {
       "session": "c5c5ca89",
@@ -4166,7 +4499,10 @@
       ],
       "tokens": 14654406,
       "output_tokens": 51205,
-      "cost_usd": 4.504
+      "cost_usd": 4.504,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "six business readiness epics and roadmap v4"
     },
     {
       "session": "c5c5ca89",
@@ -4180,7 +4516,8 @@
       ],
       "tokens": 1284010,
       "output_tokens": 2785,
-      "cost_usd": 0.3506
+      "cost_usd": 0.3506,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4194,7 +4531,10 @@
       ],
       "tokens": 13399399,
       "output_tokens": 35659,
-      "cost_usd": 3.7235
+      "cost_usd": 3.7235,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "second product manager, PM stories and roadmap v5"
     },
     {
       "session": "c5c5ca89",
@@ -4208,7 +4548,8 @@
       "cost_usd": 5.149,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4222,7 +4563,8 @@
       "cost_usd": 0.7706,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4236,7 +4578,8 @@
       "cost_usd": 0.3725,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle"
+      "summary": "Questions after PR #251: whether the session was stuck, the token and cost model questions, and why v5 left people idle",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4250,7 +4593,10 @@
       "cost_usd": 3.7032,
       "area": "CORE-V1-E8-14",
       "kind": "build",
-      "summary": "Roadmap v6: PM work two sprints ahead, environments early, business readiness on staging, PM rollovers, tokens in the cost; v5 frozen with Nikhil's observations"
+      "summary": "Roadmap v6: PM work two sprints ahead, environments early, business readiness on staging, PM rollovers, tokens in the cost; v5 frozen with Nikhil's observations",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "PM work two sprints ahead and roadmap v6"
     },
     {
       "session": "c5c5ca89",
@@ -4264,7 +4610,8 @@
       "cost_usd": 0.8767,
       "area": "Process",
       "kind": "scaffolding",
-      "summary": "Questions on the Total Cost tab: scope, tabs, version, pricing of built stories; whether AutoRep stories are written"
+      "summary": "Questions on the Total Cost tab: scope, tabs, version, pricing of built stories; whether AutoRep stories are written",
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4278,7 +4625,8 @@
       "cost_usd": 3.4106,
       "area": "CORE-V1-E8-15",
       "kind": "build",
-      "summary": "Total Cost tab: So Far and Projected from the latest roadmap version; generator scripts/costs/total_cost.py"
+      "summary": "Total Cost tab: So Far and Projected from the latest roadmap version; generator scripts/costs/total_cost.py",
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
@@ -4292,7 +4640,8 @@
       ],
       "tokens": 791515,
       "output_tokens": 1300,
-      "cost_usd": 5.826
+      "cost_usd": 5.826,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4306,7 +4655,8 @@
       ],
       "tokens": 3182807,
       "output_tokens": 3071,
-      "cost_usd": 0.7536
+      "cost_usd": 0.7536,
+      "phase": "product"
     },
     {
       "session": "c5c5ca89",
@@ -4320,7 +4670,8 @@
       ],
       "tokens": 13016662,
       "output_tokens": 16303,
-      "cost_usd": 3.156
+      "cost_usd": 3.156,
+      "phase": "engineering"
     },
     {
       "session": "c5c5ca89",
@@ -4334,7 +4685,10 @@
       ],
       "tokens": 9258938,
       "output_tokens": 15367,
-      "cost_usd": 2.3377
+      "cost_usd": 2.3377,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "product management and cost tooling planned and priced, tab changes"
     },
     {
       "session": "c5c5ca89",
@@ -4348,7 +4702,8 @@
       ],
       "tokens": 1707419,
       "output_tokens": 2569,
-      "cost_usd": 0.4063
+      "cost_usd": 0.4063,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4362,7 +4717,10 @@
       ],
       "tokens": 10946977,
       "output_tokens": 49494,
-      "cost_usd": 4.3421
+      "cost_usd": 4.3421,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "classification rules (product), split in the script and tab (engineering)"
     },
     {
       "session": "bca467e6",
@@ -4376,7 +4734,8 @@
       ],
       "tokens": 448903,
       "output_tokens": 3435,
-      "cost_usd": 0.1772
+      "cost_usd": 0.1772,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4390,7 +4749,8 @@
       ],
       "tokens": 454866,
       "output_tokens": 2184,
-      "cost_usd": 0.1444
+      "cost_usd": 0.1444,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4404,7 +4764,8 @@
       ],
       "tokens": 5755372,
       "output_tokens": 25469,
-      "cost_usd": 1.9381
+      "cost_usd": 1.9381,
+      "phase": "engineering"
     },
     {
       "session": "bca467e6",
@@ -4418,7 +4779,8 @@
       ],
       "tokens": 532300,
       "output_tokens": 856,
-      "cost_usd": 0.1286
+      "cost_usd": 0.1286,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4432,7 +4794,8 @@
       ],
       "tokens": 537545,
       "output_tokens": 1992,
-      "cost_usd": 0.1633
+      "cost_usd": 0.1633,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4446,7 +4809,8 @@
       ],
       "tokens": 272253,
       "output_tokens": 1945,
-      "cost_usd": 0.0941
+      "cost_usd": 0.0941,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4460,7 +4824,8 @@
       ],
       "tokens": 4204613,
       "output_tokens": 11112,
-      "cost_usd": 1.1742
+      "cost_usd": 1.1742,
+      "phase": "product"
     },
     {
       "session": "bca467e6",
@@ -4474,7 +4839,8 @@
       ],
       "tokens": 1169927,
       "output_tokens": 4323,
-      "cost_usd": 0.3652
+      "cost_usd": 0.3652,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4488,7 +4854,8 @@
       ],
       "tokens": 1817704,
       "output_tokens": 20819,
-      "cost_usd": 1.7529
+      "cost_usd": 1.7529,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4502,7 +4869,8 @@
       ],
       "tokens": 351144,
       "output_tokens": 7433,
-      "cost_usd": 0.3253
+      "cost_usd": 0.3253,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4516,7 +4884,8 @@
       ],
       "tokens": 1125351,
       "output_tokens": 9981,
-      "cost_usd": 0.521
+      "cost_usd": 0.521,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4530,7 +4899,10 @@
       ],
       "tokens": 52402397,
       "output_tokens": 284450,
-      "cost_usd": 22.2993
+      "cost_usd": 22.2993,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename by script, fix generators, draft three PRDs"
     },
     {
       "session": "3837e261",
@@ -4544,7 +4916,8 @@
       ],
       "tokens": 8910399,
       "output_tokens": 14312,
-      "cost_usd": 1.8487
+      "cost_usd": 1.8487,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4558,7 +4931,8 @@
       ],
       "tokens": 4834688,
       "output_tokens": 7503,
-      "cost_usd": 0.9177
+      "cost_usd": 0.9177,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4572,7 +4946,8 @@
       ],
       "tokens": 1343757,
       "output_tokens": 4220,
-      "cost_usd": 0.337
+      "cost_usd": 0.337,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4586,7 +4961,8 @@
       ],
       "tokens": 916735,
       "output_tokens": 6286,
-      "cost_usd": 0.3201
+      "cost_usd": 0.3201,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4600,7 +4976,10 @@
       ],
       "tokens": 20588635,
       "output_tokens": 108483,
-      "cost_usd": 8.3664
+      "cost_usd": 8.3664,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "rename by script, folders, PRD drafts"
     },
     {
       "session": "3837e261",
@@ -4614,7 +4993,8 @@
       ],
       "tokens": 7750482,
       "output_tokens": 12886,
-      "cost_usd": 1.6204
+      "cost_usd": 1.6204,
+      "phase": "product"
     },
     {
       "session": "3837e261",
@@ -4629,7 +5009,8 @@
       "tokens": 4537241,
       "output_tokens": 3018,
       "cost_usd": null,
-      "estimated_usd": 1.0188
+      "estimated_usd": 1.0188,
+      "phase": "engineering"
     },
     {
       "session": "3837e261",
@@ -4644,7 +5025,10 @@
       "tokens": 1716098,
       "output_tokens": 2473,
       "cost_usd": null,
-      "estimated_usd": 0.418
+      "estimated_usd": 0.418,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "total tokens in the article's cost line (code)"
     },
     {
       "session": "310b4d6f",
@@ -4658,7 +5042,8 @@
       ],
       "tokens": 3653742,
       "output_tokens": 24139,
-      "cost_usd": 1.9704
+      "cost_usd": 1.9704,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4672,7 +5057,8 @@
       ],
       "tokens": 167207,
       "output_tokens": 243,
-      "cost_usd": 0.0384
+      "cost_usd": 0.0384,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4686,7 +5072,8 @@
       ],
       "tokens": 167531,
       "output_tokens": 308,
-      "cost_usd": 0.0397
+      "cost_usd": 0.0397,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4700,7 +5087,8 @@
       ],
       "tokens": 167582,
       "output_tokens": 43,
-      "cost_usd": 0.0344
+      "cost_usd": 0.0344,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4714,7 +5102,8 @@
       ],
       "tokens": 338752,
       "output_tokens": 2249,
-      "cost_usd": 0.1222
+      "cost_usd": 0.1222,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4728,7 +5117,8 @@
       ],
       "tokens": 3400776,
       "output_tokens": 20519,
-      "cost_usd": 1.3498
+      "cost_usd": 1.3498,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4742,7 +5132,8 @@
       ],
       "tokens": 617317,
       "output_tokens": 2002,
-      "cost_usd": 0.1856
+      "cost_usd": 0.1856,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4756,7 +5147,8 @@
       ],
       "tokens": 1707313,
       "output_tokens": 8343,
-      "cost_usd": 0.5768
+      "cost_usd": 0.5768,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4770,7 +5162,8 @@
       ],
       "tokens": 1323781,
       "output_tokens": 5112,
-      "cost_usd": 0.4113
+      "cost_usd": 0.4113,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4784,7 +5177,8 @@
       ],
       "tokens": 223841,
       "output_tokens": 277,
-      "cost_usd": 0.0505
+      "cost_usd": 0.0505,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4798,7 +5192,8 @@
       ],
       "tokens": 2638735,
       "output_tokens": 12623,
-      "cost_usd": 0.9378
+      "cost_usd": 0.9378,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4813,7 +5208,8 @@
       ],
       "tokens": 18397848,
       "output_tokens": 106470,
-      "cost_usd": 7.5249
+      "cost_usd": 7.5249,
+      "phase": "product"
     },
     {
       "session": "310b4d6f",
@@ -4827,7 +5223,10 @@
       ],
       "tokens": 20344977,
       "output_tokens": 60604,
-      "cost_usd": 6.0846
+      "cost_usd": 6.0846,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "PR 2b: roadmap v7 plan (product), script, model and view (engineering)"
     },
     {
       "session": "310b4d6f",
@@ -4842,7 +5241,8 @@
       ],
       "tokens": 22704963,
       "output_tokens": 80409,
-      "cost_usd": 6.206
+      "cost_usd": 6.206,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4856,7 +5256,8 @@
       ],
       "tokens": 3573868,
       "output_tokens": 6545,
-      "cost_usd": 0.9872
+      "cost_usd": 0.9872,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4870,7 +5271,8 @@
       ],
       "tokens": 6280846,
       "output_tokens": 10174,
-      "cost_usd": 1.5896
+      "cost_usd": 1.5896,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4884,7 +5286,8 @@
       ],
       "tokens": 10481599,
       "output_tokens": 21747,
-      "cost_usd": 2.7996
+      "cost_usd": 2.7996,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4898,7 +5301,10 @@
       ],
       "tokens": 8108422,
       "output_tokens": 15061,
-      "cost_usd": 2.0758
+      "cost_usd": 2.0758,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "collapsible sections (engineering), story and decisions comment (product)"
     },
     {
       "session": "310b4d6f",
@@ -4912,7 +5318,8 @@
       ],
       "tokens": 12633312,
       "output_tokens": 17891,
-      "cost_usd": 3.1019
+      "cost_usd": 3.1019,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4926,7 +5333,8 @@
       ],
       "tokens": 4360809,
       "output_tokens": 5114,
-      "cost_usd": 1.0509
+      "cost_usd": 1.0509,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4940,7 +5348,8 @@
       ],
       "tokens": 1896865,
       "output_tokens": 2649,
-      "cost_usd": 0.4742
+      "cost_usd": 0.4742,
+      "phase": "engineering"
     },
     {
       "session": "310b4d6f",
@@ -4954,7 +5363,25 @@
       ],
       "tokens": 3190058,
       "output_tokens": 6203,
-      "cost_usd": 0.806
+      "cost_usd": 0.806,
+      "phase": "product"
+    },
+    {
+      "session": "09150571",
+      "n": 1,
+      "ts": "2026-11-30T02:04:11.867Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3a: ask how to split PR 3; tag all 333 ledger requests with a phase (one-off script), cost script and tests read the phase, token-classes.json keeps only epics, skill, decision log and STATUS",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5906091,
+      "output_tokens": 31229,
+      "cost_usd": null,
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "asked how to split PR 3 and set the tagging rules (product); the tagging script, cost script, tests and skill (engineering)"
     }
   ]
 }

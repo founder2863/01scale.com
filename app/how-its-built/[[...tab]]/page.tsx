@@ -539,7 +539,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
               <h4 className="cost-more-title">Tokens, by epic</h4>
               <p className="note">
                 Product and Engineering as on the <Link href="/how-its-built/token-costs">Token Costs</Link> table:
-                each story&apos;s share by the classification in <code>docs/process/token-classes.json</code>. Open
+                each request counts toward the phase it was tagged with in the token ledger. Open
                 an epic to see its stories.
               </p>
               <EpicTable {...tokensByEpic()} />
