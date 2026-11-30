@@ -167,6 +167,9 @@ def main():
                      "tokensEngineering": tokens["projectedEngineering"], "total": with_cc["total"]},
             "saved": without["total"] - with_cc["total"],
             "tokenPrices": tokens["prices"],
+            # How the token projection is worked out (CORE-V1-E8-18 PR 3b), for the notes on Token Costs.
+            "tokenModel": {k: tokens[k] for k in ("bySize", "prices", "inputMix", "inputMixTokens", "overhead",
+                                                  "projectedTokens", "projected")},
             "tokensWhy": roadmap.get("tokensModel", {}).get("why", ""),
             "milestones": [
                 {"name": m["name"],

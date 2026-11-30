@@ -75,6 +75,72 @@ function Cells({ row }: { row: Row }) {
   );
 }
 
+type SizeNote = { size: string; stories: number; basis: string; tokens: number };
+type Projection = {
+  prices: { model: string; asOf: string; source: string; perMillion: { input: number; output: number; cache_read: number; cache_write: number } };
+  inputMix: { input: number; cache_read: number; cache_write: number };
+  inputMixTokens: number;
+  overhead: number;
+  projectedTokens: number;
+  projected: number;
+  reworkShare: Record<(typeof SIDES)[number], { actual: number | null; projected: number | null }>;
+  sizes: Record<(typeof SIDES)[number], SizeNote[]>;
+};
+
+function pct(x: number) {
+  return `${(x * 100).toFixed(x < 0.01 ? 2 : 1)}%`;
+}
+
+// The assumptions and calculations behind the projected columns (Nikhil on PR #368). Every figure
+// comes from costs.ts (`split.projection`), generated from roadmap v7 by `npm run costs`.
+function ProjectionNotes() {
+  const p = (costs.split as unknown as { projection: Projection | null }).projection;
+  if (!p) return null;
+  const sizes = (side: (typeof SIDES)[number]) =>
+    p.sizes[side].map((z) => `${z.size} ${mtok(z.tokens)} (${z.basis === "average" ? `${z.stories} ${z.stories === 1 ? "story" : "stories"}` : z.basis})`).join(", ");
+  const price = p.prices.perMillion;
+  return (
+    <div className="projection-notes">
+      <h4 className="section-subtitle">How the projection is worked out</h4>
+      <ul>
+        <li>
+          <strong>Tokens per story, from history.</strong> A remaining story&apos;s tokens in each phase are the average of the
+          done stories with the same size in that phase. The average is used, not the median, to estimate on the high side. There
+          is no calculation per day.
+        </li>
+        <li>
+          <strong>Averages by size.</strong> Product: {sizes("product")}. Engineering: {sizes("engineering")}. A size with no
+          done story yet is scaled from the next smaller size by its days. A size that rests on one story is a weak estimate.
+        </li>
+        <li>
+          <strong>Build and rework.</strong> These are the kind of work, not the phase: both sides have both. Each ledger
+          request is labelled build (kept) or rework (changing or fixing delivered work), and each size&apos;s build and rework
+          are averaged separately. So the projection assumes rework continues at its historical share: projected rework is{" "}
+          {p.reworkShare.product.projected}% of Product and {p.reworkShare.engineering.projected}% of Engineering (actuals so
+          far: {p.reworkShare.product.actual}% and {p.reworkShare.engineering.actual}%, which include stories not yet done).
+        </li>
+        <li>
+          <strong>Priced at the published API list.</strong> {p.prices.model}, as of {p.prices.asOf}: {usd(price.input)} input,{" "}
+          {usd(price.output)} output, {usd(price.cache_read)} cache read and {usd(price.cache_write)} cache write per million tokens. Output
+          tokens at the output price; the rest at the mix measured in the ledger ({pct(p.inputMix.cache_read)} cache reads,{" "}
+          {pct(p.inputMix.cache_write)} cache writes, {pct(p.inputMix.input)} fresh input, on {mtok(p.inputMixTokens)} tokens).
+        </li>
+        <li>
+          <strong>Plus {Math.round(p.overhead * 100)}% for questions and process</strong>, added to each story, so the
+          Pre-requisites row has no projection of its own.
+        </li>
+        <li>
+          <strong>No multiplier on engineering.</strong> The averages already come from engineering done with Claude Code.
+        </li>
+        <li>
+          <strong>Tokens, not people.</strong> The human team is priced on the Total Cost tab. In all:{" "}
+          {(p.projectedTokens / 1e9).toFixed(2)}B tokens, {usd(p.projected)}, for the remaining stories of the roadmap.
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function TokenGrid() {
   const { rows, prereq, total } = costs.split as unknown as { rows: Row[]; prereq: Row; total: Row };
   // Epics grouped by product (Nikhil on PR #363); rows in no group (V2 stories) follow with the pre-requisites.
@@ -156,6 +222,7 @@ export function TokenGrid() {
         grouped by product, each group with its total. Pre-requisites (work tied to no story) have no build or rework split,
         so a side&apos;s Total is more than its Build plus Rework.
       </p>
+      <ProjectionNotes />
     </section>
   );
 }

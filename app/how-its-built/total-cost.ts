@@ -49,7 +49,7 @@ export const totalCost = {
   },
   "soFar": {
     "tokensSpent": 548.03,
-    "tokensPending": 31,
+    "tokensPending": 33,
     "stories": 119,
     "productDays": 363.0,
     "devDays": 201.0,
@@ -1519,6 +1519,170 @@ export const totalCost = {
         "cache_read": 0.2,
         "cache_write": 8.0
       }
+    },
+    "tokenModel": {
+      "bySize": {
+        "product": {
+          "XS": {
+            "stories": 20,
+            "basis": "average",
+            "build": {
+              "tokens": 921190,
+              "outputTokens": 2714,
+              "usd": 0.3028
+            },
+            "rework": {
+              "tokens": 308527,
+              "outputTokens": 323,
+              "usd": 0.0899
+            },
+            "tokens": 1229717,
+            "outputTokens": 3037,
+            "usd": 0.3927
+          },
+          "S": {
+            "stories": 49,
+            "basis": "average",
+            "build": {
+              "tokens": 2362112,
+              "outputTokens": 11510,
+              "usd": 0.8663
+            },
+            "rework": {
+              "tokens": 1422095,
+              "outputTokens": 4670,
+              "usd": 0.477
+            },
+            "tokens": 3784207,
+            "outputTokens": 16180,
+            "usd": 1.3433
+          },
+          "M": {
+            "stories": 12,
+            "basis": "average",
+            "build": {
+              "tokens": 5623168,
+              "outputTokens": 21417,
+              "usd": 1.9442
+            },
+            "rework": {
+              "tokens": 2855382,
+              "outputTokens": 7967,
+              "usd": 0.9299
+            },
+            "tokens": 8478550,
+            "outputTokens": 29384,
+            "usd": 2.8741
+          },
+          "L": {
+            "stories": 0,
+            "basis": "scaled from M",
+            "build": {
+              "tokens": 10543440,
+              "outputTokens": 40157,
+              "usd": 3.6454
+            },
+            "rework": {
+              "tokens": 5353841,
+              "outputTokens": 14938,
+              "usd": 1.7436
+            },
+            "tokens": 15897281,
+            "outputTokens": 55095,
+            "usd": 5.389
+          }
+        },
+        "engineering": {
+          "XS": {
+            "stories": 12,
+            "basis": "average",
+            "build": {
+              "tokens": 4049874,
+              "outputTokens": 8181,
+              "usd": 1.2574
+            },
+            "rework": {
+              "tokens": 2075155,
+              "outputTokens": 2847,
+              "usd": 0.6177
+            },
+            "tokens": 6125029,
+            "outputTokens": 11028,
+            "usd": 1.8751
+          },
+          "S": {
+            "stories": 20,
+            "basis": "average",
+            "build": {
+              "tokens": 7255508,
+              "outputTokens": 20120,
+              "usd": 2.3604
+            },
+            "rework": {
+              "tokens": 3015885,
+              "outputTokens": 4497,
+              "usd": 0.9049
+            },
+            "tokens": 10271393,
+            "outputTokens": 24617,
+            "usd": 3.2653
+          },
+          "M": {
+            "stories": 14,
+            "basis": "average",
+            "build": {
+              "tokens": 7339085,
+              "outputTokens": 34351,
+              "usd": 2.6638
+            },
+            "rework": {
+              "tokens": 5734581,
+              "outputTokens": 12956,
+              "usd": 1.8075
+            },
+            "tokens": 13073666,
+            "outputTokens": 47307,
+            "usd": 4.4713
+          },
+          "L": {
+            "stories": 1,
+            "basis": "average",
+            "build": {
+              "tokens": 26201198,
+              "outputTokens": 142225,
+              "usd": 9.8964
+            },
+            "rework": {
+              "tokens": 0,
+              "outputTokens": 0,
+              "usd": 0.0
+            },
+            "tokens": 26201198,
+            "outputTokens": 142225,
+            "usd": 9.8964
+          }
+        }
+      },
+      "prices": {
+        "model": "claude-opus-5-5",
+        "asOf": "2026-11-03",
+        "source": "Anthropic Claude API pricing, first-party API rates (model table cached 3 Nov 2026)",
+        "perMillion": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "inputMix": {
+        "input": 0.0001,
+        "cache_read": 0.9909,
+        "cache_write": 0.009
+      },
+      "inputMixTokens": 423300000,
+      "overhead": 0.25,
+      "projectedTokens": 2017310484,
+      "projected": 676.26
     },
     "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
     "milestones": [

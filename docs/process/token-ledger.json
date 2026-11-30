@@ -5518,10 +5518,42 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 3552187,
-      "output_tokens": 9786,
+      "tokens": 4122134,
+      "output_tokens": 12060,
       "cost_usd": null,
       "estimated_usd": 1.0589,
+      "phase": "engineering"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 8,
+      "ts": "2026-11-30T03:06:18.913Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "rework",
+      "summary": "PR 3b: explain how rework is measured and that build is a kind of work, not the engineering phase; cause: Nikhil's question on the projected columns",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 285693,
+      "output_tokens": 439,
+      "cost_usd": null,
+      "estimated_usd": 0.066,
+      "phase": "product"
+    },
+    {
+      "session": "af4e5f1e",
+      "n": 9,
+      "ts": "2026-11-30T03:08:13.235Z",
+      "area": "CORE-V1-E8-18",
+      "kind": "build",
+      "summary": "PR 3b: notes under the Token Costs table on how the projection is worked out (averages by size, build and rework, API prices, input mix, 25%, no multiplier), every figure from costs.ts",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2325941,
+      "output_tokens": 6510,
+      "cost_usd": null,
+      "estimated_usd": 0.6562,
       "phase": "engineering"
     }
   ]

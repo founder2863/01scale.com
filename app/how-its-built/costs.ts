@@ -914,9 +914,9 @@ export const costs = {
     {
       "key": "CORE-V1-E8-18",
       "name": "CORE-V1-E8-18 · Stories in two phases: product, then engineering (story and decisions)",
-      "requests": 22,
-      "buildTokens": 89385552,
-      "reworkTokens": 13350992,
+      "requests": 24,
+      "buildTokens": 91711493,
+      "reworkTokens": 14206632,
       "buildCost": 28.16,
       "reworkCost": 1.47,
       "totalCost": 29.63,
@@ -924,9 +924,9 @@ export const costs = {
       "pending": true,
       "sharedFrom": [],
       "epic": "CORE-V1-E8",
-      "productTokens": 52396893,
+      "productTokens": 52682586,
       "productCost": 18.75,
-      "engineeringTokens": 50339651,
+      "engineeringTokens": 53235539,
       "engineeringCost": 10.89
     },
     {
@@ -1647,8 +1647,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 355,
-    "tokens": 1076819775,
+    "requests": 357,
+    "tokens": 1080001356,
     "buildCost": 290.97,
     "reworkCost": 154.54,
     "cost": 445.52,
@@ -1699,17 +1699,17 @@ export const costs = {
     "cost": 106.27
   },
   "totals": {
-    "requests": 342,
-    "tokens": 1311784942,
+    "requests": 344,
+    "tokens": 1314966523,
     "cost": 551.79,
     "buildCost": 290.97,
     "reworkCost": 154.54,
     "scaffoldingCost": 106.27,
     "storyYield": 67,
     "overallYield": 55,
-    "pendingRequests": 31,
-    "pendingEstimate": 20.07,
-    "pendingEstimated": 25
+    "pendingRequests": 33,
+    "pendingEstimate": 20.79,
+    "pendingEstimated": 27
   },
   "scaffoldingBySide": {
     "product": {
@@ -1760,11 +1760,11 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 649763015,
+      "tokens": 650048708,
       "cost": 345.41
     },
     "engineering": {
-      "tokens": 662021928,
+      "tokens": 664917816,
       "cost": 206.38
     }
   },
@@ -1855,7 +1855,7 @@ export const costs = {
         "name": "CORE-V1-E8 · Total projected cost: a human team versus Claude Code",
         "product": {
           "actual": {
-            "tokens": 122407334,
+            "tokens": 122693026,
             "build": 42.34,
             "rework": 13.73,
             "total": 56.07
@@ -1869,7 +1869,7 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 143360660,
+            "tokens": 146256548,
             "build": 29.87,
             "rework": 6.26,
             "total": 36.13
@@ -2714,7 +2714,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 649763016,
+          "tokens": 650048708,
           "build": 168.51,
           "rework": 109.88,
           "total": 345.41
@@ -2728,7 +2728,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 662021926,
+          "tokens": 664917814,
           "build": 122.45,
           "rework": 44.64,
           "total": 206.38
@@ -2752,7 +2752,93 @@ export const costs = {
       "document": "https://github.com/founder2863/01scale.com/blob/main/docs/process/roadmap/v7/ROADMAP.md",
       "title": "every story in two phases, product then engineering, and the work done so far"
     },
-    "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens."
+    "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
+    "projection": {
+      "prices": {
+        "model": "claude-opus-5-5",
+        "asOf": "2026-11-03",
+        "source": "Anthropic Claude API pricing, first-party API rates (model table cached 3 Nov 2026)",
+        "perMillion": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "inputMix": {
+        "input": 0.0001,
+        "cache_read": 0.9909,
+        "cache_write": 0.009
+      },
+      "inputMixTokens": 423300000,
+      "overhead": 0.25,
+      "projectedTokens": 2017310484,
+      "projected": 676.26,
+      "reworkShare": {
+        "product": {
+          "actual": 39,
+          "projected": 32
+        },
+        "engineering": {
+          "actual": 27,
+          "projected": 30
+        }
+      },
+      "sizes": {
+        "product": [
+          {
+            "size": "XS",
+            "stories": 20,
+            "basis": "average",
+            "tokens": 1229717
+          },
+          {
+            "size": "S",
+            "stories": 49,
+            "basis": "average",
+            "tokens": 3784207
+          },
+          {
+            "size": "M",
+            "stories": 12,
+            "basis": "average",
+            "tokens": 8478550
+          },
+          {
+            "size": "L",
+            "stories": 0,
+            "basis": "scaled from M",
+            "tokens": 15897281
+          }
+        ],
+        "engineering": [
+          {
+            "size": "XS",
+            "stories": 12,
+            "basis": "average",
+            "tokens": 6125029
+          },
+          {
+            "size": "S",
+            "stories": 20,
+            "basis": "average",
+            "tokens": 10271393
+          },
+          {
+            "size": "M",
+            "stories": 14,
+            "basis": "average",
+            "tokens": 13073666
+          },
+          {
+            "size": "L",
+            "stories": 1,
+            "basis": "average",
+            "tokens": 26201198
+          }
+        ]
+      }
+    }
   },
   "mostExpensive": [
     {

@@ -259,6 +259,28 @@ def by_epic(rows, classes, sides, projected, epic_names):
     return {"rows": out, "prereq": prereq, "total": total}
 
 
+def projection_notes(total_cost, grid):
+    """The figures behind the projection notes on Token Costs: the price list, the input mix, the
+    overhead, how many done stories each size's average rests on, and the share of rework, actual
+    and projected, on each side. Pure."""
+    m = total_cost["projected"].get("tokenModel")
+    if not m:
+        return None
+    t = grid["total"]
+    share = {}
+    for side in SIDES:
+        a, p = t[side]["actual"], t[side].get("projectedParts")
+        share[side] = {
+            "actual": round(100 * a["rework"] / (a["build"] + a["rework"])) if a and (a["build"] or 0) + (a["rework"] or 0) else None,
+            "projected": round(100 * p["rework"] / (p["build"] + p["rework"])) if p and p["build"] + p["rework"] else None,
+        }
+    sizes = {side: [{"size": z, "stories": r["stories"], "basis": r["basis"], "tokens": r["tokens"]}
+                    for z, r in m["bySize"][side].items()] for side in SIDES}
+    return {"prices": m["prices"], "inputMix": m["inputMix"], "inputMixTokens": m["inputMixTokens"],
+            "overhead": m["overhead"], "projectedTokens": m["projectedTokens"], "projected": m["projected"],
+            "reworkShare": share, "sizes": sizes}
+
+
 def read_ts(path):
     """The JSON object in a generated TypeScript data file."""
     text = open(path, encoding="utf-8").read()
@@ -431,6 +453,8 @@ def main():
         **grid,
         "roadmap": total_cost["version"] if total_cost else None,
         "tokensWhy": total_cost["projected"]["tokensWhy"] if total_cost else "",
+        # The projection's assumptions, shown as notes under the table (CORE-V1-E8-18 PR 3b).
+        "projection": projection_notes(total_cost, grid) if total_cost else None,
     }
 
     data = {
