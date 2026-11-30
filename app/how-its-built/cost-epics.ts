@@ -75,13 +75,14 @@ export function tokensByEpic() {
     ];
   };
   // A story built together with others in one ledger entry shows its share, marked (Nikhil on PR #363).
-  const label = (s: TokenStory) => {
-    if (!s.sharedFrom?.length) return s.name;
+  // The note goes on its own line under the story's name (Nikhil on PR #363).
+  const note = (s: TokenStory) => {
+    if (!s.sharedFrom?.length) return undefined;
     // A range ("01SCALE-V1-E0-22 to 01SCALE-V1-E0-30") stays whole; a list names the other stories.
     const others = [...new Set(s.sharedFrom.flatMap((entry) => (entry.includes(" to ") ? [entry] : entry.split(", "))))].filter((id) => id !== s.key);
-    return `${s.name} (built with ${others.join(", ")}; cost shared by size)`;
+    return `Built with ${others.join(", ")}; cost shared by size`;
   };
-  const { groups, other } = build([...stories], (s) => s.epic, (s) => ({ key: s.key, label: label(s), cells: sum([s]) }), sum);
+  const { groups, other } = build([...stories], (s) => s.epic, (s) => ({ key: s.key, label: s.name, note: note(s), cells: sum([s]) }), sum);
   const sc = costs.scaffoldingBySide;
   const extra: EpicTableRow[] = [
     ...(other.length ? [{ key: "other", label: "V2 stories", cells: sum(other) }] : []),

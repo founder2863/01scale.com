@@ -4610,3 +4610,12 @@ section[id] {
 .cost-section > summary {
   margin: 24px 0 10px;
 }
+
+/* A note under a story's name in an epic table, on its own line (Nikhil on PR #363). */
+.epic-table .epic-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}

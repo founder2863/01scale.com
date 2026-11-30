@@ -4924,9 +4924,23 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 3732716,
-      "output_tokens": 4598,
-      "cost_usd": 0.9026
+      "tokens": 4360809,
+      "output_tokens": 5114,
+      "cost_usd": 1.0509
+    },
+    {
+      "session": "310b4d6f",
+      "n": 21,
+      "ts": "2026-11-30T01:54:47.057Z",
+      "area": "01SCALE-V1-E8-19",
+      "kind": "rework",
+      "summary": "A shared story note on its own line under the story name (Nikhil on PR #363; rework, cause: review feedback)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1263074,
+      "output_tokens": 2385,
+      "cost_usd": 0.3339
     }
   ]
 }

@@ -6,7 +6,7 @@ import { Fragment, useState } from "react";
 // that opens to show its stories, a subtotal per group, then any extra rows and the total. The
 // cells arrive as text, worked out on the server from the generated data.
 
-export type EpicTableRow = { key: string; label: string; cells: string[] };
+export type EpicTableRow = { key: string; label: string; note?: string; cells: string[] };
 export type EpicTableEpic = EpicTableRow & { stories: EpicTableRow[] };
 export type EpicTableGroup = { id: string; label: string; epics: EpicTableEpic[]; subtotal: string[] };
 
@@ -69,7 +69,10 @@ export function EpicTable({
                 {isOpen &&
                   e.stories.map((s) => (
                     <tr key={s.key} className="epic-story">
-                      <th scope="row">{s.label}</th>
+                      <th scope="row">
+                        {s.label}
+                        {s.note && <span className="epic-note">{s.note}</span>}
+                      </th>
                       {s.cells.map((c, i) => (
                         <td key={i} data-label={columns[i]}>
                           {c}

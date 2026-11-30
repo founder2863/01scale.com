@@ -968,20 +968,20 @@ export const costs = {
     {
       "key": "01SCALE-V1-E8-19",
       "name": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
-      "requests": 6,
+      "requests": 7,
       "buildTokens": 41078047,
-      "reworkTokens": 3732716,
+      "reworkTokens": 5623883,
       "buildCost": 10.55,
-      "reworkCost": 0.9,
-      "totalCost": 11.46,
-      "yield": 92,
+      "reworkCost": 1.38,
+      "totalCost": 11.94,
+      "yield": 88,
       "pending": false,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E8",
       "productTokens": 0,
       "productCost": 0,
-      "engineeringTokens": 44810763,
-      "engineeringCost": 11.46
+      "engineeringTokens": 46701930,
+      "engineeringCost": 11.94
     },
     {
       "key": "CORE-V1-E0-06",
@@ -1647,11 +1647,11 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 346,
-    "tokens": 1050764380,
+    "requests": 347,
+    "tokens": 1052655547,
     "buildCost": 287.7,
-    "reworkCost": 153.92,
-    "cost": 441.62,
+    "reworkCost": 154.4,
+    "cost": 442.1,
     "yield": 67,
     "pending": true
   },
@@ -1699,11 +1699,11 @@ export const costs = {
     "cost": 105.47
   },
   "totals": {
-    "requests": 331,
-    "tokens": 1282340816,
-    "cost": 547.09,
+    "requests": 332,
+    "tokens": 1284231983,
+    "cost": 547.57,
     "buildCost": 287.7,
-    "reworkCost": 153.92,
+    "reworkCost": 154.4,
     "scaffoldingCost": 105.47,
     "storyYield": 67,
     "overallYield": 55,
@@ -1764,8 +1764,8 @@ export const costs = {
       "cost": 318.36
     },
     "engineering": {
-      "tokens": 526769756,
-      "cost": 228.72
+      "tokens": 528660923,
+      "cost": 229.21
     }
   },
   "byKind": {
@@ -1794,8 +1794,8 @@ export const costs = {
       "cost": 105.4,
       "share": 19,
       "median": 8.2,
-      "typical": 0.71,
-      "extra": 95.49
+      "typical": 0.7,
+      "extra": 95.6
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -2384,17 +2384,17 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 44810763,
+            "tokens": 46701930,
             "build": 10.55,
-            "rework": 0.9,
-            "total": 11.46
+            "rework": 1.38,
+            "total": 11.94
           },
           "projected": null
         },
         "grand": {
-          "actual": 15.14,
+          "actual": 15.62,
           "projected": null,
-          "total": 15.14
+          "total": 15.62
         }
       },
       {
@@ -2488,17 +2488,17 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 526769758,
+          "tokens": 528660925,
           "build": 122.88,
-          "rework": 66.4,
-          "total": 228.72
+          "rework": 66.88,
+          "total": 229.21
         },
         "projected": 1557.46
       },
       "grand": {
-        "actual": 547.08,
+        "actual": 547.57,
         "projected": 2014.24,
-        "total": 2561.32
+        "total": 2561.81
       }
     },
     "roadmap": {
