@@ -48,7 +48,7 @@ export const totalCost = {
     "01SCALE-V1-E8": "Total Cost pages on How It's Built"
   },
   "soFar": {
-    "tokensSpent": 579.65,
+    "tokensSpent": 580.27,
     "tokensPending": 25,
     "stories": 122,
     "productDays": 372.0,

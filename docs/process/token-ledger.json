@@ -323,7 +323,7 @@
         "cache_read": 4.87,
         "cache_write": 1.75
       },
-      "overhead_usd": -0.7386,
+      "overhead_usd": -1.3554,
       "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
@@ -5877,14 +5877,16 @@
       "ts": "2026-12-01T12:11:26.854Z",
       "area": "01SCALE-V1-E0-27",
       "kind": "rework",
-      "phase": "product",
-      "summary": "Rework on a decision: V2 judge routing recall raised from 95% to 100% to match V1; costs recorded again",
+      "phase": "mixed",
+      "summary": "Rework on decisions: V2 judge routing recall raised from 95% to 100%; Target from field removed from the Metrics pages on a PR comment; costs recorded again",
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 908537,
-      "output_tokens": 1100,
-      "cost_usd": 0.2129
+      "tokens": 3368183,
+      "output_tokens": 4363,
+      "cost_usd": 0.8296,
+      "productShare": 0.5,
+      "phaseNote": "raised the V2 judge's routing recall (product); removed the Target from field from the Metrics pages on a PR comment (engineering)"
     }
   ]
 }

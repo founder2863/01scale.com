@@ -16,7 +16,7 @@ const STORY_DOCS: Record<string, string> = {
 };
 
 type Basis = keyof typeof metrics.basis;
-type Metric = { id: string; name: string; definition: string; target: string; source: string; stories: readonly string[] };
+type Metric = { id: string; name: string; definition: string; target: string; stories: readonly string[] };
 type Group = { title: string; basis: readonly string[]; metrics: readonly Metric[] };
 
 function rich(text: string): ReactNode {
@@ -84,10 +84,6 @@ function MetricGroup({ group, heading = "h3" }: { group: Group; heading?: "h3" |
                 <dd>{metric.target}</dd>
               </div>
               <div>
-                <dt>Target from</dt>
-                <dd>{metric.source}</dd>
-              </div>
-              <div>
                 <dt>Actual</dt>
                 <dd>Coming Soon...</dd>
               </div>
@@ -140,10 +136,6 @@ export function DocflowMetrics() {
           <div>
             <dt>Target</dt>
             <dd>{star.target}</dd>
-          </div>
-          <div>
-            <dt>Target from</dt>
-            <dd>{star.source}</dd>
           </div>
           <div>
             <dt>Actual</dt>
