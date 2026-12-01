@@ -654,6 +654,7 @@ As the product manager, I want to measure how people use the product, so the Met
 - **AC1:** An instrumentation plan: the events for each step of the journey and each service (sign-up, upload, extraction finished, review done, paid, delivered, API and MCP calls), their properties, and what is never recorded (document contents, personal data).
 - **AC2:** A tool and dashboards for the north-star metric and the funnel in each Metrics section (`01SCALE-V1-E0-27`), with consent handled as the privacy policy says (`DOCFLOW-V1-E9-06`).
 - **AC3:** Engineers add the events with the stories that build each step; this story owns the plan and checks it is complete before go-live.
+- **AC4:** The plan names, for every usage metric in the Metrics sections (D1, D2, I1, I2, U1, U2, R1, R2, P1, P2, V1; `docs/apps/docflow/v1/METRICS.md`), the event that counts it and the build story that emits it; each of those stories gets an acceptance criterion for its event before it is ready to develop (Nikhil, 1 Dec 2026).
 - **Sizes:** product S · engineering M
 - **Service:** Business (COO) and Platform
 - **API design:** No endpoints.

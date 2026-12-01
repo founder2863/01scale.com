@@ -49,3 +49,4 @@ Each service DocFlow is built on owns its metrics; DocFlow's page shows them all
 - `DOCFLOW-V1-E5-13` Status history for the funnel and the north star: DocFlow records every status change, so D1, D2 and the north star can be counted.
 - `EXTRACTION-V1-E3-18` Recognise documents that are not invoices: Measures E1, and stops people paying for fields read from a document that is not an invoice.
 - `EXTRACTION-V1-E3-19` Field-level and straight-through evals: Adds E2, E3, E5 and E6 to the eval report.
+- `01SCALE-V1-E0-57` Live values on the Metrics sections: Shows each metric's measured value and date beside its target once the module is live.

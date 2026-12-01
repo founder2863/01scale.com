@@ -126,8 +126,8 @@ SERVICES = {
             ]},
             {"title": "Confidence and review routing", "basis": ["stp", "calibration"], "metrics": [
                 m("E5", "Straight-through rate", "Of fields, % above the confidence threshold, so not flagged for review.", "80% or more (at most 20% of fields to a person); blocks the release", "EVALS.md EXT-6", ["EXTRACTION-V1-E3-19"]),
-                m("E6", "Straight-through accuracy", "Of fields not flagged, % correct, with the number of wrong ones shown.", "99.5% or more; blocks the release", "EVALS.md EXT-13", ["EXTRACTION-V1-E3-19"]),
-                m("E7", "Flag recall", "Of wrong fields, % that were flagged.", "90% or more", "EVALS.md EXT-5", ["EXTRACTION-V1-E0-04"]),
+                m("E6", "Straight-through accuracy", "Of fields not flagged, % correct, with the number of wrong ones shown.", "100%: no wrong field goes straight through; blocks the release", "EVALS.md EXT-13", ["EXTRACTION-V1-E3-19"]),
+                m("E7", "Flag recall", "Of wrong fields, % that were flagged.", "100%; blocks the release", "EVALS.md EXT-5", ["EXTRACTION-V1-E0-04"]),
                 m("E8", "Calibration error", "Expected calibration error of the final confidence.", "0.10 or less, tracked", "EVALS.md EXT-9", ["EXTRACTION-V1-E0-04"]),
             ]},
             {"title": "Speed, reliability and cost", "basis": ["sre"], "metrics": [
@@ -146,7 +146,7 @@ SERVICES = {
             ]},
             {"title": "Quality in production", "basis": ["idp", "stp"], "metrics": [
                 m("R3", "Correction rate per field", "Of fields reviewed, % a person changed, per field, weekly.", "A rise of more than 5 points in a week triggers a review", "Extraction EVALS.md, production monitoring", ["REVIEW-V1-E4-04"]),
-                m("R4", "Missed flags", "Of fields a person changed, % that had not been flagged: the production check on straight-through accuracy (E6).", "10% or less", "Mirrors EVALS.md EXT-5", ["REVIEW-V1-E4-04"]),
+                m("R4", "Missed flags", "Of fields a person changed, % that had not been flagged: the production check on straight-through accuracy (E6).", "None: any one triggers a review of the threshold", "Mirrors EVALS.md EXT-13", ["REVIEW-V1-E4-04"]),
             ]},
         ],
     },
@@ -174,6 +174,7 @@ NEW_STORIES = [
     ["DOCFLOW-V1-E5-13", "Status history for the funnel and the north star", "DocFlow records every status change, so D1, D2 and the north star can be counted."],
     ["EXTRACTION-V1-E3-18", "Recognise documents that are not invoices", "Measures E1, and stops people paying for fields read from a document that is not an invoice."],
     ["EXTRACTION-V1-E3-19", "Field-level and straight-through evals", "Adds E2, E3, E5 and E6 to the eval report."],
+    ["01SCALE-V1-E0-57", "Live values on the Metrics sections", "Shows each metric's measured value and date beside its target once the module is live."],
 ]
 
 

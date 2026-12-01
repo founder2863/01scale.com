@@ -282,7 +282,7 @@ export const metrics = {
               "id": "E6",
               "name": "Straight-through accuracy",
               "definition": "Of fields not flagged, % correct, with the number of wrong ones shown.",
-              "target": "99.5% or more; blocks the release",
+              "target": "100%: no wrong field goes straight through; blocks the release",
               "source": "EVALS.md EXT-13",
               "stories": [
                 "EXTRACTION-V1-E3-19"
@@ -292,7 +292,7 @@ export const metrics = {
               "id": "E7",
               "name": "Flag recall",
               "definition": "Of wrong fields, % that were flagged.",
-              "target": "90% or more",
+              "target": "100%; blocks the release",
               "source": "EVALS.md EXT-5",
               "stories": [
                 "EXTRACTION-V1-E0-04"
@@ -402,8 +402,8 @@ export const metrics = {
               "id": "R4",
               "name": "Missed flags",
               "definition": "Of fields a person changed, % that had not been flagged: the production check on straight-through accuracy (E6).",
-              "target": "10% or less",
-              "source": "Mirrors EVALS.md EXT-5",
+              "target": "None: any one triggers a review of the threshold",
+              "source": "Mirrors EVALS.md EXT-13",
               "stories": [
                 "REVIEW-V1-E4-04"
               ]
@@ -495,6 +495,11 @@ export const metrics = {
       "EXTRACTION-V1-E3-19",
       "Field-level and straight-through evals",
       "Adds E2, E3, E5 and E6 to the eval report."
+    ],
+    [
+      "01SCALE-V1-E0-57",
+      "Live values on the Metrics sections",
+      "Shows each metric's measured value and date beside its target once the module is live."
     ]
   ]
 };

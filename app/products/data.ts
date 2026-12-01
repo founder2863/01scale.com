@@ -1678,7 +1678,7 @@ export const products = [
           },
           {
             "label": "AC5",
-            "text": "The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and the 80% or more that go straight through are at least 99.5% correct. If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked."
+            "text": "The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and every field that goes straight through is correct (EXT-13 at 100%, EXT-5 at 100%; Nikhil, 1 Dec 2026). If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked."
           }
         ],
         "evals": "",

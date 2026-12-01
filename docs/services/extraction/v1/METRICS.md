@@ -31,8 +31,8 @@ Based on: [Straight-through processing](https://arxiv.org/pdf/2609.20110); [Expe
 | ID | Metric | Definition | Target | Target from | Built by |
 |---|---|---|---|---|---|
 | E5 | Straight-through rate | Of fields, % above the confidence threshold, so not flagged for review. | 80% or more (at most 20% of fields to a person); blocks the release | EVALS.md EXT-6 | `EXTRACTION-V1-E3-19` |
-| E6 | Straight-through accuracy | Of fields not flagged, % correct, with the number of wrong ones shown. | 99.5% or more; blocks the release | EVALS.md EXT-13 | `EXTRACTION-V1-E3-19` |
-| E7 | Flag recall | Of wrong fields, % that were flagged. | 90% or more | EVALS.md EXT-5 | `EXTRACTION-V1-E0-04` |
+| E6 | Straight-through accuracy | Of fields not flagged, % correct, with the number of wrong ones shown. | 100%: no wrong field goes straight through; blocks the release | EVALS.md EXT-13 | `EXTRACTION-V1-E3-19` |
+| E7 | Flag recall | Of wrong fields, % that were flagged. | 100%; blocks the release | EVALS.md EXT-5 | `EXTRACTION-V1-E0-04` |
 | E8 | Calibration error | Expected calibration error of the final confidence. | 0.10 or less, tracked | EVALS.md EXT-9 | `EXTRACTION-V1-E0-04` |
 
 ### Speed, reliability and cost

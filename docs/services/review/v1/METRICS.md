@@ -22,7 +22,7 @@ Based on: [Document-processing accuracy](https://docs.uipath.com/ixp/automation-
 | ID | Metric | Definition | Target | Target from | Built by |
 |---|---|---|---|---|---|
 | R3 | Correction rate per field | Of fields reviewed, % a person changed, per field, weekly. | A rise of more than 5 points in a week triggers a review | Extraction EVALS.md, production monitoring | `REVIEW-V1-E4-04` |
-| R4 | Missed flags | Of fields a person changed, % that had not been flagged: the production check on straight-through accuracy (E6). | 10% or less | Mirrors EVALS.md EXT-5 | `REVIEW-V1-E4-04` |
+| R4 | Missed flags | Of fields a person changed, % that had not been flagged: the production check on straight-through accuracy (E6). | None: any one triggers a review of the threshold | Mirrors EVALS.md EXT-13 | `REVIEW-V1-E4-04` |
 
 ### Service health
 

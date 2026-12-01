@@ -12,6 +12,7 @@ const STORY_DOCS: Record<string, string> = {
   EXTRACTION: "docs/services/extraction/v1/EPICS.md",
   REVIEW: "docs/services/review/v1/EPICS.md",
   CORE: "docs/platform/core/shared/v1/EPICS.md",
+  "01SCALE": "docs/01scale/v1/EPICS.md",
 };
 
 type Basis = keyof typeof metrics.basis;

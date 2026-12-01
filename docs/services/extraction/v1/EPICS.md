@@ -286,7 +286,7 @@ As the product manager, I want extraction measured the way document-processing p
 - **AC2:** It adds **document-level accuracy**: % of documents with every field correct (EXT-12).
 - **AC3:** It adds the **straight-through rate** (% of fields not flagged, the other side of EXT-6) and **straight-through accuracy** (of fields not flagged, % correct, EXT-13), with the number of wrong unflagged fields shown beside the rate.
 - **AC4:** It adds **flag precision** (of flagged fields, % that were wrong, EXT-14) and plots straight-through rate against straight-through accuracy at every confidence threshold from 0.50 to 0.95, so the threshold is chosen from the curve.
-- **AC5:** The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and the 80% or more that go straight through are at least 99.5% correct. If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked.
+- **AC5:** The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and every field that goes straight through is correct (EXT-13 at 100%, EXT-5 at 100%; Nikhil, 1 Dec 2026). If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked.
 - **Sizes:** product S · engineering S
 - **Service:** LLM Extraction (eval harness, `EXTRACTION-V1-E0-04`)
 - **API design:** No endpoints; the eval harness is a CLI.

@@ -40,7 +40,7 @@ Every LLM feature is measured against a fixed dataset with thresholds that block
 | EXT-2 | Header field accuracy | % of header fields matching ground truth | ≥95% clean · ≥85% scanned |
 | EXT-3 | Line item F1 | Matching rows by description + amount; F1 across rows | ≥0.90 |
 | EXT-4 | Hallucination rate | % of non-null values whose `source_quote` isn't in the document text, or whose ground truth is "not present" | ≤1% |
-| EXT-5 | Routing recall | % of wrong fields (vs ground truth) that were flagged for review | ≥90% |
+| EXT-5 | Routing recall | % of wrong fields (vs ground truth) that were flagged for review | 100% (was ≥90%; follows from EXT-13, Nikhil, 1 Dec 2026) |
 | EXT-6 | Flag rate | % of all fields flagged (review burden); the other side of the straight-through rate (at most 20% flagged = at least 80% straight through) | ≤20% (was ≤25%; Nikhil, 1 Dec 2026) |
 | EXT-7 | Latency | Extraction time per document, p95 (≤5 pages) | ≤60 s |
 | EXT-8 | Cost | Mean LLM cost per document | ≤$0.10 |
@@ -48,12 +48,14 @@ Every LLM feature is measured against a fixed dataset with thresholds that block
 | EXT-10 | Document type precision, recall and F1 (`EXTRACTION-V1-E3-18`) | Invoice or not, across the invoice sets and `not-invoices` | ≥0.98 each |
 | EXT-11 | Field precision, recall and F1 (`EXTRACTION-V1-E3-19`) | Of non-empty values returned, % correct; of values present, % returned correctly; overall and per field | F1 ≥0.96 |
 | EXT-12 | Document-level accuracy (`EXTRACTION-V1-E3-19`) | % of documents with every field correct | ≥80% |
-| EXT-13 | Straight-through accuracy (`EXTRACTION-V1-E3-19`) | Of fields not flagged, % correct; the report also shows how many were wrong | ≥99.5% |
+| EXT-13 | Straight-through accuracy (`EXTRACTION-V1-E3-19`) | Of fields not flagged, % correct; the report also shows how many were wrong | 100%: no wrong field goes straight through |
 | EXT-14 | Flag precision (tracked, not gating) (`EXTRACTION-V1-E3-19`) | Of fields flagged, % that were wrong | Tracked |
 
 **Why EXT-5 and EXT-6 come as a pair:** flagging everything gives perfect recall and a useless product. Tune the threshold so both hold, and plot the trade-off curve in the report.
 
-**The release rule for review routing (Nikhil, 1 Dec 2026):** only fields extracted with very high confidence go straight through; every other field goes to a person. At the start a person reviews at most 20% of the fields, so at least 80% must be extracted with high confidence (EXT-6), and those must be at least 99.5% correct (EXT-13). Tune the prompt and the confidence threshold on `dev` until both hold together; if no threshold meets both on `holdout`, the release is blocked. The report plots straight-through rate against straight-through accuracy at every threshold from 0.50 to 0.95, so the threshold is read from the curve. EXT-10 to EXT-13 gate like the others from the release that builds them.
+**The release rule for review routing (Nikhil, 1 Dec 2026):** only fields extracted with very high confidence go straight through; every other field goes to a person. At the start a person reviews at most 20% of the fields, so at least 80% must be extracted with high confidence (EXT-6), and every one of those must be correct (EXT-13, 100%): a mistake cannot go straight through, so any field the model is not sure of goes to a person. 100% straight-through accuracy is the same as flagging every wrong field, so routing recall (EXT-5) is 100% too. Tune the prompt and the confidence threshold on `dev` until both hold together; if no threshold meets both on `holdout`, the release is blocked. The report plots straight-through rate against straight-through accuracy at every threshold from 0.50 to 0.95, so the threshold is read from the curve. EXT-10 to EXT-13 gate like the others from the release that builds them.
+
+**What a 100% gate can prove:** on the holdout (30 invoices, about 400 fields straight through) zero mistakes shows the true error rate is most likely below about 0.75% (the rule of three: 3 ÷ 400), not that it is zero. So the holdout grows beyond 30 cases, and production is watched too: any field a reviewer changes that was not flagged (Human Review's missed flags, metric R4) triggers a review of the threshold.
 
 ### Questions over my documents (RAG) — EXTRACTION-V1-E3-06
 Dataset `rag`: questions written over the synthetic invoices, each with the passages that answer it and the expected answer; a third are unanswerable from the documents.
