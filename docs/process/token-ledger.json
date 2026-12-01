@@ -323,7 +323,7 @@
         "cache_read": 4.87,
         "cache_write": 1.75
       },
-      "overhead_usd": 0.0987,
+      "overhead_usd": -0.7386,
       "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
@@ -5867,9 +5867,24 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 1159424,
-      "output_tokens": 1289,
-      "cost_usd": 0.2773
+      "tokens": 3529037,
+      "output_tokens": 4540,
+      "cost_usd": 0.9018
+    },
+    {
+      "session": "6029c405",
+      "n": 10,
+      "ts": "2026-12-01T12:11:26.854Z",
+      "area": "01SCALE-V1-E0-27",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Rework on a decision: V2 judge routing recall raised from 95% to 100% to match V1; costs recorded again",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 908537,
+      "output_tokens": 1100,
+      "cost_usd": 0.2129
     }
   ]
 }

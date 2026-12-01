@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-01. 363 requests across 16 session(s). Total **$581.64** for 1,384.9 million tokens.
+Updated 2026-12-01. 364 requests across 16 session(s). Total **$581.65** for 1,388.2 million tokens.
 
 ## Per story
 
@@ -64,7 +64,7 @@ Updated 2026-12-01. 363 requests across 16 session(s). Total **$581.64** for 1,3
 | 01SCALE-V1-E8-19 · Cost tables by epic, grouped by product | 7 | 47.34M | $10.55 | $1.53 | $12.08 | 87% |
 | 01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table | 2 | 3.06M | $0.63 | $0.83 | $1.46 | 33% |
 | 01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections | 3 | 16.53M | $3.48 | $1.75 | $5.23 | 67% |
-| 01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics | 9 | 24.19M | $4.38 | $3.79 | $8.16 | 52% |
+| 01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics | 10 | 27.47M | $4.38 | $4.62 | $9.00 | 45% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
 | GATEWAY-V1-E0-08 · Gateway | 1 | 0.53M | $0.36 | $0.00 | $0.36 | 100% |
 | 01SCALE-V1-E0-14 · Market Outlook section on every module page | 2 | 2.36M | $0.52 | $0.00 | $0.52 | 100% |
@@ -97,7 +97,7 @@ Updated 2026-12-01. 363 requests across 16 session(s). Total **$581.64** for 1,3
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **373** | **1142.25M** | **$307.94** | **$165.08** | **$473.02** (part pending) | **67%** |
+| **Total** | **374** | **1145.53M** | **$307.94** | **$165.91** | **$473.86** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -108,8 +108,8 @@ Updated 2026-12-01. 363 requests across 16 session(s). Total **$581.64** for 1,3
 | Questions and explanations | 30 | 20.16M | $22.18 |
 | Product discovery | 17 | 7.28M | $15.87 |
 | Process | 69 | 206.04M | $65.13 |
-| Tool overhead (background calls) | 0 | 0.00M | $2.83 |
-| **Total** | **125** | **242.68M** | **$108.62** |
+| Tool overhead (background calls) | 0 | 0.00M | $2.00 |
+| **Total** | **125** | **242.68M** | **$107.79** |
 
 ## By epic: Product and Engineering
 
@@ -142,16 +142,16 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success | — | — | — | — | $16.23 | — | — | — | — | $4.08 | — | $20.31 | $20.31 |
 | DOCFLOW-V1-E15 · Chief Security Officer function: security requirements | — | — | — | — | $10.82 | — | — | — | — | $8.60 | — | $19.42 | $19.42 |
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.73 | — | — | — | — | — | — | $3.73 | $3.73 |
-| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 82.8M | $15.11 | $25.95 | $41.06 | $24.46 | 188.7M | $34.19 | $23.38 | $57.57 | $45.58 | $98.63 | $70.04 | $168.67 |
+| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 86.1M | $15.11 | $26.78 | $41.90 | $24.46 | 188.7M | $34.19 | $23.38 | $57.57 | $45.58 | $99.47 | $70.04 | $169.51 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 138.6M | — | — | $66.83 | — | 104.1M | — | — | $41.80 | — | $108.63 | — | $108.63 |
-| **Total** | 671.1M | $171.80 | $114.23 | $352.87 | $220.96 | 713.8M | $136.15 | $50.82 | $228.77 | $476.69 | $581.64 | $697.65 | $1,279.29 |
+| Pre-requisites | 138.6M | — | — | $66.32 | — | 104.1M | — | — | $41.47 | — | $107.79 | — | $107.79 |
+| **Total** | 674.4M | $171.80 | $115.07 | $353.21 | $220.96 | 713.8M | $136.15 | $50.82 | $228.44 | $476.69 | $581.65 | $697.65 | $1,279.30 |
 
 ## Totals
 
-- Build $307.94, rework $165.08, scaffolding $108.62.
+- Build $307.94, rework $165.91, scaffolding $107.79.
 - Token yield across stories (build ÷ build + rework): 67%.
 - 19 pending request(s) were never priced by the tool; estimated at about $17.10 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 55%.
