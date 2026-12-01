@@ -1,6 +1,6 @@
 # Payment V1 — Metrics
 
-> **Proposal.** Drafted by Claude on 1 Dec 2026, awaiting Nikhil's approval (01SCALE-V1-E0-27 AC4).
+> **Approved.** Drafted by Claude and approved by Nikhil on 1 Dec 2026 (01SCALE-V1-E0-27 AC4).
 >
 > Every number is an aggregate count or rate across all users; no user's documents, values or personal data are shown (Nikhil's rule). Generated from `scripts/site/metrics.py` by `npm run site:data`; do not edit by hand.
 
@@ -12,8 +12,8 @@ Based on: [Funnel conversion](https://amplitude.com/books/north-star/defining-yo
 
 | ID | Metric | Definition | Target | Target from | Built by |
 |---|---|---|---|---|---|
-| P1 | Checkout conversion | Of people shown the price, % who pay. | 40% or more | Proposal | `DOCFLOW-V1-E12-07` |
-| P2 | Payment success rate | Of payments started, % confirmed. | 95% or more | Proposal | `DOCFLOW-V1-E12-07` |
+| P1 | Checkout conversion | Of people shown the price, % who pay. | 40% or more | Nikhil, 1 Dec 2026 | `DOCFLOW-V1-E12-07` |
+| P2 | Payment success rate | Of payments started, % confirmed. | 95% or more | Nikhil, 1 Dec 2026 | `DOCFLOW-V1-E12-07` |
 
 ### Service health
 
@@ -21,7 +21,7 @@ Based on: [SRE golden signals and SLOs](https://www.splunk.com/en_us/blog/learn/
 
 | ID | Metric | Definition | Target | Target from | Built by |
 |---|---|---|---|---|---|
-| H1 | Availability | Share of minutes in which `/api/health` answers and requests succeed. | 99.5% per month | Proposal | `CORE-V1-E0-25` |
-| H2 | Error rate | Share of requests answered with a server error (5xx). | Under 1% of requests | Proposal | `CORE-V1-E0-25` |
-| H3 | Response time | API response time, 95th percentile. | p95 under 500 ms | Proposal | `CORE-V1-E0-25` |
+| H1 | Availability | Share of minutes in which `/api/health` answers and requests succeed. | 99.5% per month | Nikhil, 1 Dec 2026 | `CORE-V1-E0-25` |
+| H2 | Error rate | Share of requests answered with a server error (5xx). | Under 1% of requests | Nikhil, 1 Dec 2026 | `CORE-V1-E0-25` |
+| H3 | Response time | API response time, 95th percentile. | p95 under 500 ms | Nikhil, 1 Dec 2026 | `CORE-V1-E0-25` |
 

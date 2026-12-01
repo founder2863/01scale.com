@@ -5,14 +5,14 @@ The one place the metrics are written. `npm run site:data` runs this file and wr
 - app/products/metrics.generated.ts (the Metrics sections on the site)
 Never edit a generated file; change this one.
 
-Every metric and target is a proposal until Nikhil approves it (01SCALE-V1-E0-27 AC4).
-A target's `source` says where it comes from; "Proposal" means it is in no approved document yet.
+Approved by Nikhil on 1 Dec 2026 (AC4). A target's `source` says where it comes from; "Nikhil, 1 Dec 2026" means he set it when approving the metrics.
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = "Drafted by Claude on 1 Dec 2026, awaiting Nikhil's approval (01SCALE-V1-E0-27 AC4)."
+LABEL = "Approved"
+STATUS = "Drafted by Claude and approved by Nikhil on 1 Dec 2026 (01SCALE-V1-E0-27 AC4)."
 PRIVACY = "Every number is an aggregate count or rate across all users; no user's documents, values or personal data are shown (Nikhil's rule)."
 
 # Industry frameworks the metrics follow, checked on 1 Dec 2026.
@@ -62,7 +62,7 @@ DOCFLOW = {
         "name": "Paid documents delivered per week",
         "definition": "Invoices a person uploaded, reviewed, paid for and received as JSON and CSV, by download or email.",
         "target": "20 in the first two weeks of private beta; 100 in the first month after public launch",
-        "source": "Proposal",
+        "source": "Nikhil, 1 Dec 2026",
         "stories": ["DOCFLOW-V1-E5-13", ANALYTICS],
         "what": "A north-star metric is the one number that best captures the value customers get from the product. If it grows, the product is succeeding; every other metric is an input that explains why it moved.",
         "why": [
@@ -77,8 +77,8 @@ DOCFLOW = {
             "title": "Funnel",
             "basis": ["funnel"],
             "metrics": [
-                m("D1", "Funnel conversion", "Signed up → uploaded → extracted → reviewed → paid → delivered: the share reaching each step from the one before, within 7 days.", "Set per step on each service below", "Proposal", ["DOCFLOW-V1-E5-13", ANALYTICS]),
-                m("D2", "Time to first result", "From a person's first upload to their first reviewed document, median.", "Under 5 minutes", "Proposal", ["DOCFLOW-V1-E5-13"]),
+                m("D1", "Funnel conversion", "Signed up → uploaded → extracted → reviewed → paid → delivered: the share reaching each step from the one before, within 7 days.", "Set per step on each service below", "Nikhil, 1 Dec 2026", ["DOCFLOW-V1-E5-13", ANALYTICS]),
+                m("D2", "Time to first result", "From a person's first upload to their first reviewed document, median.", "Under 5 minutes", "Nikhil, 1 Dec 2026", ["DOCFLOW-V1-E5-13"]),
             ],
         },
     ],
@@ -88,9 +88,9 @@ HEALTH = {
     "title": "Service health",
     "basis": ["sre"],
     "metrics": [
-        m("H1", "Availability", "Share of minutes in which `/api/health` answers and requests succeed.", "99.5% per month", "Proposal", [MONITORING]),
-        m("H2", "Error rate", "Share of requests answered with a server error (5xx).", "Under 1% of requests", "Proposal", [MONITORING]),
-        m("H3", "Response time", "API response time, 95th percentile.", "p95 under 500 ms", "Proposal", [MONITORING]),
+        m("H1", "Availability", "Share of minutes in which `/api/health` answers and requests succeed.", "99.5% per month", "Nikhil, 1 Dec 2026", [MONITORING]),
+        m("H2", "Error rate", "Share of requests answered with a server error (5xx).", "Under 1% of requests", "Nikhil, 1 Dec 2026", [MONITORING]),
+        m("H3", "Response time", "API response time, 95th percentile.", "p95 under 500 ms", "Nikhil, 1 Dec 2026", [MONITORING]),
     ],
 }
 
@@ -99,8 +99,8 @@ SERVICES = {
         "name": "Identity",
         "groups": [
             {"title": "Usage", "basis": ["funnel"], "metrics": [
-                m("I1", "Sign-up completion rate", "Of sign-ups started, % that end with an account.", "80% or more", "Proposal", [ANALYTICS]),
-                m("I2", "Sign-in success rate", "Of sign-ins started, % that succeed.", "95% or more", "Proposal", [ANALYTICS]),
+                m("I1", "Sign-up completion rate", "Of sign-ups started, % that end with an account.", "80% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
+                m("I2", "Sign-in success rate", "Of sign-ins started, % that succeed.", "95% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
             ]},
         ],
     },
@@ -108,8 +108,8 @@ SERVICES = {
         "name": "Upload",
         "groups": [
             {"title": "Usage", "basis": ["funnel"], "metrics": [
-                m("U1", "Upload success rate", "Of uploads started, % stored and accepted.", "98% or more", "Proposal", [ANALYTICS]),
-                m("U2", "Rejection rate by reason", "Of uploads, % rejected, by reason (file type, size, page count).", "Tracked, no target", "Proposal", [ANALYTICS]),
+                m("U1", "Upload success rate", "Of uploads started, % stored and accepted.", "98% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
+                m("U2", "Rejection rate by reason", "Of uploads, % rejected, by reason (file type, size, page count).", "Tracked, no target", "Nikhil, 1 Dec 2026", [ANALYTICS]),
             ]},
         ],
     },
@@ -117,16 +117,16 @@ SERVICES = {
         "name": "LLM Extraction",
         "groups": [
             {"title": "Document level", "basis": ["idp"], "metrics": [
-                m("E1", "Document type precision, recall and F1", "Invoice or not: of documents accepted as invoices, % that are (precision); of invoices, % accepted (recall); and their harmonic mean.", "0.98 or more each", "Proposal", ["EXTRACTION-V1-E3-18"]),
-                m("E2", "Document-level accuracy", "Of documents, % with every field correct.", "80% or more", "Proposal", ["EXTRACTION-V1-E3-19"]),
+                m("E1", "Document type precision, recall and F1", "Invoice or not: of documents accepted as invoices, % that are (precision); of invoices, % accepted (recall); and their harmonic mean.", "0.98 or more each; blocks the release", "EVALS.md EXT-10", ["EXTRACTION-V1-E3-18"]),
+                m("E2", "Document-level accuracy", "Of documents, % with every field correct.", "80% or more; blocks the release", "EVALS.md EXT-12", ["EXTRACTION-V1-E3-19"]),
             ]},
             {"title": "Field level", "basis": ["idp"], "metrics": [
-                m("E3", "Field precision, recall and F1", "Of non-empty values returned, % correct (precision); of values in the document, % returned correctly (recall); overall and per field.", "F1 0.96 or more", "Proposal", ["EXTRACTION-V1-E3-19"]),
+                m("E3", "Field precision, recall and F1", "Of non-empty values returned, % correct (precision); of values in the document, % returned correctly (recall); overall and per field.", "F1 0.96 or more; blocks the release", "EVALS.md EXT-11", ["EXTRACTION-V1-E3-19"]),
                 m("E4", "Hallucination rate", "Values whose quote is not in the document, or that are not in the document at all.", "1% or less", "EVALS.md EXT-4", ["EXTRACTION-V1-E0-04"]),
             ]},
             {"title": "Confidence and review routing", "basis": ["stp", "calibration"], "metrics": [
-                m("E5", "Straight-through rate", "Of fields, % above the confidence threshold, so not flagged for review.", "90% or more", "Proposal (EVALS.md EXT-6 allows up to 25% flagged today)", ["EXTRACTION-V1-E3-19"]),
-                m("E6", "Straight-through accuracy", "Of fields not flagged, % correct, with the number of wrong ones shown.", "99.5% or more", "Proposal", ["EXTRACTION-V1-E3-19"]),
+                m("E5", "Straight-through rate", "Of fields, % above the confidence threshold, so not flagged for review.", "80% or more (at most 20% of fields to a person); blocks the release", "EVALS.md EXT-6", ["EXTRACTION-V1-E3-19"]),
+                m("E6", "Straight-through accuracy", "Of fields not flagged, % correct, with the number of wrong ones shown.", "99.5% or more; blocks the release", "EVALS.md EXT-13", ["EXTRACTION-V1-E3-19"]),
                 m("E7", "Flag recall", "Of wrong fields, % that were flagged.", "90% or more", "EVALS.md EXT-5", ["EXTRACTION-V1-E0-04"]),
                 m("E8", "Calibration error", "Expected calibration error of the final confidence.", "0.10 or less, tracked", "EVALS.md EXT-9", ["EXTRACTION-V1-E0-04"]),
             ]},
@@ -141,8 +141,8 @@ SERVICES = {
         "name": "Human Review",
         "groups": [
             {"title": "Usage", "basis": ["funnel"], "metrics": [
-                m("R1", "Review completion rate", "Of review tasks created, % completed.", "80% or more", "Proposal", [ANALYTICS]),
-                m("R2", "Time to complete a review", "From opening a task to completing it, median.", "Under 2 minutes", "Proposal", [ANALYTICS]),
+                m("R1", "Review completion rate", "Of review tasks created, % completed.", "80% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
+                m("R2", "Time to complete a review", "From opening a task to completing it, median.", "Under 2 minutes", "Nikhil, 1 Dec 2026", [ANALYTICS]),
             ]},
             {"title": "Quality in production", "basis": ["idp", "stp"], "metrics": [
                 m("R3", "Correction rate per field", "Of fields reviewed, % a person changed, per field, weekly.", "A rise of more than 5 points in a week triggers a review", "Extraction EVALS.md, production monitoring", ["REVIEW-V1-E4-04"]),
@@ -154,8 +154,8 @@ SERVICES = {
         "name": "Payment",
         "groups": [
             {"title": "Usage", "basis": ["funnel"], "metrics": [
-                m("P1", "Checkout conversion", "Of people shown the price, % who pay.", "40% or more", "Proposal", [ANALYTICS]),
-                m("P2", "Payment success rate", "Of payments started, % confirmed.", "95% or more", "Proposal", [ANALYTICS]),
+                m("P1", "Checkout conversion", "Of people shown the price, % who pay.", "40% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
+                m("P2", "Payment success rate", "Of payments started, % confirmed.", "95% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
             ]},
         ],
     },
@@ -163,7 +163,7 @@ SERVICES = {
         "name": "Delivery",
         "groups": [
             {"title": "Usage and speed", "basis": ["funnel", "sre"], "metrics": [
-                m("V1", "Delivery success rate", "Of paid documents, % downloaded or emailed successfully.", "99% or more", "Proposal", [ANALYTICS]),
+                m("V1", "Delivery success rate", "Of paid documents, % downloaded or emailed successfully.", "99% or more", "Nikhil, 1 Dec 2026", [ANALYTICS]),
                 m("V2", "Payment to email time", "From payment confirmed to email sent, 95th percentile.", "p95 under 60 s", "DocFlow PRD §13", [MONITORING]),
             ]},
         ],
@@ -176,12 +176,6 @@ NEW_STORIES = [
     ["EXTRACTION-V1-E3-19", "Field-level and straight-through evals", "Adds E2, E3, E5 and E6 to the eval report."],
 ]
 
-QUESTIONS = [
-    "Is paid documents delivered per week the right north star, or would you rather count paying people?",
-    "Are the proposed targets the right bar for a demo?",
-    "Straight-through accuracy: 99.5% (gated) with the count of wrong fields shown, or 100%? On a 30-invoice holdout (about 500 fields), one wrong field gives 99.8%, so 100% would turn the release on a single value.",
-    "Should the new quality metrics (E1 to E3, E5, E6) gate releases in EVALS.md, or be tracked only?",
-]
 
 # ------------------------------------------------------------------------ writers
 
@@ -201,7 +195,7 @@ def md_table(groups):
 
 
 def header(title):
-    return f"# {title}\n\n> **Proposal.** {STATUS}\n>\n> {PRIVACY} Generated from `scripts/site/metrics.py` by `npm run site:data`; do not edit by hand.\n"
+    return f"# {title}\n\n> **{LABEL}.** {STATUS}\n>\n> {PRIVACY} Generated from `scripts/site/metrics.py` by `npm run site:data`; do not edit by hand.\n"
 
 
 def docflow_md():
@@ -219,8 +213,6 @@ def docflow_md():
     lines += [f"- [{SERVICES[k]['name']}](../../../services/{k}/v1/METRICS.md)" for k in SERVICES]
     lines += ["", "## New stories these metrics need\n"]
     lines += [f"- `{i}` {t}: {w}" for i, t, w in NEW_STORIES]
-    lines += ["", "## Questions for Nikhil\n"]
-    lines += [f"{n}. {q}" for n, q in enumerate(QUESTIONS, 1)]
     return "\n".join(lines) + "\n"
 
 
@@ -235,7 +227,7 @@ def main():
     (ROOT / "docs/apps/docflow/v1/METRICS.md").write_text(docflow_md())
     for key in SERVICES:
         (ROOT / f"docs/services/{key}/v1/METRICS.md").write_text(service_md(key))
-    data = {"status": STATUS, "privacy": PRIVACY, "basis": BASIS, "docflow": DOCFLOW,
+    data = {"label": LABEL, "status": STATUS, "privacy": PRIVACY, "basis": BASIS, "docflow": DOCFLOW,
             "health": HEALTH, "services": SERVICES, "newStories": NEW_STORIES}
     ts = ("// Generated by scripts/site/metrics.py (01SCALE-V1-E0-27). Do not edit by hand.\n"
           "export const metrics = " + json.dumps(data, indent=2, ensure_ascii=False) + ";\n")

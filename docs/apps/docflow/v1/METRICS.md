@@ -1,6 +1,6 @@
 # DocFlow V1 — Metrics
 
-> **Proposal.** Drafted by Claude on 1 Dec 2026, awaiting Nikhil's approval (01SCALE-V1-E0-27 AC4).
+> **Approved.** Drafted by Claude and approved by Nikhil on 1 Dec 2026 (01SCALE-V1-E0-27 AC4).
 >
 > Every number is an aggregate count or rate across all users; no user's documents, values or personal data are shown (Nikhil's rule). Generated from `scripts/site/metrics.py` by `npm run site:data`; do not edit by hand.
 
@@ -10,7 +10,7 @@ A north-star metric is the one number that best captures the value customers get
 
 **Paid documents delivered per week:** Invoices a person uploaded, reviewed, paid for and received as JSON and CSV, by download or email.
 
-- **Target:** 20 in the first two weeks of private beta; 100 in the first month after public launch (Proposal).
+- **Target:** 20 in the first two weeks of private beta; 100 in the first month after public launch (Nikhil, 1 Dec 2026).
 - **Built by:** `DOCFLOW-V1-E5-13`, `DOCFLOW-V1-E12-07`.
 
 **Why this one:**
@@ -30,8 +30,8 @@ Based on: [Funnel conversion](https://amplitude.com/books/north-star/defining-yo
 
 | ID | Metric | Definition | Target | Target from | Built by |
 |---|---|---|---|---|---|
-| D1 | Funnel conversion | Signed up → uploaded → extracted → reviewed → paid → delivered: the share reaching each step from the one before, within 7 days. | Set per step on each service below | Proposal | `DOCFLOW-V1-E5-13`, `DOCFLOW-V1-E12-07` |
-| D2 | Time to first result | From a person's first upload to their first reviewed document, median. | Under 5 minutes | Proposal | `DOCFLOW-V1-E5-13` |
+| D1 | Funnel conversion | Signed up → uploaded → extracted → reviewed → paid → delivered: the share reaching each step from the one before, within 7 days. | Set per step on each service below | Nikhil, 1 Dec 2026 | `DOCFLOW-V1-E5-13`, `DOCFLOW-V1-E12-07` |
+| D2 | Time to first result | From a person's first upload to their first reviewed document, median. | Under 5 minutes | Nikhil, 1 Dec 2026 | `DOCFLOW-V1-E5-13` |
 
 ## Service metrics
 
@@ -49,10 +49,3 @@ Each service DocFlow is built on owns its metrics; DocFlow's page shows them all
 - `DOCFLOW-V1-E5-13` Status history for the funnel and the north star: DocFlow records every status change, so D1, D2 and the north star can be counted.
 - `EXTRACTION-V1-E3-18` Recognise documents that are not invoices: Measures E1, and stops people paying for fields read from a document that is not an invoice.
 - `EXTRACTION-V1-E3-19` Field-level and straight-through evals: Adds E2, E3, E5 and E6 to the eval report.
-
-## Questions for Nikhil
-
-1. Is paid documents delivered per week the right north star, or would you rather count paying people?
-2. Are the proposed targets the right bar for a demo?
-3. Straight-through accuracy: 99.5% (gated) with the count of wrong fields shown, or 100%? On a 30-invoice holdout (about 500 fields), one wrong field gives 99.8%, so 100% would turn the release on a single value.
-4. Should the new quality metrics (E1 to E3, E5, E6) gate releases in EVALS.md, or be tracked only?

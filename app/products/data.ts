@@ -1257,7 +1257,7 @@ export const products = [
             "text": "The source-quote check runs for scans and photos too, against the OCR text (decision on #35)."
           }
         ],
-        "evals": "EXT-5 routing recall, EXT-6 flag rate.",
+        "evals": "EXT-5 routing recall, EXT-6 flag rate (at most 20%), EXT-13 straight-through accuracy.",
         "service": "LLM Extraction"
       },
       {
@@ -1643,7 +1643,7 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "A new eval set `evals/datasets/not-invoices/` holds at least 10 synthetic or licensed documents that are not invoices (receipts, purchase orders, quotes, letters, bank statements), with the same licence rule as the other sets. The eval reports document-type precision, recall and F1 across it and the invoice sets, as **EXT-10**, gated at ≥ 0.98 once Nikhil approves the threshold."
+            "text": "A new eval set `evals/datasets/not-invoices/` holds at least 10 synthetic or licensed documents that are not invoices (receipts, purchase orders, quotes, letters, bank statements), with the same licence rule as the other sets. The eval reports document-type precision, recall and F1 across it and the invoice sets, as **EXT-10**, gated at ≥ 0.98 (approved by Nikhil, 1 Dec 2026)."
           },
           {
             "label": "AC4",
@@ -1670,15 +1670,15 @@ export const products = [
           },
           {
             "label": "AC3",
-            "text": "It adds the **straight-through rate** (% of fields not flagged, EXT-13) and **straight-through accuracy** (of fields not flagged, % correct, EXT-14), with the number of wrong unflagged fields shown beside the rate."
+            "text": "It adds the **straight-through rate** (% of fields not flagged, the other side of EXT-6) and **straight-through accuracy** (of fields not flagged, % correct, EXT-13), with the number of wrong unflagged fields shown beside the rate."
           },
           {
             "label": "AC4",
-            "text": "It adds **flag precision** (of flagged fields, % that were wrong) and plots straight-through rate against straight-through accuracy at every confidence threshold from 0.50 to 0.95, so the threshold is chosen from the curve."
+            "text": "It adds **flag precision** (of flagged fields, % that were wrong, EXT-14) and plots straight-through rate against straight-through accuracy at every confidence threshold from 0.50 to 0.95, so the threshold is chosen from the curve."
           },
           {
             "label": "AC5",
-            "text": "The thresholds are Nikhil's; until he approves them in `EVALS.md`, the new metrics are reported and not gating."
+            "text": "The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and the 80% or more that go straight through are at least 99.5% correct. If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked."
           }
         ],
         "evals": "",

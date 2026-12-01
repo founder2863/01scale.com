@@ -44,10 +44,10 @@ function StoryLinks({ stories }: { stories: readonly string[] }) {
   );
 }
 
-function ProposalNote() {
+function StatusNote() {
   return (
     <p className="note metrics-status">
-      <span className="status">Proposal</span> {metrics.status} {metrics.privacy}
+      <span className="status">{metrics.label}</span> {metrics.status} {metrics.privacy}
     </p>
   );
 }
@@ -113,7 +113,7 @@ export function ServiceMetrics({ service, withStatus = true }: { service: Servic
   const entry = metrics.services[service];
   return (
     <>
-      {withStatus && <ProposalNote />}
+      {withStatus && <StatusNote />}
       {entry.groups.map((group) => (
         <MetricGroup key={group.title} group={group} />
       ))}
@@ -130,7 +130,7 @@ export function DocflowMetrics() {
   const star = metrics.docflow.northStar;
   return (
     <>
-      <ProposalNote />
+      <StatusNote />
       <section id="north-star" className="card north-star">
         <p className="eyebrow">North star</p>
         <h3>{star.name}</h3>
