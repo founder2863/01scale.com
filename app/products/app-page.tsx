@@ -24,6 +24,7 @@ import { products } from "./data";
 import { AppOverview } from "./app-overview";
 import { DocflowJourney, DocflowWhyComponents } from "./docflow-vision";
 import { OVERVIEWS } from "./overview";
+import { DocflowMetrics, hasServiceMetrics, ServiceMetrics } from "./metrics-section";
 import { SectionMenu, SectionPager } from "./section-menu";
 import { APP_DEFAULT_TAB, appTabGroups, appTabs, type AppTab } from "./app-tabs";
 
@@ -243,6 +244,14 @@ function AppSection({ app, version, tab }: { app: AppKey; version: Version; tab:
           <BuiltOn app={app} version={version} />
         </>
       );
+    case "metrics":
+      if (app !== "docflow" || version !== "V1") break;
+      return (
+        <section id="metrics">
+          <h2 className="group-title">Metrics</h2>
+          <DocflowMetrics />
+        </section>
+      );
     case "prd-reference":
       if (!req) break;
       return (
@@ -449,6 +458,13 @@ export async function ServicePage({ params }: { params: Promise<ServiceParams> }
                 </p>
               </article>
             ))}
+          </section>
+        )}
+
+        {version === "V1" && hasServiceMetrics(service) && (
+          <section id="metrics">
+            <h2 className="group-title">Metrics</h2>
+            <ServiceMetrics service={service} />
           </section>
         )}
 

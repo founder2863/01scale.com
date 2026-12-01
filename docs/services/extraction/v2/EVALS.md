@@ -13,8 +13,8 @@ The runner, datasets and matching rules are in V1's [`EVALS.md`](../v1/EVALS.md)
 | ID | Metric | Definition | Threshold |
 |---|---|---|---|
 | JDG-1 | Judge agreement | Judge verdict vs ground-truth correctness, on fields with a known answer | ≥85% agreement, Cohen's κ ≥0.6 |
-| JDG-2 | Routing recall with judge | As EXT-5, using combined confidence | ≥95% |
-| JDG-3 | Flag rate with judge | As EXT-6 | ≤25% |
+| JDG-2 | Routing recall with judge | As EXT-5, using combined confidence | 100% (was ≥95%; matches V1's EXT-5, Nikhil, 1 Dec 2026) |
+| JDG-3 | Flag rate with judge | As EXT-6 | ≤20% (was ≤25%; matches V1's EXT-6, Nikhil, 1 Dec 2026) |
 | JDG-4 | Bias checks | Agreement unchanged (±3 pts) when field order is shuffled and when values are reformatted (e.g. "1,240.00" vs "1240") | Pass |
 | JDG-5 | Added latency | Judge time ÷ extraction time | ≤30% |
 

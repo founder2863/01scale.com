@@ -41,7 +41,7 @@
   "done": {
     "source": "Closed GitHub issues with state_reason completed, titled [ID] Title",
     "repo": "founder2863/01scale.com",
-    "fetched": "2026-11-30",
+    "fetched": "2026-12-01",
     "stories": [
       {
         "id": "01SCALE-V1-E0-00",
@@ -77,6 +77,11 @@
         "id": "01SCALE-V1-E0-23",
         "issue": 100,
         "closed": "2026-11-21"
+      },
+      {
+        "id": "01SCALE-V1-E0-27",
+        "issue": 104,
+        "closed": "2026-12-01"
       },
       {
         "id": "01SCALE-V1-E0-31",

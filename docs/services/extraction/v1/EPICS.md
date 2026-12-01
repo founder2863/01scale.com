@@ -82,7 +82,7 @@ Issue #335. Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done befor
 - **AC3:** Each flagged field stores the reason ("Total ≠ subtotal + tax", "Quote not found in document").
 - **AC4:** Unit tests cover every rule check, including rounding and missing-tax cases.
 - **AC5:** The source-quote check runs for scans and photos too, against the OCR text (decision on #35).
-- **Evals:** EXT-5 routing recall, EXT-6 flag rate.
+- **Evals:** EXT-5 routing recall, EXT-6 flag rate (at most 20%), EXT-13 straight-through accuracy.
 - **Sizes:** product XS · engineering M
 - **Service:** LLM Extraction
 - **API design:**
@@ -266,4 +266,31 @@ As someone building an AI agent, I want Extraction's MCP tools designed before t
 - **Sizes:** product S · engineering S
 
 Issue #356. **Status: not started.**
+
+### EXTRACTION-V1-E3-18 · Recognise documents that are not invoices
+As a person uploading a document, I want to be told when what I uploaded is not an invoice, so I do not review and pay for made-up fields; and as the product manager, I want document-type precision, recall and F1 measured (Extraction metric E1, `docs/services/extraction/v1/METRICS.md`).
+- **AC1:** The model's answer includes `document_type` (`invoice` or `not_invoice`) with a confidence from 0 to 1, in the same forced schema as the fields (`EXTRACTION-V1-E3-02` AC2).
+- **AC2:** When the answer is `not_invoice` with confidence at or above the threshold (0.85 by default, in configuration), the job ends `failed` with error code `not_an_invoice` and a plain message; no fields are saved, and the job does not count toward the person's daily quota.
+- **AC3:** A new eval set `evals/datasets/not-invoices/` holds at least 10 synthetic or licensed documents that are not invoices (receipts, purchase orders, quotes, letters, bank statements), with the same licence rule as the other sets. The eval reports document-type precision, recall and F1 across it and the invoice sets, as **EXT-10**, gated at ≥ 0.98 (approved by Nikhil, 1 Dec 2026).
+- **AC4:** Its MCP tool output carries the same `document_type` and error code.
+- **Sizes:** product S · engineering S
+- **Service:** LLM Extraction
+- **API design:** No new endpoints. `GET /api/extraction/v1/jobs/{jobId}` adds `document_type` and `document_type_confidence`; `error_code` adds `not_an_invoice`; the `extraction.job.failed` event carries it.
+- **Database design:** `extraction.jobs` adds `document_type text null` (`invoice`, `not_invoice`) and `document_type_confidence numeric(3,2) null`; the `error_code` check adds `not_an_invoice`.
+
+Issue #373. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**
+
+### EXTRACTION-V1-E3-19 · Field-level and straight-through evals
+As the product manager, I want extraction measured the way document-processing products are compared, field by field and by how much can skip a person, so the Metrics section and the review threshold rest on numbers (Extraction metrics E2 to E5, `docs/services/extraction/v1/METRICS.md`).
+- **AC1:** The eval report adds, overall and per field: **field precision** (of non-empty values returned, % correct), **field recall** (of values present in the document, % returned correctly) and **field F1**, using the matching rules in `EVALS.md` (EXT-11).
+- **AC2:** It adds **document-level accuracy**: % of documents with every field correct (EXT-12).
+- **AC3:** It adds the **straight-through rate** (% of fields not flagged, the other side of EXT-6) and **straight-through accuracy** (of fields not flagged, % correct, EXT-13), with the number of wrong unflagged fields shown beside the rate.
+- **AC4:** It adds **flag precision** (of flagged fields, % that were wrong, EXT-14) and plots straight-through rate against straight-through accuracy at every confidence threshold from 0.50 to 0.95, so the threshold is chosen from the curve.
+- **AC5:** The new metrics gate the release at the thresholds in `EVALS.md` (EXT-11 to EXT-13, with EXT-6 now at most 20% flagged; Nikhil, 1 Dec 2026): a person reviews at most 20% of the fields, and every field that goes straight through is correct (EXT-13 at 100%, EXT-5 at 100%; Nikhil, 1 Dec 2026). If no threshold meets both on `holdout`, the release is blocked until the prompt or threshold is tuned. Flag precision (EXT-14) is tracked.
+- **Sizes:** product S · engineering S
+- **Service:** LLM Extraction (eval harness, `EXTRACTION-V1-E0-04`)
+- **API design:** No endpoints; the eval harness is a CLI.
+- **Database design:** No schema change; reports are files in `evals/reports/`.
+
+Issue #374. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**
 

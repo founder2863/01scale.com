@@ -23,7 +23,7 @@ MVP2 replaces Cognito with a hand-built passwordless identity system, handles ba
 **Goals**
 1. All existing MVP1 users can sign in with a magic link or passkey, with no password and no lost accounts.
 2. A batch of up to 10 documents processes in parallel and is reviewed in one tabbed screen.
-3. With the LLM judge, at least 95% of wrong fields are routed to review, without raising the share of fields flagged above 25%.
+3. With the LLM judge, every wrong field is routed to review (100%, Nikhil, 1 Dec 2026; was 95%), without raising the share of fields flagged above 20% (Nikhil, 1 Dec 2026; was 25%).
 4. Every enriched metadata value cites a source, and users can correct data by chatting, with every change shown as a diff and logged.
 5. Returning users pay with a saved default card in one tap.
 
@@ -100,7 +100,7 @@ MVP2 replaces Cognito with a hand-built passwordless identity system, handles ba
 ## 6. Success metrics
 - Share of sign-ins using a passkey (target: 40% of returning users).
 - Magic link success rate (sent → completed) of at least 85%.
-- Routing recall of at least 95% and a flag rate of at most 25% (evals).
+- Routing recall of 100% (V1's EXT-5) and a flag rate of at most 20% (evals; V1's EXT-6, Nikhil, 1 Dec 2026).
 - Chat corrections: at least 95% applied correctly, zero unrequested changes (evals).
 - Repeat purchase with a saved card in no more than 2 taps.
 

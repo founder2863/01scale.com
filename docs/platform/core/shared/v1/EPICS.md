@@ -81,6 +81,7 @@ As the owner, I want to follow one request through every service and know when s
 - **AC3:** Each service reports, per endpoint: request count, error rate and p95 latency. Each service states its targets (SLOs) in its Architecture & System Design section.
 - **AC4:** Nikhil is alerted when a service's `/api/health` fails, when its error rate or latency breaks its target, or when spending crosses a budget (`CORE-V1-E0-26`).
 - **AC5:** Monitoring is part of `service-kit`, so a new service gets it without extra work. It uses **Vercel's built-in monitoring** (Observability, logs and Web Analytics), with no extra vendor (Nikhil's decision on PR #87).
+- **AC6:** Monitoring also gives each service's monthly availability from its health checks (metric H1), and the time between two events of one traced request across services, starting with payment confirmed to email sent (metric V2; `docs/services/delivery/v1/METRICS.md`) (Nikhil, 1 Dec 2026).
 - **Sizes:** product S · engineering M
 - **Service:** Platform (`service-kit` and gateway)
 - **API design:** No new endpoints; uses `GET /api/health` (`GATEWAY-V1-E0-08`).

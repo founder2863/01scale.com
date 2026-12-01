@@ -4,6 +4,7 @@ import type { Product } from "./data";
 import { details } from "./details";
 import { ComponentGallery } from "./gallery/gallery";
 import { hasGallery } from "./gallery/modules";
+import { metricsFor, ModuleMetrics } from "./metrics-section";
 import { DEFAULT_TAB, tabGroups, tabHref, type Tab, type TabSlug } from "./tabs";
 
 
@@ -960,7 +961,9 @@ function SectionLinks({ product, headings, title }: { product: Product; headings
             <Link href={tabHref(product.slug, tab.slug)}>
               <span className="section-links-name">
                 {tab.label}
-                {PLANNED[tab.slug] && <span className="status">Coming soon</span>}
+                {PLANNED[tab.slug] && !(tab.slug === "metrics" && metricsFor(product)) && (
+                  <span className="status">Coming soon</span>
+                )}
               </span>
               <span className="section-links-summary">{SUMMARY[tab.slug]}</span>
             </Link>
@@ -994,7 +997,14 @@ export function TabContent({ product, tab }: { product: Product; tab: TabSlug })
       return <DataModel product={product} />;
     case "schema":
       return <Schema product={product} />;
-    default:
-      return <Planned product={product} tab={tab} />;
+    case "metrics":
+      if (!metricsFor(product)) break;
+      return (
+        <>
+          <h2>Metrics</h2>
+          <ModuleMetrics product={product} />
+        </>
+      );
   }
+  return <Planned product={product} tab={tab} />;
 }

@@ -192,12 +192,28 @@ As a developer, I want each service's page to show which Platform Core component
 As a hiring manager, I want to see how each module's success is measured, and how it is doing, so I can judge whether I think in outcomes.
 - **AC1:** Every service and app page has a **Metrics** section in the Product group, after Requirement EPIC. It names one **north-star metric** and the few input metrics that drive it (for DocFlow, for example, the funnel: signed up → uploaded → extracted → reviewed → paid → delivered).
 - **AC2:** It also shows service health (availability, error rate, p95 latency against the targets from `CORE-V1-E0-25`), LLM quality where it applies (from the evals, `docs/services/extraction/v1/EVALS.md`) and cost per unit (from Monetization).
-- **AC3:** Each metric shows its target and, once the module is live, its actual value and the date. Numbers are aggregate counts only, never a user's data (Nikhil's rule; counts as decided on #81). Before launch, actual values show "Coming Soon...".
+- **AC3:** Each metric shows its target and a place for its actual value, which shows "Coming Soon..." until live values arrive. Numbers are aggregate counts only, never a user's data (Nikhil's rule; counts as decided on #81). Live values and the date moved to `01SCALE-V1-E0-57` (Nikhil, 1 Dec 2026).
 - **AC4:** The choice of metrics and targets is Nikhil's. Claude may draft them; they are marked as a proposal until he approves.
-- **Sizes:** product M · engineering M
+- **Sizes:** product M · engineering S
 - **Service:** Site (`apps/web`) and design tooling
-- **API design:** No new endpoints in this story. Live numbers come from Monitoring (`CORE-V1-E0-25`) and Vercel Web Analytics; how they reach the page is an open question.
+- **API design:** No new endpoints. How live numbers reach the page is decided in `01SCALE-V1-E0-57`.
 - **Database design:** No tables.
+
+**Status: built (1 Dec 2026).** Metrics for DocFlow and the six V1 services are written once in `scripts/site/metrics.py` (`npm run site:data` writes each product's `METRICS.md` and `app/products/metrics.generated.ts`) and shown on the DocFlow, module and service pages; approved by Nikhil on 1 Dec 2026 (AC4). Each metric names its industry basis, where its target comes from and the story that builds it. V2 modules still show "Coming Soon...". Engineering size reduced from M to S when live values moved to `01SCALE-V1-E0-57` (Nikhil, 1 Dec 2026). New stories from it: `EXTRACTION-V1-E3-18`, `EXTRACTION-V1-E3-19`, `DOCFLOW-V1-E5-13`, `01SCALE-V1-E0-57`.
+
+### 01SCALE-V1-E0-57 · Live values on the Metrics sections
+As a hiring manager, I want each metric to show how the product is actually doing, so I can see the targets are met, not just set.
+- **AC1:** The open question is answered and recorded in `docs/01scale/v1/DECISIONS.md`: how each metric's measured value reaches the site (for example, each service's admin aggregates read when the site builds, or a metrics endpoint per service), how often it refreshes, and what the site may read.
+- **AC2:** Once a module is live, every metric in its Metrics section shows its actual value and the date it was measured, beside its target, with a clear sign of whether the target is met. Before launch, or while a value is missing, it shows "Coming Soon...".
+- **AC3:** Values are aggregate counts and rates only, never a user's data (Nikhil's rule; counts as decided on #81). Nothing on the page can identify a user, a document or a value.
+- **AC4:** A value that cannot be read leaves the page working and shows "Coming Soon..." with no error.
+- **Sizes:** product S · engineering M
+- **Service:** Site (`apps/web`), reading the services' published aggregates
+- **Depends on:** the stories that measure each metric, named in its "Built by" line: `CORE-V1-E0-25`, `DOCFLOW-V1-E12-07`, `DOCFLOW-V1-E5-13`, `EXTRACTION-V1-E3-05`, `EXTRACTION-V1-E3-19`, `REVIEW-V1-E4-04`.
+- **API design:** Decided in AC1, in this story's product phase, before any code: no endpoint is designed ahead of it.
+- **Database design:** No tables expected; to be confirmed in AC1.
+
+Issue #376. Split from `01SCALE-V1-E0-27` AC3 on 1 Dec 2026 (Nikhil). **Status: not started.**
 
 ### 01SCALE-V1-E0-28 · Monetization section on every module page
 As a hiring manager, I want to see how each module would make money and what it costs to run, so I can judge the business thinking behind it.
