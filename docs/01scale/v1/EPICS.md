@@ -199,6 +199,8 @@ As a hiring manager, I want to see how each module's success is measured, and ho
 - **API design:** No new endpoints in this story. Live numbers come from Monitoring (`CORE-V1-E0-25`) and Vercel Web Analytics; how they reach the page is an open question.
 - **Database design:** No tables.
 
+**Status: in progress (1 Dec 2026).** Metrics for DocFlow and the six V1 services drafted in `scripts/site/metrics.py` (`npm run site:data` writes each product's `METRICS.md` and `app/products/metrics.generated.ts`) and shown on the DocFlow, module and service pages, marked as a proposal until Nikhil approves (AC4). Each metric names its industry basis, where its target comes from and the story that builds it. AC3's live values and the open question remain; V2 modules still show "Coming Soon...".
+
 ### 01SCALE-V1-E0-28 · Monetization section on every module page
 As a hiring manager, I want to see how each module would make money and what it costs to run, so I can judge the business thinking behind it.
 - **AC1:** Every service and app page has a **Monetization** section, after Metrics. It shows the **pricing model** (for example per document, per API call, per seat, with or without a free tier) and the price.

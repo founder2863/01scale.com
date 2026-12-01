@@ -4777,3 +4777,92 @@ section[id] {
   margin-bottom: 8px;
   line-height: 1.6;
 }
+
+/* Metrics section (01SCALE-V1-E0-27) */
+.metrics-status {
+  margin-bottom: 20px;
+}
+
+.north-star h3 {
+  margin: 4px 0 8px;
+}
+
+.north-star h4,
+.metric-group h4 {
+  margin: 18px 0 6px;
+}
+
+.metrics-heading {
+  margin: 32px 0 8px;
+}
+
+.metric-group {
+  margin: 20px 0;
+}
+
+.metric-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.metric-name {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.metric-id {
+  margin-right: 4px;
+  color: var(--link);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.metric-definition {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.metric-facts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.metric-facts div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 8px;
+}
+
+.metric-facts dt {
+  color: var(--muted);
+}
+
+.metric-facts dd {
+  margin: 0;
+}
+
+.metric-service {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.metric-service summary {
+  cursor: pointer;
+  font-weight: 700;
+}

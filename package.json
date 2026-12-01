@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "site:data": "python3 scripts/site/build_products.py",
+    "site:data": "python3 scripts/site/build_products.py && python3 scripts/site/metrics.py",
     "costs": "python3 scripts/costs/build_costs.py",
     "human-costs": "python3 scripts/costs/human_costs.py",
     "total-cost": "python3 scripts/costs/total_cost.py",

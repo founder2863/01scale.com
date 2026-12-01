@@ -1625,6 +1625,64 @@ export const products = [
         ],
         "evals": "",
         "service": "Extraction"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-18",
+        "title": "Recognise documents that are not invoices",
+        "size": "Product S · Engineering S",
+        "pending": "",
+        "story": "As a person uploading a document, I want to be told when what I uploaded is not an invoice, so I do not review and pay for made-up fields; and as the product manager, I want document-type precision, recall and F1 measured (Extraction metric E1, `docs/services/extraction/v1/METRICS.md`). Issue #373. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The model's answer includes `document_type` (`invoice` or `not_invoice`) with a confidence from 0 to 1, in the same forced schema as the fields (`EXTRACTION-V1-E3-02` AC2)."
+          },
+          {
+            "label": "AC2",
+            "text": "When the answer is `not_invoice` with confidence at or above the threshold (0.85 by default, in configuration), the job ends `failed` with error code `not_an_invoice` and a plain message; no fields are saved, and the job does not count toward the person's daily quota."
+          },
+          {
+            "label": "AC3",
+            "text": "A new eval set `evals/datasets/not-invoices/` holds at least 10 synthetic or licensed documents that are not invoices (receipts, purchase orders, quotes, letters, bank statements), with the same licence rule as the other sets. The eval reports document-type precision, recall and F1 across it and the invoice sets, as **EXT-10**, gated at ≥ 0.98 once Nikhil approves the threshold."
+          },
+          {
+            "label": "AC4",
+            "text": "Its MCP tool output carries the same `document_type` and error code."
+          }
+        ],
+        "evals": "",
+        "service": "LLM Extraction"
+      },
+      {
+        "id": "EXTRACTION-V1-E3-19",
+        "title": "Field-level and straight-through evals",
+        "size": "Product S · Engineering S",
+        "pending": "",
+        "story": "As the product manager, I want extraction measured the way document-processing products are compared, field by field and by how much can skip a person, so the Metrics section and the review threshold rest on numbers (Extraction metrics E2 to E5, `docs/services/extraction/v1/METRICS.md`). Issue #374. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "The eval report adds, overall and per field: **field precision** (of non-empty values returned, % correct), **field recall** (of values present in the document, % returned correctly) and **field F1**, using the matching rules in `EVALS.md` (EXT-11)."
+          },
+          {
+            "label": "AC2",
+            "text": "It adds **document-level accuracy**: % of documents with every field correct (EXT-12)."
+          },
+          {
+            "label": "AC3",
+            "text": "It adds the **straight-through rate** (% of fields not flagged, EXT-13) and **straight-through accuracy** (of fields not flagged, % correct, EXT-14), with the number of wrong unflagged fields shown beside the rate."
+          },
+          {
+            "label": "AC4",
+            "text": "It adds **flag precision** (of flagged fields, % that were wrong) and plots straight-through rate against straight-through accuracy at every confidence threshold from 0.50 to 0.95, so the threshold is chosen from the curve."
+          },
+          {
+            "label": "AC5",
+            "text": "The thresholds are Nikhil's; until he approves them in `EVALS.md`, the new metrics are reported and not gating."
+          }
+        ],
+        "evals": "",
+        "service": "LLM Extraction (eval harness, `EXTRACTION-V1-E0-04`)"
       }
     ],
     "endpoints": [
@@ -1773,6 +1831,14 @@ export const products = [
       {
         "story": "EXTRACTION-V1-E3-17",
         "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/extraction/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-18",
+        "text": "No new endpoints. `GET /api/extraction/v1/jobs/{jobId}` adds `document_type` and `document_type_confidence`; `error_code` adds `not_an_invoice`; the `extraction.job.failed` event carries it."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-19",
+        "text": "No endpoints; the eval harness is a CLI."
       }
     ],
     "dbNotes": [
@@ -1865,6 +1931,16 @@ export const products = [
         "story": "EXTRACTION-V1-E3-17",
         "title": "Design: Extraction MCP tools",
         "text": "No tables."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-18",
+        "title": "Recognise documents that are not invoices",
+        "text": "`extraction.jobs` adds `document_type text null` (`invoice`, `not_invoice`) and `document_type_confidence numeric(3,2) null`; the `error_code` check adds `not_an_invoice`."
+      },
+      {
+        "story": "EXTRACTION-V1-E3-19",
+        "title": "Field-level and straight-through evals",
+        "text": "No schema change; reports are files in `evals/reports/`."
       }
     ]
   },
@@ -2740,6 +2816,33 @@ export const products = [
         ],
         "evals": "",
         "service": "DocFlow"
+      },
+      {
+        "id": "DOCFLOW-V1-E5-13",
+        "title": "Status history for the funnel and the north star",
+        "size": "Product XS · Engineering S",
+        "pending": "",
+        "story": "As the product manager, I want every change of a document's status recorded, so the funnel, the time to first result and the north star (paid documents delivered per week) can be counted (`docs/apps/docflow/v1/METRICS.md`). Issue #375. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "Each time a document's status changes, DocFlow writes one row with the old status, the new status and the time, in the same transaction as the change."
+          },
+          {
+            "label": "AC2",
+            "text": "An admin-only endpoint returns, for a date range, how many documents reached each status, the conversion between steps within 7 days, the median time from first upload to first `reviewed`, and the number of documents paid and delivered per week. Counts only: no document, user or value is returned (Nikhil's privacy rule)."
+          },
+          {
+            "label": "AC3",
+            "text": "Its MCP tool is added in the same PR (admin scope only)."
+          },
+          {
+            "label": "AC4",
+            "text": "Rows are deleted with their document."
+          }
+        ],
+        "evals": "",
+        "service": "DocFlow app"
       }
     ],
     "endpoints": [
@@ -2812,6 +2915,10 @@ export const products = [
       {
         "story": "DOCFLOW-V1-E5-12",
         "text": "No new endpoints: the tools map to the endpoints in the API spec and are served at `POST /api/docflow/mcp` (`CORE-V1-E0-06`). Building them stays with `CORE-V1-E0-06` and each endpoint's story."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-13",
+        "text": "`GET /api/docflow/v1/admin/funnel?from=&to=` (admin) → `200 {steps: [{status, documents, conversion_from_previous}], median_time_to_first_result_s, paid_delivered_per_week: [{week, documents}]}`. Errors: `404` for non-admins, `400 invalid_range`."
       }
     ],
     "dbNotes": [
@@ -2879,6 +2986,11 @@ export const products = [
         "story": "DOCFLOW-V1-E5-12",
         "title": "Design: DocFlow MCP tools",
         "text": "No tables."
+      },
+      {
+        "story": "DOCFLOW-V1-E5-13",
+        "title": "Status history for the funnel and the north star",
+        "text": "`docflow.status_changes` (id uuid pk, document_id → documents on delete cascade, from_status text null, to_status text, changed_at timestamptz default now()); index `(to_status, changed_at)`. \"Delivered\" is counted from Delivery's `delivery.message.sent` and `delivery.downloaded` events, recorded as a status change to a new status `delivered` (the first of the two)."
       }
     ]
   },

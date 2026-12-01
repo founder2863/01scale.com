@@ -219,6 +219,19 @@ As someone building an AI agent, I want DocFlow's MCP tools designed before they
 
 Issue #360. **Status: not started.**
 
+### DOCFLOW-V1-E5-13 · Status history for the funnel and the north star
+As the product manager, I want every change of a document's status recorded, so the funnel, the time to first result and the north star (paid documents delivered per week) can be counted (`docs/apps/docflow/v1/METRICS.md`).
+- **AC1:** Each time a document's status changes, DocFlow writes one row with the old status, the new status and the time, in the same transaction as the change.
+- **AC2:** An admin-only endpoint returns, for a date range, how many documents reached each status, the conversion between steps within 7 days, the median time from first upload to first `reviewed`, and the number of documents paid and delivered per week. Counts only: no document, user or value is returned (Nikhil's privacy rule).
+- **AC3:** Its MCP tool is added in the same PR (admin scope only).
+- **AC4:** Rows are deleted with their document.
+- **Sizes:** product XS · engineering S
+- **Service:** DocFlow app
+- **API design:** `GET /api/docflow/v1/admin/funnel?from=&to=` (admin) → `200 {steps: [{status, documents, conversion_from_previous}], median_time_to_first_result_s, paid_delivered_per_week: [{week, documents}]}`. Errors: `404` for non-admins, `400 invalid_range`.
+- **Database design:** `docflow.status_changes` (id uuid pk, document_id → documents on delete cascade, from_status text null, to_status text, changed_at timestamptz default now()); index `(to_status, changed_at)`. "Delivered" is counted from Delivery's `delivery.message.sent` and `delivery.downloaded` events, recorded as a status change to a new status `delivered` (the first of the two).
+
+Issue #375. Added 1 Dec 2026 from the Metrics draft (`01SCALE-V1-E0-27`). **Status: not started.**
+
 ---
 
 ## E7 · Success page and secure downloads
