@@ -1022,22 +1022,22 @@ export const costs = {
     {
       "key": "01SCALE-V1-E0-27",
       "name": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
-      "requests": 8,
+      "requests": 9,
       "buildTokens": 12467447.171052631,
-      "reworkTokens": 7452941.394736842,
+      "reworkTokens": 11722162.394736841,
       "buildCost": 4.38,
-      "reworkCost": 2.62,
-      "totalCost": 7.0,
-      "yield": 63,
+      "reworkCost": 3.79,
+      "totalCost": 8.16,
+      "yield": 52,
       "pending": false,
       "sharedFrom": [
         "01SCALE-V1-E0-22 to 01SCALE-V1-E0-30"
       ],
       "epic": "01SCALE-V1-E0",
-      "productTokens": 12154076,
-      "productCost": 4.39,
-      "engineeringTokens": 7766313,
-      "engineeringCost": 2.61
+      "productTokens": 15801337,
+      "productCost": 5.38,
+      "engineeringTokens": 8388272,
+      "engineeringCost": 2.79
     },
     {
       "key": "CORE-V1-E0-06",
@@ -1683,11 +1683,11 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 372,
-    "tokens": 1137979775,
+    "requests": 373,
+    "tokens": 1142248996,
     "buildCost": 307.94,
-    "reworkCost": 163.91,
-    "cost": 471.86,
+    "reworkCost": 165.08,
+    "cost": 473.02,
     "yield": 67,
     "pending": true
   },
@@ -1726,21 +1726,21 @@ export const costs = {
       "name": "Tool overhead (background calls)",
       "requests": 0,
       "tokens": 0,
-      "cost": 1.81
+      "cost": 2.83
     }
   ],
   "scaffoldingTotals": {
     "requests": 125,
     "tokens": 242684193,
-    "cost": 107.6
+    "cost": 108.62
   },
   "totals": {
-    "requests": 362,
-    "tokens": 1380663968,
-    "cost": 579.46,
+    "requests": 363,
+    "tokens": 1384933189,
+    "cost": 581.64,
     "buildCost": 307.94,
-    "reworkCost": 163.91,
-    "scaffoldingCost": 107.6,
+    "reworkCost": 165.08,
+    "scaffoldingCost": 108.62,
     "storyYield": 67,
     "overallYield": 55,
     "pendingRequests": 25,
@@ -1750,11 +1750,11 @@ export const costs = {
   "scaffoldingBySide": {
     "product": {
       "tokens": 138556127,
-      "cost": 66.21
+      "cost": 66.83
     },
     "engineering": {
       "tokens": 104128065,
-      "cost": 41.4
+      "cost": 41.8
     }
   },
   "epicNames": {
@@ -1796,19 +1796,19 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 667486611,
-      "cost": 351.27
+      "tokens": 671133872,
+      "cost": 352.87
     },
     "engineering": {
-      "tokens": 713177360,
-      "cost": 228.19
+      "tokens": 713799319,
+      "cost": 228.77
     }
   },
   "byKind": {
-    "input": 0.22,
-    "output": 37.96,
-    "cache_read": 105.64,
-    "cache_write": 90.06
+    "input": 0.23,
+    "output": 38.45,
+    "cache_read": 107.06,
+    "cache_write": 90.32
   },
   "mistakes": {
     "designRedo": {
@@ -2601,10 +2601,10 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 79190266,
+            "tokens": 82837528,
             "build": 15.11,
-            "rework": 24.96,
-            "total": 40.07
+            "rework": 25.95,
+            "total": 41.06
           },
           "projected": 24.46,
           "projectedParts": {
@@ -2615,10 +2615,10 @@ export const costs = {
         },
         "engineering": {
           "actual": {
-            "tokens": 188100306,
+            "tokens": 188722265,
             "build": 34.19,
-            "rework": 23.21,
-            "total": 57.4
+            "rework": 23.38,
+            "total": 57.57
           },
           "projected": 45.58,
           "projectedParts": {
@@ -2628,9 +2628,9 @@ export const costs = {
           }
         },
         "grand": {
-          "actual": 97.47,
+          "actual": 98.63,
           "projected": 70.04,
-          "total": 167.51
+          "total": 168.67
         }
       },
       {
@@ -2724,7 +2724,7 @@ export const costs = {
           "tokens": 138556127,
           "build": null,
           "rework": null,
-          "total": 66.21
+          "total": 66.83
         },
         "projected": null,
         "projectedParts": null
@@ -2734,15 +2734,15 @@ export const costs = {
           "tokens": 104128065,
           "build": null,
           "rework": null,
-          "total": 41.4
+          "total": 41.8
         },
         "projected": null,
         "projectedParts": null
       },
       "grand": {
-        "actual": 107.61,
+        "actual": 108.63,
         "projected": null,
-        "total": 107.61
+        "total": 108.63
       }
     },
     "total": {
@@ -2750,10 +2750,10 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 667486608,
+          "tokens": 671133870,
           "build": 171.8,
-          "rework": 113.25,
-          "total": 351.27
+          "rework": 114.23,
+          "total": 352.87
         },
         "projected": 220.96,
         "projectedParts": {
@@ -2764,10 +2764,10 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 713177358,
+          "tokens": 713799317,
           "build": 136.15,
-          "rework": 50.65,
-          "total": 228.19
+          "rework": 50.82,
+          "total": 228.77
         },
         "projected": 476.69,
         "projectedParts": {
@@ -2777,9 +2777,9 @@ export const costs = {
         }
       },
       "grand": {
-        "actual": 579.46,
+        "actual": 581.64,
         "projected": 697.65,
-        "total": 1277.11
+        "total": 1279.29
       }
     },
     "roadmap": {

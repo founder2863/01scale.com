@@ -318,13 +318,13 @@
     },
     {
       "by_kind_usd": {
-        "input": 0.01,
-        "output": 1.33,
-        "cache_read": 3.45,
-        "cache_write": 1.49
+        "input": 0.02,
+        "output": 1.82,
+        "cache_read": 4.87,
+        "cache_write": 1.75
       },
-      "overhead_usd": -0.92,
-      "tool_total_usd": 6.3302,
+      "overhead_usd": 0.0987,
+      "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
       "splits": []
@@ -5852,9 +5852,24 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 3762582,
-      "output_tokens": 15623,
-      "cost_usd": 1.2272
+      "tokens": 6872379,
+      "output_tokens": 24781,
+      "cost_usd": 2.1135
+    },
+    {
+      "session": "6029c405",
+      "n": 9,
+      "ts": "2026-12-01T12:07:11.412Z",
+      "area": "01SCALE-V1-E0-27",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Rework on a decision: V2 judge flag rate and DocFlow V2 PRD moved from 25% to 20% to match V1; pull request watched; costs recorded again",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1159424,
+      "output_tokens": 1289,
+      "cost_usd": 0.2773
     }
   ]
 }
