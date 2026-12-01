@@ -83,9 +83,8 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 |---|---|
 | 01SCALE-V1-E0-15 | — |
 | 01SCALE-V1-E0-14 | 01SCALE-V1-E0-15 |
-| 01SCALE-V1-E0-27 | 01SCALE-V1-E0-15 |
 | 01SCALE-V1-E0-28 | 01SCALE-V1-E0-14 |
-| 01SCALE-V1-E0-29 | 01SCALE-V1-E0-14, 01SCALE-V1-E0-27 |
+| 01SCALE-V1-E0-29 | 01SCALE-V1-E0-14 |
 | 01SCALE-V1-E0-30 | — |
 | 01SCALE-V1-E0-20 | — |
 | 01SCALE-V1-E0-51 | 01SCALE-V1-E0-20 |
@@ -146,7 +145,7 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 | DOCFLOW-V1-E10-04 | DOCFLOW-V1-E10-03, DOCFLOW-V1-E10-05, PAYMENT-V1-E6-05 |
 | DOCFLOW-V1-E10-01 | DOCFLOW-V1-E11-02, DOCFLOW-V1-E9-03, UPLOAD-V1-E2-04 |
 | DOCFLOW-V1-E10-02 | DOCFLOW-V1-E10-01 |
-| DOCFLOW-V1-E11-01 | 01SCALE-V1-E0-29, 01SCALE-V1-E0-27 |
+| DOCFLOW-V1-E11-01 | 01SCALE-V1-E0-29 |
 | DOCFLOW-V1-E11-02 | 01SCALE-V1-E0-14, DOCFLOW-V1-E11-01 |
 | DOCFLOW-V1-E11-03 | DOCFLOW-V1-E11-02 |
 | DOCFLOW-V1-E12-02 | DOCFLOW-V1-E9-10 |
@@ -166,7 +165,7 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 | DOCFLOW-V1-E14-04 | DOCFLOW-V1-E14-02, DOCFLOW-V1-E10-05 |
 | DOCFLOW-V1-E10-06 | DOCFLOW-V1-E10-05, DOCFLOW-V1-E11-03 |
 | DOCFLOW-V1-E11-04 | DOCFLOW-V1-E11-02 |
-| DOCFLOW-V1-E12-07 | 01SCALE-V1-E0-27, CORE-V1-E0-25 |
+| DOCFLOW-V1-E12-07 | CORE-V1-E0-25 |
 | 01SCALE-V1-E0-57 | DOCFLOW-V1-E12-07, CORE-V1-E0-25, DOCFLOW-V1-E5-13, EXTRACTION-V1-E3-19 |
 | DOCFLOW-V1-E13-06 | DOCFLOW-V1-E10-03, DOCFLOW-V1-E10-04 |
 | DOCFLOW-V1-E14-05 | DELIVERY-V1-E7-03, DOCFLOW-V1-E14-03 |
@@ -221,7 +220,7 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 |---|---|
 | Build pipeline ready: database, migrations and CI | SERVICEKIT-V1-E0-01, SERVICEKIT-V1-E0-03 |
 | Agent access groundwork: MCP fundamentals | CORE-V1-E0-60 |
-| Every module page has Market Outlook and Metrics | 01SCALE-V1-E0-14, 01SCALE-V1-E0-27 |
+| Every module page has Market Outlook and Metrics | 01SCALE-V1-E0-14 |
 | Product documentation complete | Wave 0 |
 | Platform foundation live: service template and gateway | SERVICEKIT-V1-E0-07, GATEWAY-V1-E0-08 |
 | People can sign up and sign in | IDENTITY-V1-E1-03, GATEWAY-V1-E1-06 |
