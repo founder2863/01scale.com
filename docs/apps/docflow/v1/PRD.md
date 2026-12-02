@@ -64,6 +64,7 @@ One journey, assembled from independently released platform services, that shows
 | E · JSON / CSV | Final JSON with metadata block, CSV export (safe against CSV injection), locked preview, outputs stored in S3 |
 | F · Payment | Stripe Checkout, signed webhook, idempotent order updates, cancel/failure states |
 | G · Delivery | Success page, entitlement-checked downloads via short-lived links, email with link to results |
+| H · Agents | A reference agent runs the whole journey for a person through the platform's MCP tools with an API key, and stops where the person must act: review, payment and releasing held results (epic `DOCFLOW-V1-E18`, proposed 2 Dec 2026) |
 
 ## 9. Extraction schema (invoice v1)
 `vendor_name`, `vendor_address`, `vendor_tax_id`, `invoice_number`, `invoice_date`, `due_date`, `bill_to_name`, `bill_to_address`, `currency`, `subtotal`, `tax_total`, `total`, `payment_terms`, `line_items[]` (`description`, `quantity`, `unit_price`, `amount`).

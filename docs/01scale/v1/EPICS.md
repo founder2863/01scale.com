@@ -534,6 +534,20 @@ As a hiring manager, I want to read what renaming every story, document and issu
 
 **Status: built (#274), 28 Nov 2026,** after the second rename.
 
+### 01SCALE-V1-E0-61 · Agents tab: what an agent is, and each agent with its guardrails
+As a hiring manager, I want to see which agents help build 01scale, what each may and may not do, and what each one caught, so I can judge how Nikhil uses agents safely, not only that he uses them.
+- **AC1:** The Agents tab on How It's Built replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) with a definition of an agent (a model in a loop that decides its next step, acts through tools and decides when it is done) and a three-row table: a **tool** (a script, for example `scripts/costs/build_costs.py`), a **playbook** (a skill, for example `record-token-costs`) and an **agent** (the model that follows the playbook and uses the tools).
+- **AC2:** One card per agent (`CORE-V1-E17-02` to `CORE-V1-E17-05`, and `DOCFLOW-V1-E18-01` once built): goal, trigger, permissions, boundaries, guardrails, model, and a link to its file in `.claude/agents/`. Content is read from the agent files, never typed into the page, so the page and the agents cannot drift apart.
+- **AC3:** Each card shows **what it caught**: the number of runs, the findings Nikhil accepted, and one or two examples with links to the PRs. It also shows **what it cost**: tokens and dollars from the token ledger. An agent with no runs yet shows "Not run yet".
+- **AC4:** An agent defined in a story but not built shows as "Designed, not built", with a link to its story.
+- **AC5:** The tab works from 320 to 1920 pixels wide, in light and dark mode.
+- **Sizes:** product S · engineering S
+- **Service:** Site (`apps/web`), reading `.claude/agents/` and `app/how-its-built/costs.ts`
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: drafted for Nikhil's review (2 Dec 2026).** Build after `CORE-V1-E17-01` and the first agent.
+
 ---
 
 ## E8 · Total Cost pages on How It's Built

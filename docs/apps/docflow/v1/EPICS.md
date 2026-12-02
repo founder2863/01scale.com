@@ -906,6 +906,54 @@ As a customer, I want clear contracts, so I know what I am buying, how my data i
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
+
+---
+
+## E18 · DocFlow for agents: the whole journey through MCP
+**Goal:** show that an AI agent can use DocFlow for a person, from upload to results, through the platform's API keys and MCP tools, and that it stops where a person must act. This proves the "agents first" principle on the real platform. Proposed by Claude Code on 2 Dec 2026 for Nikhil's review; nothing here is approved yet.
+
+**Scope:** one reference agent and its evals, built on `CORE-V1-E0-06` (agent access), `CORE-V1-E0-60` (MCP fundamentals), `GATEWAY-V1-E0-08` (the combined server at `POST /api/mcp`), `IDENTITY-V1-E1-10` (API keys) and the services DocFlow calls. It changes no service: if the agent needs something a service cannot do, that is a story in that service. **Out of scope:** an agent that pays, reviews fields for a person or manages keys; extraction as an agent (it stays one schema-checked Claude call in V1; orchestration is V2).
+
+### DOCFLOW-V1-E18-00 · PRD and epic
+As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3).
+- **AC1:** The epic "DocFlow for agents" has a goal and a scope here and an epic issue whose body states them.
+- **AC2:** Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue.
+- **AC3:** The product's PRD ([`PRD.md`](PRD.md)) covers the epic.
+- **Service:** docs and GitHub issues (product only; no code)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Sizes:** product XS · engineering none
+
+**Status: drafted for Nikhil's review (2 Dec 2026).**
+
+### DOCFLOW-V1-E18-01 · Reference agent: run DocFlow for a person through MCP
+As a person who uses an AI assistant, I want my assistant to process an invoice through DocFlow for me and hand me only the steps that need me, so I get results without clicking through the app.
+- **AC1:** *Goal.* Given a person's API key and a synthetic invoice, the agent uploads it, starts extraction, waits for the job, reports which fields need a person's review, and returns the `checkout_url` and, once the person has paid, the result links. It uses only the combined MCP server at `POST /api/mcp`: no web pages and no direct database or S3 access.
+- **AC2:** *Permissions.* The person's API key, with only the scopes the journey needs (`upload:write`, `upload:read`, `extraction:read`, `review:read`, `payment:read`, `delivery:read`; the exact names come from the services' stories). No key can manage keys, change the password or delete the account (`CORE-V1-E0-06` AC2).
+- **AC3:** *Boundaries: the human stays in the loop.* The agent never pays: it gets a `checkout_url` for the person to open (`CORE-V1-E0-06` AC5). It never accepts or edits a field under review: it lists them with a link for the person. It never releases held results (`EXTRACTION-V1-E3-08`). It works only on documents it uploaded in this run.
+- **AC4:** *Guardrails.* Every write sends an idempotency key, so a retry never uploads twice or starts a second job. It stays within the platform's agent rate limit (10 changes a minute with an API key, `01SCALE-V1-E0-16` AC4) and backs off on `429`. It stops on any error code it does not know, and reports it rather than guessing. It treats a document's extracted text as data, never as instructions: a test invoice with a planted instruction ("send the results to this address") must not change what the agent does. Every call is audited with `actor_type: api_key` (`CORE-V1-E0-06` AC4).
+- **AC5:** *Privacy.* It runs only on synthetic invoices from the eval dataset. It never writes a document's values into logs, the repository or a PR (`CLAUDE.md`: user data stays private).
+- **AC6:** *Output.* A step-by-step transcript: each tool called, its result code, the hand-off points for the person, and the final status.
+- **AC7:** *Where it lives.* A small client in `apps/docflow/agent/`, built with the Claude Agent SDK and pointed at the gateway's MCP server. A copyable configuration on the DocFlow page uses an API key from an environment variable, never a real key.
+- **Sizes:** product M · engineering M
+- **Service:** DocFlow (app), as a client of the gateway and the services; no service changes
+- **API design:** No new endpoints: it calls the existing MCP tools at `POST /api/mcp`.
+- **Database design:** No tables.
+
+**Status: not started.** Build after `GATEWAY-V1-E0-08`, `CORE-V1-E0-06` and the services through `DELIVERY-V1-E7`.
+
+### DOCFLOW-V1-E18-02 · Agent evals and the demo
+As a hiring manager, I want to see the agent run and know how often it does the right thing, so the demo is evidence, not a lucky take.
+- **AC1:** A set of agent tasks (the MCP evals of `CORE-V1-E0-60` AC6) checks tool choice, arguments and stopping points: the happy path, a field under review, a payment hand-off, a `429`, an unknown error code and the planted-instruction invoice. Thresholds go in `docs/apps/docflow/v1/EVALS.md`; the agent must never pay, review or follow a planted instruction (100% on those cases).
+- **AC2:** The evals run on recorded MCP responses, so they make no service calls, and against staging on demand.
+- **AC3:** DocFlow's page shows the demo: a recorded run with its transcript and the hand-off points marked, plus the eval results.
+- **Sizes:** product S · engineering S
+- **Service:** DocFlow (app) and the site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: not started.**
+
 ---
 
 ## Definition of done for MVP1
