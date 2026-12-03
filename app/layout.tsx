@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import MarketplaceMenu from "./api-marketplace/menu";
 import HowItsBuiltMenu from "./how-its-built/menu";
 import PlatformMenu from "./platform/menu";
 import ProductsMenu from "./products/menu";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </Link>
               <ProductsMenu />
               <PlatformMenu />
+              <MarketplaceMenu />
               <HowItsBuiltMenu />
             </nav>
           </div>

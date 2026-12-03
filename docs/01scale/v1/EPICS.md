@@ -215,6 +215,19 @@ As a hiring manager, I want each metric to show how the product is actually doin
 
 Issue #376. Split from `01SCALE-V1-E0-27` AC3 on 1 Dec 2026 (Nikhil). **Status: not started.**
 
+### 01SCALE-V1-E0-58 · API Marketplace section
+As a hiring manager for platform and API marketplace roles, I want to see how Nikhil would package, price and launch a platform's capabilities as API products, so I can judge his marketplace and developer-platform thinking from working prototypes.
+- **AC1:** The header has a fifth item, **API Marketplace** ("APIs" below 768 px), with two levels: the generic page `/api-marketplace` (what goes into an API marketplace, in eight layers, and how to build one from zero to one), then two marketplaces under it.
+- **AC2:** `/api-marketplace/platform` lists the 01scale services and gateway as API products: job, buyers, endpoint count (from `app/apis/endpoints.ts`), MCP, how each evolves, and a draft meter marked as a draft for `01SCALE-V1-E0-28`. It says plainly that nothing is built yet.
+- **AC3:** `/api-marketplace/travel` is a worked example for lodging and cars: packages, a capability catalogue with fee models, a mock API playground (Autocomplete, Ranking, Deduplication / Auction, Pricing + Taxes) and a commercial model simulator (variable versus platform fee plus lower take rate, with the crossover), onboarding, ownership with capability teams, launch waves and P&L metrics. It is labelled an illustration: every name, price and response is made up, and no company's brand, API or data is used.
+- **AC4:** The pages work from 320 to 1920 px wide, in light and dark mode; the playground and simulator run in the browser with no network call.
+- **Sizes:** product M · engineering S
+- **Service:** Site (`apps/web`)
+- **API design:** No new endpoints; the travel endpoints are mocks in the browser.
+- **Database design:** No tables.
+
+**Status: built (3 Dec 2026), for Nikhil's review.** Code in `app/api-marketplace/`.
+
 ### 01SCALE-V1-E0-28 · Monetization section on every module page
 As a hiring manager, I want to see how each module would make money and what it costs to run, so I can judge the business thinking behind it.
 - **AC1:** Every service and app page has a **Monetization** section, after Metrics. It shows the **pricing model** (for example per document, per API call, per seat, with or without a free tier) and the price.
