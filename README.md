@@ -105,7 +105,7 @@ Story IDs read `EXTRACTION-V1-E3-02`: product, version, epic, story (rules: [Pla
 
 ## How it's built
 
-Built with Claude Code, from VS Code on a laptop and mostly from the Claude app on a phone.
+Built with Claude Code, on a laptop, a tablet and a phone.
 
 1. Write the story: acceptance criteria, the service that owns it, its API design and its database design. Each story is sized twice: once for the product phase (up to ready to develop) and once for engineering.
 2. Design the module with the project's Claude Code skills (`.claude/skills/`: API spec, data model, schema, user journeys, UI components, read me; an MCP tools skill is planned in `CORE-V1-E0-60`), which also publish its product page.

@@ -14,7 +14,7 @@ It ships in two phases:
 - **MVP2:** identity rebuilt by hand (passwordless + passkeys), multi-document, LLM-as-judge, web enrichment with chat correction, saved payment methods, and SMS + push notifications.
 
 ## Owner
-Nikhil is a platform & AI product leader (17+ years: identity, payments, integrations, AI) and is technical. He builds mostly from the Claude app on his phone, sometimes VS Code. Explain non-obvious technical choices briefly in PR descriptions, because he will be asked about them in interviews.
+Nikhil is a platform & AI product leader (17+ years: identity, payments, integrations, AI) and is technical. He builds with Claude Code on a laptop, a tablet and a phone; never describe him as building only or mostly from a phone. Explain non-obvious technical choices briefly in PR descriptions, because he will be asked about them in interviews.
 
 ## Where things live
 | Doc | Path |
