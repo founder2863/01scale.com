@@ -332,6 +332,19 @@
     },
     {
       "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "f21200b8-68e6-50cd-9a3c-a36baa017bc3",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
         "input": 0.03,
         "output": 1.6,
         "cache_read": 4.37,
@@ -5908,6 +5921,40 @@
       "cost_usd": 0.8296,
       "productShare": 0.5,
       "phaseNote": "raised the V2 judge's routing recall (product); removed the Target from field from the Metrics pages on a PR comment (engineering)"
+    },
+    {
+      "session": "f21200b8",
+      "n": 1,
+      "ts": "2026-12-05T13:17:12.342Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Docs correction: README, CLAUDE.md and the Expensive Mistakes tab no longer say the site is built mostly from a phone",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 765082,
+      "output_tokens": 1799,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "corrected README and CLAUDE.md (product); corrected a site page's text and recorded costs (engineering)"
+    },
+    {
+      "session": "f21200b8",
+      "n": 2,
+      "ts": "2026-12-05T13:20:46.366Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Recorded token costs and opened the pull request for the docs correction",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 342961,
+      "output_tokens": 573,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "corrected README and CLAUDE.md (product); corrected a site page's text and recorded costs (engineering)"
     },
     {
       "session": "dcdc5470",

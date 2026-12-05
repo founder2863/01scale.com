@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-05. 378 requests across 17 session(s). Total **$591.02** for 1,411.7 million tokens.
+Updated 2026-12-05. 380 requests across 18 session(s). Total **$591.02** for 1,412.8 million tokens.
 
 ## Per story
 
@@ -108,9 +108,9 @@ Updated 2026-12-05. 378 requests across 17 session(s). Total **$591.02** for 1,4
 | Planning documents | 2 | 1.35M | $0.72 |
 | Questions and explanations | 30 | 20.16M | $22.18 |
 | Product discovery | 17 | 7.28M | $15.87 |
-| Process | 69 | 206.04M | $65.13 |
+| Process | 71 | 207.15M | $65.13 |
 | Tool overhead (background calls) | 0 | 0.00M | $1.71 |
-| **Total** | **125** | **242.68M** | **$107.50** |
+| **Total** | **127** | **243.79M** | **$107.50** |
 
 ## By epic: Product and Engineering
 
@@ -147,8 +147,8 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 138.6M | — | — | $66.14 | — | 104.1M | — | — | $41.37 | — | $107.51 | — | $107.51 |
-| **Total** | 677.4M | $172.57 | $115.54 | $354.27 | $231.74 | 734.3M | $142.49 | $52.89 | $236.75 | $489.66 | $591.02 | $721.40 | $1,312.42 |
+| Pre-requisites | 139.1M | — | — | $66.14 | — | 104.7M | — | — | $41.37 | — | $107.51 | — | $107.51 |
+| **Total** | 677.9M | $172.57 | $115.54 | $354.27 | $231.74 | 734.9M | $142.49 | $52.89 | $236.75 | $489.66 | $591.02 | $721.40 | $1,312.42 |
 
 ## Totals
 
