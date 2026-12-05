@@ -146,7 +146,7 @@ export const mistakes: Mistake[] = [
         heading: "What happened",
         body: (
           <p>
-            I build in one long Claude Code conversation, from my phone, between other things. When I
+            I build in one long Claude Code conversation, between other things. When I
             came back after more than an hour, even a short question or a one-word change was expensive.
             It happened {m.reloads.requests} times.
           </p>
