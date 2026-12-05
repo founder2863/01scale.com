@@ -48,13 +48,13 @@ export const totalCost = {
     "01SCALE-V1-E8": "Total Cost pages on How It's Built"
   },
   "soFar": {
-    "tokensSpent": 592.76,
-    "tokensPending": 27,
-    "stories": 122,
-    "productDays": 372.0,
-    "devDays": 208.0,
-    "humanCost": 580000,
-    "storyTokenCost": 338.86,
+    "tokensSpent": 597.61,
+    "tokensPending": 28,
+    "stories": 123,
+    "productDays": 375.0,
+    "devDays": 216.0,
+    "humanCost": 591000,
+    "storyTokenCost": 355.21,
     "built": [
       {
         "id": "01SCALE-V1-E0-00",
@@ -426,6 +426,18 @@ export const totalCost = {
         "devDays": 1.0,
         "cost": 4000,
         "tokenCost": 4.39,
+        "basis": "two sizes"
+      },
+      {
+        "id": "01SCALE-V1-E0-58",
+        "title": "60-second intro video on Home",
+        "size": "product S · engineering M",
+        "issue": 378,
+        "epic": "01SCALE-V1-E0",
+        "productDays": 3.0,
+        "devDays": 8.0,
+        "cost": 11000,
+        "tokenCost": 16.35,
         "basis": "two sizes"
       },
       {
@@ -1524,27 +1536,27 @@ export const totalCost = {
   },
   "projected": {
     "without": {
-      "team": 1495000,
-      "days": 299,
-      "work": 947000,
-      "productDays": 438.0,
-      "devDays": 509.0,
+      "team": 1445000,
+      "days": 289,
+      "work": 936000,
+      "productDays": 435.0,
+      "devDays": 501.0,
       "productManagers": 2,
       "engineers": 3,
-      "total": 1495000
+      "total": 1445000
     },
     "with": {
       "team": 625000,
       "days": 125,
-      "work": 393250,
-      "productDays": 184.0,
-      "devDays": 209.25,
-      "tokens": 718.87,
-      "tokensProduct": 231.12,
-      "tokensEngineering": 487.75,
-      "total": 625719
+      "work": 388750,
+      "productDays": 182.75,
+      "devDays": 206.0,
+      "tokens": 724.31,
+      "tokensProduct": 228.51,
+      "tokensEngineering": 495.8,
+      "total": 625724
     },
-    "saved": 869281,
+    "saved": 819276,
     "tokenPrices": {
       "model": "claude-opus-5-5",
       "asOf": "2026-11-03",
@@ -1565,33 +1577,33 @@ export const totalCost = {
             "build": {
               "tokens": 989486,
               "outputTokens": 2949,
-              "usd": 0.3283
+              "usd": 0.3259
             },
             "rework": {
               "tokens": 422864,
               "outputTokens": 798,
-              "usd": 0.1312
+              "usd": 0.1302
             },
             "tokens": 1412350,
             "outputTokens": 3747,
-            "usd": 0.4595
+            "usd": 0.4561
           },
           "S": {
-            "stories": 49,
+            "stories": 50,
             "basis": "average",
             "build": {
-              "tokens": 2362598,
-              "outputTokens": 11516,
-              "usd": 0.8721
+              "tokens": 2346020,
+              "outputTokens": 11446,
+              "usd": 0.8607
             },
             "rework": {
-              "tokens": 1422334,
-              "outputTokens": 4672,
-              "usd": 0.4804
+              "tokens": 1460021,
+              "outputTokens": 4700,
+              "usd": 0.4878
             },
-            "tokens": 3784932,
-            "outputTokens": 16188,
-            "usd": 1.3525
+            "tokens": 3806041,
+            "outputTokens": 16146,
+            "usd": 1.3485
           },
           "M": {
             "stories": 13,
@@ -1599,16 +1611,16 @@ export const totalCost = {
             "build": {
               "tokens": 5658916,
               "outputTokens": 21820,
-              "usd": 1.9752
+              "usd": 1.9619
             },
             "rework": {
               "tokens": 3694748,
               "outputTokens": 10605,
-              "usd": 1.2178
+              "usd": 1.2091
             },
             "tokens": 9353664,
             "outputTokens": 32425,
-            "usd": 3.193
+            "usd": 3.171
           },
           "L": {
             "stories": 0,
@@ -1616,16 +1628,16 @@ export const totalCost = {
             "build": {
               "tokens": 10610468,
               "outputTokens": 40912,
-              "usd": 3.7035
+              "usd": 3.6786
             },
             "rework": {
               "tokens": 6927652,
               "outputTokens": 19884,
-              "usd": 2.2834
+              "usd": 2.2671
             },
             "tokens": 17538120,
             "outputTokens": 60796,
-            "usd": 5.9869
+            "usd": 5.9457
           }
         },
         "engineering": {
@@ -1635,16 +1647,16 @@ export const totalCost = {
             "build": {
               "tokens": 3815210,
               "outputTokens": 7816,
-              "usd": 1.1956
+              "usd": 1.1866
             },
             "rework": {
               "tokens": 2074234,
               "outputTokens": 3273,
-              "usd": 0.6308
+              "usd": 0.6259
             },
             "tokens": 5889444,
             "outputTokens": 11089,
-            "usd": 1.8264
+            "usd": 1.8125
           },
           "S": {
             "stories": 22,
@@ -1652,33 +1664,33 @@ export const totalCost = {
             "build": {
               "tokens": 7283766,
               "outputTokens": 20419,
-              "usd": 2.3911
+              "usd": 2.3739
             },
             "rework": {
               "tokens": 3032733,
               "outputTokens": 4993,
-              "usd": 0.9263
+              "usd": 0.9192
             },
             "tokens": 10316499,
             "outputTokens": 25412,
-            "usd": 3.3174
+            "usd": 3.2931
           },
           "M": {
-            "stories": 14,
+            "stories": 15,
             "basis": "average",
             "build": {
-              "tokens": 7339085,
-              "outputTokens": 34351,
-              "usd": 2.681
+              "tokens": 8123099,
+              "outputTokens": 36646,
+              "usd": 2.9212
             },
             "rework": {
-              "tokens": 5734581,
-              "outputTokens": 12956,
-              "usd": 1.821
+              "tokens": 6162322,
+              "outputTokens": 13937,
+              "usd": 1.9426
             },
-            "tokens": 13073666,
-            "outputTokens": 47307,
-            "usd": 4.502
+            "tokens": 14285421,
+            "outputTokens": 50583,
+            "usd": 4.8638
           },
           "L": {
             "stories": 1,
@@ -1686,7 +1698,7 @@ export const totalCost = {
             "build": {
               "tokens": 26201198,
               "outputTokens": 142225,
-              "usd": 9.9579
+              "usd": 9.8964
             },
             "rework": {
               "tokens": 0,
@@ -1695,7 +1707,7 @@ export const totalCost = {
             },
             "tokens": 26201198,
             "outputTokens": 142225,
-            "usd": 9.9579
+            "usd": 9.8964
           }
         }
       },
@@ -1712,13 +1724,13 @@ export const totalCost = {
       },
       "inputMix": {
         "input": 0.0001,
-        "cache_read": 0.9906,
-        "cache_write": 0.0093
+        "cache_read": 0.9909,
+        "cache_write": 0.009
       },
-      "inputMixTokens": 459017500,
+      "inputMixTokens": 423300000,
       "overhead": 0.25,
-      "projectedTokens": 2125901415,
-      "projected": 718.87
+      "projectedTokens": 2159056214,
+      "projected": 724.31
     },
     "tokensWhy": "Projected token cost when working with Claude Code (CORE-V1-E8-18 PR 3b, Nikhil, 30 Nov 2026): each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (build and rework, each ledger request by its own phase; the average, not the median, to estimate on the high side), priced at the published Claude API price list (docs/process/api-prices.json), plus 25% for questions and process (kept until CORE-V1-E8-17). A size with no done story yet is scaled from the next smaller size by its days (L from M). The human rates ($1,000 a day) are separate: they price the people, not the tokens.",
     "milestones": [
@@ -1726,9 +1738,9 @@ export const totalCost = {
         "name": "DocFlow is live in production",
         "without": {
           "name": "DocFlow is live in production",
-          "day": 288,
-          "month": 15,
-          "p50": 329,
+          "day": 278,
+          "month": 14,
+          "p50": 328,
           "p50Month": 17,
           "p90": 348,
           "p90Month": 18
@@ -1737,7 +1749,7 @@ export const totalCost = {
           "name": "DocFlow is live in production",
           "day": 109,
           "month": 6,
-          "p50": 152,
+          "p50": 150,
           "p50Month": 8,
           "p90": 164,
           "p90Month": 9
@@ -1750,24 +1762,24 @@ export const totalCost = {
         "name": "Foundation",
         "stories": 4,
         "without": 49000,
-        "with": 20031,
-        "tokens": 31.58
+        "with": 20034,
+        "tokens": 33.35
       },
       {
         "epic": "CORE-V1-E8",
         "name": "Total projected cost: a human team versus Claude Code",
         "stories": 9,
         "without": 80000,
-        "with": 33062,
-        "tokens": 61.05
+        "with": 33063,
+        "tokens": 61.65
       },
       {
         "epic": "GATEWAY-V1-E0",
         "name": "Foundation",
         "stories": 1,
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32
+        "with": 4508,
+        "tokens": 7.77
       },
       {
         "epic": "GATEWAY-V1-E1",
@@ -1775,15 +1787,15 @@ export const totalCost = {
         "stories": 1,
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72
+        "tokens": 4.69
       },
       {
         "epic": "SERVICEKIT-V1-E0",
         "name": "Foundation",
         "stories": 5,
         "without": 38000,
-        "with": 15784,
-        "tokens": 33.93
+        "with": 15785,
+        "tokens": 34.21
       },
       {
         "epic": "SVC-V1-E9",
@@ -1791,71 +1803,71 @@ export const totalCost = {
         "stories": 1,
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99
+        "tokens": 3.96
       },
       {
         "epic": "IDENTITY-V1-E1",
         "name": "Accounts with AWS Cognito",
         "stories": 9,
         "without": 57000,
-        "with": 24049,
-        "tokens": 48.95
+        "with": 24053,
+        "tokens": 50.6
       },
       {
         "epic": "UPLOAD-V1-E2",
         "name": "Document upload to S3",
         "stories": 5,
         "without": 31000,
-        "with": 13027,
-        "tokens": 27.11
+        "with": 13029,
+        "tokens": 27.92
       },
       {
         "epic": "EXTRACTION-V1-E0",
         "name": "Eval harness (Extraction)",
         "stories": 1,
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2
+        "with": 3757,
+        "tokens": 6.65
       },
       {
         "epic": "EXTRACTION-V1-E3",
         "name": "Extraction with Claude",
         "stories": 12,
         "without": 97000,
-        "with": 40334,
-        "tokens": 83.28
+        "with": 40337,
+        "tokens": 84.26
       },
       {
         "epic": "REVIEW-V1-E4",
         "name": "Human review of low-confidence fields",
         "stories": 6,
         "without": 36000,
-        "with": 15283,
-        "tokens": 32.4
+        "with": 15285,
+        "tokens": 33.18
       },
       {
         "epic": "PAYMENT-V1-E6",
         "name": "Payment",
         "stories": 6,
         "without": 36000,
-        "with": 15283,
-        "tokens": 32.4
+        "with": 15285,
+        "tokens": 33.18
       },
       {
         "epic": "DELIVERY-V1-E7",
         "name": "Success, download and email",
         "stories": 2,
         "without": 15000,
-        "with": 6262,
-        "tokens": 12.04
+        "with": 6263,
+        "tokens": 12.46
       },
       {
         "epic": "DOCFLOW-V1-E0",
         "name": "DocFlow app shell",
         "stories": 1,
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2
+        "with": 3757,
+        "tokens": 6.65
       },
       {
         "epic": "DOCFLOW-V1-E2",
@@ -1863,31 +1875,31 @@ export const totalCost = {
         "stories": 1,
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72
+        "tokens": 4.69
       },
       {
         "epic": "DOCFLOW-V1-E5",
         "name": "JSON review, metadata and CSV",
         "stories": 7,
         "without": 35000,
-        "with": 15037,
-        "tokens": 35.64
+        "with": 15038,
+        "tokens": 35.91
       },
       {
         "epic": "DOCFLOW-V1-E7",
         "name": "Success page and secure downloads",
         "stories": 2,
         "without": 13000,
-        "with": 5511,
-        "tokens": 10.92
+        "with": 5512,
+        "tokens": 11.34
       },
       {
         "epic": "DOCFLOW-V1-E9",
         "name": "Go-live and operations",
         "stories": 14,
         "without": 85000,
-        "with": 35564,
-        "tokens": 63.46
+        "with": 35568,
+        "tokens": 66.02
       },
       {
         "epic": "DOCFLOW-V1-E10",
@@ -1895,7 +1907,7 @@ export const totalCost = {
         "stories": 6,
         "without": 44000,
         "with": 18024,
-        "tokens": 23.92
+        "tokens": 23.75
       },
       {
         "epic": "DOCFLOW-V1-E11",
@@ -1903,15 +1915,15 @@ export const totalCost = {
         "stories": 4,
         "without": 40000,
         "with": 16272,
-        "tokens": 21.59
+        "tokens": 21.92
       },
       {
         "epic": "DOCFLOW-V1-E12",
         "name": "COO function enablement: operations and support",
         "stories": 7,
         "without": 39000,
-        "with": 16023,
-        "tokens": 22.06
+        "with": 16024,
+        "tokens": 22.45
       },
       {
         "epic": "DOCFLOW-V1-E13",
@@ -1919,7 +1931,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 14772,
-        "tokens": 21.19
+        "tokens": 21.07
       },
       {
         "epic": "DOCFLOW-V1-E14",
@@ -1927,7 +1939,7 @@ export const totalCost = {
         "stories": 6,
         "without": 36000,
         "with": 14772,
-        "tokens": 21.19
+        "tokens": 21.07
       },
       {
         "epic": "DOCFLOW-V1-E15",
@@ -1935,7 +1947,7 @@ export const totalCost = {
         "stories": 4,
         "without": 27000,
         "with": 11270,
-        "tokens": 20.07
+        "tokens": 19.94
       },
       {
         "epic": "DOCFLOW-V1-E16",
@@ -1943,15 +1955,15 @@ export const totalCost = {
         "stories": 1,
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99
+        "tokens": 3.96
       },
       {
         "epic": "01SCALE-V1-E0",
         "name": "01scale.com: the site, product pages and How It's Built",
-        "stories": 12,
-        "without": 100000,
-        "with": 41578,
-        "tokens": 78.95
+        "stories": 11,
+        "without": 89000,
+        "with": 37072,
+        "tokens": 71.66
       }
     ],
     "byStory": [
@@ -1963,23 +1975,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 11000,
         "with": 4508,
-        "tokens": 8.14,
+        "tokens": 8.08,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 4.15
+          "product": 3.96,
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -1995,23 +2007,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2027,10 +2039,10 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -2042,8 +2054,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2059,22 +2071,22 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 18000,
         "with": 7264,
-        "tokens": 14.14,
+        "tokens": 14.06,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 12.45
+          "engineering": 12.37
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 32751498,
-            "build": 12.45,
+            "build": 12.37,
             "rework": 0.0,
             "buildTokens": 32751498,
             "reworkTokens": 0
@@ -2091,23 +2103,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 11000,
         "with": 4508,
-        "tokens": 8.14,
+        "tokens": 8.08,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 4.15
+          "product": 3.96,
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2123,10 +2135,10 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -2138,8 +2150,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2155,23 +2167,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 9000,
         "with": 3756,
-        "tokens": 6.27,
+        "tokens": 6.22,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 2.28
+          "product": 3.96,
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2187,23 +2199,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 9000,
         "with": 3756,
-        "tokens": 6.27,
+        "tokens": 6.22,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 2.28
+          "product": 3.96,
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2219,23 +2231,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2251,23 +2263,23 @@ export const totalCost = {
         "epic": "01SCALE-V1-E0",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2282,58 +2294,26 @@ export const totalCost = {
         "issue": null,
         "epic": "01SCALE-V1-E0",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
-          }
-        },
-        "daysWithout": 11.0,
-        "daysWith": 4.5
-      },
-      {
-        "id": "01SCALE-V1-E0-58",
-        "title": "60-second intro video on Home",
-        "size": "product S · engineering M",
-        "issue": null,
-        "epic": "01SCALE-V1-E0",
-        "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
-        "tokensBySide": {
-          "product": 1.69,
-          "engineering": 5.63
-        },
-        "tokenDetail": {
-          "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
-          },
-          "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -2346,26 +2326,26 @@ export const totalCost = {
         "issue": 18,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -2378,26 +2358,26 @@ export const totalCost = {
         "issue": 102,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -2410,26 +2390,26 @@ export const totalCost = {
         "issue": 103,
         "epic": "CORE-V1-E0",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -2443,25 +2423,25 @@ export const totalCost = {
         "epic": "CORE-V1-E0",
         "without": 16000,
         "with": 6510,
-        "tokens": 9.62,
+        "tokens": 10.04,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 5.63
+          "product": 3.96,
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 16.0,
@@ -2475,23 +2455,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2507,23 +2487,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 11000,
         "with": 4508,
-        "tokens": 8.14,
+        "tokens": 8.08,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 4.15
+          "product": 3.96,
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2538,26 +2518,26 @@ export const totalCost = {
         "issue": 129,
         "epic": "CORE-V1-E8",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -2571,23 +2551,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2603,23 +2583,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2635,10 +2615,10 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 2000,
         "with": 1003,
-        "tokens": 2.85,
+        "tokens": 2.83,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
@@ -2650,8 +2630,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2667,23 +2647,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 18000,
         "with": 7262,
-        "tokens": 11.63,
+        "tokens": 11.55,
         "tokensBySide": {
-          "product": 7.48,
-          "engineering": 4.15
+          "product": 7.43,
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
             "tokens": 21922650,
-            "build": 4.63,
-            "rework": 2.85,
+            "build": 4.6,
+            "rework": 2.83,
             "buildTokens": 13263085,
             "reworkTokens": 8659565
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2699,23 +2679,23 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2731,25 +2711,25 @@ export const totalCost = {
         "epic": "CORE-V1-E8",
         "without": 16000,
         "with": 6510,
-        "tokens": 9.62,
+        "tokens": 10.04,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 5.63
+          "product": 3.96,
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 16.0,
@@ -2762,11 +2742,11 @@ export const totalCost = {
         "issue": 51,
         "epic": "DELIVERY-V1-E7",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -2777,11 +2757,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -2795,23 +2775,23 @@ export const totalCost = {
         "epic": "DELIVERY-V1-E7",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -2826,11 +2806,11 @@ export const totalCost = {
         "issue": 19,
         "epic": "DOCFLOW-V1-E0",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -2841,11 +2821,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -2859,23 +2839,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 9000,
         "with": 3756,
-        "tokens": 6.27,
+        "tokens": 6.22,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 2.28
+          "product": 3.96,
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -2891,16 +2871,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -2930,11 +2910,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -2955,16 +2935,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -2987,16 +2967,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3019,16 +2999,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E10",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3051,16 +3031,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3083,16 +3063,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3115,25 +3095,25 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 16000,
         "with": 6510,
-        "tokens": 9.62,
+        "tokens": 10.04,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 5.63
+          "product": 3.96,
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 16.0,
@@ -3147,16 +3127,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E11",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3186,11 +3166,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3218,11 +3198,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3250,11 +3230,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3282,11 +3262,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3307,16 +3287,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3339,16 +3319,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E12",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3370,26 +3350,26 @@ export const totalCost = {
         "issue": 245,
         "epic": "DOCFLOW-V1-E12",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -3403,16 +3383,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3435,16 +3415,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3467,16 +3447,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3506,11 +3486,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3538,11 +3518,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3563,23 +3543,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E13",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -3595,16 +3575,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3627,16 +3607,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3659,16 +3639,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3698,11 +3678,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3723,23 +3703,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E14",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -3762,11 +3742,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -3787,23 +3767,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 9000,
         "with": 3756,
-        "tokens": 6.27,
+        "tokens": 6.22,
         "tokensBySide": {
-          "product": 3.99,
-          "engineering": 2.28
+          "product": 3.96,
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -3819,23 +3799,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -3851,16 +3831,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3883,23 +3863,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E15",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -3915,16 +3895,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E16",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -3947,10 +3927,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E2",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -3962,8 +3942,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -3978,11 +3958,11 @@ export const totalCost = {
         "issue": 42,
         "epic": "DOCFLOW-V1-E5",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -3993,11 +3973,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4011,10 +3991,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4026,8 +4006,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4043,10 +4023,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4058,8 +4038,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4075,10 +4055,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4090,8 +4070,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4107,10 +4087,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4122,8 +4102,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4139,23 +4119,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4171,10 +4151,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E5",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4186,8 +4166,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4202,11 +4182,11 @@ export const totalCost = {
         "issue": 49,
         "epic": "DOCFLOW-V1-E7",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4217,11 +4197,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4235,10 +4215,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E7",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4250,8 +4230,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4267,16 +4247,16 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -4299,10 +4279,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3256,
-        "tokens": 5.63,
+        "tokens": 6.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4313,11 +4293,11 @@ export const totalCost = {
             "reworkTokens": 0
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 8.0,
@@ -4331,10 +4311,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 8000,
         "with": 3256,
-        "tokens": 5.63,
+        "tokens": 6.08,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4345,11 +4325,11 @@ export const totalCost = {
             "reworkTokens": 0
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 8.0,
@@ -4363,10 +4343,10 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 3000,
         "with": 1254,
-        "tokens": 4.15,
+        "tokens": 4.12,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4378,8 +4358,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4394,11 +4374,11 @@ export const totalCost = {
         "issue": 199,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4409,11 +4389,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4427,23 +4407,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -4458,11 +4438,11 @@ export const totalCost = {
         "issue": 201,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4473,11 +4453,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4491,23 +4471,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -4530,11 +4510,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -4555,23 +4535,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -4586,11 +4566,11 @@ export const totalCost = {
         "issue": 205,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4601,11 +4581,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4618,11 +4598,11 @@ export const totalCost = {
         "issue": 206,
         "epic": "DOCFLOW-V1-E9",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4633,11 +4613,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4651,23 +4631,23 @@ export const totalCost = {
         "epic": "DOCFLOW-V1-E9",
         "without": 4000,
         "with": 1754,
-        "tokens": 3.97,
+        "tokens": 3.95,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 2.28
+          "engineering": 2.26
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 7361805,
-            "build": 1.49,
-            "rework": 0.79,
+            "build": 1.48,
+            "rework": 0.78,
             "buildTokens": 4769012,
             "reworkTokens": 2592792
           }
@@ -4690,11 +4670,11 @@ export const totalCost = {
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 0,
@@ -4714,11 +4694,11 @@ export const totalCost = {
         "issue": 20,
         "epic": "EXTRACTION-V1-E0",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4729,11 +4709,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4746,11 +4726,11 @@ export const totalCost = {
         "issue": 33,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4761,11 +4741,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4779,10 +4759,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 16000,
         "with": 6513,
-        "tokens": 13.02,
+        "tokens": 12.94,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 12.45
+          "engineering": 12.37
         },
         "tokenDetail": {
           "product": {
@@ -4794,7 +4774,7 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 32751498,
-            "build": 12.45,
+            "build": 12.37,
             "rework": 0.0,
             "buildTokens": 32751498,
             "reworkTokens": 0
@@ -4810,11 +4790,11 @@ export const totalCost = {
         "issue": 35,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4825,11 +4805,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4842,11 +4822,11 @@ export const totalCost = {
         "issue": 36,
         "epic": "EXTRACTION-V1-E3",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -4857,11 +4837,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -4875,10 +4855,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4890,8 +4870,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4907,22 +4887,22 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 18000,
         "with": 7264,
-        "tokens": 14.14,
+        "tokens": 14.06,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 12.45
+          "engineering": 12.37
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 32751498,
-            "build": 12.45,
+            "build": 12.37,
             "rework": 0.0,
             "buildTokens": 32751498,
             "reworkTokens": 0
@@ -4939,10 +4919,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4954,8 +4934,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -4971,10 +4951,10 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -4986,8 +4966,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5003,23 +4983,23 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5035,23 +5015,23 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5067,23 +5047,23 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5099,23 +5079,23 @@ export const totalCost = {
         "epic": "EXTRACTION-V1-E3",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5130,26 +5110,26 @@ export const totalCost = {
         "issue": 21,
         "epic": "GATEWAY-V1-E0",
         "without": 11000,
-        "with": 4507,
-        "tokens": 7.32,
+        "with": 4508,
+        "tokens": 7.77,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 11.0,
@@ -5163,10 +5143,10 @@ export const totalCost = {
         "epic": "GATEWAY-V1-E1",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5178,8 +5158,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5195,10 +5175,10 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 3000,
         "with": 1254,
-        "tokens": 4.15,
+        "tokens": 4.12,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5210,8 +5190,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5226,11 +5206,11 @@ export const totalCost = {
         "issue": 23,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5241,11 +5221,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5258,11 +5238,11 @@ export const totalCost = {
         "issue": 24,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5273,11 +5253,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5291,10 +5271,10 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5306,8 +5286,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5322,11 +5302,11 @@ export const totalCost = {
         "issue": 26,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5337,11 +5317,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5355,10 +5335,10 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5370,8 +5350,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5386,11 +5366,11 @@ export const totalCost = {
         "issue": 54,
         "epic": "IDENTITY-V1-E1",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5401,11 +5381,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5419,10 +5399,10 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5434,8 +5414,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5451,23 +5431,23 @@ export const totalCost = {
         "epic": "IDENTITY-V1-E1",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5482,11 +5462,11 @@ export const totalCost = {
         "issue": 46,
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5497,11 +5477,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5514,11 +5494,11 @@ export const totalCost = {
         "issue": 47,
         "epic": "PAYMENT-V1-E6",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5529,11 +5509,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5547,10 +5527,10 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5562,8 +5542,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5579,10 +5559,10 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5594,8 +5574,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5611,10 +5591,10 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5626,8 +5606,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5643,23 +5623,23 @@ export const totalCost = {
         "epic": "PAYMENT-V1-E6",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5674,11 +5654,11 @@ export const totalCost = {
         "issue": 38,
         "epic": "REVIEW-V1-E4",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5689,11 +5669,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5706,11 +5686,11 @@ export const totalCost = {
         "issue": 39,
         "epic": "REVIEW-V1-E4",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5721,11 +5701,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5739,10 +5719,10 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5754,8 +5734,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5771,10 +5751,10 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5786,8 +5766,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5803,10 +5783,10 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5818,8 +5798,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5835,23 +5815,23 @@ export const totalCost = {
         "epic": "REVIEW-V1-E4",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5867,10 +5847,10 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5882,8 +5862,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5899,10 +5879,10 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5914,8 +5894,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5931,10 +5911,10 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 3000,
         "with": 1254,
-        "tokens": 4.15,
+        "tokens": 4.12,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -5946,8 +5926,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -5962,11 +5942,11 @@ export const totalCost = {
         "issue": 15,
         "epic": "SERVICEKIT-V1-E0",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -5977,11 +5957,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -5995,22 +5975,22 @@ export const totalCost = {
         "epic": "SERVICEKIT-V1-E0",
         "without": 18000,
         "with": 7264,
-        "tokens": 14.14,
+        "tokens": 14.06,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 12.45
+          "engineering": 12.37
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 32751498,
-            "build": 12.45,
+            "build": 12.37,
             "rework": 0.0,
             "buildTokens": 32751498,
             "reworkTokens": 0
@@ -6027,16 +6007,16 @@ export const totalCost = {
         "epic": "SVC-V1-E9",
         "without": 8000,
         "with": 3254,
-        "tokens": 3.99,
+        "tokens": 3.96,
         "tokensBySide": {
-          "product": 3.99,
+          "product": 3.96,
           "engineering": 0.0
         },
         "tokenDetail": {
           "product": {
             "tokens": 11692080,
-            "build": 2.47,
-            "rework": 1.52,
+            "build": 2.45,
+            "rework": 1.51,
             "buildTokens": 7073645,
             "reworkTokens": 4618435
           },
@@ -6059,10 +6039,10 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 3000,
         "with": 1254,
-        "tokens": 4.15,
+        "tokens": 4.12,
         "tokensBySide": {
           "product": 0.0,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -6074,8 +6054,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -6090,11 +6070,11 @@ export const totalCost = {
         "issue": 29,
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -6105,11 +6085,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -6123,10 +6103,10 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 4000,
         "with": 1755,
-        "tokens": 4.72,
+        "tokens": 4.69,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
@@ -6138,8 +6118,8 @@ export const totalCost = {
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -6154,11 +6134,11 @@ export const totalCost = {
         "issue": 31,
         "epic": "UPLOAD-V1-E2",
         "without": 9000,
-        "with": 3756,
-        "tokens": 6.2,
+        "with": 3757,
+        "tokens": 6.65,
         "tokensBySide": {
           "product": 0.57,
-          "engineering": 5.63
+          "engineering": 6.08
         },
         "tokenDetail": {
           "product": {
@@ -6169,11 +6149,11 @@ export const totalCost = {
             "reworkTokens": 528580
           },
           "engineering": {
-            "tokens": 16342082,
-            "build": 3.35,
-            "rework": 2.28,
-            "buildTokens": 9173856,
-            "reworkTokens": 7168226
+            "tokens": 17856776,
+            "build": 3.65,
+            "rework": 2.43,
+            "buildTokens": 10153874,
+            "reworkTokens": 7702902
           }
         },
         "daysWithout": 9.0,
@@ -6187,23 +6167,23 @@ export const totalCost = {
         "epic": "UPLOAD-V1-E2",
         "without": 6000,
         "with": 2506,
-        "tokens": 5.84,
+        "tokens": 5.81,
         "tokensBySide": {
           "product": 1.69,
-          "engineering": 4.15
+          "engineering": 4.12
         },
         "tokenDetail": {
           "product": {
-            "tokens": 4731165,
-            "build": 1.09,
-            "rework": 0.6,
-            "buildTokens": 2953248,
-            "reworkTokens": 1777918
+            "tokens": 4757551,
+            "build": 1.08,
+            "rework": 0.61,
+            "buildTokens": 2932525,
+            "reworkTokens": 1825026
           },
           "engineering": {
             "tokens": 12895624,
-            "build": 2.99,
-            "rework": 1.16,
+            "build": 2.97,
+            "rework": 1.15,
             "buildTokens": 9104708,
             "reworkTokens": 3790916
           }
@@ -6213,10 +6193,10 @@ export const totalCost = {
       }
     ],
     "byStoryTotal": {
-      "without": 947000,
-      "with": 393975,
-      "tokens": 718.87,
-      "stories": 133
+      "without": 936000,
+      "with": 389498,
+      "tokens": 724.31,
+      "stories": 132
     },
     "notPlanned": [
       {

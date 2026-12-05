@@ -345,13 +345,13 @@
     },
     {
       "by_kind_usd": {
-        "input": 0.04,
-        "output": 1.99,
-        "cache_read": 7.05,
-        "cache_write": 3.66
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
       },
-      "overhead_usd": 0.2471,
-      "tool_total_usd": 12.7365,
+      "overhead_usd": 0,
+      "tool_total_usd": 17.3394,
       "rates_usd_per_million": {
         "claude-opus-5-5": {
           "input": 4.0,
@@ -5969,7 +5969,7 @@
       ],
       "tokens": 374720,
       "output_tokens": 2201,
-      "cost_usd": 0.3722
+      "cost_usd": 0.4999
     },
     {
       "session": "dcdc5470",
@@ -5984,7 +5984,7 @@
       ],
       "tokens": 4352166,
       "output_tokens": 24063,
-      "cost_usd": 1.7175
+      "cost_usd": 1.9056
     },
     {
       "session": "dcdc5470",
@@ -5999,7 +5999,7 @@
       ],
       "tokens": 2477983,
       "output_tokens": 8262,
-      "cost_usd": 1.5094
+      "cost_usd": 1.8817
     },
     {
       "session": "dcdc5470",
@@ -6014,7 +6014,7 @@
       ],
       "tokens": 182122,
       "output_tokens": 1585,
-      "cost_usd": 0.128
+      "cost_usd": 0.1636
     },
     {
       "session": "dcdc5470",
@@ -6029,7 +6029,7 @@
       ],
       "tokens": 927770,
       "output_tokens": 3226,
-      "cost_usd": 0.2905,
+      "cost_usd": 0.2935,
       "productShare": 0.5,
       "phaseNote": "changed the narration line (product); re-recorded both videos (engineering)"
     },
@@ -6046,7 +6046,7 @@
       ],
       "tokens": 189888,
       "output_tokens": 1915,
-      "cost_usd": 0.0762
+      "cost_usd": 0.0849
     },
     {
       "session": "dcdc5470",
@@ -6061,7 +6061,7 @@
       ],
       "tokens": 190602,
       "output_tokens": 515,
-      "cost_usd": 0.0499
+      "cost_usd": 0.0456
     },
     {
       "session": "dcdc5470",
@@ -6076,7 +6076,7 @@
       ],
       "tokens": 778488,
       "output_tokens": 3371,
-      "cost_usd": 0.2726
+      "cost_usd": 0.2893
     },
     {
       "session": "dcdc5470",
@@ -6091,7 +6091,7 @@
       ],
       "tokens": 9366573,
       "output_tokens": 30412,
-      "cost_usd": 4.0007
+      "cost_usd": 4.5616
     },
     {
       "session": "dcdc5470",
@@ -6107,7 +6107,7 @@
       ],
       "tokens": 537701,
       "output_tokens": 4036,
-      "cost_usd": 0.1809
+      "cost_usd": 0.1896
     },
     {
       "session": "dcdc5470",
@@ -6122,7 +6122,7 @@
       ],
       "tokens": 267017,
       "output_tokens": 643,
-      "cost_usd": 0.0802
+      "cost_usd": 0.0794
     },
     {
       "session": "dcdc5470",
@@ -6137,7 +6137,7 @@
       ],
       "tokens": 267966,
       "output_tokens": 725,
-      "cost_usd": 0.0697
+      "cost_usd": 0.0635
     },
     {
       "session": "dcdc5470",
@@ -6152,7 +6152,7 @@
       ],
       "tokens": 538005,
       "output_tokens": 1560,
-      "cost_usd": 0.1424
+      "cost_usd": 0.1312
     },
     {
       "session": "dcdc5470",
@@ -6167,7 +6167,7 @@
       ],
       "tokens": 1638747,
       "output_tokens": 5038,
-      "cost_usd": 0.4694
+      "cost_usd": 0.4531
     },
     {
       "session": "dcdc5470",
@@ -6182,7 +6182,7 @@
       ],
       "tokens": 829910,
       "output_tokens": 1286,
-      "cost_usd": 0.2051
+      "cost_usd": 0.1809
     },
     {
       "session": "dcdc5470",
@@ -6197,7 +6197,7 @@
       ],
       "tokens": 2529044,
       "output_tokens": 3990,
-      "cost_usd": 0.6213
+      "cost_usd": 0.5457
     },
     {
       "session": "dcdc5470",
@@ -6212,7 +6212,7 @@
       ],
       "tokens": 1167762,
       "output_tokens": 1249,
-      "cost_usd": 0.3306
+      "cost_usd": 0.3175
     },
     {
       "session": "dcdc5470",
@@ -6227,7 +6227,7 @@
       ],
       "tokens": 2660680,
       "output_tokens": 2883,
-      "cost_usd": 0.6244
+      "cost_usd": 0.5307
     },
     {
       "session": "dcdc5470",
@@ -6242,7 +6242,7 @@
       ],
       "tokens": 1197225,
       "output_tokens": 1763,
-      "cost_usd": 0.2972
+      "cost_usd": 0.263
     },
     {
       "session": "dcdc5470",
@@ -6257,7 +6257,7 @@
       ],
       "tokens": 302998,
       "output_tokens": 1341,
-      "cost_usd": 0.0876
+      "cost_usd": 0.0849
     },
     {
       "session": "dcdc5470",
@@ -6270,9 +6270,54 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 3697823,
+      "tokens": 4973266,
       "output_tokens": 7047,
-      "cost_usd": 0.9636
+      "cost_usd": 1.2904
+    },
+    {
+      "session": "dcdc5470",
+      "n": 22,
+      "ts": "2026-12-05T15:41:33.717Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Explained that a Re-run repeats the old commit and how to start a new Intro video run",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 963345,
+      "output_tokens": 1055,
+      "cost_usd": 0.182
+    },
+    {
+      "session": "dcdc5470",
+      "n": 23,
+      "ts": "2026-12-05T17:26:05.631Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Checked the second recording: size guard worked; pages still in DejaVu Sans",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1293088,
+      "output_tokens": 2264,
+      "cost_usd": 3.3016
+    },
+    {
+      "session": "dcdc5470",
+      "n": 24,
+      "ts": "2026-12-05T17:31:29.388Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Made Inter the runner's default font for the pages, marked the story built and closed its issue with costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2639468,
+      "output_tokens": 7147,
+      "cost_usd": null
     }
   ]
 }
