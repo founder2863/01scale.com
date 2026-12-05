@@ -67,7 +67,8 @@
     "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table",
     "01SCALE-V1-E8-21": "01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections",
     "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
-    "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home"
+    "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home",
+    "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once"
   },
   "sessions": [
     {
@@ -351,7 +352,7 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
-      "tool_total_usd": 17.3394,
+      "tool_total_usd": 19.036,
       "rates_usd_per_million": {
         "claude-opus-5-5": {
           "input": 4.0,
@@ -5969,7 +5970,7 @@
       ],
       "tokens": 374720,
       "output_tokens": 2201,
-      "cost_usd": 0.4999
+      "cost_usd": 0.5078
     },
     {
       "session": "dcdc5470",
@@ -5984,7 +5985,7 @@
       ],
       "tokens": 4352166,
       "output_tokens": 24063,
-      "cost_usd": 1.9056
+      "cost_usd": 1.9359
     },
     {
       "session": "dcdc5470",
@@ -5999,7 +6000,7 @@
       ],
       "tokens": 2477983,
       "output_tokens": 8262,
-      "cost_usd": 1.8817
+      "cost_usd": 1.9117
     },
     {
       "session": "dcdc5470",
@@ -6014,7 +6015,7 @@
       ],
       "tokens": 182122,
       "output_tokens": 1585,
-      "cost_usd": 0.1636
+      "cost_usd": 0.1662
     },
     {
       "session": "dcdc5470",
@@ -6029,7 +6030,7 @@
       ],
       "tokens": 927770,
       "output_tokens": 3226,
-      "cost_usd": 0.2935,
+      "cost_usd": 0.2981,
       "productShare": 0.5,
       "phaseNote": "changed the narration line (product); re-recorded both videos (engineering)"
     },
@@ -6046,7 +6047,7 @@
       ],
       "tokens": 189888,
       "output_tokens": 1915,
-      "cost_usd": 0.0849
+      "cost_usd": 0.0863
     },
     {
       "session": "dcdc5470",
@@ -6061,7 +6062,7 @@
       ],
       "tokens": 190602,
       "output_tokens": 515,
-      "cost_usd": 0.0456
+      "cost_usd": 0.0464
     },
     {
       "session": "dcdc5470",
@@ -6076,7 +6077,10 @@
       ],
       "tokens": 778488,
       "output_tokens": 3371,
-      "cost_usd": 0.2893
+      "cost_usd": 0.2939,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "wrote the story: the Home player (needed anyway) and the recording and upload pipeline (the mistake)"
     },
     {
       "session": "dcdc5470",
@@ -6091,7 +6095,10 @@
       ],
       "tokens": 9366573,
       "output_tokens": 30412,
-      "cost_usd": 4.5616
+      "cost_usd": 4.6343,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "built the Home player, posters and story (needed anyway) and the recording script, upload script and GitHub Action (the mistake)"
     },
     {
       "session": "dcdc5470",
@@ -6107,7 +6114,8 @@
       ],
       "tokens": 537701,
       "output_tokens": 4036,
-      "cost_usd": 0.1896
+      "cost_usd": 0.1926,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6122,7 +6130,8 @@
       ],
       "tokens": 267017,
       "output_tokens": 643,
-      "cost_usd": 0.0794
+      "cost_usd": 0.0807,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6137,7 +6146,8 @@
       ],
       "tokens": 267966,
       "output_tokens": 725,
-      "cost_usd": 0.0635
+      "cost_usd": 0.0646,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6152,7 +6162,8 @@
       ],
       "tokens": 538005,
       "output_tokens": 1560,
-      "cost_usd": 0.1312
+      "cost_usd": 0.1333,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6167,7 +6178,7 @@
       ],
       "tokens": 1638747,
       "output_tokens": 5038,
-      "cost_usd": 0.4531
+      "cost_usd": 0.4603
     },
     {
       "session": "dcdc5470",
@@ -6182,7 +6193,7 @@
       ],
       "tokens": 829910,
       "output_tokens": 1286,
-      "cost_usd": 0.1809
+      "cost_usd": 0.1838
     },
     {
       "session": "dcdc5470",
@@ -6197,7 +6208,7 @@
       ],
       "tokens": 2529044,
       "output_tokens": 3990,
-      "cost_usd": 0.5457
+      "cost_usd": 0.5544
     },
     {
       "session": "dcdc5470",
@@ -6212,7 +6223,8 @@
       ],
       "tokens": 1167762,
       "output_tokens": 1249,
-      "cost_usd": 0.3175
+      "cost_usd": 0.3226,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6227,7 +6239,7 @@
       ],
       "tokens": 2660680,
       "output_tokens": 2883,
-      "cost_usd": 0.5307
+      "cost_usd": 0.5391
     },
     {
       "session": "dcdc5470",
@@ -6242,7 +6254,8 @@
       ],
       "tokens": 1197225,
       "output_tokens": 1763,
-      "cost_usd": 0.263
+      "cost_usd": 0.2672,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6257,7 +6270,8 @@
       ],
       "tokens": 302998,
       "output_tokens": 1341,
-      "cost_usd": 0.0849
+      "cost_usd": 0.0862,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6271,8 +6285,9 @@
         "claude-opus-5-5"
       ],
       "tokens": 4973266,
-      "output_tokens": 7047,
-      "cost_usd": 1.2904
+      "output_tokens": 12236,
+      "cost_usd": 1.311,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6287,7 +6302,8 @@
       ],
       "tokens": 963345,
       "output_tokens": 1055,
-      "cost_usd": 0.182
+      "cost_usd": 0.1849,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6296,13 +6312,14 @@
       "area": "01SCALE-V1-E0-58",
       "kind": "rework",
       "phase": "engineering",
-      "summary": "Checked the second recording: size guard worked; pages still in DejaVu Sans",
+      "summary": "Checked the second recording: size guard worked; pages still in DejaVu Sans (sent after a long break, so the whole conversation was reloaded)",
       "models": [
         "claude-opus-5-5"
       ],
       "tokens": 1293088,
       "output_tokens": 2264,
-      "cost_usd": 3.3016
+      "cost_usd": 3.3542,
+      "mistake": "pipeline-before-shipping"
     },
     {
       "session": "dcdc5470",
@@ -6315,8 +6332,28 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 2639468,
-      "output_tokens": 7147,
+      "tokens": 5678482,
+      "output_tokens": 12883,
+      "cost_usd": 1.4205,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "made Inter the runner's default font (the mistake) and marked the story built, closing its issue with costs (needed anyway)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 25,
+      "ts": "2026-12-05T23:07:38.527Z",
+      "area": "01SCALE-V1-E0-59",
+      "kind": "build",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "wrote the story and the article (product); built the article and the cost figure (engineering)",
+      "summary": "Wrote and built the Expensive Mistakes article on the intro video pipeline (story, issue, ledger tags, cost figure)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3185867,
+      "output_tokens": 9531,
       "cost_usd": null
     }
   ]

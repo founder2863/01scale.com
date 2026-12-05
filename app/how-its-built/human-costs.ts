@@ -25,16 +25,16 @@ export const humanCosts = {
     "productDays": 375,
     "engineeringDays": 216,
     "cost": 591000,
-    "tokenCost": 355.21,
+    "tokenCost": 356.89,
     "tbd": []
   },
   "projected": {
-    "stories": 282,
-    "personDays": 1695,
-    "productDays": 874,
-    "engineeringDays": 821,
-    "cost": 1695000,
-    "tokenCost": 434.1,
+    "stories": 283,
+    "personDays": 1699,
+    "productDays": 877,
+    "engineeringDays": 822,
+    "cost": 1699000,
+    "tokenCost": 435.78,
     "tbd": []
   },
   "excludedSoFar": {
@@ -742,12 +742,12 @@ export const humanCosts = {
       "epic": "01SCALE-V1-E0",
       "inScope": true,
       "projected": {
-        "stories": 43,
-        "personDays": 305,
-        "productDays": 152,
-        "engineeringDays": 153,
-        "cost": 305000,
-        "tokenCost": 112.19,
+        "stories": 44,
+        "personDays": 309,
+        "productDays": 155,
+        "engineeringDays": 154,
+        "cost": 309000,
+        "tokenCost": 113.87,
         "tbd": []
       },
       "soFar": {
@@ -756,7 +756,7 @@ export const humanCosts = {
         "productDays": 103,
         "engineeringDays": 113,
         "cost": 216000,
-        "tokenCost": 109.64,
+        "tokenCost": 111.32,
         "tbd": []
       }
     },
@@ -5455,7 +5455,24 @@ export const humanCosts = {
       "done": true,
       "issue": 378,
       "closed": "2026-12-05",
-      "tokenCost": 16.35,
+      "tokenCost": 18.03,
+      "tokenCostShared": false,
+      "tokenCostPending": false
+    },
+    {
+      "id": "01SCALE-V1-E0-59",
+      "title": "Expensive mistake: the agent built a pipeline before I shipped once",
+      "product": "01SCALE",
+      "epic": "01SCALE-V1-E0",
+      "size": "product S · engineering XS",
+      "personDays": 4,
+      "productDays": 3,
+      "engineeringDays": 1,
+      "cost": 4000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": null,
       "tokenCostShared": false,
       "tokenCostPending": true
     },
