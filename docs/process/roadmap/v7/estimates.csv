@@ -67,45 +67,45 @@ DOCFLOW-V1-E11-02,Positioning document,221,M,none,8 Business readiness,8.0,3.25,
 DOCFLOW-V1-E11-03,Joint marketing AI agent with partners,222,M,M,8 Business readiness,8.0,3.25,8.0,3.25,11-11,4-4
 DOCFLOW-V1-E11-04,Launch communications,244,M,none,8 Business readiness,8.0,3.25,0.0,0.0,9-9,4-4
 DOCFLOW-V1-E10-03,SKU setup,217,S,none,8 Business readiness,3.0,1.25,0.0,0.0,6-6,3-3
-DOCFLOW-V1-E10-05,Packaging of multiple products: bundles,219,M,none,8 Business readiness,8.0,3.25,0.0,0.0,7-7,3-3
-DOCFLOW-V1-E10-04,CPQ setup,218,M,none,8 Business readiness,8.0,3.25,0.0,0.0,8-8,3-3
+DOCFLOW-V1-E10-05,Packaging of multiple products: bundles,219,M,none,8 Business readiness,8.0,3.25,0.0,0.0,6-7,3-3
+DOCFLOW-V1-E10-04,CPQ setup,218,M,none,8 Business readiness,8.0,3.25,0.0,0.0,7-8,3-3
 DOCFLOW-V1-E10-01,Sales demo,215,M,XS,8 Business readiness,8.0,3.25,1.0,0.5,7-7,3-3
 DOCFLOW-V1-E10-02,Sales training,216,M,none,8 Business readiness,8.0,3.25,0.0,0.0,8-8,4-4
 DOCFLOW-V1-E10-06,Partner programme terms,243,M,none,8 Business readiness,8.0,3.25,0.0,0.0,11-11,5-5
 DOCFLOW-V1-E12-02,Issue categorization,224,S,none,8 Business readiness,3.0,1.25,0.0,0.0,12-12,4-4
-DOCFLOW-V1-E12-03,Issue escalation paths,225,S,none,8 Business readiness,3.0,1.25,0.0,0.0,13-13,4-4
-DOCFLOW-V1-E12-04,Issue resolution timelines,226,S,none,8 Business readiness,3.0,1.25,0.0,0.0,13-13,4-4
+DOCFLOW-V1-E12-03,Issue escalation paths,225,S,none,8 Business readiness,3.0,1.25,0.0,0.0,12-12,4-4
+DOCFLOW-V1-E12-04,Issue resolution timelines,226,S,none,8 Business readiness,3.0,1.25,0.0,0.0,12-12,4-4
 DOCFLOW-V1-E12-01,Support SOP,223,S,none,8 Business readiness,3.0,1.25,0.0,0.0,13-13,4-4
 DOCFLOW-V1-E12-06,"Release management: test, pilot, phase 1 and GA",228,M,none,8 Business readiness,8.0,3.25,0.0,0.0,7-7,3-3
-DOCFLOW-V1-E12-05,Support staff training,227,M,none,8 Business readiness,8.0,3.25,0.0,0.0,13-14,5-5
+DOCFLOW-V1-E12-05,Support staff training,227,M,none,8 Business readiness,8.0,3.25,0.0,0.0,13-13,5-5
 DOCFLOW-V1-E12-07,Product analytics,245,S,M,8 Business readiness,3.0,1.25,8.0,3.25,12-12,4-4
 01SCALE-V1-E0-57,Live values on the Metrics sections,,S,M,8 Business readiness,3.0,1.25,8.0,3.25,12-13,5-6
-DOCFLOW-V1-E13-01,P&L ownership and explanation,229,M,none,8 Business readiness,8.0,3.25,0.0,0.0,9-9,4-4
+DOCFLOW-V1-E13-01,P&L ownership and explanation,229,M,none,8 Business readiness,8.0,3.25,0.0,0.0,8-9,4-4
 DOCFLOW-V1-E13-03,Unit economics,231,M,none,8 Business readiness,8.0,3.25,0.0,0.0,9-9,4-4
-DOCFLOW-V1-E13-02,Profitability tracking,230,M,none,8 Business readiness,8.0,3.25,0.0,0.0,10-10,5-5
+DOCFLOW-V1-E13-02,Profitability tracking,230,M,none,8 Business readiness,8.0,3.25,0.0,0.0,9-10,5-5
 DOCFLOW-V1-E13-04,Margin: current versus future,232,S,none,8 Business readiness,3.0,1.25,0.0,0.0,10-10,4-4
 DOCFLOW-V1-E13-05,Margin improvement strategies,233,S,none,8 Business readiness,3.0,1.25,0.0,0.0,10-10,4-4
 DOCFLOW-V1-E13-06,Pricing page and billing operations,246,S,S,8 Business readiness,3.0,1.25,3.0,1.25,10-10,4-4
-DOCFLOW-V1-E16-01,"Customer contracts: terms of service, data processing agreement and order form",250,M,none,8 Business readiness,8.0,3.25,0.0,0.0,12-13,6-6
+DOCFLOW-V1-E16-01,"Customer contracts: terms of service, data processing agreement and order form",250,M,none,8 Business readiness,8.0,3.25,0.0,0.0,12-12,6-6
 DOCFLOW-V1-E14-01,Configuration team training,234,M,none,8 Business readiness,8.0,3.25,0.0,0.0,10-10,5-5
-DOCFLOW-V1-E14-02,Customer success team training,235,M,none,8 Business readiness,8.0,3.25,0.0,0.0,13-14,4-4
-DOCFLOW-V1-E14-03,Customer success documentation: internal and shareable,236,M,none,8 Business readiness,8.0,3.25,0.0,0.0,14-14,5-5
+DOCFLOW-V1-E14-02,Customer success team training,235,M,none,8 Business readiness,8.0,3.25,0.0,0.0,13-13,4-4
+DOCFLOW-V1-E14-03,Customer success documentation: internal and shareable,236,M,none,8 Business readiness,8.0,3.25,0.0,0.0,13-14,5-5
 DOCFLOW-V1-E14-04,Upsell opportunity training,237,S,none,8 Business readiness,3.0,1.25,0.0,0.0,14-14,4-4
-DOCFLOW-V1-E14-05,Customer onboarding and in-product help,247,S,S,8 Business readiness,3.0,1.25,3.0,1.25,15-15,5-5
+DOCFLOW-V1-E14-05,Customer onboarding and in-product help,247,S,S,8 Business readiness,3.0,1.25,3.0,1.25,14-14,5-5
 DOCFLOW-V1-E14-06,Voice of the customer,248,S,none,8 Business readiness,3.0,1.25,0.0,0.0,12-12,5-5
 DOCFLOW-V1-E15-01,Security testing strategy,238,M,XS,8 Business readiness,8.0,3.25,1.0,0.5,8-8,4-4
 DOCFLOW-V1-E15-02,Vulnerability identification and management,239,S,S,8 Business readiness,3.0,1.25,3.0,1.25,10-10,4-4
 DOCFLOW-V1-E15-03,Compliance review,240,M,none,8 Business readiness,8.0,3.25,0.0,0.0,9-9,4-4
-DOCFLOW-V1-E15-04,Responsible AI policy and AI disclosures,249,S,XS,8 Business readiness,3.0,1.25,1.0,0.5,11-11,5-5
+DOCFLOW-V1-E15-04,Responsible AI policy and AI disclosures,249,S,XS,8 Business readiness,3.0,1.25,1.0,0.5,10-10,5-5
 DOCFLOW-V1-E9-01,Go-live strategy and go/no-go checklist,195,M,none,9 Go-live,8.0,3.25,0.0,0.0,11-11,5-5
 DOCFLOW-V1-E9-02,"Production environments, domains and secrets",196,none,M,9 Go-live,0.0,0.0,8.0,3.25,5-5,3-3
 DOCFLOW-V1-E9-03,"Staging, release pipeline and rollback",197,none,M,9 Go-live,0.0,0.0,8.0,3.25,5-5,3-3
 DOCFLOW-V1-E9-04,Backups and a restore drill,198,none,S,9 Go-live,0.0,0.0,3.0,1.25,5-5,3-3
 DOCFLOW-V1-E9-05,Launch security and privacy review,199,XS,M,9 Go-live,1.0,0.5,8.0,3.25,11-11,6-6
-DOCFLOW-V1-E9-06,"Privacy policy, terms and cookie notice",200,S,XS,9 Go-live,3.0,1.25,1.0,0.5,12-12,6-6
+DOCFLOW-V1-E9-06,"Privacy policy, terms and cookie notice",200,S,XS,9 Go-live,3.0,1.25,1.0,0.5,11-11,6-6
 DOCFLOW-V1-E9-07,"Load, spend-cap and failure testing",201,XS,M,9 Go-live,1.0,0.5,8.0,3.25,11-11,6-6
 DOCFLOW-V1-E9-08,User acceptance testing with beta users,202,S,XS,9 Go-live,3.0,1.25,1.0,0.5,11-11,5-5
-DOCFLOW-V1-E9-09,Release documentation,203,S,none,9 Go-live,3.0,1.25,0.0,0.0,12-12,5-5
+DOCFLOW-V1-E9-09,Release documentation,203,S,none,9 Go-live,3.0,1.25,0.0,0.0,11-11,5-5
 DOCFLOW-V1-E9-10,Support documentation: playbook and runbooks,204,S,XS,9 Go-live,3.0,1.25,1.0,0.5,12-12,4-4
 DOCFLOW-V1-E9-11,Post-production testing,205,XS,M,9 Go-live,1.0,0.5,8.0,3.25,12-12,6-6
 DOCFLOW-V1-E9-12,Hypercare and incident response,206,XS,M,10 Live and supported,1.0,0.5,8.0,3.25,15-15,7-7
@@ -114,18 +114,17 @@ DOCFLOW-V1-E9-14,Post-launch review,208,S,none,10 Live and supported,3.0,1.25,0.
 CORE-V1-E0-25,Monitoring,102,S,M,Harden and show,3.0,1.25,8.0,3.25,12-12,3-3
 01SCALE-V1-E0-18,"A working journey on every module page (""Try it"")",95,S,L,Harden and show,3.0,1.25,15.0,6.0,12-13,6-6
 01SCALE-V1-E0-16,MCP section on every module page,86,XS,S,Harden and show,1.0,0.5,3.0,1.25,6-6,3-3
-01SCALE-V1-E0-58,60-second intro video on Home,,S,M,Harden and show,3.0,1.25,8.0,3.25,13-13,1-1
-EXTRACTION-V1-E3-10,"Spike: LLM extraction options (AWS, Claude, Microsoft)",190,S,S,Spikes,3.0,1.25,3.0,1.25,6-6,2-2
+EXTRACTION-V1-E3-10,"Spike: LLM extraction options (AWS, Claude, Microsoft)",190,S,S,Spikes,3.0,1.25,3.0,1.25,6-6,1-1
 PAYMENT-V1-E6-05,Spike: Stripe Billing APIs,191,XS,S,Spikes,1.0,0.5,3.0,1.25,2-2,1-1
 CORE-V1-E8-02,The cost model's assumptions,127,S,XS,Product management and cost tooling,3.0,1.25,1.0,0.5,4-4,1-1
 CORE-V1-E8-03,Effort for every story,128,M,S,Product management and cost tooling,8.0,3.25,3.0,1.25,6-6,2-2
 CORE-V1-E8-04,A dependency-aware timeline,129,S,M,Product management and cost tooling,3.0,1.25,8.0,3.25,13-13,4-4
 CORE-V1-E8-05,"The human team's cost, per story and in total",130,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,8-8,3-3
-CORE-V1-E8-06,The cost of building it with Claude Code and one product manager,131,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,5-5,2-2
+CORE-V1-E8-06,The cost of building it with Claude Code and one product manager,131,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,5-5,3-3
 CORE-V1-E8-07,The difference,132,XS,XS,Product management and cost tooling,1.0,0.5,1.0,0.5,8-8,4-4
 CORE-V1-E8-08,"Token estimate for every V1 story, and a story for every document",135,L,S,Product management and cost tooling,15.0,6.0,3.0,1.25,2-2,2-2
 CORE-V1-E8-17,Pre-requisite work as an epic with stories and a projection,258,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,6-6,2-2
-SVC-V1-E9-01,Go-live and business-readiness epics for SVC and AutoRep,261,M,none,Product management and cost tooling,8.0,3.25,0.0,0.0,12-12,5-5
+SVC-V1-E9-01,Go-live and business-readiness epics for SVC and AutoRep,261,M,none,Product management and cost tooling,8.0,3.25,0.0,0.0,13-13,5-5
 CORE-V1-E8-18,"Stories in two phases: product, then engineering",259,M,M,Product management and cost tooling,8.0,3.25,8.0,3.25,4-4,2-2
 EXTRACTION-V1-E3-09,A free daily quota for jobs a person starts,181,XS,S,Product extras,1.0,0.5,3.0,1.25,8-8,4-4
 PAYMENT-V1-E6-04,Refunds,92,XS,S,Product extras,1.0,0.5,3.0,1.25,11-11,4-4

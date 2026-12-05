@@ -552,7 +552,7 @@ As a hiring manager, I want a 60-second guided tour of the site on Home, so I ca
 - **Depends on:** Nikhil creates a Blob store in the Vercel project and adds `BLOB_READ_WRITE_TOKEN` as a GitHub Actions secret (one-off).
 - **Out of scope:** uploading to YouTube and LinkedIn (Nikhil does that by hand from the MP4), adaptive streaming, subtitle files.
 
-Issue #378. **Status: in progress (5 Dec 2026).** Story approved by Nikhil on 4 Dec 2026.
+Issue #378. **Status: built (5 Dec 2026).** Story approved by Nikhil on 4 Dec 2026. PRs #381 (recording, upload workflow, Home player), #383 (Inter on the runner, 6 MB guard, token check), #384 (first recording, live on Home) and the follow-up that makes Inter the runner's default font for the pages. A recording is replaced by running the **Intro video** workflow and merging its PR.
 
 ---
 

@@ -34,9 +34,27 @@ jobs:
           python-version: "3.12"
 
       # Inter: the site asks for the system font, and the runner has none of the usual ones, so without
-      # it every page and caption falls back to DejaVu Sans (first recording, 5 Dec 2026).
-      - name: Install ffmpeg and the Inter font
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match sans-serif
+      # it every page and caption falls back to DejaVu Sans (first recording, 5 Dec 2026). Installing it
+      # is not enough: DejaVu stays the default, so a fontconfig rule makes Inter the default sans-serif
+      # and system-ui, as in the sessions where the video was designed. The check fails the run otherwise.
+      - name: Install ffmpeg and the Inter font, and make Inter the default
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>
+            <alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-cache -f >/dev/null
+          for family in sans-serif system-ui Roboto; do
+            match=$(fc-match -f '%{family[0]}' "$family")
+            echo "$family -> $match"
+            [ "$match" = "Inter" ] || { echo "Inter is not the default for $family" >&2; exit 1; }
+          done
 
       - name: Install the site, then the recording tools (not dependencies of the site)
         run: |
