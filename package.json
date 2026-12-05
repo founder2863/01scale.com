@@ -20,7 +20,9 @@
     "roadmap:v7": "python3 scripts/site/roadmap_v7.py",
     "test:costs": "python3 -m pytest -q scripts/costs",
     "schema:check": "node scripts/site/check_schema.mjs",
-    "links:check": "python3 scripts/repo/check_links.py"
+    "links:check": "python3 scripts/repo/check_links.py",
+    "video": "bash scripts/video/make.sh",
+    "video:upload": "node scripts/video/upload.mjs"
   },
   "dependencies": {
     "@01scale/ui-core": "0.1.2",

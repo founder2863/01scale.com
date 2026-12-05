@@ -1,0 +1,83 @@
+# 01SCALE-V1-E0-58: records the 60-second intro video, uploads it to Vercel Blob and opens a PR
+# with the new URLs in app/home/intro-video.ts. Run it by hand (Actions → Intro video → Run workflow),
+# from the phone too, after the narration in scripts/video/script.json or the site changes.
+#
+# One-off setup: a Blob store in the Vercel project, its BLOB_READ_WRITE_TOKEN saved as a repository
+# secret, and "Allow GitHub Actions to create and approve pull requests" on in Settings → Actions.
+name: Intro video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: intro-video
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install the site, then the recording tools (not dependencies of the site)
+        run: |
+          npm ci
+          npm install --no-save playwright@1.63.0 @vercel/blob@2.9.0
+          npx playwright install --with-deps chromium
+          pip install kokoro-onnx==0.6.1 soundfile==0.14.0
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/01scale-video
+          key: kokoro-v1.0
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Record
+        run: npm run video
+
+      - name: Keep the MP4s for YouTube and LinkedIn
+        uses: actions/upload-artifact@v4
+        with:
+          name: intro-video
+          path: video-out/intro-*.mp4
+          retention-days: 30
+
+      - name: Upload to Vercel Blob
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run video:upload
+
+      - name: Open a PR with the new URLs and posters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="intro-video/$(date -u +%Y%m%d%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add app/home/intro-video.ts public/intro/poster-light.jpg public/intro/poster-dark.jpg
+          git commit -m "01SCALE-V1-E0-58: new intro video recording"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "01SCALE-V1-E0-58: new intro video recording" \
+            --body "Recorded by the Intro video workflow (run ${{ github.run_id }}). The MP4s are in Vercel Blob and attached to the run as an artifact. Merge to put this recording on Home."
