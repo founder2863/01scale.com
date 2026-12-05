@@ -1,6 +1,6 @@
 # 01SCALE-V1-E0-58: records the 60-second intro video, uploads it to Vercel Blob and opens a PR
 # with the new URLs in app/home/intro-video.ts. Run it by hand (Actions → Intro video → Run workflow),
-# from the phone too, after the narration in scripts/video/script.json or the site changes.
+# from any device (laptop, tablet or phone), after the narration in scripts/video/script.json or the site changes.
 #
 # One-off setup: a Blob store in the Vercel project, its BLOB_READ_WRITE_TOKEN saved as a repository
 # secret, and "Allow GitHub Actions to create and approve pull requests" on in Settings → Actions.
