@@ -34,7 +34,7 @@ export const humanCosts = {
     "productDays": 874,
     "engineeringDays": 821,
     "cost": 1695000,
-    "tokenCost": 426.79,
+    "tokenCost": 429.12,
     "tbd": []
   },
   "excludedSoFar": {
@@ -747,7 +747,7 @@ export const humanCosts = {
         "productDays": 152,
         "engineeringDays": 153,
         "cost": 305000,
-        "tokenCost": 104.88,
+        "tokenCost": 107.21,
         "tbd": []
       },
       "soFar": {
@@ -5455,7 +5455,7 @@ export const humanCosts = {
       "done": false,
       "issue": null,
       "closed": null,
-      "tokenCost": 9.04,
+      "tokenCost": 11.37,
       "tokenCostShared": false,
       "tokenCostPending": false
     },
