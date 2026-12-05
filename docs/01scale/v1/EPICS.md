@@ -554,6 +554,22 @@ As a hiring manager, I want a 60-second guided tour of the site on Home, so I ca
 
 Issue #378. **Status: built (5 Dec 2026).** Story approved by Nikhil on 4 Dec 2026. PRs #381 (recording, upload workflow, Home player), #383 (Inter on the runner, 6 MB guard, token check), #384 (first recording, live on Home) and the follow-up that makes Inter the runner's default font for the pages. A recording is replaced by running the **Intro video** workflow and merging its PR.
 
+### 01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once
+As a hiring manager, I want to read what it cost when Claude Code automated the intro video's publishing before the finished video had shipped once, so I can judge how Nikhil spots and corrects an agent's over-engineering (Nikhil's request, 5 Dec 2026).
+- **AC1:** The Expensive Mistakes tab has a sixth article in **In this project**, *The agent built a pipeline before I shipped once*, at `/how-its-built/expensive-mistakes/pipeline-before-shipping`, with the same four parts as the others (What happened, What it cost, Why it happened, What I do now), links to the evidence (PRs #381, #383, #384, #385, #386 and the workflow runs), and no longer than one A4 page (`01SCALE-V1-E0-46`).
+- **AC2:** It says plainly that the two finished MP4s existed and could have been uploaded to Vercel Blob by hand, with their URLs pasted into `app/home/intro-video.ts`; that Claude did not offer this and built the recording script, GitHub Action, secret and upload pipeline instead; and that Nikhil found the simple path only by asking why the video needed recording again.
+- **AC3:** Every figure comes from generated data, never typed into the page. The automation's token cost comes from `app/how-its-built/costs.ts` (`mistakes.pipelineBeforeShipping`), worked out by `npm run costs` from the ledger rows tagged `"mistake": "pipeline-before-shipping"`; a request that did both the video and the automation carries a `mistakeShare` and a note, like `productShare`. The video's own cost is the rest of `01SCALE-V1-E0-58`'s rows, and the human-team estimate comes from `npm run human-costs`.
+- **AC4:** "Why it happened" names the causes: automation built for later releases before the first one shipped; one plan offered as the only way, with no options; the agent's own network limits assumed to be Nikhil's; a new environment that rebuilt an approved artifact differently (the font, the size); and Nikhil not asking for the simplest path.
+- **AC5:** "What I do now": ask for the manual way to ship before approving a pipeline; ship by hand first and automate on the repeat; publish the approved artifact itself; separate the agent's limits from his own.
+- **AC6:** The cost line on its card and under its title shows the automation's tokens and cost, and what a human team would have cost, as in AC7 of `01SCALE-V1-E0-56`.
+- **AC7:** It works from 320 to 1920 pixels wide, in light and dark mode.
+- **Sizes:** product S · engineering XS
+- **Service:** Site (`apps/web`) and repository tooling (`scripts/costs/build_costs.py`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #387. **Status: in progress (5 Dec 2026).**
+
 ---
 
 ## E8 · Total Cost pages on How It's Built

@@ -418,6 +418,23 @@ def main():
                 "first": cost(build), "second": cost(second), "total": cost(both),
                 "tokens": sum(r["tokens"] or 0 for r in both), "pending": sum(1 for r in both if r["cost_usd"] is None)}
 
+    def pipeline_before_shipping():
+        """The intro video's publishing pipeline, built before the video had shipped once (article
+        01SCALE-V1-E0-59). The automation is every row tagged "mistake": "pipeline-before-shipping",
+        times its mistakeShare (0.5 when a request did both, as with productShare); the video is the rest
+        of 01SCALE-V1-E0-58. Measured cost only; requests not priced yet are counted in 'pending'."""
+        tag = "pipeline-before-shipping"
+        share = lambda r: (r.get("mistakeShare", 1) if r.get("mistake") == tag else 0)
+        tagged = [r for r in rows if r.get("mistake") == tag]
+        video = [r for r in rows if r["area"] == "01SCALE-V1-E0-58"]
+        auto_cost = sum((r["cost_usd"] or 0) * share(r) for r in tagged)
+        video_cost = sum((r["cost_usd"] or 0) * (1 - share(r)) for r in video)
+        return {"cost": money(auto_cost), "tokens": round(sum((r["tokens"] or 0) * share(r) for r in tagged)),
+                "requests": len(tagged),
+                "afterBreak": money(sum((r["cost_usd"] or 0) * share(r) for r in tagged if "after a long break" in r["summary"])),
+                "video": money(video_cost), "story": money(sum(r["cost_usd"] or 0 for r in video)),
+                "pending": sum(1 for r in tagged if r["cost_usd"] is None)}
+
     priced = [r for r in rows if r["cost_usd"] is not None]
     after_break = [r["cost_usd"] for r in priced if "after a long break" in r["summary"]]
     others = sorted(r["cost_usd"] for r in priced if "after a long break" not in r["summary"])
@@ -436,6 +453,7 @@ def main():
         },
         "mergedTooSoon": {"requests": len(late), "cost": money(sum(r["cost_usd"] or 0 for r in late))},
         "namedByPhase": renaming(),
+        "pipelineBeforeShipping": pipeline_before_shipping(),
     }
 
     # Product and Engineering, so far and projected (CORE-V1-E8-16).
