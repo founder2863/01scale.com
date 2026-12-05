@@ -570,6 +570,22 @@ As a hiring manager, I want to read what it cost when Claude Code automated the 
 
 Issue #387. **Status: in progress (5 Dec 2026).**
 
+### 01SCALE-V1-E0-60 · The tour page, a link to share the intro video
+As Nikhil, I want the 60-second intro video on a page of its own at a short address, so I can send hiring managers one link that opens straight to the video and shows a proper preview in LinkedIn, Slack and email (Nikhil's request, 5 Dec 2026).
+- **AC1 · Address:** the page is at `/tour` (01scale.com/tour). Nikhil chose `/tour` over `/60sectour` on 5 Dec 2026: it is easy to say and type, it follows the site's lower-case naming, and it stays right if the video's length changes. It is not added to the top navigation; Home's player stays where it is.
+- **AC2 · Same video, nothing new published:** the page plays the recording already live on Home, from the URLs in `app/home/intro-video.ts`, through the same player component (`app/home/intro-player.tsx`): poster first, nothing downloaded until play, no autoplay, dark recording in dark mode and light in light mode. Re-recording with the **Intro video** workflow updates Home and `/tour` together. No new upload, recording or workflow (the lesson of `01SCALE-V1-E0-59`).
+- **AC3 · Page:** a heading "01scale in 60 seconds", one line under it saying what the site is (the end card's wording: a platform and apps portfolio, API-first, with MCP, designed for humans and agents), the video as the main thing on the page, and under it two buttons: "Explore the products" (`/products`) and "See how it's built" (`/how-its-built`). The site's normal header and footer stay, so a visitor can go anywhere from it.
+- **AC4 · Link preview:** the page has its own title ("01scale in 60 seconds"), description and Open Graph and Twitter card metadata, with an image made from the video's light poster at 1200×630, so a pasted link shows the title, the line and the image. The absolute URLs use `https://www.01scale.com`.
+- **AC5 · Failure:** if Blob cannot be reached, the page still renders with the poster, the "Video unavailable" note and the two buttons. If no recording is set in `app/home/intro-video.ts`, the page shows the heading, the line and the buttons without a player.
+- **AC6 · Layout:** works from 320 to 1920 pixels wide, in light and dark mode, without pushing the page sideways; the video is as wide as the page allows on a phone and capped at a comfortable size on a wide screen.
+- **Sizes:** product S · engineering XS
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Out of scope:** a redirect from `/60sectour` (add one only if Nikhil asks), view counting, a transcript page, a separate share recording.
+
+**Status: story written (5 Dec 2026), awaiting Nikhil's approval.**
+
 ---
 
 ## E8 · Total Cost pages on How It's Built
