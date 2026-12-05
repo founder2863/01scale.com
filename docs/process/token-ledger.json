@@ -66,7 +66,8 @@
     "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
     "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table",
     "01SCALE-V1-E8-21": "01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections",
-    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics"
+    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
+    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel"
   },
   "sessions": [
     {
@@ -327,6 +328,19 @@
       "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0.546,
+      "rates_usd_per_million": {},
+      "id": "dd1bed9b-42c1-564d-993d-6db0689e494d",
       "splits": []
     }
   ],
@@ -5887,6 +5901,36 @@
       "cost_usd": 0.8296,
       "productShare": 0.5,
       "phaseNote": "raised the V2 judge's routing recall (product); removed the Target from field from the Metrics pages on a PR comment (engineering)"
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 1,
+      "ts": "2026-12-05T13:19:22.761Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Reviewed the eval plan against a list of 20 eval practices and recommended the gaps to close",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 327828,
+      "output_tokens": 2684,
+      "cost_usd": 0.546
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 2,
+      "ts": "2026-12-05T14:17:12.008Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the story and its issue, fixed the flywheel line and coverage list in EVALS.md, regenerated human costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1877781,
+      "output_tokens": 7055,
+      "cost_usd": null
     }
   ]
 }

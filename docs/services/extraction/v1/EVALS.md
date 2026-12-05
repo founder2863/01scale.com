@@ -4,24 +4,24 @@ Every LLM feature is measured against a fixed dataset with thresholds that block
 
 ## How evals run
 - **Command:** `npm run eval -- --set dev|holdout [--feature extract|judge|enrich|chat] [--record|--replay]`
-- **Reports:** written to `evals/reports/<date>-<feature>-<prompt-version>.md`, with a summary table and the 10 worst cases.
+- **Reports:** written to `evals/reports/<date>-<feature>-<prompt-version>.md`, with a summary table, the 10 worst cases, a count of failures by type, and the cases that newly fail or newly pass against the baseline (`EXTRACTION-V1-E0-61`).
 - **When:** on demand; on PRs labelled `evals`; required on any PR that changes a prompt, model ID, schema or the confidence formula.
-- **Gate:** a PR fails if any metric misses its threshold, or drops more than 2 points from the baseline saved in `evals/baseline.json`.
+- **Gate:** a PR fails if any metric misses its threshold, drops more than 2 points from the baseline saved in `evals/baseline.json`, or (on `holdout`) a field that passed in the baseline now fails and went straight through (`EXTRACTION-V1-E0-61`).
 - **Release rule:** tune on `dev`; the release decision uses `holdout`, which is never used for prompt tuning.
 - **Versioning:** each report records the model ID, prompt version, schema version and dataset version.
 
 ## Datasets
 | Set | Contents | Size |
 |---|---|---|
-| `invoices/dev` | Labelled invoices for tuning | 20 |
-| `invoices/holdout` | Labelled invoices for release decisions | 10 (grow to 30) |
+| `invoices/dev` | Labelled invoices for tuning | 20 (grow to 60, `EXTRACTION-V1-E0-61`) |
+| `invoices/holdout` | Labelled invoices for release decisions | 10 (grow to 40, `EXTRACTION-V1-E0-61`) |
 | `invoices/batches` | Batches of 3–10 invoices (MVP2) | 5 batches |
 | `enrichment` | Real public vendors with hand-verified metadata (MVP2) | 30 |
 | `chat` | Scripted correction instructions with expected diffs (MVP2) | 40 |
 
 **Sourcing:** synthetic invoices generated from templates (varied layouts, fonts, currencies) and public sample invoices with clear licences. Nothing in `evals/` comes from a user: the repository is public, and a user's data never leaves their account (Nikhil's decision on #41). Real users' corrections stay in Human Review's database (REVIEW-V1-E4-04); anything reported from them is an aggregate, never a value.
 
-**Coverage required in each invoice set:** clean digital PDF; scanned or photographed (skewed, low light); multi-page line items; no tax; multiple taxes; non-USD currency; handwritten notes; credit note (negative totals); missing invoice number; dense line items (>25 rows).
+**Coverage required in each invoice set:** clean digital PDF; scanned or photographed (skewed, low light); multi-page line items; no tax; multiple taxes; non-USD currency; handwritten notes; credit note (negative totals); missing invoice number; dense line items (>25 rows); from `EXTRACTION-V1-E0-61`: text that tries to instruct the model (it must not change the output), a blank or image-only page, a password-protected PDF (fails with a reason), a language other than English, and more than 5 pages.
 
 **Ground truth:** `<case>.json` in the invoice v1 schema, labelled by hand and checked by a second pass.
 
@@ -73,4 +73,4 @@ Dataset `rag`: questions written over the synthetic invoices, each with the pass
 - **Human correction rate:** per field, weekly. A rise of more than 5 points from the previous week triggers a review.
 - **Judge–human agreement:** from `/admin/quality`, weekly.
 - **Cost and latency:** per job, with alerts at 2× the threshold.
-- **Data flywheel:** approved corrections go into the `dev` set monthly; `holdout` is refreshed only with new, never-tuned cases.
+- **Data flywheel (patterns, never values; `EXTRACTION-V1-E0-61`):** each month the admin reads Human Review's aggregate missed flags (R4) and the correction rate per field, writes a one-line pattern for each recurring mistake (for example "due date wrong on two-column layouts") and adds a synthetic invoice with that pattern to `dev`. No value, document or correction from a user enters `evals/` (decision on #41). `holdout` gets only new synthetic cases that were never used for tuning.

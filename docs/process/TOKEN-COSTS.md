@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-01. 364 requests across 16 session(s). Total **$581.65** for 1,390.7 million tokens.
+Updated 2026-12-05. 366 requests across 17 session(s). Total **$582.19** for 1,392.9 million tokens.
 
 ## Per story
 
@@ -65,6 +65,7 @@ Updated 2026-12-01. 364 requests across 16 session(s). Total **$581.65** for 1,3
 | 01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table | 2 | 3.06M | $0.63 | $0.83 | $1.46 | 33% |
 | 01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections | 3 | 16.53M | $3.48 | $1.75 | $5.23 | 67% |
 | 01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics | 10 | 29.93M | $4.38 | $5.24 | $9.62 | 42% |
+| EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel | 2 | 2.21M | $0.55 | $0.00 | $0.55 (part pending) | 100% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
 | GATEWAY-V1-E0-08 · Gateway | 1 | 0.53M | $0.36 | $0.00 | $0.36 | 100% |
 | 01SCALE-V1-E0-14 · Market Outlook section on every module page | 2 | 2.36M | $0.52 | $0.00 | $0.52 | 100% |
@@ -97,7 +98,7 @@ Updated 2026-12-01. 364 requests across 16 session(s). Total **$581.65** for 1,3
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **374** | **1147.99M** | **$307.94** | **$166.53** | **$474.47** (part pending) | **67%** |
+| **Total** | **376** | **1150.19M** | **$308.49** | **$166.53** | **$475.02** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -125,7 +126,7 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | SVC-V1-E9 · Go-live and operations for developers | — | — | — | — | $3.73 | — | — | — | — | — | — | $3.73 | $3.73 |
 | IDENTITY-V1-E1 · Accounts with AWS Cognito | 21.6M | $10.70 | $25.53 | $36.22 | $5.67 | 8.7M | $2.49 | $0.00 | $2.49 | $42.76 | $38.71 | $48.43 | $87.14 |
 | UPLOAD-V1-E2 · Document upload to S3 | 33.5M | $5.01 | $2.23 | $7.24 | $3.39 | — | — | — | — | $23.42 | $7.24 | $26.81 | $34.05 |
-| EXTRACTION-V1-E0 · Eval harness (Extraction) | — | — | — | — | $0.57 | — | — | — | — | $5.59 | — | $6.16 | $6.16 |
+| EXTRACTION-V1-E0 · Eval harness (Extraction) | 2.2M | $0.55 | $0.00 | $0.55 | $0.57 | — | — | — | — | $5.59 | $0.55 | $6.16 | $6.71 |
 | EXTRACTION-V1-E3 · Extraction with Claude | 43.5M | $10.47 | $0.00 | $10.47 | $12.39 | 5.6M | $1.49 | $0.00 | $1.49 | $70.07 | $11.96 | $82.46 | $94.42 |
 | REVIEW-V1-E4 · Human review of low-confidence fields | 30.8M | $4.13 | $2.52 | $6.65 | $4.53 | 5.6M | $1.49 | $0.00 | $1.49 | $27.50 | $8.14 | $32.03 | $40.17 |
 | PAYMENT-V1-E6 · Payment | 9.7M | $1.51 | $8.01 | $9.52 | $4.53 | — | — | — | — | $27.50 | $9.52 | $32.03 | $41.55 |
@@ -147,11 +148,11 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
 | Pre-requisites | 138.6M | — | — | $65.95 | — | 104.1M | — | — | $41.23 | — | $107.18 | — | $107.18 |
-| **Total** | 675.2M | $171.80 | $115.27 | $353.03 | $220.96 | 715.5M | $136.15 | $51.24 | $228.61 | $476.69 | $581.64 | $697.65 | $1,279.29 |
+| **Total** | 677.4M | $172.35 | $115.27 | $353.58 | $220.96 | 715.5M | $136.15 | $51.24 | $228.61 | $476.69 | $582.19 | $697.65 | $1,279.84 |
 
 ## Totals
 
-- Build $307.94, rework $166.53, scaffolding $107.17.
+- Build $308.49, rework $166.53, scaffolding $107.17.
 - Token yield across stories (build ÷ build + rework): 67%.
 - 19 pending request(s) were never priced by the tool; estimated at about $17.10 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 55%.
