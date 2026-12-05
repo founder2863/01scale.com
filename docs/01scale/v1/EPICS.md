@@ -534,6 +534,26 @@ As a hiring manager, I want to read what renaming every story, document and issu
 
 **Status: built (#274), 28 Nov 2026,** after the second rename.
 
+### 01SCALE-V1-E0-58 · 60-second intro video on Home
+As a hiring manager, I want a 60-second guided tour of the site on Home, so I can understand what it is, who built it and how it is organised before choosing where to look (Nikhil's request, 4 Dec 2026).
+- **AC1 · Script:** the narration is the nine lines Nikhil approved on 4 Dec 2026, kept in one file, `scripts/video/script.json`. Changing a line means editing that file and re-recording, never editing the video by hand.
+- **AC2 · Recording:** one command, `npm run video`, records each scene from the real pages of a local build in a headless browser at 1920×1080, in light and in dark mode, with a synthetic voice (Kokoro, an open-source voice model run locally, so the script is not sent to any outside service) and burned-in captions, and writes two MP4s of about 60 seconds. Each scene shows the page its line is about. The end card reads "Platform & Apps Portfolio" with "API-first · MCP for agents · Designed for humans & agents" under it, and has no domain name.
+- **AC3 · Size:** each MP4 is encoded for the web at 1080p, 6 MB or less.
+- **AC4 · Storage:** the MP4s are stored in **Vercel Blob**, not in git. Each recording gets its own file name (for example `intro/v3-light.mp4`), so browsers and the CDN never serve an old cut. The repository keeps only the recording script, the narration, a small poster image per theme in `public/`, and the two Blob URLs in one file, `app/home/intro-video.ts`.
+- **AC5 · Upload without a laptop:** a GitHub Action run by hand (`workflow_dispatch`) records the video, uploads it to Blob with the `BLOB_READ_WRITE_TOKEN` secret and opens a PR that updates the URLs in `app/home/intro-video.ts`, so Nikhil can re-record from his phone by starting the Action and merging the PR. The token is never in the repository or a log.
+- **AC6 · Placement:** the player sits in the Home hero "Working prototypes, built hands-on", next to the text on desktop and under it on a phone, labelled "Watch the 60-second tour". It is not added to the top navigation.
+- **AC7 · Player:** it shows the poster and downloads nothing until someone presses play (`preload="none"`), never autoplays, uses the browser's native controls with sound on when played (captions are burned in, so it also works muted), plays the dark version in dark mode and the light one in light mode (`<source media="(prefers-color-scheme: dark)">`), and is reachable and playable by keyboard with a label for screen readers.
+- **AC8 · Failure:** if Blob cannot be reached, the hero still renders, with the poster and a plain "Video unavailable" note; nothing else on Home depends on the video. Until the first upload (no URLs in `app/home/intro-video.ts`), the player is not shown.
+- **AC9 · Layout:** works from 320 to 1920 pixels wide, in light and dark mode, without pushing the page sideways.
+- **Sizes:** product S · engineering M
+- **Service:** Site (`apps/web`), `scripts/video/`, GitHub Actions
+- **API design:** No endpoints.
+- **Database design:** No tables. Vercel Blob holds two public files per recording.
+- **Depends on:** Nikhil creates a Blob store in the Vercel project and adds `BLOB_READ_WRITE_TOKEN` as a GitHub Actions secret (one-off).
+- **Out of scope:** uploading to YouTube and LinkedIn (Nikhil does that by hand from the MP4), adaptive streaming, subtitle files.
+
+Issue #378. **Status: in progress (5 Dec 2026).** Story approved by Nikhil on 4 Dec 2026.
+
 ---
 
 ## E8 · Total Cost pages on How It's Built

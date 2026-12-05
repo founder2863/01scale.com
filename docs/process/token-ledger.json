@@ -66,7 +66,8 @@
     "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
     "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table",
     "01SCALE-V1-E8-21": "01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections",
-    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics"
+    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
+    "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home"
   },
   "sessions": [
     {
@@ -327,6 +328,26 @@
       "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.02,
+        "output": 0.91,
+        "cache_read": 2.12,
+        "cache_write": 1.74
+      },
+      "overhead_usd": -2.7883,
+      "tool_total_usd": 4.7812,
+      "rates_usd_per_million": {
+        "claude-opus-5-5": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "id": "dcdc5470-8163-5c15-9c5d-848e31241112",
       "splits": []
     }
   ],
@@ -5887,6 +5908,143 @@
       "cost_usd": 0.8296,
       "productShare": 0.5,
       "phaseNote": "raised the V2 judge's routing recall (product); removed the Target from field from the Metrics pages on a PR comment (engineering)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 1,
+      "ts": "2026-11-22T23:24:59.320Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Drafted the 60-second intro video script, scene by scene, for approval",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 374720,
+      "output_tokens": 2201,
+      "cost_usd": 0.3722
+    },
+    {
+      "session": "dcdc5470",
+      "n": 2,
+      "ts": "2026-11-22T23:43:31.138Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Recorded the intro video from the site in light and dark: voice, captions, frame-by-frame screens",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4352166,
+      "output_tokens": 24063,
+      "cost_usd": 1.7175
+    },
+    {
+      "session": "dcdc5470",
+      "n": 3,
+      "ts": "2026-12-04T19:49:48.051Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Re-recorded the video after the site changed (new How It's Built tabs, DocFlow overview); narration line 8 updated to match",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2477983,
+      "output_tokens": 8262,
+      "cost_usd": 1.5094
+    },
+    {
+      "session": "dcdc5470",
+      "n": 4,
+      "ts": "2026-12-04T20:44:00.269Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Revised the script on request: first name only, no domain name, new end card wording",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 182122,
+      "output_tokens": 1585,
+      "cost_usd": 0.128
+    },
+    {
+      "session": "dcdc5470",
+      "n": 5,
+      "ts": "2026-12-04T20:46:50.744Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "mixed",
+      "summary": "Changed one narration line on request and re-recorded both videos",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 927770,
+      "output_tokens": 3226,
+      "cost_usd": 0.2905,
+      "productShare": 0.5,
+      "phaseNote": "changed the narration line (product); re-recorded both videos (engineering)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 6,
+      "ts": "2026-12-04T20:54:55.341Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Recommended where the video goes on the site and compared YouTube with self-hosting",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 189888,
+      "output_tokens": 1915,
+      "cost_usd": 0.0762
+    },
+    {
+      "session": "dcdc5470",
+      "n": 7,
+      "ts": "2026-12-04T21:00:03.909Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Explained that the video is recorded once and stored, not rebuilt per visitor",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 190602,
+      "output_tokens": 515,
+      "cost_usd": 0.0499
+    },
+    {
+      "session": "dcdc5470",
+      "n": 8,
+      "ts": "2026-12-04T21:01:11.176Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote story 01SCALE-V1-E0-58 for the intro video on Home, with Vercel Blob storage",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 778488,
+      "output_tokens": 3371,
+      "cost_usd": 0.2726
+    },
+    {
+      "session": "dcdc5470",
+      "n": 9,
+      "ts": "2026-12-05T13:15:28.304Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Built 01SCALE-V1-E0-58: story and issue, recording scripts, Blob upload, GitHub Action, Home hero player; costs recorded",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 6304506,
+      "output_tokens": 23286,
+      "cost_usd": 3.1532
     }
   ]
 }

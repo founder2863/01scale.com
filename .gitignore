@@ -153,3 +153,6 @@ next-env.d.ts
 
 # Python
 __pycache__/
+
+# Intro video recordings (01SCALE-V1-E0-58): the MP4s live in Vercel Blob, not in git
+video-out/

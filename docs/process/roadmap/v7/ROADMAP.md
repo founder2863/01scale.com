@@ -58,7 +58,7 @@ Days are both phases of the stories still to do. Inside a wave the order follows
 
 | Track | Stories | Days | Value | When |
 |---|---|---|---|---|
-| Harden and show | CORE-V1-E0-25 Monitoring (P S · E M) → 01SCALE-V1-E0-18 A working journey on every module page ("Try it") (P S · E L) → 01SCALE-V1-E0-16 MCP section on every module page (P XS · E S) | 33 | Medium | Monitoring once the gateway is up; it feeds live health into the Metrics section. 01SCALE-V1-E0-18 closes when every module has Try it. v7: the MCP section (01SCALE-V1-E0-16) moved here from wave 0: it shows the MCP designs, so it waits for them. |
+| Harden and show | CORE-V1-E0-25 Monitoring (P S · E M) → 01SCALE-V1-E0-18 A working journey on every module page ("Try it") (P S · E L) → 01SCALE-V1-E0-16 MCP section on every module page (P XS · E S) → 01SCALE-V1-E0-58 60-second intro video on Home (P S · E M) | 44 | Medium | Monitoring once the gateway is up; it feeds live health into the Metrics section. 01SCALE-V1-E0-18 closes when every module has Try it. v7: the MCP section (01SCALE-V1-E0-16) moved here from wave 0: it shows the MCP designs, so it waits for them. The intro video (01SCALE-V1-E0-58, added 5 Dec 2026) needs nothing else: its recording is built, and it ships with the first Blob upload. |
 | Spikes | EXTRACTION-V1-E3-10 Spike: LLM extraction options (AWS, Claude, Microsoft) (P S · E S) → PAYMENT-V1-E6-05 Spike: Stripe Billing APIs (P XS · E S) | 10 | Medium | Nikhil (PR #189): engineers who would otherwise wait for the gateway in month 2 take spikes on the external services. Nothing waits on them, so the plan gives them to whoever is free; the LLM spike reports before the Claude extraction call (EXTRACTION-V1-E3-02) is built. |
 | Product management and cost tooling | CORE-V1-E8-02 The cost model's assumptions (P S · E XS) → CORE-V1-E8-03 Effort for every story (P M · E S) → CORE-V1-E8-04 A dependency-aware timeline (P S · E M) → CORE-V1-E8-05 The human team's cost, per story and in total (P S · E S) → CORE-V1-E8-06 The cost of building it with Claude Code and one product manager (P S · E S) → CORE-V1-E8-07 The difference (P XS · E XS) → CORE-V1-E8-08 Token estimate for every V1 story, and a story for every document (P L · E S) → CORE-V1-E8-17 Pre-requisite work as an epic with stories and a projection (P S · E S) → SVC-V1-E9-01 Go-live and business-readiness epics for SVC and AutoRep (P M · E none) → CORE-V1-E8-18 Stories in two phases: product, then engineering (P M · E M) | 88 | Medium | Nikhil on PR #253 (27 Nov 2026): this is foundation product management and roadmap work with scripts, so it is planned and priced in the total cost. A product manager owns it, with joint time with an engineer for the scripts. v7: the pre-requisites epic (CORE-V1-E8-17) and the SVC and AutoRep go-live epics (SVC-V1-E9-01) added; the stories built since v6 are in Done so far. |
 
@@ -89,6 +89,7 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 | 01SCALE-V1-E0-20 | — |
 | 01SCALE-V1-E0-51 | 01SCALE-V1-E0-20 |
 | 01SCALE-V1-E0-24 | 01SCALE-V1-E0-20 |
+| 01SCALE-V1-E0-58 | — |
 | 01SCALE-V1-E0-16 | 01SCALE-V1-E0-20, IDENTITY-V1-E1-17, UPLOAD-V1-E2-12, EXTRACTION-V1-E3-17, REVIEW-V1-E4-13, PAYMENT-V1-E6-12, DELIVERY-V1-E7-10, DOCFLOW-V1-E5-12 |
 | SERVICEKIT-V1-E0-01 | — |
 | SERVICEKIT-V1-E0-03 | — |

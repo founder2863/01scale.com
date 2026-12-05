@@ -1,0 +1,11 @@
+[
+ "This is my platform and apps portfolio: built API-first, with MCP for agents, and designed for humans and agents alike.",
+ "I'm Nick, a platform and AI product leader with seventeen years in fintech and regulated systems.",
+ "I built it to show my hands-on work with AI, not just describe it. Every page here was specified, designed and shipped with Claude Code.",
+ "The vision is a platform, not one product. Independent services sit behind one gateway, and apps are assembled from them.",
+ "At the bottom is Platform Core: the gateway, the service template, design system, agent access, audit and evals. Every service is built on these.",
+ "Above it are the services: Identity, Upload, LLM Extraction, Human Review, Payment and Delivery. Each one has its own API, MCP tools for agents, data and versions.",
+ "Apps sit on top. DocFlow, the first app, takes a document, has Claude extract the data, sends unsure fields to a person, and delivers the results. AutoRep and P2PFlow reuse the same services.",
+ "How It's Built shows the process openly: the roadmap, what each story cost in tokens, the total cost against a human team, and the mistakes I learned from.",
+ "API-first, agent-ready, built in the open. A platform and apps portfolio for humans and agents."
+]
