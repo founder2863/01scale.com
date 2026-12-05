@@ -332,13 +332,13 @@
     },
     {
       "by_kind_usd": {
-        "input": 0.02,
-        "output": 0.91,
-        "cache_read": 2.12,
-        "cache_write": 1.74
+        "input": 0.03,
+        "output": 1.6,
+        "cache_read": 4.37,
+        "cache_write": 3.38
       },
-      "overhead_usd": -2.7883,
-      "tool_total_usd": 4.7812,
+      "overhead_usd": 0.3344,
+      "tool_total_usd": 9.3716,
       "rates_usd_per_million": {
         "claude-opus-5-5": {
           "input": 4.0,
@@ -6042,9 +6042,85 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 6304506,
-      "output_tokens": 23286,
-      "cost_usd": 3.1532
+      "tokens": 9366573,
+      "output_tokens": 30412,
+      "cost_usd": 4.0007
+    },
+    {
+      "session": "dcdc5470",
+      "n": 10,
+      "ts": "2026-12-05T14:24:28.210Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Expanded the Vercel Blob and GitHub setup steps for the intro video upload",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "tokens": 537701,
+      "output_tokens": 4036,
+      "cost_usd": 0.1809
+    },
+    {
+      "session": "dcdc5470",
+      "n": 11,
+      "ts": "2026-12-05T14:27:19.647Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Advised which storage to create on the Vercel Storage page (Blob)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 267017,
+      "output_tokens": 643,
+      "cost_usd": 0.0802
+    },
+    {
+      "session": "dcdc5470",
+      "n": 12,
+      "ts": "2026-12-05T14:29:41.583Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Advised the Blob store settings: public access, region, read-write token",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 267966,
+      "output_tokens": 725,
+      "cost_usd": 0.0697
+    },
+    {
+      "session": "dcdc5470",
+      "n": 13,
+      "ts": "2026-12-05T14:37:00.376Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Explained running the Intro video workflow and why it needs to be on main first",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 538005,
+      "output_tokens": 1560,
+      "cost_usd": 0.1424
+    },
+    {
+      "session": "dcdc5470",
+      "n": 14,
+      "ts": "2026-12-05T14:38:32.669Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Opened the PR for 01SCALE-V1-E0-58 and recorded token costs again",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 541376,
+      "output_tokens": 1800,
+      "cost_usd": 0.1471
     }
   ]
 }
