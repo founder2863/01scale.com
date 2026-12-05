@@ -13,8 +13,20 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const work = process.env.VIDEO_WORK || path.join(root, "video-out");
-if (!process.env.BLOB_READ_WRITE_TOKEN) {
-  console.error("BLOB_READ_WRITE_TOKEN is not set: add it as a GitHub Actions secret (story 01SCALE-V1-E0-58).");
+// The secret must be the token alone: one line starting with vercel_blob_rw_. A pasted .env line or
+// the store's webhook public key (several lines) fails here with a plain message, never printing it.
+const token = (process.env.BLOB_READ_WRITE_TOKEN || "").trim();
+const problem = !token
+  ? "is not set: add it as a GitHub Actions secret"
+  : /\s/.test(token)
+    ? "has more than one line or contains spaces: save only the token's value"
+    : token.startsWith("BLOB_READ_WRITE_TOKEN=") || /^["']/.test(token)
+      ? "includes the variable name or quotes: save only the value after BLOB_READ_WRITE_TOKEN="
+      : !token.startsWith("vercel_blob_rw_")
+        ? "is not a Blob read-write token (it should start with vercel_blob_rw_; BLOB_WEBHOOK_PUBLIC_KEY is a different value)"
+        : "";
+if (problem) {
+  console.error(`BLOB_READ_WRITE_TOKEN ${problem} (story 01SCALE-V1-E0-58).`);
   process.exit(1);
 }
 
@@ -27,6 +39,7 @@ for (const theme of ["light", "dark"]) {
     contentType: "video/mp4",
     addRandomSuffix: false,
     cacheControlMaxAge: 31536000, // a recording never changes under its name
+    token,
   });
   urls[theme] = blob.url;
   console.log(`${theme}: ${blob.url} (${(body.length / 1e6).toFixed(1)} MB)`);

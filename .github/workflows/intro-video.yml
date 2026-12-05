@@ -33,8 +33,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ffmpeg
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      # Inter: the site asks for the system font, and the runner has none of the usual ones, so without
+      # it every page and caption falls back to DejaVu Sans (first recording, 5 Dec 2026).
+      - name: Install ffmpeg and the Inter font
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match sans-serif
 
       - name: Install the site, then the recording tools (not dependencies of the site)
         run: |

@@ -345,13 +345,13 @@
     },
     {
       "by_kind_usd": {
-        "input": 0.03,
-        "output": 1.6,
-        "cache_read": 4.37,
-        "cache_write": 3.38
+        "input": 0.04,
+        "output": 1.99,
+        "cache_read": 7.05,
+        "cache_write": 3.66
       },
-      "overhead_usd": 0.3344,
-      "tool_total_usd": 9.3716,
+      "overhead_usd": 0.2471,
+      "tool_total_usd": 12.7365,
       "rates_usd_per_million": {
         "claude-opus-5-5": {
           "input": 4.0,
@@ -6165,9 +6165,114 @@
       "models": [
         "claude-opus-5-5"
       ],
-      "tokens": 541376,
-      "output_tokens": 1800,
-      "cost_usd": 0.1471
+      "tokens": 1638747,
+      "output_tokens": 5038,
+      "cost_usd": 0.4694
+    },
+    {
+      "session": "dcdc5470",
+      "n": 15,
+      "ts": "2026-12-05T14:46:03.652Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Explained the token-cost merge conflict on the intro video PR and proposed a resolution",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 829910,
+      "output_tokens": 1286,
+      "cost_usd": 0.2051
+    },
+    {
+      "session": "dcdc5470",
+      "n": 16,
+      "ts": "2026-12-05T14:53:27.490Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Resolved the token-cost merge conflict: kept both sessions' ledger rows and regenerated the cost files",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2529044,
+      "output_tokens": 3990,
+      "cost_usd": 0.6213
+    },
+    {
+      "session": "dcdc5470",
+      "n": 17,
+      "ts": "2026-12-05T15:03:10.964Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Followed the first Intro video workflow run",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1167762,
+      "output_tokens": 1249,
+      "cost_usd": 0.3306
+    },
+    {
+      "session": "dcdc5470",
+      "n": 18,
+      "ts": "2026-12-05T15:04:14.804Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Reworded AC5 and the workflow comment to any device, after the CLAUDE.md change in PR #379",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2660680,
+      "output_tokens": 2883,
+      "cost_usd": 0.6244
+    },
+    {
+      "session": "dcdc5470",
+      "n": 19,
+      "ts": "2026-12-05T15:06:11.691Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Explained why the video needs a GitHub Action to reach the site",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1197225,
+      "output_tokens": 1763,
+      "cost_usd": 0.2972
+    },
+    {
+      "session": "dcdc5470",
+      "n": 20,
+      "ts": "2026-12-05T15:15:22.950Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Diagnosed the failed upload (secret held the webhook key, not the token) and explained how to get the token",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 302998,
+      "output_tokens": 1341,
+      "cost_usd": 0.0876
+    },
+    {
+      "session": "dcdc5470",
+      "n": 21,
+      "ts": "2026-12-05T15:30:06.078Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Fixed the workflow after its first run: Inter font on the runner, 6 MB size guard, token check; costs recorded",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3697823,
+      "output_tokens": 7047,
+      "cost_usd": 0.9636
     }
   ]
 }

@@ -47,11 +47,19 @@ node scripts/video/render.js dark
 wait $LIGHT
 
 echo "4/5 Encode"
-# Mostly still screens of text: CRF 27 with a long keyframe interval keeps each file near 5 MB at 1080p.
+# Mostly still screens of text: CRF 27 with a long keyframe interval keeps each file near 5.5 MB at 1080p.
+# AC3 caps each file at 6 MB, so a recording over it is encoded again one step smaller (up to CRF 31).
+MAX_BYTES=6000000
 for theme in light dark; do
-  ffmpeg -y -v error -f concat -safe 0 -i "$VIDEO_WORK/frames-$theme.txt" -i "$VIDEO_WORK/voice.wav" \
-    -vf "fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 27 -tune stillimage -g 300 \
-    -c:a aac -b:a 96k -shortest -movflags +faststart "$VIDEO_WORK/intro-$theme.mp4"
+  for crf in 27 28 29 30 31; do
+    ffmpeg -y -v error -f concat -safe 0 -i "$VIDEO_WORK/frames-$theme.txt" -i "$VIDEO_WORK/voice.wav" \
+      -vf "fps=30,format=yuv420p" -c:v libx264 -preset slow -crf "$crf" -tune stillimage -g 300 \
+      -c:a aac -b:a 96k -shortest -movflags +faststart "$VIDEO_WORK/intro-$theme.mp4"
+    size=$(stat -c %s "$VIDEO_WORK/intro-$theme.mp4")
+    echo "  $theme: CRF $crf, $size bytes"
+    [ "$size" -le "$MAX_BYTES" ] && break
+  done
+  if [ "$size" -gt "$MAX_BYTES" ]; then echo "intro-$theme.mp4 is over 6 MB even at CRF 31" >&2; exit 1; fi
 done
 
 echo "5/5 Posters (the end card)"
