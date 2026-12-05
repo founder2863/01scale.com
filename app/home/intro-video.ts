@@ -2,9 +2,9 @@
 // scripts/video/upload.mjs writes the URLs here after each recording (the "Intro video" GitHub
 // Action opens a PR with them). Until the first upload the URLs are empty and Home shows no player.
 export const introVideo = {
-  recorded: "",
-  light: "",
-  dark: "",
+  recorded: "202612051528",
+  light: "https://yvedqmhzvg8cdcfc.public.blob.vercel-storage.com/intro/202612051528-light.mp4",
+  dark: "https://yvedqmhzvg8cdcfc.public.blob.vercel-storage.com/intro/202612051528-dark.mp4",
   posterLight: "/intro/poster-light.jpg",
   posterDark: "/intro/poster-dark.jpg",
 };
