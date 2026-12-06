@@ -568,7 +568,7 @@ As a hiring manager, I want to read what it cost when Claude Code automated the 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #387. **Status: in progress (5 Dec 2026).**
+Issue #387. **Status: built (6 Dec 2026).** PR #388.
 
 ### 01SCALE-V1-E0-60 · The tour page, a link to share the intro video
 **Persona: the hiring manager.** A VP, director or head of product hiring a platform product leader (platform, APIs, identity, payments, AI). They get the link from Nick in an email or a LinkedIn message, often open it on a phone between meetings, and give it a minute or two to decide whether a call is worth their time. They have seen many portfolios of slides and screenshots; they have not met Nick.
@@ -595,7 +595,7 @@ As a hiring manager, I want one link that opens straight to a 60-second tour of 
 - **Database design:** No tables.
 - **Out of scope:** view counting, a transcript page, a separate share recording, a version of the video for each role.
 
-**Status: story written (5 Dec 2026), awaiting Nikhil's approval.**
+Issue #389. **Status: in progress (6 Dec 2026).** Story approved by Nikhil on 6 Dec 2026.
 
 ---
 
