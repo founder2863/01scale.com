@@ -568,7 +568,34 @@ As a hiring manager, I want to read what it cost when Claude Code automated the 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #387. **Status: in progress (5 Dec 2026).**
+Issue #387. **Status: built (6 Dec 2026).** PR #388.
+
+### 01SCALE-V1-E0-60 · The tour page, a link to share the intro video
+**Persona: the hiring manager.** A VP, director or head of product hiring a platform product leader (platform, APIs, identity, payments, AI). They get the link from Nick in an email or a LinkedIn message, often open it on a phone between meetings, and give it a minute or two to decide whether a call is worth their time. They have seen many portfolios of slides and screenshots; they have not met Nick.
+
+As a hiring manager, I want one link that opens straight to a 60-second tour of Nick's work, with a clear way to go deeper or get in touch, so I can judge in a couple of minutes whether he can lead a platform and builds with AI himself, and decide whether to talk to him (Nikhil's request, 5 Dec 2026).
+
+**What the hiring manager wants to see, and where the page answers it:**
+1. **Who Nick is and at what level** (a platform and AI product leader, 17+ years, fintech and regulated systems): the video's opening lines.
+2. **Proof he builds, not only describes:** working prototypes on a live site, shown in the video and one click away in **Explore the products**.
+3. **Platform thinking:** independent services reused by several apps, API-first, MCP for agents, designed for humans and agents: the video's middle lines and **See the platform architecture**.
+4. **How he works with AI, with judgment:** how the site is built with Claude Code, what it costs in tokens and the mistakes he records openly: **See how it's built**.
+5. **A next step without friction:** **Message me on LinkedIn**, the same contact as on Home.
+6. **Respect for their time:** the video plays at once, with no sign-up, no cookie wall and no autoplay with sound; it works muted (captions) and on a phone.
+
+- **AC1 · Address:** the page is at `/tour` (01scale.com/tour). Nikhil chose `/tour` on 5 Dec 2026: it is easy to say and type, it follows the site's lower-case naming, and it stays right if the video's length changes. It is not added to the top navigation; Home's player stays where it is.
+- **AC2 · Same video, nothing new published:** the page plays the recording already live on Home, from the URLs in `app/home/intro-video.ts`, through the same player component (`app/home/intro-player.tsx`): poster first, nothing downloaded until play, no autoplay, dark recording in dark mode and light in light mode. Re-recording with the **Intro video** workflow updates Home and `/tour` together. No new upload, recording or workflow (the lesson of `01SCALE-V1-E0-59`).
+- **AC3 · Page, in the order the hiring manager needs it:** a heading "01scale in 60 seconds"; one line under it in the end card's words (a platform and apps portfolio, API-first, with MCP, designed for humans and agents); the video, the first thing a phone shows without scrolling; then three links to go deeper, **Explore the products** (`/products`), **See the platform architecture** (`/platform/architecture`) and **See how it's built** (`/how-its-built`); then **Message me on LinkedIn**, reusing `contact` from `app/home/profile.ts`. The site's normal header and footer stay, so they can go anywhere from it.
+- **AC4 · Link preview:** the page has its own title ("01scale in 60 seconds"), description and Open Graph and Twitter card metadata, with an image made from the video's light poster at 1200×630, so a link pasted into email, LinkedIn or Slack shows the title, the line and the image. The absolute URLs use `https://www.01scale.com`.
+- **AC5 · Failure:** if Blob cannot be reached, the page still renders with the poster, the "Video unavailable" note, the links and the contact button. If no recording is set in `app/home/intro-video.ts`, the page shows the heading, the line, the links and the contact button without a player.
+- **AC6 · Layout:** works from 320 to 1920 pixels wide, in light and dark mode, without pushing the page sideways; the video is as wide as the page allows on a phone and capped at a comfortable size on a wide screen.
+- **Sizes:** product S · engineering XS
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Out of scope:** view counting, a transcript page, a separate share recording, a version of the video for each role.
+
+Issue #389. **Status: in progress (6 Dec 2026).** Story approved by Nikhil on 6 Dec 2026.
 
 ---
 

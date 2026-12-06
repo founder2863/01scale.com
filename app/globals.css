@@ -438,6 +438,68 @@ h1 {
   background: var(--brand-bright);
 }
 
+/* The tour page (01SCALE-V1-E0-60): the whole page is the hero; the video is capped on wide screens. */
+.tour .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tour .lead {
+  margin-bottom: 0;
+}
+
+.tour-body {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.tour .intro-video {
+  width: 100%;
+  max-width: 960px;
+}
+
+/* From 1200px the links sit beside the video, so the page uses its width. */
+@media (min-width: 1200px) {
+  .tour-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1120px) auto;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .tour .intro-video {
+    max-width: none;
+  }
+
+  .tour-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.tour-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.tour-links .button {
+  margin-top: 16px;
+}
+
+.tour-contact {
+  margin-top: 28px;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+.tour-contact:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 /* ----------------------------------------------------------- Page content */
 
 .content {

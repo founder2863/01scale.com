@@ -114,7 +114,7 @@ DOCFLOW-V1-E9-14,Post-launch review,208,S,none,10 Live and supported,3.0,1.25,0.
 CORE-V1-E0-25,Monitoring,102,S,M,Harden and show,3.0,1.25,8.0,3.25,12-12,3-3
 01SCALE-V1-E0-18,"A working journey on every module page (""Try it"")",95,S,L,Harden and show,3.0,1.25,15.0,6.0,12-13,6-6
 01SCALE-V1-E0-16,MCP section on every module page,86,XS,S,Harden and show,1.0,0.5,3.0,1.25,6-6,3-3
-01SCALE-V1-E0-59,Expensive mistake: the agent built a pipeline before I shipped once,,S,XS,Harden and show,3.0,1.25,1.0,0.5,5-5,2-2
+01SCALE-V1-E0-60,"The tour page, a link to share the intro video",,S,XS,Harden and show,3.0,1.25,1.0,0.5,5-5,2-2
 EXTRACTION-V1-E3-10,"Spike: LLM extraction options (AWS, Claude, Microsoft)",190,S,S,Spikes,3.0,1.25,3.0,1.25,6-6,1-1
 PAYMENT-V1-E6-05,Spike: Stripe Billing APIs,191,XS,S,Spikes,1.0,0.5,3.0,1.25,2-2,1-1
 CORE-V1-E8-02,The cost model's assumptions,127,S,XS,Product management and cost tooling,3.0,1.25,1.0,0.5,4-4,1-1
