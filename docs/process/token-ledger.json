@@ -69,7 +69,8 @@
     "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
     "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home",
     "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once",
-    "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video"
+    "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video",
+    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel"
   },
   "sessions": [
     {
@@ -363,6 +364,19 @@
         }
       },
       "id": "dcdc5470-8163-5c15-9c5d-848e31241112",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 2.1641,
+      "rates_usd_per_million": {},
+      "id": "dd1bed9b-42c1-564d-993d-6db0689e494d",
       "splits": []
     }
   ],
@@ -6430,6 +6444,117 @@
       ],
       "tokens": 3222905,
       "output_tokens": 12661,
+      "cost_usd": null
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 1,
+      "ts": "2026-12-05T13:19:22.761Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Reviewed the eval plan against a list of 20 eval practices and recommended the gaps to close",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 327828,
+      "output_tokens": 2684,
+      "cost_usd": 0.659
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 2,
+      "ts": "2026-12-05T14:17:12.008Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the story and its issue, fixed the flywheel line and coverage list in EVALS.md, regenerated human costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2697242,
+      "output_tokens": 9703,
+      "cost_usd": 0.9005
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 3,
+      "ts": "2026-12-05T14:56:54.006Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Added the story to roadmap v7 wave 4 with its dependency, regenerated the roadmap and total cost",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1941112,
+      "output_tokens": 4787,
+      "cost_usd": 0.6046
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 4,
+      "ts": "2026-12-07T19:07:06.131Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Checked the branch against main before opening the pull request, recorded costs and opened it",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1632118,
+      "output_tokens": 5932,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "pull request and merge check, no clear subject (mixed at 0.5)"
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 5,
+      "ts": "2026-12-07T19:11:41.945Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "merge-conflict handling, no clear subject (mixed at 0.5)",
+      "summary": "Rebuilt the branch from current main to remove merge conflicts, regenerated the data and recorded costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2256556,
+      "output_tokens": 6987,
+      "cost_usd": null
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 6,
+      "ts": "2026-12-07T19:20:19.034Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Explained why the product page generator fails on the AC labels in two 01scale stories",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 536888,
+      "output_tokens": 1300,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "question about tooling, no clear subject (mixed at 0.5)"
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 7,
+      "ts": "2026-12-07T19:25:54.582Z",
+      "area": "Access and tooling",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Made the product page generator accept named acceptance criteria and fail with the file and line otherwise",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 914603,
+      "output_tokens": 3043,
       "cost_usd": null
     }
   ]

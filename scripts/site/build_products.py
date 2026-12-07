@@ -285,6 +285,7 @@ open("docs/services/identity/v1/SCHEMA.md", "w").write(sm)
 # The size is in the heading (V2) or, since CORE-V1-E8-18, on a Sizes line with a product and an engineering size (V1).
 STORY_RE = re.compile(r"^### (([0-9A-Z]+)-(V\d)-E(\d+)-(\d+)) · (.+?)(?: — ([SML]))?$")
 SIZES_RE = re.compile(r"^- \*\*Sizes:\*\* product (XS|S|M|L|none) · engineering (XS|S|M|L|none)$")
+AC_RE = re.compile(r"^- \*\*(AC\d+(?: · [^*:]+)?):\*\* (.*)$")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "costs"))
 import products as PRODUCTS  # noqa: E402  (prefixes and folders, CORE-V1-E0-55)
 ID_MAP = json.load(open("docs/process/id-map.json"))
@@ -294,7 +295,7 @@ GROUP = {"MVP1": "V1", "MVP2": "V2"}
 def parse(path):
     stories, epics = {}, {}
     epic, cur, mode = None, None, None
-    for line in open(path).read().split("\n"):
+    for number, line in enumerate(open(path).read().split("\n"), 1):
         if line.startswith("## E"):
             m = re.match(r"^## (E\d+) · (.+)$", line)
             epic = m.group(1)
@@ -320,7 +321,10 @@ def parse(path):
         if line.startswith("**Status:"):
             cur["pending"] = re.sub(r"\*\*Status: pending\.\*\*\s*", "", line).strip() or "Pending"
         elif line.startswith("- **AC"):
-            m2 = re.match(r"^- \*\*(AC\d+):\*\* (.*)$", line)
+            # "- **AC1:** text", or with a name after the number: "- **AC1 · Script:** text".
+            m2 = AC_RE.match(line)
+            if not m2:
+                sys.exit(f"{path}:{number}: an acceptance criterion must start '- **AC1:** ' or '- **AC1 · Name:** ': {line[:80]}")
             cur["acs"].append({"label": m2.group(1), "text": m2.group(2)})
             mode = None
         elif SIZES_RE.match(line):
