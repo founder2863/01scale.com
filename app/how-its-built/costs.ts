@@ -1766,8 +1766,8 @@ export const costs = {
   "scaffolding": [
     {
       "name": "Access and tooling",
-      "requests": 7,
-      "tokens": 7863317,
+      "requests": 8,
+      "tokens": 8777920,
       "cost": 1.9
     },
     {
@@ -1790,8 +1790,8 @@ export const costs = {
     },
     {
       "name": "Process",
-      "requests": 76,
-      "tokens": 214185115,
+      "requests": 77,
+      "tokens": 216129011,
       "cost": 66.14
     },
     {
@@ -1802,30 +1802,30 @@ export const costs = {
     }
   ],
   "scaffoldingTotals": {
-    "requests": 132,
-    "tokens": 250830081,
+    "requests": 134,
+    "tokens": 253688580,
     "cost": 108.18
   },
   "totals": {
-    "requests": 401,
-    "tokens": 1453994356,
+    "requests": 403,
+    "tokens": 1456852855,
     "cost": 609.93,
     "buildCost": 325.23,
     "reworkCost": 176.52,
     "scaffoldingCost": 108.18,
     "storyYield": 67,
     "overallYield": 55,
-    "pendingRequests": 31,
+    "pendingRequests": 33,
     "pendingEstimate": 17.1,
     "pendingEstimated": 19
   },
   "scaffoldingBySide": {
     "product": {
-      "tokens": 140350982,
+      "tokens": 141322930,
       "cost": 65.93
     },
     "engineering": {
-      "tokens": 110479099,
+      "tokens": 112365650,
       "cost": 42.26
     }
   },
@@ -1868,11 +1868,11 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 691762721,
+      "tokens": 692734669,
       "cost": 361.1
     },
     "engineering": {
-      "tokens": 762231638,
+      "tokens": 764118189,
       "cost": 248.84
     }
   },
@@ -2807,7 +2807,7 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 140350982,
+          "tokens": 141322930,
           "build": null,
           "rework": null,
           "total": 65.93
@@ -2817,7 +2817,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 110479099,
+          "tokens": 112365650,
           "build": null,
           "rework": null,
           "total": 42.26
@@ -2836,7 +2836,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 691762719,
+          "tokens": 692734667,
           "build": 178.17,
           "rework": 116.99,
           "total": 361.1
@@ -2850,7 +2850,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 762231636,
+          "tokens": 764118187,
           "build": 147.08,
           "rework": 59.51,
           "total": 248.84

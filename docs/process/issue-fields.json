@@ -2198,8 +2198,8 @@
    "fields": {
     "Product Estimate": 5,
     "Eng Estimate": 16,
-    "Product Actual": 0.22,
-    "Eng Actual": 0.04,
+    "Product Actual": 0.21,
+    "Eng Actual": 0.08,
     "P&E Actual Token Cost": 2.16,
     "P&E Proj Token Cost": 15.15
    }
@@ -3398,8 +3398,8 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 8,
-    "Product Actual": 0.22,
-    "Eng Actual": 0.04,
+    "Product Actual": 0.21,
+    "Eng Actual": 0.08,
     "P&E Actual Token Cost": 2.16,
     "P&E Proj Token Cost": 7.84
    }
@@ -5281,8 +5281,8 @@
   "264": {
    "Product Estimate": 5,
    "Eng Estimate": 16,
-   "Product Actual": 0.22,
-   "Eng Actual": 0.04,
+   "Product Actual": 0.21,
+   "Eng Actual": 0.08,
    "P&E Actual Token Cost": 2.16,
    "P&E Proj Token Cost": 15.15
   },
@@ -5705,8 +5705,8 @@
   "380": {
    "Product Estimate": 3,
    "Eng Estimate": 8,
-   "Product Actual": 0.22,
-   "Eng Actual": 0.04,
+   "Product Actual": 0.21,
+   "Eng Actual": 0.08,
    "P&E Actual Token Cost": 2.16,
    "P&E Proj Token Cost": 7.84
   }
