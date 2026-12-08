@@ -37,7 +37,7 @@ The eval harness is not in Core: it stays with LLM Extraction until a second pro
 
 Core also holds the generic tooling of the repository: its structure and naming conventions (`CORE-V1-E0-44`, `CORE-V1-E0-55`), the design skills (`CORE-V1-E0-12`) and the cost tooling (`CORE-V1-E0-13`, epic `CORE-V1-E8`). The pages that show them are 01scale's (`docs/01scale/v1/PRD.md`).
 
-Core also holds the **build agents** (epic `CORE-V1-E17`, proposed 2 Dec 2026): Claude Code subagents with one job each (architecture reviewer, story conformance reviewer, cost recorder, eval analyst), one charter for their goal, permissions, boundaries and guardrails (`CORE-V1-E17-01`), and nothing that merges, pushes or pays. Their designs and the Agents tab are 01scale's (epic `01SCALE-V1-E19`); the agent that uses DocFlow as a customer is DocFlow's (`DOCFLOW-V1-E18`).
+Core also holds the **build agents** (epic `CORE-V1-E17`, proposed 2 Dec 2026): Claude Code subagents with one job each: in V1 the architecture reviewer, with three more deferred to V2 (`CORE-V2-E17`); one charter for their goal, permissions, boundaries and guardrails (`CORE-V1-E17-01`), and nothing that merges, pushes or pays. Their designs and the Agents tab are 01scale's (epic `01SCALE-V1-E19`); the agent that uses DocFlow as a customer is DocFlow V2's (`DOCFLOW-V2-E18`).
 
 ## 4. Naming conventions (requirement for every product)
 The rules are `CORE-V1-E0-55`; this section is where they are written once, and CLAUDE.md points here.

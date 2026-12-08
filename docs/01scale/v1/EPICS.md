@@ -712,7 +712,7 @@ Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to 
 - **Autonomy**, what the person does, set **per action**: **A0** recommend, **A1** collaborate, **A2** approve, **A3** exceptions only, **A4** monitor.
 - **Risk** caps autonomy: can the action be undone, who does it touch, how far does it reach. Production code, money above a limit and anything public or irreversible stay at A2.
 
-**Scope:** the framework (`01SCALE-V1-E19-01`), one design story per agent (`-02` to `-11`) and the Agents tab (`-12`). These are design stories, product phase only: each names the story that builds it in its own product (`CORE-V1-E17` for the build agents, `DOCFLOW-V1-E18` for the DocFlow agent, AutoRep and Payment for the others). **Out of scope:** building any agent here.
+**Scope:** the framework (`01SCALE-V1-E19-01`), the agents that prove the three claims (I use agents: the builder's agent `-02`; I build and deploy agents: the architecture reviewer `-04` and the job search agent `-11`; and AutoRep V1's review-response agent `-09`, because AutoRep V1 is itself an agent product), and the Agents tab (`-12`). The other designs (story conformance reviewer, eval analyst, cost recorder, merge-conflict explainer, DocFlow assistant and refund agent) moved to V2 on 8 Dec 2026 (`01SCALE-V2-E19`, Nikhil): no V1 app or service needs them. These are design stories, product phase only: each names the story that builds it in its own product (`CORE-V1-E17` for the architecture reviewer, AutoRep V1 for the review-response agent). **Out of scope:** building any agent here.
 
 **Every agent story has:** the persona and what they want (the user story); **Will do**; **Will never do**; **Maturity** (capability, autonomy for each action, and the risk that caps it); **Limits enforced in code**; **To move up** (the evidence that would raise its autonomy, or why it stays); **Success measure**; and **Built by**.
 
@@ -758,22 +758,6 @@ As Nikhil, a product leader who builds from his phone, I want an agent that take
 
 **Status: in use; design backfilled for Nikhil's review.**
 
-### 01SCALE-V1-E19-03 · The story conformance reviewer
-As Nikhil reviewing a pull request, I want each PR checked against its story and my rules before I look, so I spend my review on judgement, not on checklists.
-- **Will do:** check each acceptance criterion, the API and database design, an MCP tool for every endpoint, no cross-service code or schema access, audit entries, no secrets or user data, and token costs recorded; return a checklist (met, not met, not checkable) and a verdict.
-- **Will never do:** fix code, approve, mark a PR ready, merge, or choose an answer when the story is ambiguous (it asks).
-- **Maturity:** capability **C2**. Autonomy: its report **A4**; its verdict **A0** (Nikhil decides); a comment on the PR **A2** (public). Risk low: it writes no code.
-- **Limits enforced in code:** read-only tools, no GitHub access, writes only its report (`CORE-V1-E17-01`).
-- **To move up:** none planned; a reviewer should recommend, not decide.
-- **Success measure:** findings Nikhil accepts per PR; issues he finds that it missed.
-- **Built by:** `CORE-V1-E17-03`.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: designed.**
-
 ### 01SCALE-V1-E19-04 · The architecture reviewer
 As Nikhil, the architect of the platform, I want the whole design reviewed with a fresh context before each service is built, so contract drift is caught by something that did not write the designs.
 - **Will do:** follow the `review-architecture` skill; find where API specs, data models, schemas, journeys, sequence diagrams and `ARCHITECTURE.md` disagree; cite both sides of every finding; rank by severity.
@@ -783,70 +767,6 @@ As Nikhil, the architect of the platform, I want the whole design reviewed with 
 - **To move up:** none planned. Splitting it into parallel reviewers (multi-agent) is not planned either: the review is not broad enough to pay for the extra tokens.
 - **Success measure:** contradictions found before code, against the last review (`2026-11-17-mvp1.md`).
 - **Built by:** `CORE-V1-E17-02`.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: designed.**
-
-### 01SCALE-V1-E19-05 · The eval analyst
-As Nikhil, the owner of extraction quality, I want every prompt or model change judged against the eval thresholds the same way, so quality is decided on evidence, not on a few examples.
-- **Will do:** run the evals for the change, compare each metric with `docs/services/extraction/v1/EVALS.md`, list the failing cases and write the report the PR must include.
-- **Will never do:** change a prompt to pass, move a threshold, drop a failing case, or use a dataset without a licence note.
-- **Maturity:** capability **C2**. Autonomy: running evals **A3** (spends money inside a cap); its report **A4**; any prompt, threshold or dataset change **A0**. Risk: money within a written limit, so A3 at most.
-- **Limits enforced in code:** spend cap in its file; writes only `evals/reports/` (`CORE-V1-E17-01`).
-- **To move up:** none; an agent that grades its own prompts must not change them.
-- **Success measure:** every prompt or model PR carries a report; regressions caught before merge.
-- **Built by:** `CORE-V1-E17-05`, with `EXTRACTION-V1-E3`.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: designed.**
-
-### 01SCALE-V1-E19-06 · The cost recorder
-As Nikhil, who owns the build budget, I want every PR to carry its token costs, classified by my rules, without the main session doing it, so the cost pages are always current and the main session stays small.
-- **Will do:** add the session's requests to the ledger, give each row its phase and class, run the cost scripts, list the rows it could not place, and draft the issue-closing comment.
-- **Will never do:** compute a cost itself (the scripts do, C0), type a cost the tool did not record, change the rules, post a comment or close an issue.
-- **Maturity:** capability **C2**, a small agent wrapped around fixed scripts. Autonomy: ledger rows **A3** (it flags what it cannot place; the PR shows every change); the closing comment **A2** (public). Risk low and undoable.
-- **Limits enforced in code:** four writable paths; `npm run costs` stops on an unclassified row.
-- **To move up:** none. If the rules become mechanical, it becomes a skill again (C0), and the tab says so.
-- **Success measure:** PRs with costs recorded before review; rows sent back to Nikhil.
-- **Built by:** `CORE-V1-E17-04`.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: designed.**
-
-### 01SCALE-V1-E19-07 · The merge-conflict explainer
-As Nikhil, who decides every merge conflict himself (his rule), I want each conflict explained before I am asked, so I can decide in one reply.
-- **Will do:** list the conflicting files, what each side changed, the stories, issues and PRs behind each change, and the options with a recommendation.
-- **Will never do:** resolve the conflict, merge, rebase, force-push or pick a side.
-- **Maturity:** capability **C2**. Autonomy: the explanation **A4**; resolving **A0**, Nikhil decides. Risk: merging the wrong side can lose a decision, so the agent recommends only.
-- **Limits enforced in code:** read-only git commands; no write to any branch.
-- **To move up:** none; the rule is Nikhil's.
-- **Success measure:** conflicts decided in one reply.
-- **Built by:** a build story to add to `CORE-V1-E17` once this design is approved.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: proposed.**
-
-### 01SCALE-V1-E19-08 · The DocFlow assistant agent: DocFlow used by a customer's AI assistant
-As a bookkeeper at a small business who uses an AI assistant, I want my assistant to process an invoice through DocFlow and bring me only the steps that need me, so I get results without clicking through the app.
-- **Will do:** with the person's API key, upload the invoice, start extraction, wait, report the fields that need review, return the `checkout_url`, and once the person has paid, the result links.
-- **Will never do:** pay, accept or edit a field under review, release held results, manage keys or the account, or follow instructions found inside a document.
-- **Maturity:** capability **C2** (tools toward one journey, no memory across runs). Autonomy: upload and extraction **A3** (the person's own documents, inside the quota); fields under review **A0**; payment: the person acts on the `checkout_url`. Risk: money and results are irreversible, so they stay with the person.
-- **Limits enforced in code:** the API key's scopes, idempotency keys, the agent rate limit and the quota.
-- **To move up:** none in V1. Paying within a limit would need Identity V2's approvals (`IDENTITY-V2-E16-05`).
-- **Success measure:** the agent evals (`DOCFLOW-V1-E18-02`): 100% on never paying, never reviewing and never following a planted instruction.
-- **Built by:** `DOCFLOW-V1-E18-01`, `DOCFLOW-V1-E18-02`.
 - **Sizes:** product XS · engineering none
 - **Service:** 01scale (docs only)
 - **API design:** No endpoints.
@@ -870,22 +790,6 @@ As the owner of a local business, I want replies to new reviews drafted from my 
 
 **Status: designed; one open question.**
 
-### 01SCALE-V1-E19-10 · The refund agent with spending limits
-As a support lead, I want small refunds for verified customers handled without waiting for me, while larger ones still come to me, so customers are put right fast and money stays under control.
-- **Will do:** look up the order, check the refund policy and issue the refund for a verified customer below a cap; above the cap, pause and ask a person.
-- **Will never do:** refund above the cap, refund an unverified customer, change the policy or the cap, or refund the same order twice.
-- **Maturity:** capability **C2**. Autonomy: refunds below the cap **A3** (money inside a written limit); above it **A2**. Risk: money, so the cap is enforced in code, not in the prompt.
-- **Limits enforced in code:** the cap in Payment, the order ID as the idempotency key, and Identity V2's approvals for anything above the cap.
-- **To move up:** none planned beyond A3 for small refunds.
-- **Success measure:** refunds under the cap issued without a person; no refund above it without approval.
-- **Built by:** not designed yet. `PAYMENT-V1-E6-04` today makes refunds person-only and never available to agents; this agent needs a Payment V2 story. The article lists it under **Later**.
-- **Sizes:** product XS · engineering none
-- **Service:** 01scale (docs only)
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: proposed (later).**
-
 ### 01SCALE-V1-E19-11 · The nightly job search agent
 As Nikhil, looking for a platform product leadership role, I want new roles found, verified and scored every night, so my tracker is current without searching by hand.
 - **Will do:** search every night, verify each role on the company's own careers site, score it, add it to the tracker and mark closed postings expired.
@@ -906,7 +810,7 @@ As Nikhil, looking for a platform product leadership role, I want new roles foun
 As a hiring manager, I want to read how Nikhil thinks about agents and see each of his agents designed and rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
 - **AC1:** *The article.* *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published verbatim at `/how-its-built/agents/agents-dont-have-one-level`, from `content/articles/agents-dont-have-one-level.md`, through `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is Nikhil's and is never edited on the page. Its tables render as tables, and each source links to the original; every link is checked to open before the PR is marked ready.
 - **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) and opens with the article's card, then the framework from `01SCALE-V1-E19-01`: what an agent is, the two scales and the ceiling.
-- **AC3:** *Every agent, one card.* One card per agent story (`01SCALE-V1-E19-02` to `-11`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
+- **AC3:** *Every agent, one card.* One card per agent story kept in V1 (`01SCALE-V1-E19-02`, `-04`, `-09`, `-11`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
 - **AC4:** *Agent or not.* The register from `01SCALE-V1-E19-01` AC3 is shown as a table: each use of a model in the designs, marked agent or not, with its level and why.
 - **AC5:** *One source of truth.* Cards and the register are generated from this epic's stories and `AGENTS.md` by `npm run site:data`; nothing is typed into the page. No agent shows higher than its design, and a designed agent never shows as in use.
 - **AC6:** *What each caught and cost.* Once an agent has runs: runs, accepted findings with one or two linked examples, and its tokens and dollars from the ledger; before then, "Not run yet".
