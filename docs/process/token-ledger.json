@@ -378,6 +378,19 @@
       "rates_usd_per_million": {},
       "id": "dd1bed9b-42c1-564d-993d-6db0689e494d",
       "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "24567c1f-0718-55c5-842a-3e2ad4bfd91d",
+      "splits": []
     }
   ],
   "requests": [
@@ -6555,6 +6568,36 @@
       ],
       "tokens": 914603,
       "output_tokens": 3043,
+      "cost_usd": null
+    },
+    {
+      "session": "24567c1f",
+      "n": 1,
+      "ts": "2026-12-08T21:13:34.242Z",
+      "area": "01SCALE-V1-E0-27",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Proposed a plainer definition of the Extraction document-type precision, recall and F1 metric for review (wording change requested on a delivered story)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 205439,
+      "output_tokens": 601,
+      "cost_usd": null
+    },
+    {
+      "session": "24567c1f",
+      "n": 2,
+      "ts": "2026-12-08T21:14:39.670Z",
+      "area": "01SCALE-V1-E0-27",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Applied the plainer metric definition in the metrics generator and regenerated METRICS.md and the page data (wording change requested on a delivered story)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 550237,
+      "output_tokens": 1270,
       "cost_usd": null
     }
   ]
