@@ -66,7 +66,11 @@
     "01SCALE-V1-E8-19": "01SCALE-V1-E8-19 · Cost tables by epic, grouped by product",
     "01SCALE-V1-E8-20": "01SCALE-V1-E8-20 · How It's Built tab order, Roadmap as the default page, and a versions table",
     "01SCALE-V1-E8-21": "01SCALE-V1-E8-21 · Roadmap tab: the latest version open, the plan in collapsed sections",
-    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics"
+    "01SCALE-V1-E0-27": "01SCALE-V1-E0-27 · Metrics section: DocFlow north star, app and service metrics",
+    "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home",
+    "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once",
+    "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video",
+    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel"
   },
   "sessions": [
     {
@@ -327,6 +331,52 @@
       "tool_total_usd": 8.5124,
       "rates_usd_per_million": {},
       "id": "6029c405-b084-53ba-bdb6-70b0322064a5",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "id": "f21200b8-68e6-50cd-9a3c-a36baa017bc3",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 26.1207,
+      "rates_usd_per_million": {
+        "claude-opus-5-5": {
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2,
+          "cache_write": 8.0
+        }
+      },
+      "id": "dcdc5470-8163-5c15-9c5d-848e31241112",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 2.1641,
+      "rates_usd_per_million": {},
+      "id": "dd1bed9b-42c1-564d-993d-6db0689e494d",
       "splits": []
     }
   ],
@@ -5887,6 +5937,625 @@
       "cost_usd": 0.8296,
       "productShare": 0.5,
       "phaseNote": "raised the V2 judge's routing recall (product); removed the Target from field from the Metrics pages on a PR comment (engineering)"
+    },
+    {
+      "session": "f21200b8",
+      "n": 1,
+      "ts": "2026-12-05T13:17:12.342Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Docs correction: README, CLAUDE.md and the Expensive Mistakes tab no longer say the site is built mostly from a phone",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 765082,
+      "output_tokens": 1799,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "corrected README and CLAUDE.md (product); corrected a site page's text and recorded costs (engineering)"
+    },
+    {
+      "session": "f21200b8",
+      "n": 2,
+      "ts": "2026-12-05T13:20:46.366Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Recorded token costs and opened the pull request for the docs correction",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 342961,
+      "output_tokens": 573,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "corrected README and CLAUDE.md (product); corrected a site page's text and recorded costs (engineering)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 1,
+      "ts": "2026-11-22T23:24:59.320Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Drafted the 60-second intro video script, scene by scene, for approval",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 374720,
+      "output_tokens": 2201,
+      "cost_usd": 0.5102
+    },
+    {
+      "session": "dcdc5470",
+      "n": 2,
+      "ts": "2026-11-22T23:43:31.138Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Recorded the intro video from the site in light and dark: voice, captions, frame-by-frame screens",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4352166,
+      "output_tokens": 24063,
+      "cost_usd": 1.945
+    },
+    {
+      "session": "dcdc5470",
+      "n": 3,
+      "ts": "2026-12-04T19:49:48.051Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Re-recorded the video after the site changed (new How It's Built tabs, DocFlow overview); narration line 8 updated to match",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2477983,
+      "output_tokens": 8262,
+      "cost_usd": 1.9206
+    },
+    {
+      "session": "dcdc5470",
+      "n": 4,
+      "ts": "2026-12-04T20:44:00.269Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Revised the script on request: first name only, no domain name, new end card wording",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 182122,
+      "output_tokens": 1585,
+      "cost_usd": 0.167
+    },
+    {
+      "session": "dcdc5470",
+      "n": 5,
+      "ts": "2026-12-04T20:46:50.744Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "mixed",
+      "summary": "Changed one narration line on request and re-recorded both videos",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 927770,
+      "output_tokens": 3226,
+      "cost_usd": 0.2995,
+      "productShare": 0.5,
+      "phaseNote": "changed the narration line (product); re-recorded both videos (engineering)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 6,
+      "ts": "2026-12-04T20:54:55.341Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Recommended where the video goes on the site and compared YouTube with self-hosting",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 189888,
+      "output_tokens": 1915,
+      "cost_usd": 0.0867
+    },
+    {
+      "session": "dcdc5470",
+      "n": 7,
+      "ts": "2026-12-04T21:00:03.909Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Explained that the video is recorded once and stored, not rebuilt per visitor",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 190602,
+      "output_tokens": 515,
+      "cost_usd": 0.0466
+    },
+    {
+      "session": "dcdc5470",
+      "n": 8,
+      "ts": "2026-12-04T21:01:11.176Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote story 01SCALE-V1-E0-58 for the intro video on Home, with Vercel Blob storage",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 778488,
+      "output_tokens": 3371,
+      "cost_usd": 0.2952,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "wrote the story: the Home player (needed anyway) and the recording and upload pipeline (the mistake)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 9,
+      "ts": "2026-12-05T13:15:28.304Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Built 01SCALE-V1-E0-58: story and issue, recording scripts, Blob upload, GitHub Action, Home hero player; costs recorded",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 9366573,
+      "output_tokens": 30412,
+      "cost_usd": 4.6559,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "built the Home player, posters and story (needed anyway) and the recording script, upload script and GitHub Action (the mistake)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 10,
+      "ts": "2026-12-05T14:24:28.210Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Expanded the Vercel Blob and GitHub setup steps for the intro video upload",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "tokens": 537701,
+      "output_tokens": 4036,
+      "cost_usd": 0.1935,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 11,
+      "ts": "2026-12-05T14:27:19.647Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Advised which storage to create on the Vercel Storage page (Blob)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 267017,
+      "output_tokens": 643,
+      "cost_usd": 0.0811,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 12,
+      "ts": "2026-12-05T14:29:41.583Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Advised the Blob store settings: public access, region, read-write token",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 267966,
+      "output_tokens": 725,
+      "cost_usd": 0.0649,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 13,
+      "ts": "2026-12-05T14:37:00.376Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Explained running the Intro video workflow and why it needs to be on main first",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 538005,
+      "output_tokens": 1560,
+      "cost_usd": 0.1339,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 14,
+      "ts": "2026-12-05T14:38:32.669Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Opened the PR for 01SCALE-V1-E0-58 and recorded token costs again",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1638747,
+      "output_tokens": 5038,
+      "cost_usd": 0.4625
+    },
+    {
+      "session": "dcdc5470",
+      "n": 15,
+      "ts": "2026-12-05T14:46:03.652Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Explained the token-cost merge conflict on the intro video PR and proposed a resolution",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 829910,
+      "output_tokens": 1286,
+      "cost_usd": 0.1846
+    },
+    {
+      "session": "dcdc5470",
+      "n": 16,
+      "ts": "2026-12-05T14:53:27.490Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Resolved the token-cost merge conflict: kept both sessions' ledger rows and regenerated the cost files",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2529044,
+      "output_tokens": 3990,
+      "cost_usd": 0.557
+    },
+    {
+      "session": "dcdc5470",
+      "n": 17,
+      "ts": "2026-12-05T15:03:10.964Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Followed the first Intro video workflow run",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1167762,
+      "output_tokens": 1249,
+      "cost_usd": 0.3241,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 18,
+      "ts": "2026-12-05T15:04:14.804Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Reworded AC5 and the workflow comment to any device, after the CLAUDE.md change in PR #379",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2660680,
+      "output_tokens": 2883,
+      "cost_usd": 0.5416
+    },
+    {
+      "session": "dcdc5470",
+      "n": 19,
+      "ts": "2026-12-05T15:06:11.691Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Explained why the video needs a GitHub Action to reach the site",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1197225,
+      "output_tokens": 1763,
+      "cost_usd": 0.2685,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 20,
+      "ts": "2026-12-05T15:15:22.950Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Diagnosed the failed upload (secret held the webhook key, not the token) and explained how to get the token",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 302998,
+      "output_tokens": 1341,
+      "cost_usd": 0.0866,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 21,
+      "ts": "2026-12-05T15:30:06.078Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Fixed the workflow after its first run: Inter font on the runner, 6 MB size guard, token check; costs recorded",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 4973266,
+      "output_tokens": 12236,
+      "cost_usd": 1.3171,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 22,
+      "ts": "2026-12-05T15:41:33.717Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Explained that a Re-run repeats the old commit and how to start a new Intro video run",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 963345,
+      "output_tokens": 1055,
+      "cost_usd": 0.1858,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 23,
+      "ts": "2026-12-05T17:26:05.631Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Checked the second recording: size guard worked; pages still in DejaVu Sans (sent after a long break, so the whole conversation was reloaded)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1293088,
+      "output_tokens": 2264,
+      "cost_usd": 3.3698,
+      "mistake": "pipeline-before-shipping"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 24,
+      "ts": "2026-12-05T17:31:29.388Z",
+      "area": "01SCALE-V1-E0-58",
+      "kind": "rework",
+      "phase": "engineering",
+      "summary": "Made Inter the runner's default font for the pages, marked the story built and closed its issue with costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5678482,
+      "output_tokens": 12883,
+      "cost_usd": 1.4271,
+      "mistake": "pipeline-before-shipping",
+      "mistakeShare": 0.5,
+      "mistakeNote": "made Inter the runner's default font (the mistake) and marked the story built, closing its issue with costs (needed anyway)"
+    },
+    {
+      "session": "dcdc5470",
+      "n": 25,
+      "ts": "2026-12-05T23:07:38.527Z",
+      "area": "01SCALE-V1-E0-59",
+      "kind": "build",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "wrote the story and the article (product); built the article and the cost figure (engineering)",
+      "summary": "Wrote and built the Expensive Mistakes article on the intro video pipeline (story, issue, ledger tags, cost figure)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5770609,
+      "output_tokens": 20154,
+      "cost_usd": 5.7513
+    },
+    {
+      "session": "dcdc5470",
+      "n": 26,
+      "ts": "2026-12-05T23:30:22.724Z",
+      "area": "01SCALE-V1-E0-60",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Recommended an address for the shareable intro video page (/tour over /60sectour) and what the page needs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 247487,
+      "output_tokens": 1507,
+      "cost_usd": 0.0942
+    },
+    {
+      "session": "dcdc5470",
+      "n": 27,
+      "ts": "2026-12-05T23:33:17.193Z",
+      "area": "01SCALE-V1-E0-60",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the story for the tour page",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 769490,
+      "output_tokens": 3576,
+      "cost_usd": 0.2939
+    },
+    {
+      "session": "dcdc5470",
+      "n": 28,
+      "ts": "2026-12-06T01:40:31.009Z",
+      "area": "01SCALE-V1-E0-60",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Removed the /60sectour redirect from the story (sent after a long break, so the whole conversation was reloaded)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 261826,
+      "output_tokens": 673,
+      "cost_usd": 0.8568
+    },
+    {
+      "session": "dcdc5470",
+      "n": 29,
+      "ts": "2026-12-06T04:21:26.270Z",
+      "area": "01SCALE-V1-E0-60",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Rewrote the story from the hiring manager's side, with what they want to see and a platform architecture link",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 809615,
+      "output_tokens": 3883,
+      "cost_usd": null
+    },
+    {
+      "session": "dcdc5470",
+      "n": 30,
+      "ts": "2026-12-06T04:26:11.118Z",
+      "area": "01SCALE-V1-E0-60",
+      "kind": "build",
+      "phase": "engineering",
+      "summary": "Built the tour page, its link preview image and styles; created the issue; closed the previous story's bookkeeping",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3222905,
+      "output_tokens": 12661,
+      "cost_usd": null
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 1,
+      "ts": "2026-12-05T13:19:22.761Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Reviewed the eval plan against a list of 20 eval practices and recommended the gaps to close",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 327828,
+      "output_tokens": 2684,
+      "cost_usd": 0.659
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 2,
+      "ts": "2026-12-05T14:17:12.008Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the story and its issue, fixed the flywheel line and coverage list in EVALS.md, regenerated human costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2697242,
+      "output_tokens": 9703,
+      "cost_usd": 0.9005
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 3,
+      "ts": "2026-12-05T14:56:54.006Z",
+      "area": "EXTRACTION-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Added the story to roadmap v7 wave 4 with its dependency, regenerated the roadmap and total cost",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1941112,
+      "output_tokens": 4787,
+      "cost_usd": 0.6046
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 4,
+      "ts": "2026-12-07T19:07:06.131Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Checked the branch against main before opening the pull request, recorded costs and opened it",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1632118,
+      "output_tokens": 5932,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "pull request and merge check, no clear subject (mixed at 0.5)"
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 5,
+      "ts": "2026-12-07T19:11:41.945Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "merge-conflict handling, no clear subject (mixed at 0.5)",
+      "summary": "Rebuilt the branch from current main to remove merge conflicts, regenerated the data and recorded costs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2256556,
+      "output_tokens": 6987,
+      "cost_usd": null
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 6,
+      "ts": "2026-12-07T19:20:19.034Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Explained why the product page generator fails on the AC labels in two 01scale stories",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 536888,
+      "output_tokens": 1300,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "question about tooling, no clear subject (mixed at 0.5)"
+    },
+    {
+      "session": "dd1bed9b",
+      "n": 7,
+      "ts": "2026-12-07T19:25:54.582Z",
+      "area": "Access and tooling",
+      "kind": "scaffolding",
+      "phase": "engineering",
+      "summary": "Made the product page generator accept named acceptance criteria and fail with the file and line otherwise",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 914603,
+      "output_tokens": 3043,
+      "cost_usd": null
     }
   ]
 }

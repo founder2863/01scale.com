@@ -13,6 +13,10 @@ const n = m.namedByPhase;
 const renames = humanCosts.stories.filter((story) => story.id === "CORE-V1-E0-44" || story.id === "CORE-V1-E0-57");
 const renameDays = renames.reduce((sum, story) => sum + (story.personDays ?? 0), 0);
 const renameHumanCost = renames.reduce((sum, story) => sum + (story.cost ?? 0), 0);
+// The intro video's publishing pipeline (01SCALE-V1-E0-59): the automation's share of story 01SCALE-V1-E0-58,
+// and what a human team would have spent on that whole story, from `npm run human-costs`.
+const p = m.pipelineBeforeShipping;
+const videoStory = humanCosts.stories.find((story) => story.id === "01SCALE-V1-E0-58");
 const millions = (tokens: number) => `${(tokens / 1e6).toFixed(1)}M`;
 const dollars = (value: number | null | undefined) => (value == null ? "not estimated" : `$${value.toLocaleString("en-US")}`);
 const usd = (value: number | null) => (value === null ? "pending" : `$${value.toFixed(2)}`);
@@ -146,7 +150,7 @@ export const mistakes: Mistake[] = [
         heading: "What happened",
         body: (
           <p>
-            I build in one long Claude Code conversation, from my phone, between other things. When I
+            I build in one long Claude Code conversation, between other things. When I
             came back after more than an hour, even a short question or a one-word change was expensive.
             It happened {m.reloads.requests} times.
           </p>
@@ -347,6 +351,99 @@ export const mistakes: Mistake[] = [
       { label: "First rename, pull request #273", href: `${REPO}/pull/273` },
       { label: "Second rename, pull request #275", href: `${REPO}/pull/275` },
       { label: "Old to new IDs", href: `${REPO}/blob/main/docs/process/id-map.json` },
+    ],
+  },
+  {
+    slug: "pipeline-before-shipping",
+    title: "The agent built a pipeline before I shipped once",
+    oneLine: "Two approved videos needed two uploads; the agent built a recording pipeline instead, and the first release slipped by a day.",
+    cost: `${millions(p.tokens)} tokens, ${usd(p.cost)} on the automation; about ${dollars(videoStory?.cost)} for a human team to build the whole video story`,
+    sections: [
+      {
+        heading: "What happened",
+        body: (
+          <>
+            <p>
+              I asked Claude Code for a 60-second intro video on my home page. It wrote the script, I
+              approved it, and it recorded the video in its cloud session: two finished MP4s, light and
+              dark, which I downloaded and watched. All that was left was putting two files on the site.
+            </p>
+            <p>
+              I could have uploaded both files to Vercel Blob from the dashboard and pasted two URLs into
+              one file, about ten minutes. Claude never offered that. It proposed, and then built, the full
+              machinery: a recording script in the repository, and a GitHub Action that records the video
+              again on a fresh machine, uploads it with a secret token and opens a pull request with the
+              new URLs. Shipping it took a Blob store, a token, a repository secret, a change to the
+              Actions permissions, three workflow runs, a merge conflict and four follow-up pull requests.
+            </p>
+            <p>
+              The first run failed because the secret held the wrong value. The next one worked, but the
+              fresh machine had no Inter font, so it re-recorded my approved video in a fallback font and
+              over the size limit. That recording could not ship, and the fix took two more pull requests.
+              I only learned the manual route existed when I asked why the video needed recording again.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "What it cost",
+        body: (
+          <p>
+            Of the {usd(p.story)} measured on the video story, {usd(p.cost)} ({millions(p.tokens)} tokens,{" "}
+            {p.requests} requests) went on the automation: the workflow and upload code, the setup
+            instructions, diagnosing the failed run and the font and size fixes. {usd(p.afterBreak)} of it
+            was one request sent after a long break (see <em>The cold-cache tax</em>). The video itself,
+            from script to finished files, cost {usd(p.video)}. A request that did both counts half to each.
+            On top of that, about an hour of my time in Vercel and GitHub settings I did not need for a first
+            release, and a video that was still not live at the end of the day when it could have been live
+            in ten minutes.
+          </p>
+        ),
+      },
+      {
+        heading: "Why it happened",
+        body: (
+          <ul className="plain-list">
+            <li>
+              <strong>Built for the tenth release, not the first.</strong> Re-recording with one button is
+              useful when the video changes, but it was built before the video had shipped once.
+            </li>
+            <li>
+              <strong>One plan, offered as the only way.</strong> &quot;How do I put it on the site?&quot; got one
+              design, not options: upload these two files now, or automate it for later updates.
+            </li>
+            <li>
+              <strong>The agent&apos;s limits, taken as mine.</strong> The cloud session could not reach Vercel, so
+              it designed around that. I could reach Vercel the whole time.
+            </li>
+            <li>
+              <strong>A new environment rebuilt an approved artifact.</strong> The finished video was recorded
+              again on another machine and came out different: another font, a bigger file.
+            </li>
+            <li>
+              <strong>I approved without asking.</strong> I did not ask what the simplest path to live was.
+            </li>
+          </ul>
+        ),
+      },
+      {
+        heading: "What I do now",
+        body: (
+          <ul className="plain-list">
+            <li>Ask for the simplest path first: when an agent proposes accounts, secrets or pipelines, I ask &quot;what is the manual way to ship this today?&quot; and compare the two before approving.</li>
+            <li>Ship by hand first, automate on the repeat: a step is automated once it has been done by hand and needs doing again, not before.</li>
+            <li>Publish the approved artifact itself: if something has to be rebuilt elsewhere, it is checked against the approved version before it ships.</li>
+            <li>Separate the agent&apos;s limits from mine: when an agent says it cannot reach a host or upload a file, I check whether I can do it myself in a minute.</li>
+          </ul>
+        ),
+      },
+    ],
+    links: [
+      { label: "The pipeline, pull request #381", href: `${REPO}/pull/381` },
+      { label: "Font, size and token fixes, #383 and #385", href: `${REPO}/pull/383` },
+      { label: "Recording in the fallback font, #384", href: `${REPO}/pull/384` },
+      { label: "Recording in Inter, #386", href: `${REPO}/pull/386` },
+      { label: "Workflow runs", href: `${REPO}/actions/workflows/intro-video.yml` },
     ],
   },
 ];

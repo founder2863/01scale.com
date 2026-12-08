@@ -534,6 +534,69 @@ As a hiring manager, I want to read what renaming every story, document and issu
 
 **Status: built (#274), 28 Nov 2026,** after the second rename.
 
+### 01SCALE-V1-E0-58 · 60-second intro video on Home
+As a hiring manager, I want a 60-second guided tour of the site on Home, so I can understand what it is, who built it and how it is organised before choosing where to look (Nikhil's request, 4 Dec 2026).
+- **AC1 · Script:** the narration is the nine lines Nikhil approved on 4 Dec 2026, kept in one file, `scripts/video/script.json`. Changing a line means editing that file and re-recording, never editing the video by hand.
+- **AC2 · Recording:** one command, `npm run video`, records each scene from the real pages of a local build in a headless browser at 1920×1080, in light and in dark mode, with a synthetic voice (Kokoro, an open-source voice model run locally, so the script is not sent to any outside service) and burned-in captions, and writes two MP4s of about 60 seconds. Each scene shows the page its line is about. The end card reads "Platform & Apps Portfolio" with "API-first · MCP for agents · Designed for humans & agents" under it, and has no domain name.
+- **AC3 · Size:** each MP4 is encoded for the web at 1080p, 6 MB or less.
+- **AC4 · Storage:** the MP4s are stored in **Vercel Blob**, not in git. Each recording gets its own file name (for example `intro/v3-light.mp4`), so browsers and the CDN never serve an old cut. The repository keeps only the recording script, the narration, a small poster image per theme in `public/`, and the two Blob URLs in one file, `app/home/intro-video.ts`.
+- **AC5 · Upload from any device:** a GitHub Action run by hand (`workflow_dispatch`) records the video, uploads it to Blob with the `BLOB_READ_WRITE_TOKEN` secret and opens a PR that updates the URLs in `app/home/intro-video.ts`, so Nikhil can re-record from any device (laptop, tablet or phone) by starting the Action and merging the PR, with no recording tools installed. The token is never in the repository or a log.
+- **AC6 · Placement:** the player sits in the Home hero "Working prototypes, built hands-on", next to the text on desktop and under it on a phone, labelled "Watch the 60-second tour". It is not added to the top navigation.
+- **AC7 · Player:** it shows the poster and downloads nothing until someone presses play (`preload="none"`), never autoplays, uses the browser's native controls with sound on when played (captions are burned in, so it also works muted), plays the dark version in dark mode and the light one in light mode (`<source media="(prefers-color-scheme: dark)">`), and is reachable and playable by keyboard with a label for screen readers.
+- **AC8 · Failure:** if Blob cannot be reached, the hero still renders, with the poster and a plain "Video unavailable" note; nothing else on Home depends on the video. Until the first upload (no URLs in `app/home/intro-video.ts`), the player is not shown.
+- **AC9 · Layout:** works from 320 to 1920 pixels wide, in light and dark mode, without pushing the page sideways.
+- **Sizes:** product S · engineering M
+- **Service:** Site (`apps/web`), `scripts/video/`, GitHub Actions
+- **API design:** No endpoints.
+- **Database design:** No tables. Vercel Blob holds two public files per recording.
+- **Depends on:** Nikhil creates a Blob store in the Vercel project and adds `BLOB_READ_WRITE_TOKEN` as a GitHub Actions secret (one-off).
+- **Out of scope:** uploading to YouTube and LinkedIn (Nikhil does that by hand from the MP4), adaptive streaming, subtitle files.
+
+Issue #378. **Status: built (5 Dec 2026).** Story approved by Nikhil on 4 Dec 2026. PRs #381 (recording, upload workflow, Home player), #383 (Inter on the runner, 6 MB guard, token check), #384 (first recording, live on Home) and the follow-up that makes Inter the runner's default font for the pages. A recording is replaced by running the **Intro video** workflow and merging its PR.
+
+### 01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once
+As a hiring manager, I want to read what it cost when Claude Code automated the intro video's publishing before the finished video had shipped once, so I can judge how Nikhil spots and corrects an agent's over-engineering (Nikhil's request, 5 Dec 2026).
+- **AC1:** The Expensive Mistakes tab has a sixth article in **In this project**, *The agent built a pipeline before I shipped once*, at `/how-its-built/expensive-mistakes/pipeline-before-shipping`, with the same four parts as the others (What happened, What it cost, Why it happened, What I do now), links to the evidence (PRs #381, #383, #384, #385, #386 and the workflow runs), and no longer than one A4 page (`01SCALE-V1-E0-46`).
+- **AC2:** It says plainly that the two finished MP4s existed and could have been uploaded to Vercel Blob by hand, with their URLs pasted into `app/home/intro-video.ts`; that Claude did not offer this and built the recording script, GitHub Action, secret and upload pipeline instead; and that Nikhil found the simple path only by asking why the video needed recording again.
+- **AC3:** Every figure comes from generated data, never typed into the page. The automation's token cost comes from `app/how-its-built/costs.ts` (`mistakes.pipelineBeforeShipping`), worked out by `npm run costs` from the ledger rows tagged `"mistake": "pipeline-before-shipping"`; a request that did both the video and the automation carries a `mistakeShare` and a note, like `productShare`. The video's own cost is the rest of `01SCALE-V1-E0-58`'s rows, and the human-team estimate comes from `npm run human-costs`.
+- **AC4:** "Why it happened" names the causes: automation built for later releases before the first one shipped; one plan offered as the only way, with no options; the agent's own network limits assumed to be Nikhil's; a new environment that rebuilt an approved artifact differently (the font, the size); and Nikhil not asking for the simplest path.
+- **AC5:** "What I do now": ask for the manual way to ship before approving a pipeline; ship by hand first and automate on the repeat; publish the approved artifact itself; separate the agent's limits from his own.
+- **AC6:** The cost line on its card and under its title shows the automation's tokens and cost, and what a human team would have cost, as in AC7 of `01SCALE-V1-E0-56`.
+- **AC7:** It works from 320 to 1920 pixels wide, in light and dark mode.
+- **Sizes:** product S · engineering XS
+- **Service:** Site (`apps/web`) and repository tooling (`scripts/costs/build_costs.py`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #387. **Status: built (6 Dec 2026).** PR #388.
+
+### 01SCALE-V1-E0-60 · The tour page, a link to share the intro video
+**Persona: the hiring manager.** A VP, director or head of product hiring a platform product leader (platform, APIs, identity, payments, AI). They get the link from Nick in an email or a LinkedIn message, often open it on a phone between meetings, and give it a minute or two to decide whether a call is worth their time. They have seen many portfolios of slides and screenshots; they have not met Nick.
+
+As a hiring manager, I want one link that opens straight to a 60-second tour of Nick's work, with a clear way to go deeper or get in touch, so I can judge in a couple of minutes whether he can lead a platform and builds with AI himself, and decide whether to talk to him (Nikhil's request, 5 Dec 2026).
+
+**What the hiring manager wants to see, and where the page answers it:**
+1. **Who Nick is and at what level** (a platform and AI product leader, 17+ years, fintech and regulated systems): the video's opening lines.
+2. **Proof he builds, not only describes:** working prototypes on a live site, shown in the video and one click away in **Explore the products**.
+3. **Platform thinking:** independent services reused by several apps, API-first, MCP for agents, designed for humans and agents: the video's middle lines and **See the platform architecture**.
+4. **How he works with AI, with judgment:** how the site is built with Claude Code, what it costs in tokens and the mistakes he records openly: **See how it's built**.
+5. **A next step without friction:** **Message me on LinkedIn**, the same contact as on Home.
+6. **Respect for their time:** the video plays at once, with no sign-up, no cookie wall and no autoplay with sound; it works muted (captions) and on a phone.
+
+- **AC1 · Address:** the page is at `/tour` (01scale.com/tour). Nikhil chose `/tour` on 5 Dec 2026: it is easy to say and type, it follows the site's lower-case naming, and it stays right if the video's length changes. It is not added to the top navigation; Home's player stays where it is.
+- **AC2 · Same video, nothing new published:** the page plays the recording already live on Home, from the URLs in `app/home/intro-video.ts`, through the same player component (`app/home/intro-player.tsx`): poster first, nothing downloaded until play, no autoplay, dark recording in dark mode and light in light mode. Re-recording with the **Intro video** workflow updates Home and `/tour` together. No new upload, recording or workflow (the lesson of `01SCALE-V1-E0-59`).
+- **AC3 · Page, in the order the hiring manager needs it:** a heading "01scale in 60 seconds"; one line under it in the end card's words (a platform and apps portfolio, API-first, with MCP, designed for humans and agents); the video, the first thing a phone shows without scrolling; then three links to go deeper, **Explore the products** (`/products`), **See the platform architecture** (`/platform/architecture`) and **See how it's built** (`/how-its-built`); then **Message me on LinkedIn**, reusing `contact` from `app/home/profile.ts`. The site's normal header and footer stay, so they can go anywhere from it.
+- **AC4 · Link preview:** the page has its own title ("01scale in 60 seconds"), description and Open Graph and Twitter card metadata, with an image made from the video's light poster at 1200×630, so a link pasted into email, LinkedIn or Slack shows the title, the line and the image. The absolute URLs use `https://www.01scale.com`.
+- **AC5 · Failure:** if Blob cannot be reached, the page still renders with the poster, the "Video unavailable" note, the links and the contact button. If no recording is set in `app/home/intro-video.ts`, the page shows the heading, the line, the links and the contact button without a player.
+- **AC6 · Layout:** works from 320 to 1920 pixels wide, in light and dark mode, without pushing the page sideways; the video is as wide as the page allows on a phone and capped at a comfortable size on a wide screen.
+- **Sizes:** product S · engineering XS
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Out of scope:** view counting, a transcript page, a separate share recording, a version of the video for each role.
+
+Issue #389. **Status: in progress (6 Dec 2026).** Story approved by Nikhil on 6 Dec 2026.
+
 ---
 
 ## E8 · Total Cost pages on How It's Built
