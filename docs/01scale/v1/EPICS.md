@@ -534,23 +534,6 @@ As a hiring manager, I want to read what renaming every story, document and issu
 
 **Status: built (#274), 28 Nov 2026,** after the second rename.
 
-### 01SCALE-V1-E0-61 · Agents tab: the article "Agents Don't Have One Level" and my agents on three scales
-As a hiring manager, I want to read how Nikhil thinks about agents and see his own agents rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
-- **AC1:** *The article.* Nikhil's article *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published verbatim at `/how-its-built/agents/agents-dont-have-one-level`, from one Markdown file, `content/articles/agents-dont-have-one-level.md`, through the article list in `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is his and is never edited on the page. Its tables (capability C0 to C4, autonomy A0 to A4, risk ceilings) render as tables, and each source in its list links to the original. Every link is checked to open before the PR is marked ready.
-- **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5). It opens with the article's card: title, date and its short answer ("two scales and a ceiling"), linking to the article.
-- **AC3:** *My agents, rated.* Under the card, a table **Agents I use to build 01scale**, one row per agent. The columns are the article's: **capability** (C0 to C4), **autonomy per action** (A0 to A4, each action listed with its level), **risk ceiling** (can it be undone, who it touches, how far it reaches), **limits enforced in code**, and **status**: In use, Designed or Not built. Rows: the Claude Code session that builds 01scale (in use), `CORE-V1-E17-02` to `CORE-V1-E17-05` and `DOCFLOW-V1-E18-01` (designed), each linking to its story.
-- **AC4:** *One source of truth.* The ratings come from the **Rating** line of each agent's story (and, once `CORE-V1-E17-01` ships, from its file in `.claude/agents/`), through a generated data file. No rating is typed into the page.
-- **AC5:** *No overclaiming.* No agent is shown at a higher capability or autonomy than its design states, and a designed agent never shows as in use. Figures about other companies stay attributed to their source, as in the article.
-- **AC6:** *The article's roadmap.* The review-response agent links to AutoRep (`docs/apps/autorep/v1/PRD.md`) and the refund agent to Payment (`PAYMENT-V1-E6-04`). Both are marked with how the design differs from the article until the stories are aligned (see the PR's questions). The job search agent lives outside this repository and shows no link unless Nikhil gives one.
-- **AC7:** *What each caught and cost.* Once an agent has runs: its runs, the findings Nikhil accepted with one or two linked examples, and its tokens and dollars from the token ledger; before then, "Not run yet".
-- **AC8:** The tab and the article work from 320 to 1920 pixels wide, in light and dark mode; wide tables scroll inside their card.
-- **Sizes:** product S · engineering S
-- **Service:** Site (`apps/web`): `content/articles/`, `app/how-its-built/articles.ts`, the Agents tab
-- **API design:** No endpoints.
-- **Database design:** No tables.
-
-**Status: drafted for Nikhil's review (8 Dec 2026).** The article and its table can ship first; the ratings table follows the stories' Rating lines.
-
 ---
 
 ## E8 · Total Cost pages on How It's Built
@@ -653,3 +636,221 @@ As a visitor, I want the Roadmap tab to show the latest version's decisions, the
 - **Database design:** No tables.
 
 Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to AC12 added the same day.**
+
+---
+
+## E19 · Agents: what an agent is, how mature it is, and the agents I design
+**Goal:** show that I know what an agent is and is not, that I can rate an agent's maturity on capability, autonomy and risk, and that I can write the requirements for one. Each agent I use or plan gets a design story: its persona, what that person wants, what the agent will do and will never do, and where it sits on the scales. Then the whole design goes on the Agents tab. Proposed by Claude Code on 8 Dec 2026 from Nikhil's article *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026), for his review.
+
+**What an agent is:** a model running in a loop toward a goal. It decides its own next step, acts through tools and decides when it is done. A fixed workflow is not an agent, even when a model sits inside it. A script is a tool, and a skill is a playbook.
+
+**How mature it is: two scales and a ceiling** (Nikhil's article):
+- **Capability**, what it can do: **C0** rules (no model), **C1** answers (a model, no tools), **C2** tools (calls systems to finish a defined task), **C3** goals (plans its own steps, keeps memory, recovers from errors), **C4** operations (runs an ongoing operation and improves its methods against automated checks). Multi-agent is an architecture choice at C3 or C4, not a level.
+- **Autonomy**, what the person does, set **per action**: **A0** recommend, **A1** collaborate, **A2** approve, **A3** exceptions only, **A4** monitor.
+- **Risk** caps autonomy: can the action be undone, who does it touch, how far does it reach. Production code, money above a limit and anything public or irreversible stay at A2.
+
+**Scope:** the framework (`01SCALE-V1-E19-01`), one design story per agent (`-02` to `-11`) and the Agents tab (`-12`). These are design stories, product phase only: each names the story that builds it in its own product (`CORE-V1-E17` for the build agents, `DOCFLOW-V1-E18` for the DocFlow agent, AutoRep and Payment for the others). **Out of scope:** building any agent here.
+
+**Every agent story has:** the persona and what they want (the user story); **Will do**; **Will never do**; **Maturity** (capability, autonomy for each action, and the risk that caps it); **Limits enforced in code**; **To move up** (the evidence that would raise its autonomy, or why it stays); **Success measure**; and **Built by**.
+
+### 01SCALE-V1-E19-00 · PRD and epic
+As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3).
+- **AC1:** The epic "Agents" has a goal and a scope here and an epic issue whose body states them.
+- **AC2:** Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue.
+- **AC3:** The product's PRD ([`PRD.md`](PRD.md)) covers the epic.
+- **Service:** docs and GitHub issues (product only; no code)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Sizes:** product XS · engineering none
+
+**Status: drafted for Nikhil's review (8 Dec 2026).**
+
+### 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework
+As a hiring manager, I want one clear page that says what counts as an agent and how its maturity is rated, so I can see the judgement behind every agent on the site.
+- **AC1:** One document, `docs/01scale/v1/AGENTS.md`, holds: the definition (agent, workflow, tool, playbook); the capability scale C0 to C4; the autonomy scale A0 to A4 set per action; the risk ceiling and its three questions; **agent washing** (rules sold as agents) and why multi-agent is not a level; and the five rules from the article.
+- **AC2:** It holds the **story template** that every agent story in this epic follows (see the epic), so a new agent is designed the same way.
+- **AC3:** It holds a **register** of every use of a model in this repository's designs, each marked **agent** or **not an agent**, with its capability, its autonomy and one line on why. For example: invoice extraction V1 is C1, a single call checked against a schema, by choice; the V2 batch "orchestrator" is a C0 workflow with C1 calls inside; AutoRep is a fixed workflow with one C2 node (its Researcher), not a team of agents; the DocFlow MCP agent is C2.
+- **AC4:** Where a document overclaims, the register says so and links the story that corrects the wording (AutoRep PRD §1 and §3; DocFlow and Extraction V2 "orchestrator").
+- **AC5:** Every outside figure in it names its source, and vendor figures are marked as reported by the vendor.
+- **Sizes:** product S · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: drafted for Nikhil's review.**
+
+### 01SCALE-V1-E19-02 · The builder's agent: the Claude Code session that builds 01scale
+As Nikhil, a product leader who builds from his phone, I want an agent that takes a story from the epics file to a pull request, so I can ship a platform alone and spend my time on decisions, not typing.
+- **Will do:** read CLAUDE.md, STATUS.md, the story and its design; plan the steps; write code, docs and tests; run the checks; record token costs; open a pull request with the acceptance criteria checked off; hand over in STATUS.md.
+- **Will never do:** merge, push to `main`, resolve a merge conflict without asking (CLAUDE.md step 11), close an issue without Nikhil, write secrets or user data into the repository, or build ahead of a story.
+- **Maturity:** capability **C3** (plans its own steps, keeps memory through CLAUDE.md, STATUS.md and memory notes, recovers from errors). Autonomy: planning **A1** (Nikhil steers); files in its branch **A3** (undone with git); code reaching `main` **A2** (Nikhil approves and merges every PR). Risk: production code, so the ceiling is A2.
+- **Limits enforced in code:** the session can push only to its own branch; `main` changes only through a merged PR; the cloud container limits network access.
+- **To move up:** stays at A2 for code by design. Smaller steps (for example generated cost files merging on their own) would need a run of PRs merged without changes and a rule in CI.
+- **Success measure:** stories shipped per week, token yield (build ÷ build + rework) and the cost per story in the ledger.
+- **Built by:** in use since Nov 2026; no build story.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: in use; design backfilled for Nikhil's review.**
+
+### 01SCALE-V1-E19-03 · The story conformance reviewer
+As Nikhil reviewing a pull request, I want each PR checked against its story and my rules before I look, so I spend my review on judgement, not on checklists.
+- **Will do:** check each acceptance criterion, the API and database design, an MCP tool for every endpoint, no cross-service code or schema access, audit entries, no secrets or user data, and token costs recorded; return a checklist (met, not met, not checkable) and a verdict.
+- **Will never do:** fix code, approve, mark a PR ready, merge, or choose an answer when the story is ambiguous (it asks).
+- **Maturity:** capability **C2**. Autonomy: its report **A4**; its verdict **A0** (Nikhil decides); a comment on the PR **A2** (public). Risk low: it writes no code.
+- **Limits enforced in code:** read-only tools, no GitHub access, writes only its report (`CORE-V1-E17-01`).
+- **To move up:** none planned; a reviewer should recommend, not decide.
+- **Success measure:** findings Nikhil accepts per PR; issues he finds that it missed.
+- **Built by:** `CORE-V1-E17-03`.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed.**
+
+### 01SCALE-V1-E19-04 · The architecture reviewer
+As Nikhil, the architect of the platform, I want the whole design reviewed with a fresh context before each service is built, so contract drift is caught by something that did not write the designs.
+- **Will do:** follow the `review-architecture` skill; find where API specs, data models, schemas, journeys, sequence diagrams and `ARCHITECTURE.md` disagree; cite both sides of every finding; rank by severity.
+- **Will never do:** fix a design, change a story, or decide an architecture question (those are Nikhil's).
+- **Maturity:** capability **C2**. Autonomy: its review file **A4**; every finding **A0**. Risk low: one file, undone with git.
+- **Limits enforced in code:** read tools only, one writable path, no Bash, network or GitHub (`CORE-V1-E17-01`).
+- **To move up:** none planned. Splitting it into parallel reviewers (multi-agent) is not planned either: the review is not broad enough to pay for the extra tokens.
+- **Success measure:** contradictions found before code, against the last review (`2026-11-17-mvp1.md`).
+- **Built by:** `CORE-V1-E17-02`.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed.**
+
+### 01SCALE-V1-E19-05 · The eval analyst
+As Nikhil, the owner of extraction quality, I want every prompt or model change judged against the eval thresholds the same way, so quality is decided on evidence, not on a few examples.
+- **Will do:** run the evals for the change, compare each metric with `docs/services/extraction/v1/EVALS.md`, list the failing cases and write the report the PR must include.
+- **Will never do:** change a prompt to pass, move a threshold, drop a failing case, or use a dataset without a licence note.
+- **Maturity:** capability **C2**. Autonomy: running evals **A3** (spends money inside a cap); its report **A4**; any prompt, threshold or dataset change **A0**. Risk: money within a written limit, so A3 at most.
+- **Limits enforced in code:** spend cap in its file; writes only `evals/reports/` (`CORE-V1-E17-01`).
+- **To move up:** none; an agent that grades its own prompts must not change them.
+- **Success measure:** every prompt or model PR carries a report; regressions caught before merge.
+- **Built by:** `CORE-V1-E17-05`, with `EXTRACTION-V1-E3`.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed.**
+
+### 01SCALE-V1-E19-06 · The cost recorder
+As Nikhil, who owns the build budget, I want every PR to carry its token costs, classified by my rules, without the main session doing it, so the cost pages are always current and the main session stays small.
+- **Will do:** add the session's requests to the ledger, give each row its phase and class, run the cost scripts, list the rows it could not place, and draft the issue-closing comment.
+- **Will never do:** compute a cost itself (the scripts do, C0), type a cost the tool did not record, change the rules, post a comment or close an issue.
+- **Maturity:** capability **C2**, a small agent wrapped around fixed scripts. Autonomy: ledger rows **A3** (it flags what it cannot place; the PR shows every change); the closing comment **A2** (public). Risk low and undoable.
+- **Limits enforced in code:** four writable paths; `npm run costs` stops on an unclassified row.
+- **To move up:** none. If the rules become mechanical, it becomes a skill again (C0), and the tab says so.
+- **Success measure:** PRs with costs recorded before review; rows sent back to Nikhil.
+- **Built by:** `CORE-V1-E17-04`.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed.**
+
+### 01SCALE-V1-E19-07 · The merge-conflict explainer
+As Nikhil, who decides every merge conflict himself (his rule), I want each conflict explained before I am asked, so I can decide in one reply.
+- **Will do:** list the conflicting files, what each side changed, the stories, issues and PRs behind each change, and the options with a recommendation.
+- **Will never do:** resolve the conflict, merge, rebase, force-push or pick a side.
+- **Maturity:** capability **C2**. Autonomy: the explanation **A4**; resolving **A0**, Nikhil decides. Risk: merging the wrong side can lose a decision, so the agent recommends only.
+- **Limits enforced in code:** read-only git commands; no write to any branch.
+- **To move up:** none; the rule is Nikhil's.
+- **Success measure:** conflicts decided in one reply.
+- **Built by:** a build story to add to `CORE-V1-E17` once this design is approved.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: proposed.**
+
+### 01SCALE-V1-E19-08 · The DocFlow assistant agent: DocFlow used by a customer's AI assistant
+As a bookkeeper at a small business who uses an AI assistant, I want my assistant to process an invoice through DocFlow and bring me only the steps that need me, so I get results without clicking through the app.
+- **Will do:** with the person's API key, upload the invoice, start extraction, wait, report the fields that need review, return the `checkout_url`, and once the person has paid, the result links.
+- **Will never do:** pay, accept or edit a field under review, release held results, manage keys or the account, or follow instructions found inside a document.
+- **Maturity:** capability **C2** (tools toward one journey, no memory across runs). Autonomy: upload and extraction **A3** (the person's own documents, inside the quota); fields under review **A0**; payment: the person acts on the `checkout_url`. Risk: money and results are irreversible, so they stay with the person.
+- **Limits enforced in code:** the API key's scopes, idempotency keys, the agent rate limit and the quota.
+- **To move up:** none in V1. Paying within a limit would need Identity V2's approvals (`IDENTITY-V2-E16-05`).
+- **Success measure:** the agent evals (`DOCFLOW-V1-E18-02`): 100% on never paying, never reviewing and never following a planted instruction.
+- **Built by:** `DOCFLOW-V1-E18-01`, `DOCFLOW-V1-E18-02`.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed.**
+
+### 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)
+As the owner of a local business, I want replies to new reviews drafted from my approved facts, so every customer gets a fast, accurate answer without me writing each one.
+- **Will do:** draft a reply to each new review from the business's approved facts, with a source for every claim; post it after the owner approves.
+- **Will never do:** promise anything not in the approved facts, reply to a negative review without the owner, or post a reply that failed its checks.
+- **Maturity:** capability **C2** (a fixed workflow with one tool-using research step; not a team of agents). Autonomy, as the article sets it: every reply **A2** at first (the owner approves each one); thank-you replies to positive reviews may move to **A3** once drafts are routinely approved without edits; replies to negative reviews stay **A2**. Risk: public, so A2 until it earns more.
+- **Limits enforced in code:** the risk router and `check_policy` rules; posting is the only side effect and is idempotent.
+- **To move up:** a measured rate of drafts approved without edits over a set number of replies, decided by Nikhil.
+- **Success measure:** share of drafts approved without edits; time to reply.
+- **Built by:** AutoRep V1 (`docs/apps/autorep/v1/EPICS.md`). **Open question for Nikhil:** AutoRep V1 today posts low-risk replies to 4★ and above on its own from day one (A3 at once), unlike the article. Either the AutoRep stories change to start at A2, or this story follows AutoRep.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: designed; one open question.**
+
+### 01SCALE-V1-E19-10 · The refund agent with spending limits
+As a support lead, I want small refunds for verified customers handled without waiting for me, while larger ones still come to me, so customers are put right fast and money stays under control.
+- **Will do:** look up the order, check the refund policy and issue the refund for a verified customer below a cap; above the cap, pause and ask a person.
+- **Will never do:** refund above the cap, refund an unverified customer, change the policy or the cap, or refund the same order twice.
+- **Maturity:** capability **C2**. Autonomy: refunds below the cap **A3** (money inside a written limit); above it **A2**. Risk: money, so the cap is enforced in code, not in the prompt.
+- **Limits enforced in code:** the cap in Payment, the order ID as the idempotency key, and Identity V2's approvals for anything above the cap.
+- **To move up:** none planned beyond A3 for small refunds.
+- **Success measure:** refunds under the cap issued without a person; no refund above it without approval.
+- **Built by:** not designed yet. `PAYMENT-V1-E6-04` today makes refunds person-only and never available to agents; this agent needs a Payment V2 story. The article lists it under **Later**.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: proposed (later).**
+
+### 01SCALE-V1-E19-11 · The nightly job search agent
+As Nikhil, looking for a platform product leadership role, I want new roles found, verified and scored every night, so my tracker is current without searching by hand.
+- **Will do:** search every night, verify each role on the company's own careers site, score it, add it to the tracker and mark closed postings expired.
+- **Will never do:** apply, message anyone or edit Nikhil's notes.
+- **Maturity:** capability **C2**. Autonomy: adding roles and marking postings expired **A4** (his own tracker, undoable); applying or messaging: not allowed. Risk low: internal and reversible.
+- **Limits enforced in code:** write access to the tracker's role and status fields only.
+- **To move up:** none; applying stays with Nikhil.
+- **Success measure:** as reported in the article for its first three weeks: 78 roles verified, 15 closed postings expired, two interview processes, no searches by hand.
+- **Built by:** outside this repository; in use.
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: in use (outside this repository).**
+
+### 01SCALE-V1-E19-12 · The Agents tab: the article, the framework and every agent on the site
+As a hiring manager, I want to read how Nikhil thinks about agents and see each of his agents designed and rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
+- **AC1:** *The article.* *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published verbatim at `/how-its-built/agents/agents-dont-have-one-level`, from `content/articles/agents-dont-have-one-level.md`, through `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is Nikhil's and is never edited on the page. Its tables render as tables, and each source links to the original; every link is checked to open before the PR is marked ready.
+- **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) and opens with the article's card, then the framework from `01SCALE-V1-E19-01`: what an agent is, the two scales and the ceiling.
+- **AC3:** *Every agent, one card.* One card per agent story (`01SCALE-V1-E19-02` to `-11`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
+- **AC4:** *Agent or not.* The register from `01SCALE-V1-E19-01` AC3 is shown as a table: each use of a model in the designs, marked agent or not, with its level and why.
+- **AC5:** *One source of truth.* Cards and the register are generated from this epic's stories and `AGENTS.md` by `npm run site:data`; nothing is typed into the page. No agent shows higher than its design, and a designed agent never shows as in use.
+- **AC6:** *What each caught and cost.* Once an agent has runs: runs, accepted findings with one or two linked examples, and its tokens and dollars from the ledger; before then, "Not run yet".
+- **AC7:** The tab and the article work from 320 to 1920 pixels wide, in light and dark mode; wide tables scroll inside their card.
+- **Sizes:** product S · engineering M
+- **Service:** Site (`apps/web`): `content/articles/`, `app/how-its-built/`, `scripts/site/`
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: drafted for Nikhil's review.** Needs from Nikhil: the article's source URLs.

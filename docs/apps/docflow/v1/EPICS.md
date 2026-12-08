@@ -935,7 +935,7 @@ As a person who uses an AI assistant, I want my assistant to process an invoice 
 - **AC5:** *Privacy.* It runs only on synthetic invoices from the eval dataset. It never writes a document's values into logs, the repository or a PR (`CLAUDE.md`: user data stays private).
 - **AC6:** *Output.* A step-by-step transcript: each tool called, its result code, the hand-off points for the person, and the final status.
 - **AC7:** *Where it lives.* A small client in `apps/docflow/agent/`, built with the Claude Agent SDK and pointed at the gateway's MCP server. A copyable configuration on the DocFlow page uses an API key from an environment variable, never a real key.
-- **Rating:** capability **C2** (tools toward one defined journey; no memory across runs). Autonomy: upload and start extraction **A3** (the person's own documents, inside the daily quota and rate limit); fields under review **A0** (it lists them, the person decides); payment and releasing results: no autonomy at all, the person acts on the `checkout_url` (money and irreversible, so the ceiling is the person). Limits are enforced by the API key's scopes, not the prompt.
+- **Design:** persona, will do, will never do and maturity in `01SCALE-V1-E19-08`.
 - **Sizes:** product M · engineering M
 - **Service:** DocFlow (app), as a client of the gateway and the services; no service changes
 - **API design:** No new endpoints: it calls the existing MCP tools at `POST /api/mcp`.
