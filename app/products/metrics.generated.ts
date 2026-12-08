@@ -214,7 +214,7 @@ export const metrics = {
             {
               "id": "E1",
               "name": "Document type precision, recall and F1",
-              "definition": "Invoice or not: of documents accepted as invoices, % that are (precision); of invoices, % accepted (recall); and their harmonic mean.",
+              "definition": "Does it tell invoices from other documents? Precision: of documents it calls invoices, the share that really are. Recall: of real invoices, the share it catches. F1: one score that combines the two.",
               "target": "0.98 or more each; blocks the release",
               "source": "EVALS.md EXT-10",
               "stories": [
