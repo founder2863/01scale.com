@@ -534,19 +534,22 @@ As a hiring manager, I want to read what renaming every story, document and issu
 
 **Status: built (#274), 28 Nov 2026,** after the second rename.
 
-### 01SCALE-V1-E0-61 · Agents tab: what an agent is, and each agent with its guardrails
-As a hiring manager, I want to see which agents help build 01scale, what each may and may not do, and what each one caught, so I can judge how Nikhil uses agents safely, not only that he uses them.
-- **AC1:** The Agents tab on How It's Built replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) with a definition of an agent (a model in a loop that decides its next step, acts through tools and decides when it is done) and a three-row table: a **tool** (a script, for example `scripts/costs/build_costs.py`), a **playbook** (a skill, for example `record-token-costs`) and an **agent** (the model that follows the playbook and uses the tools).
-- **AC2:** One card per agent (`CORE-V1-E17-02` to `CORE-V1-E17-05`, and `DOCFLOW-V1-E18-01` once built): goal, trigger, permissions, boundaries, guardrails, model, and a link to its file in `.claude/agents/`. Content is read from the agent files, never typed into the page, so the page and the agents cannot drift apart.
-- **AC3:** Each card shows **what it caught**: the number of runs, the findings Nikhil accepted, and one or two examples with links to the PRs. It also shows **what it cost**: tokens and dollars from the token ledger. An agent with no runs yet shows "Not run yet".
-- **AC4:** An agent defined in a story but not built shows as "Designed, not built", with a link to its story.
-- **AC5:** The tab works from 320 to 1920 pixels wide, in light and dark mode.
+### 01SCALE-V1-E0-61 · Agents tab: the article "Agents Don't Have One Level" and my agents on three scales
+As a hiring manager, I want to read how Nikhil thinks about agents and see his own agents rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
+- **AC1:** *The article.* Nikhil's article *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published verbatim at `/how-its-built/agents/agents-dont-have-one-level`, from one Markdown file, `content/articles/agents-dont-have-one-level.md`, through the article list in `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is his and is never edited on the page. Its tables (capability C0 to C4, autonomy A0 to A4, risk ceilings) render as tables, and each source in its list links to the original. Every link is checked to open before the PR is marked ready.
+- **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5). It opens with the article's card: title, date and its short answer ("two scales and a ceiling"), linking to the article.
+- **AC3:** *My agents, rated.* Under the card, a table **Agents I use to build 01scale**, one row per agent. The columns are the article's: **capability** (C0 to C4), **autonomy per action** (A0 to A4, each action listed with its level), **risk ceiling** (can it be undone, who it touches, how far it reaches), **limits enforced in code**, and **status**: In use, Designed or Not built. Rows: the Claude Code session that builds 01scale (in use), `CORE-V1-E17-02` to `CORE-V1-E17-05` and `DOCFLOW-V1-E18-01` (designed), each linking to its story.
+- **AC4:** *One source of truth.* The ratings come from the **Rating** line of each agent's story (and, once `CORE-V1-E17-01` ships, from its file in `.claude/agents/`), through a generated data file. No rating is typed into the page.
+- **AC5:** *No overclaiming.* No agent is shown at a higher capability or autonomy than its design states, and a designed agent never shows as in use. Figures about other companies stay attributed to their source, as in the article.
+- **AC6:** *The article's roadmap.* The review-response agent links to AutoRep (`docs/apps/autorep/v1/PRD.md`) and the refund agent to Payment (`PAYMENT-V1-E6-04`). Both are marked with how the design differs from the article until the stories are aligned (see the PR's questions). The job search agent lives outside this repository and shows no link unless Nikhil gives one.
+- **AC7:** *What each caught and cost.* Once an agent has runs: its runs, the findings Nikhil accepted with one or two linked examples, and its tokens and dollars from the token ledger; before then, "Not run yet".
+- **AC8:** The tab and the article work from 320 to 1920 pixels wide, in light and dark mode; wide tables scroll inside their card.
 - **Sizes:** product S · engineering S
-- **Service:** Site (`apps/web`), reading `.claude/agents/` and `app/how-its-built/costs.ts`
+- **Service:** Site (`apps/web`): `content/articles/`, `app/how-its-built/articles.ts`, the Agents tab
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: drafted for Nikhil's review (2 Dec 2026).** Build after `CORE-V1-E17-01` and the first agent.
+**Status: drafted for Nikhil's review (8 Dec 2026).** The article and its table can ship first; the ratings table follows the stories' Rating lines.
 
 ---
 
