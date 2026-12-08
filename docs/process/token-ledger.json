@@ -70,7 +70,10 @@
     "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home",
     "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once",
     "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video",
-    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel"
+    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel",
+    "01SCALE-V1-E19-00": "01SCALE-V1-E19-00 · Agents: PRD and epic",
+    "01SCALE-V1-E19-01": "01SCALE-V1-E19-01 · What an agent is, and how mature: the framework",
+    "01SCALE-V1-E19-12": "01SCALE-V1-E19-12 · The Agents tab"
   },
   "sessions": [
     {
@@ -377,6 +380,19 @@
       "tool_total_usd": 2.1641,
       "rates_usd_per_million": {},
       "id": "dd1bed9b-42c1-564d-993d-6db0689e494d",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 12.9015,
+      "rates_usd_per_million": {},
+      "id": "e84de0eb-4826-5bde-955f-263ef9f96bb4",
       "splits": []
     }
   ],
@@ -6555,6 +6571,203 @@
       ],
       "tokens": 914603,
       "output_tokens": 3043,
+      "cost_usd": null
+    },
+    {
+      "session": "e84de0eb",
+      "n": 1,
+      "ts": "2026-11-27T19:53:03.879Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Explained what an agent is and whether the cost scripts count as agents",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 429905,
+      "output_tokens": 2564,
+      "cost_usd": 0.4463
+    },
+    {
+      "session": "e84de0eb",
+      "n": 2,
+      "ts": "2026-12-02T13:58:45.989Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Recommended which agents to build for MVP1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 246713,
+      "output_tokens": 2601,
+      "cost_usd": 0.583
+    },
+    {
+      "session": "e84de0eb",
+      "n": 3,
+      "ts": "2026-12-02T14:00:54.991Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Synced the branch with main before adding agent stories (interrupted)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 262150,
+      "output_tokens": 753,
+      "cost_usd": 0.0781,
+      "productShare": 0.5,
+      "phaseNote": "branch sync (engineering) before writing stories (product)"
+    },
+    {
+      "session": "e84de0eb",
+      "n": 4,
+      "ts": "2026-12-02T14:14:31.475Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Explained how the cost recorder relates to the scripts and the agent definition",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 434999,
+      "output_tokens": 1434,
+      "cost_usd": 0.1559
+    },
+    {
+      "session": "e84de0eb",
+      "n": 5,
+      "ts": "2026-12-02T16:15:52.676Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the build-agent and DocFlow agent epics and stories with goals, permissions, boundaries and guardrails",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2706051,
+      "output_tokens": 17120,
+      "cost_usd": 1.6068
+    },
+    {
+      "session": "e84de0eb",
+      "n": 6,
+      "ts": "2026-12-07T19:09:20.831Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Classified every agent use case in the docs by maturity level",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3960406,
+      "output_tokens": 30808,
+      "cost_usd": 4.998
+    },
+    {
+      "session": "e84de0eb",
+      "n": 7,
+      "ts": "2026-12-08T12:10:11.955Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Proposed the agent framework, requirement template and register",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 212318,
+      "output_tokens": 2260,
+      "cost_usd": 1.271
+    },
+    {
+      "session": "e84de0eb",
+      "n": 8,
+      "ts": "2026-12-08T12:20:04.381Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Market research on agent maturity frameworks and production agents",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1121693,
+      "output_tokens": 7005,
+      "cost_usd": 0.4967
+    },
+    {
+      "session": "e84de0eb",
+      "n": 9,
+      "ts": "2026-12-08T19:27:53.130Z",
+      "area": "01SCALE-V1-E19-12",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the Agents tab story from the article and rated the agents on its three scales",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1261492,
+      "output_tokens": 8974,
+      "cost_usd": 1.9069
+    },
+    {
+      "session": "e84de0eb",
+      "n": 10,
+      "ts": "2026-12-08T19:49:27.177Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Restructured the agent work into its own epic with a persona-based design story per agent (requirement changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1888846,
+      "output_tokens": 15496,
+      "cost_usd": 0.6655
+    },
+    {
+      "session": "e84de0eb",
+      "n": 11,
+      "ts": "2026-12-08T19:56:26.334Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Recommended a smaller set of agents to keep in V1 (scope changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 276101,
+      "output_tokens": 2456,
+      "cost_usd": 0.0828
+    },
+    {
+      "session": "e84de0eb",
+      "n": 12,
+      "ts": "2026-12-08T20:00:03.795Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Moved the deferred agent stories to the V2 epics files (scope changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1700643,
+      "output_tokens": 8538,
+      "cost_usd": 0.456
+    },
+    {
+      "session": "e84de0eb",
+      "n": 13,
+      "ts": "2026-12-08T21:26:58.585Z",
+      "area": "01SCALE-V1-E19-12",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Found the article's source links and opened the pull request",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1264924,
+      "output_tokens": 5204,
       "cost_usd": null
     }
   ]

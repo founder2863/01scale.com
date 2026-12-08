@@ -743,7 +743,7 @@ As a hiring manager, I want one clear page that says what counts as an agent and
 **Status: drafted for Nikhil's review.**
 
 ### 01SCALE-V1-E19-02 · The builder's agent: the Claude Code session that builds 01scale
-As Nikhil, a product leader who builds from his phone, I want an agent that takes a story from the epics file to a pull request, so I can ship a platform alone and spend my time on decisions, not typing.
+As Nikhil, a product leader who builds with Claude Code on a laptop, a tablet and a phone, I want an agent that takes a story from the epics file to a pull request, so I can ship a platform alone and spend my time on decisions, not typing.
 - **Will do:** read CLAUDE.md, STATUS.md, the story and its design; plan the steps; write code, docs and tests; run the checks; record token costs; open a pull request with the acceptance criteria checked off; hand over in STATUS.md.
 - **Will never do:** merge, push to `main`, resolve a merge conflict without asking (CLAUDE.md step 11), close an issue without Nikhil, write secrets or user data into the repository, or build ahead of a story.
 - **Maturity:** capability **C3** (plans its own steps, keeps memory through CLAUDE.md, STATUS.md and memory notes, recovers from errors). Autonomy: planning **A1** (Nikhil steers); files in its branch **A3** (undone with git); code reaching `main` **A2** (Nikhil approves and merges every PR). Risk: production code, so the ceiling is A2.
@@ -820,4 +820,24 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: drafted for Nikhil's review.** Needs from Nikhil: the article's source URLs.
+- **Sources** (found by Claude Code on 8 Dec 2026; Nikhil confirms each before publishing):
+  - Levels of Autonomy for AI Agents, Feng, McDonald and Zhang: https://arxiv.org/abs/2506.12469
+  - Separating Capability from Permission, ExxonMobil: https://arxiv.org/abs/2607.23438
+  - Agentic AI Autonomy Levels and Control Framework, Cloud Security Alliance: https://labs.cloudsecurityalliance.org/research/agentic-ai-autonomy-levels-control-framework-v2-csa-styled/ (v1.1 announced at https://cloudsecurityalliance.org/blog/2026/01/28/levels-of-autonomy); post-incident assessment: https://labs.cloudsecurityalliance.org/research/autonomy-levels-framework-update-assessment-v1-csa-styled/ (both v2 documents are labelled "Unofficial AI-assisted Research")
+  - Uniform governance will lead to agent failure, Gartner: https://www.gartner.com/en/newsroom/press-releases/2026-05-26-gartner-says-applying-uniform-governance-across-ai-agents-will-lead-to-enterprise-ai-agent-failure
+  - Agent washing and 40% of projects cancelled, Gartner: https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
+  - Closing the agent trust gap with graduated autonomy, AWS: https://aws.amazon.com/blogs/architecture/closing-the-ai-agent-trust-gap-with-graduated-autonomy/
+  - Measuring AI agent autonomy in practice, Anthropic: https://www.anthropic.com/research/measuring-agent-autonomy
+  - Building multi-agent systems, Anthropic: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+  - Copilot cloud agent risks and mitigations, GitHub: https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations
+  - Phishing Triage Agent, Microsoft: https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent
+  - Policy Agent overview, Ramp: https://support.ramp.com/policy-agent-overview; 10,000 expense policies: https://ramp.com/blog/its-time-to-rewrite-your-expense-policy-for-ai-insights-from-10000-expense-policies
+  - Fin resolution rates, Intercom via WorkOS: https://workos.com/blog/intercom-skeptics-to-believers-ai
+  - Agentforce on Salesforce Help, Salesforce: https://www.salesforce.com/blog/support-requests-agentforce/
+  - CodeMender, Google DeepMind: https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/; AlphaEvolve: https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+  - Amazon Q Developer Java upgrades, AWS: https://aws.amazon.com/blogs/devops/amazon-q-developer-just-reached-a-260-million-dollar-milestone/
+  - Agent cards and approval, CoinGecko: https://www.coingecko.com/learn/top-agent-cards-ai-payments
+  - Replit deletes production database, The Register: https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/
+  - Klarna (named in the article's text, not in its list): https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396
+
+**Status: drafted for Nikhil's review.**
