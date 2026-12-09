@@ -216,6 +216,19 @@ As a platform product leader, I want the rules for every MCP server on the platf
 
 Issue #353. Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). **Status: not started.**
 
+### CORE-V1-E0-61 · Backlog review agents: epic and story reviewers
+As a product leader, I want every epic and story reviewed against industry practice by a reviewer that did not write it, so each one is clear on who it is for, what it delivers, why it matters and when it is done, before engineering picks it up (Nikhil, 9 Dec 2026).
+- **AC1:** One checklist, `docs/process/BACKLOG-REVIEW-RULES.md`, defines the standard: for epics what, why, who, scope, success, stories that add up, story 00 and not too much how; for stories persona, what, why, testable acceptance criteria, unhappy paths, INVEST, ready and not too much how. Each check is rated Pass, Needs work, Missing or N/A.
+- **AC2:** Two read-only agents in `.claude/agents/`, `epic-reviewer` and `story-reviewer`, apply it and return a report in which every finding quotes the text and proposes the rewrite. They do not judge the API or database design in a story, which is there on purpose.
+- **AC3:** A skill, `review-backlog`, takes an epic ID, a story ID or a product version, runs the agents in parallel, merges their reports and saves them in `docs/process/backlog-reviews/`. It never edits a story; fixes are a separate change Nikhil approves.
+- **AC4:** A first review of Identity V1 shows it working. The skill appears on the Skills tab of How It's Built and the agents on its Agents tab.
+- **Service:** Platform Core (docs, `.claude/agents/`, `.claude/skills/` and the site's How It's Built data)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Sizes:** product S · engineering XS
+
+Issue #394. **Status: built.**
+
 ---
 
 ## E8 · Total projected cost: a human team versus Claude Code

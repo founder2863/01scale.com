@@ -99,6 +99,14 @@ export const skills = [
     reads: "Every design, the architecture decisions and the stories",
     makes: "An architecture review in docs/platform/architecture/reviews",
   },
+  {
+    name: "Review the backlog",
+    id: "review-backlog",
+    kind: "Epics and stories",
+    job: "Runs the epic and story reviewer agents in parallel on an epic, a story or a whole product version, merges their findings and saves the report. Checks what, why, persona and acceptance criteria, not the design.",
+    reads: "The epics files, the PRDs and the backlog review rules",
+    makes: "A backlog review in docs/process/backlog-reviews",
+  },
 ].map((skill) => ({ ...skill, href: `${REPO}/.claude/skills/${skill.id}/SKILL.md` }));
 
 export const designSkillCount = 8;

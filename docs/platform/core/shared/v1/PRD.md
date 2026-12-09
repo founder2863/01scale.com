@@ -35,7 +35,7 @@ From the Platform Core page (`scripts/site/platform_core.py`); stories in `docs/
 
 The eval harness is not in Core: it stays with LLM Extraction until a second product needs it (Nikhil, 28 Nov 2026; `EXTRACTION-V1-E0-04`).
 
-Core also holds the generic tooling of the repository: its structure and naming conventions (`CORE-V1-E0-44`, `CORE-V1-E0-55`), the design skills (`CORE-V1-E0-12`) and the cost tooling (`CORE-V1-E0-13`, epic `CORE-V1-E8`). The pages that show them are 01scale's (`docs/01scale/v1/PRD.md`).
+Core also holds the generic tooling of the repository: its structure and naming conventions (`CORE-V1-E0-44`, `CORE-V1-E0-55`), the design skills (`CORE-V1-E0-12`), the backlog review agents (`CORE-V1-E0-61`) and the cost tooling (`CORE-V1-E0-13`, epic `CORE-V1-E8`). The pages that show them are 01scale's (`docs/01scale/v1/PRD.md`).
 
 ## 4. Naming conventions (requirement for every product)
 The rules are `CORE-V1-E0-55`; this section is where they are written once, and CLAUDE.md points here.
