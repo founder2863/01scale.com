@@ -597,6 +597,33 @@ As a hiring manager, I want one link that opens straight to a 60-second tour of 
 
 Issue #389. **Status: in progress (6 Dec 2026).** Story approved by Nikhil on 6 Dec 2026.
 
+### 01SCALE-V1-E0-61 · How I write a story: a brief for engineers, a design for agents
+**Persona: the hiring manager** (as in `01SCALE-V1-E0-60`), here reading for one thing: does Nick leave engineers room to own the solution, or does he specify every endpoint?
+
+As a hiring manager, I want to see one real story written two ways, the brief Nick gives a team of engineers and the design an agent builds from, so I can judge how he writes requirements and why the two differ (Nikhil's request, 9 Dec 2026).
+
+**The problem.** Every story on the site carries a full API and database design, so a visitor can fairly read Nick as a product manager who specifies everything. The reason is the builder: here it is a Claude Code agent, which needs explicit specs. A team of engineers gets a brief with the problem, the bar and the constraints, and owns the how. Nothing on the site shows that difference.
+
+**What good looks like**
+- A visitor sees the same story twice, side by side on a wide screen and one after the other on a phone, and understands within a minute why they differ.
+- It is clear which parts are Nick's to fix (the problem, who has it, what good looks like, how we'll know, the constraints, what is out of scope) and which are the engineer's to own (the design).
+- The agent's version can never drift from the real story.
+
+**Constraints**
+- **Example:** the Human Review queue, `REVIEW-V1-E4-01` and `REVIEW-V1-E4-02`. The brief is the text Nikhil approved on 9 Dec 2026, kept verbatim in one file, `content/stories/review-the-fields-brief.md`.
+- **No copies:** the agent's version is read from `docs/services/review/v1/EPICS.md` when the site is built, never pasted.
+- **A short "what changed and why" table** sits between the two versions, ending with one line in Nick's words: "I specify the problem, the bar and the non-negotiables; the engineer owns the how. Here the engineer is an agent, so I wrote the design too."
+- Works from 320 to 1920 pixels wide, in light and dark mode. No new top-level navigation item.
+
+- **Sizes:** product XS · engineering S
+- **Service:** Site (`apps/web`)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Out of scope:** rewriting other stories as briefs; changing the repository's story template.
+- **Open question for Nikhil:** where it lives. Options: (a) a page at `/how-its-built/how-i-write-a-story`, linked from the Skills tab and from every product page's Requirement EPIC section, with the seven tabs unchanged (my recommendation); (b) an eighth How It's Built tab, which changes the tab order you set on 27 Nov 2026; (c) inside each product page's Requirement EPIC section only.
+
+**Status: proposed (9 Dec 2026), waiting for Nikhil's review.**
+
 ---
 
 ## E8 · Total Cost pages on How It's Built
