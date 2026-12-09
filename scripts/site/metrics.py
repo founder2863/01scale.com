@@ -117,7 +117,7 @@ SERVICES = {
         "name": "LLM Extraction",
         "groups": [
             {"title": "Document level", "basis": ["idp"], "metrics": [
-                m("E1", "Document type precision, recall and F1", "Invoice or not: of documents accepted as invoices, % that are (precision); of invoices, % accepted (recall); and their harmonic mean.", "0.98 or more each; blocks the release", "EVALS.md EXT-10", ["EXTRACTION-V1-E3-18"]),
+                m("E1", "Document type precision, recall and F1", "Does it tell invoices from other documents? Precision: of documents it calls invoices, the share that really are. Recall: of real invoices, the share it catches. F1: one score that combines the two.", "0.98 or more each; blocks the release", "EVALS.md EXT-10", ["EXTRACTION-V1-E3-18"]),
                 m("E2", "Document-level accuracy", "Of documents, % with every field correct.", "80% or more; blocks the release", "EVALS.md EXT-12", ["EXTRACTION-V1-E3-19"]),
             ]},
             {"title": "Field level", "basis": ["idp"], "metrics": [
