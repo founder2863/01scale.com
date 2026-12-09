@@ -70,7 +70,8 @@
     "01SCALE-V1-E0-58": "01SCALE-V1-E0-58 · 60-second intro video on Home",
     "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once",
     "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video",
-    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel"
+    "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel",
+    "CORE-V1-E0-61": "CORE-V1-E0-61 · Backlog review agents: epic and story reviewers"
   },
   "sessions": [
     {
@@ -390,6 +391,19 @@
       "tool_total_usd": 0,
       "rates_usd_per_million": {},
       "id": "24567c1f-0718-55c5-842a-3e2ad4bfd91d",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 0.577,
+      "rates_usd_per_million": {},
+      "id": "2275dd5a-b5e8-5c09-bccc-592f8d6eee6c",
       "splits": []
     }
   ],
@@ -6599,6 +6613,53 @@
       "tokens": 550237,
       "output_tokens": 1270,
       "cost_usd": null
+    },
+    {
+      "session": "2275dd5a",
+      "n": 1,
+      "ts": "2026-12-09T20:54:23.268Z",
+      "area": "CORE-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Checked for existing review agents and proposed an epic reviewer and a story reviewer against industry practice",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 314726,
+      "output_tokens": 1874,
+      "cost_usd": 0.0928
+    },
+    {
+      "session": "2275dd5a",
+      "n": 2,
+      "ts": "2026-12-09T20:58:25.004Z",
+      "area": "CORE-V1-E0-61",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Explained agent versus skill for the reviewers and recommended agents run by a thin skill",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 110627,
+      "output_tokens": 1482,
+      "cost_usd": 0.0088
+    },
+    {
+      "session": "2275dd5a",
+      "n": 3,
+      "ts": "2026-12-09T21:05:34.254Z",
+      "area": "CORE-V1-E0-61",
+      "kind": "build",
+      "phase": "mixed",
+      "summary": "Built the backlog review checklist, the epic and story reviewer agents, the review-backlog skill, the Agents tab, and ran the first review of Identity V1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 6408892,
+      "output_tokens": 43794,
+      "cost_usd": null,
+      "productShare": 0.5,
+      "phaseNote": "wrote the story, checklist, agents and skill and ran the first Identity V1 review (product); built the Agents tab and skill entry on the site (engineering)"
     }
   ]
 }
