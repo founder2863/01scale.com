@@ -421,7 +421,7 @@ Issue #259. Built in seven PRs: #281 (size proposal), #361 (sizes and new storie
 ---
 
 ## E17 · Build agents: specialists that help build 01scale
-**Goal:** give the repetitive judgement work of building 01scale to agents with one job each, so every pull request is checked the same way, the main session stays small and cheap, and what each agent caught is shown on the site. Proposed by Claude Code on 2 Dec 2026 for Nikhil's review; nothing here is approved yet.
+**Goal:** give the repetitive judgement work of building 01scale to agents with one job each, so every pull request is checked the same way, the main session stays small and cheap, and what each agent caught is shown on the site. Proposed by Claude Code on 2 Dec 2026; scope set by Nikhil on 8 Dec 2026; stories in review on PR #393.
 
 **What an agent is here:** a language model running in a loop toward a goal. It decides its own next step, acts through tools and decides when it is done. A script is a tool, and a skill is a playbook. An agent is the model that follows the playbook and uses the tools. Each agent is a Claude Code subagent, defined in a file in `.claude/agents/<name>.md` and run in its own context.
 
@@ -458,6 +458,7 @@ As a product leader, I want every build agent defined the same way, with its goa
 - **AC7:** *Human in the loop.* No agent approves, merges, closes an issue or posts on GitHub on its own. It writes its report, and Nikhil, or the main session at his word, acts on it.
 - **AC8:** A check, `npm run agents:lint`, fails if an agent file is missing any section of the template or allows a tool its story does not list.
 - **AC9:** *Three scales.* Each agent file carries its maturity from its design story in `01SCALE-V1-E19` (capability, autonomy per action, risk). A model upgrade never raises autonomy; a raise is its own change, with the evidence, approved by Nikhil.
+- **AC10:** *Agents built before the charter.* The epic and story reviewers (`.claude/agents/epic-reviewer.md`, `.claude/agents/story-reviewer.md`, built by `CORE-V1-E0-61`, PR #395, designed in `01SCALE-V1-E19-13`) are brought up to the template in the same PR: rating, budget, the write-path check and the deny rules apply to them like any other agent, and `npm run agents:lint` passes on them.
 - **Sizes:** product M · engineering S
 - **Service:** Platform Core (repository tooling: `.claude/agents/`, `.claude/settings.json`, `docs/process/`, `scripts/agents/`)
 - **API design:** No endpoints.
