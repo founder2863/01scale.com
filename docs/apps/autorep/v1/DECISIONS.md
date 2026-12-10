@@ -77,3 +77,14 @@
 - Delivery gains the `reply_needs_approval` template first, as the provider's change (`AUTOREP-V1-E3-03`).
 - `AUTOREP-V1-E1-01` chooses the Python libraries until a Python service template exists.
 - Services V2 stays in the Products menu, for the MVP2 platform modules.
+
+## 2026-12-10 · Only 5★ replies publish on their own (`01SCALE-V1-E19-09`)
+
+**Decided by:** Nikhil, on PR #393: "agent replies for 5 stars, less than that comes to human review."
+
+**Options.**
+- **Keep 4★ and above (the earlier rule):** more replies go out without the owner, but a 4★ review often carries a mild complaint that a generic thank-you misses.
+- **Approve every reply at first (the article's default):** the safest, but it shows no autonomy in V1.
+- **5★ only (chosen):** a clean 5★ review is the lowest-risk reply there is, so the agent publishes it on its own (A3); everything below 5★ waits for the owner (A2).
+
+**Unchanged.** A risk flag from the Analyst, or a draft that still fails after 2 revisions, sends even a 5★ reply to the owner.
