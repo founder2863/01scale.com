@@ -50,8 +50,8 @@ export const totalCost = {
     "01SCALE-V1-E19": "Agents: what an agent is, how mature it is, and the agents I design"
   },
   "soFar": {
-    "tokensSpent": 640.13,
-    "tokensPending": 40,
+    "tokensSpent": 641.93,
+    "tokensPending": 41,
     "stories": 124,
     "productDays": 378.0,
     "devDays": 217.0,
