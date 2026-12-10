@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-10. 446 requests across 22 session(s). Total **$643.31** for 1,514.0 million tokens.
+Updated 2026-12-10. 448 requests across 22 session(s). Total **$643.31** for 1,517.5 million tokens.
 
 ## Per story
 
@@ -75,7 +75,7 @@ Updated 2026-12-10. 446 requests across 22 session(s). Total **$643.31** for 1,5
 | 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep) | 1 | 3.61M | $0.00 | $2.23 | $2.23 | 0% |
 | CORE-V1-E0-61 · Backlog review agents: epic and story reviewers | 4 | 7.91M | $3.31 | $0.00 | $3.31 | 100% |
 | CORE-V1-E0-62 · UX reviewer agent | 4 | 8.00M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
-| 01SCALE-V1-E19-13 · The epic and story reviewers | 1 | 1.65M | $0.99 | $0.00 | $0.99 | 100% |
+| 01SCALE-V1-E19-13 · The epic and story reviewers | 2 | 3.42M | $0.99 | $0.00 | $0.99 (part pending) | 100% |
 | CORE-V1-E17-01 · Agent charter, permissions and guardrails | 1 | 0.58M | $0.00 | $0.22 | $0.22 | 0% |
 | CORE-V1-E17-00 · PRD and epic | 1 | 2.02M | $0.90 | $0.00 | $0.90 | 100% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
@@ -110,7 +110,7 @@ Updated 2026-12-10. 446 requests across 22 session(s). Total **$643.31** for 1,5
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **428** | **1247.28M** | **$344.58** | **$183.24** | **$527.82** (part pending) | **67%** |
+| **Total** | **429** | **1249.05M** | **$344.58** | **$183.24** | **$527.82** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -120,9 +120,9 @@ Updated 2026-12-10. 446 requests across 22 session(s). Total **$643.31** for 1,5
 | Planning documents | 2 | 1.35M | $0.72 |
 | Questions and explanations | 37 | 23.25M | $24.09 |
 | Product discovery | 23 | 11.38M | $19.67 |
-| Process | 83 | 221.97M | $67.73 |
+| Process | 84 | 223.71M | $67.73 |
 | Tool overhead (background calls) | 0 | 0.00M | $1.38 |
-| **Total** | **153** | **266.74M** | **$115.49** |
+| **Total** | **154** | **268.48M** | **$115.49** |
 
 ## By epic: Product and Engineering
 
@@ -158,11 +158,11 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
 | 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.14 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.29 | $200.49 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
-| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 23.0M | $15.14 | $5.39 | $20.52 | — | 1.8M | $0.00 | $1.12 | $1.12 | — | $21.64 | — | $21.64 |
+| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 24.8M | $15.14 | $5.39 | $20.52 | — | 1.8M | $0.00 | $1.12 | $1.12 | — | $21.64 | — | $21.64 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 152.3M | — | — | $72.51 | — | 114.4M | — | — | $42.98 | — | $115.49 | — | $115.49 |
-| **Total** | 739.0M | $196.06 | $122.60 | $391.17 | $232.04 | 775.0M | $148.54 | $60.63 | $252.14 | $505.97 | $643.31 | $738.01 | $1,381.32 |
+| Pre-requisites | 154.1M | — | — | $72.51 | — | 114.4M | — | — | $42.98 | — | $115.49 | — | $115.49 |
+| **Total** | 742.5M | $196.06 | $122.60 | $391.17 | $232.04 | 775.0M | $148.54 | $60.63 | $252.14 | $505.97 | $643.31 | $738.01 | $1,381.32 |
 
 ## Totals
 

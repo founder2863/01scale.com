@@ -3458,9 +3458,9 @@
    "fields": {
     "Product Estimate": 13,
     "Eng Estimate": 8,
-    "Product Actual": 0.97,
+    "Product Actual": 1.02,
     "Eng Actual": 0.03,
-    "P&E Actual Token Cost": 20.32,
+    "P&E Actual Token Cost": 21.63,
     "P&E Proj Token Cost": 13.51
    }
   },
@@ -3470,9 +3470,9 @@
    "fields": {
     "Product Estimate": 1,
     "Eng Estimate": 0,
-    "Product Actual": 0.42,
+    "Product Actual": 0.39,
     "Eng Actual": 0.01,
-    "P&E Actual Token Cost": 7.05,
+    "P&E Actual Token Cost": 8.4,
     "P&E Proj Token Cost": 0.57
    }
   },
@@ -3482,9 +3482,9 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 0,
-    "Product Actual": 0.29,
+    "Product Actual": 0.27,
     "Eng Actual": 0.01,
-    "P&E Actual Token Cost": 6.48,
+    "P&E Actual Token Cost": 6.46,
     "P&E Proj Token Cost": 1.68
    }
   },
@@ -3520,7 +3520,7 @@
     "Eng Estimate": 0,
     "Product Actual": 0.02,
     "Eng Actual": 0.01,
-    "P&E Actual Token Cost": 2.24,
+    "P&E Actual Token Cost": 2.23,
     "P&E Proj Token Cost": 0.57
    }
   },
@@ -3542,9 +3542,9 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 8,
-    "Product Actual": 0.21,
+    "Product Actual": 0.2,
     "Eng Actual": 0.0,
-    "P&E Actual Token Cost": 3.56,
+    "P&E Actual Token Cost": 3.55,
     "P&E Proj Token Cost": 7.84
    }
   },
@@ -3554,7 +3554,7 @@
    "fields": {
     "Product Estimate": 1,
     "Eng Estimate": 0,
-    "Product Actual": 0.03,
+    "Product Actual": 0.14,
     "Eng Actual": 0.0,
     "P&E Actual Token Cost": 0.99,
     "P&E Proj Token Cost": 0.57
@@ -3578,9 +3578,9 @@
    "fields": {
     "Product Estimate": 14,
     "Eng Estimate": 6,
-    "Product Actual": 0.03,
+    "Product Actual": 0.06,
     "Eng Actual": 0.0,
-    "P&E Actual Token Cost": 0.22,
+    "P&E Actual Token Cost": 1.12,
     "P&E Proj Token Cost": 15.57
    }
   },
@@ -3590,9 +3590,9 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 0,
-    "Product Actual": 0.0,
+    "Product Actual": 0.04,
     "Eng Actual": 0.0,
-    "P&E Actual Token Cost": 0,
+    "P&E Actual Token Cost": 0.9,
     "P&E Proj Token Cost": 1.68
    }
   },
@@ -3602,7 +3602,7 @@
    "fields": {
     "Product Estimate": 8,
     "Eng Estimate": 3,
-    "Product Actual": 0.03,
+    "Product Actual": 0.02,
     "Eng Actual": 0.0,
     "P&E Actual Token Cost": 0.22,
     "P&E Proj Token Cost": 8.1
@@ -5921,25 +5921,25 @@
   "399": {
    "Product Estimate": 13,
    "Eng Estimate": 8,
-   "Product Actual": 0.97,
+   "Product Actual": 1.02,
    "Eng Actual": 0.03,
-   "P&E Actual Token Cost": 20.32,
+   "P&E Actual Token Cost": 21.63,
    "P&E Proj Token Cost": 13.51
   },
   "400": {
    "Product Estimate": 1,
    "Eng Estimate": 0,
-   "Product Actual": 0.42,
+   "Product Actual": 0.39,
    "Eng Actual": 0.01,
-   "P&E Actual Token Cost": 7.05,
+   "P&E Actual Token Cost": 8.4,
    "P&E Proj Token Cost": 0.57
   },
   "401": {
    "Product Estimate": 3,
    "Eng Estimate": 0,
-   "Product Actual": 0.29,
+   "Product Actual": 0.27,
    "Eng Actual": 0.01,
-   "P&E Actual Token Cost": 6.48,
+   "P&E Actual Token Cost": 6.46,
    "P&E Proj Token Cost": 1.68
   },
   "402": {
@@ -5963,7 +5963,7 @@
    "Eng Estimate": 0,
    "Product Actual": 0.02,
    "Eng Actual": 0.01,
-   "P&E Actual Token Cost": 2.24,
+   "P&E Actual Token Cost": 2.23,
    "P&E Proj Token Cost": 0.57
   },
   "405": {
@@ -5977,15 +5977,15 @@
   "406": {
    "Product Estimate": 3,
    "Eng Estimate": 8,
-   "Product Actual": 0.21,
+   "Product Actual": 0.2,
    "Eng Actual": 0.0,
-   "P&E Actual Token Cost": 3.56,
+   "P&E Actual Token Cost": 3.55,
    "P&E Proj Token Cost": 7.84
   },
   "407": {
    "Product Estimate": 1,
    "Eng Estimate": 0,
-   "Product Actual": 0.03,
+   "Product Actual": 0.14,
    "Eng Actual": 0.0,
    "P&E Actual Token Cost": 0.99,
    "P&E Proj Token Cost": 0.57
@@ -6001,23 +6001,23 @@
   "409": {
    "Product Estimate": 14,
    "Eng Estimate": 6,
-   "Product Actual": 0.03,
+   "Product Actual": 0.06,
    "Eng Actual": 0.0,
-   "P&E Actual Token Cost": 0.22,
+   "P&E Actual Token Cost": 1.12,
    "P&E Proj Token Cost": 15.57
   },
   "410": {
    "Product Estimate": 3,
    "Eng Estimate": 0,
-   "Product Actual": 0.0,
+   "Product Actual": 0.04,
    "Eng Actual": 0.0,
-   "P&E Actual Token Cost": 0,
+   "P&E Actual Token Cost": 0.9,
    "P&E Proj Token Cost": 1.68
   },
   "411": {
    "Product Estimate": 8,
    "Eng Estimate": 3,
-   "Product Actual": 0.03,
+   "Product Actual": 0.02,
    "Eng Actual": 0.0,
    "P&E Actual Token Cost": 0.22,
    "P&E Proj Token Cost": 8.1

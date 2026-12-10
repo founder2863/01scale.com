@@ -860,7 +860,7 @@ As Nikhil, the product owner, I want every epic and story checked against one ch
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #407. **Status: in use (built in PR #395, merged 10 Dec 2026).**
+Issue #407. **Status: done (10 Dec 2026).** Built in PR #395 (`CORE-V1-E0-61`); design story written in PR #393.
 
 ### 01SCALE-V1-E19-14 · The UX reviewer
 As Nikhil, the product owner, I want each service's and app's experience reviewed from the user's side by a reviewer that did not design it, so the missing steps, states, messages and ways out are found before users find them.
@@ -876,4 +876,4 @@ As Nikhil, the product owner, I want each service's and app's experience reviewe
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #408. **Status: in use (built in PR #395, merged 10 Dec 2026).**
+Issue #408. **Status: done (10 Dec 2026).** Built and its design story written in PR #395 (`CORE-V1-E0-62`).
