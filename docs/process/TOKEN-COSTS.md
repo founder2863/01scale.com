@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-10. 441 requests across 22 session(s). Total **$640.04** for 1,506.4 million tokens.
+Updated 2026-12-10. 443 requests across 22 session(s). Total **$640.04** for 1,510.2 million tokens.
 
 ## Per story
 
@@ -69,7 +69,7 @@ Updated 2026-12-10. 441 requests across 22 session(s). Total **$640.04** for 1,5
 | 01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once | 1 | 5.77M | $5.75 | $0.00 | $5.75 | 100% |
 | 01SCALE-V1-E0-60 · The tour page, a link to share the intro video | 5 | 5.31M | $0.39 | $0.86 | $1.24 (part pending) | 80% |
 | EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel | 3 | 4.97M | $2.16 | $0.00 | $2.16 | 100% |
-| 01SCALE-V1-E19-00 · Agents: PRD and epic | 4 | 6.57M | $2.77 | $4.28 | $7.05 | 41% |
+| 01SCALE-V1-E19-00 · Agents: PRD and epic | 5 | 8.69M | $2.77 | $4.28 | $7.05 (part pending) | 55% |
 | 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework | 3 | 5.29M | $6.48 | $0.00 | $6.48 | 100% |
 | 01SCALE-V1-E19-12 · The Agents tab | 2 | 5.18M | $3.56 | $0.00 | $3.56 | 100% |
 | 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep) | 1 | 3.61M | $0.00 | $2.24 | $2.24 | 0% |
@@ -109,7 +109,7 @@ Updated 2026-12-10. 441 requests across 22 session(s). Total **$640.04** for 1,5
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **426** | **1242.71M** | **$342.35** | **$183.26** | **$525.60** (part pending) | **67%** |
+| **Total** | **427** | **1244.82M** | **$342.35** | **$183.26** | **$525.60** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -117,11 +117,11 @@ Updated 2026-12-10. 441 requests across 22 session(s). Total **$640.04** for 1,5
 |---|---|---|---|
 | Access and tooling | 8 | 8.78M | $1.90 |
 | Planning documents | 2 | 1.35M | $0.72 |
-| Questions and explanations | 36 | 22.84M | $23.93 |
+| Questions and explanations | 37 | 23.25M | $23.93 |
 | Product discovery | 23 | 11.38M | $19.68 |
-| Process | 81 | 219.36M | $66.83 |
+| Process | 81 | 220.57M | $66.83 |
 | Tool overhead (background calls) | 0 | 0.00M | $1.38 |
-| **Total** | **150** | **263.71M** | **$114.44** |
+| **Total** | **151** | **265.33M** | **$114.44** |
 
 ## By epic: Product and Engineering
 
@@ -157,11 +157,11 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
 | 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.14 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.29 | $200.49 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
-| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 20.5M | $13.80 | $5.40 | $19.20 | — | 1.8M | $0.00 | $1.12 | $1.12 | — | $20.32 | — | $20.32 |
+| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 22.6M | $13.80 | $5.40 | $19.20 | — | 1.8M | $0.00 | $1.12 | $1.12 | — | $20.32 | — | $20.32 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 149.9M | — | — | $71.90 | — | 113.8M | — | — | $42.53 | — | $114.43 | — | $114.43 |
-| **Total** | 732.0M | $193.83 | $122.61 | $388.35 | $232.04 | 774.4M | $148.54 | $60.63 | $251.69 | $505.97 | $640.04 | $738.01 | $1,378.05 |
+| Pre-requisites | 150.9M | — | — | $71.90 | — | 114.4M | — | — | $42.53 | — | $114.43 | — | $114.43 |
+| **Total** | 735.1M | $193.83 | $122.61 | $388.35 | $232.04 | 775.0M | $148.54 | $60.63 | $251.69 | $505.97 | $640.04 | $738.01 | $1,378.05 |
 
 ## Totals
 
