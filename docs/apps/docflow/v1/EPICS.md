@@ -906,6 +906,7 @@ As a customer, I want clear contracts, so I know what I am buying, how my data i
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
+
 ---
 
 ## Definition of done for MVP1

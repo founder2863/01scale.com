@@ -71,6 +71,10 @@
     "01SCALE-V1-E0-59": "01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once",
     "01SCALE-V1-E0-60": "01SCALE-V1-E0-60 · The tour page, a link to share the intro video",
     "EXTRACTION-V1-E0-61": "EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel",
+    "01SCALE-V1-E19-00": "01SCALE-V1-E19-00 · Agents: PRD and epic",
+    "01SCALE-V1-E19-01": "01SCALE-V1-E19-01 · What an agent is, and how mature: the framework",
+    "01SCALE-V1-E19-12": "01SCALE-V1-E19-12 · The Agents tab",
+    "01SCALE-V1-E19-09": "01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)",
     "CORE-V1-E0-61": "CORE-V1-E0-61 · Backlog review agents: epic and story reviewers",
     "CORE-V1-E0-62": "CORE-V1-E0-62 · UX reviewer agent"
   },
@@ -392,6 +396,26 @@
       "tool_total_usd": 0,
       "rates_usd_per_million": {},
       "id": "24567c1f-0718-55c5-842a-3e2ad4bfd91d",
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.31,
+        "output": 0.09,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 24.0291,
+      "rates_usd_per_million": {
+        "claude-haiku-5-5": {
+          "input": 0.6589,
+          "output": 2.6778,
+          "cache_read": 0.0,
+          "cache_write": 0.0
+        }
+      },
+      "id": "e84de0eb-4826-5bde-955f-263ef9f96bb4",
       "splits": []
     },
     {
@@ -6613,6 +6637,342 @@
       ],
       "tokens": 550237,
       "output_tokens": 1270,
+      "cost_usd": null
+    },
+    {
+      "session": "e84de0eb",
+      "n": 1,
+      "ts": "2026-11-27T19:53:03.879Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Explained what an agent is and whether the cost scripts count as agents",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 429905,
+      "output_tokens": 2564,
+      "cost_usd": 0.4296
+    },
+    {
+      "session": "e84de0eb",
+      "n": 2,
+      "ts": "2026-12-02T13:58:45.989Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Recommended which agents to build for MVP1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 246713,
+      "output_tokens": 2601,
+      "cost_usd": 0.4356
+    },
+    {
+      "session": "e84de0eb",
+      "n": 3,
+      "ts": "2026-12-02T14:00:54.991Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Synced the branch with main before adding agent stories (interrupted)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 262150,
+      "output_tokens": 753,
+      "cost_usd": 0.1263,
+      "productShare": 0.5,
+      "phaseNote": "branch sync (engineering) before writing stories (product)"
+    },
+    {
+      "session": "e84de0eb",
+      "n": 4,
+      "ts": "2026-12-02T14:14:31.475Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Explained how the cost recorder relates to the scripts and the agent definition",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 434999,
+      "output_tokens": 1434,
+      "cost_usd": 0.2404
+    },
+    {
+      "session": "e84de0eb",
+      "n": 5,
+      "ts": "2026-12-02T16:15:52.676Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the build-agent and DocFlow agent epics and stories with goals, permissions, boundaries and guardrails",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2706051,
+      "output_tokens": 17120,
+      "cost_usd": 2.8676
+    },
+    {
+      "session": "e84de0eb",
+      "n": 6,
+      "ts": "2026-12-07T19:09:20.831Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Classified every agent use case in the docs by maturity level",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3960406,
+      "output_tokens": 30808,
+      "cost_usd": 5.1611
+    },
+    {
+      "session": "e84de0eb",
+      "n": 7,
+      "ts": "2026-12-08T12:10:11.955Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Proposed the agent framework, requirement template and register",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 212318,
+      "output_tokens": 2260,
+      "cost_usd": 0.3785
+    },
+    {
+      "session": "e84de0eb",
+      "n": 8,
+      "ts": "2026-12-08T12:20:04.381Z",
+      "area": "01SCALE-V1-E19-01",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Market research on agent maturity frameworks and production agents",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1121693,
+      "output_tokens": 7005,
+      "cost_usd": 1.1732
+    },
+    {
+      "session": "e84de0eb",
+      "n": 9,
+      "ts": "2026-12-08T19:27:53.130Z",
+      "area": "01SCALE-V1-E19-12",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Wrote the Agents tab story from the article and rated the agents on its three scales",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1261492,
+      "output_tokens": 8974,
+      "cost_usd": 1.503
+    },
+    {
+      "session": "e84de0eb",
+      "n": 10,
+      "ts": "2026-12-08T19:49:27.177Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Restructured the agent work into its own epic with a persona-based design story per agent (requirement changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1888846,
+      "output_tokens": 15496,
+      "cost_usd": 2.595
+    },
+    {
+      "session": "e84de0eb",
+      "n": 11,
+      "ts": "2026-12-08T19:56:26.334Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Recommended a smaller set of agents to keep in V1 (scope changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 276101,
+      "output_tokens": 2456,
+      "cost_usd": 0.4114
+    },
+    {
+      "session": "e84de0eb",
+      "n": 12,
+      "ts": "2026-12-08T20:00:03.795Z",
+      "area": "01SCALE-V1-E19-00",
+      "kind": "rework",
+      "phase": "product",
+      "summary": "Moved the deferred agent stories to the V2 epics files (scope changed)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1700643,
+      "output_tokens": 8538,
+      "cost_usd": 1.43
+    },
+    {
+      "session": "e84de0eb",
+      "n": 13,
+      "ts": "2026-12-08T21:26:58.585Z",
+      "area": "01SCALE-V1-E19-12",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Found the article's source links and opened the pull request",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3914412,
+      "output_tokens": 13066,
+      "cost_usd": 2.1887
+    },
+    {
+      "session": "e84de0eb",
+      "n": 14,
+      "ts": "2026-12-09T17:07:41.846Z",
+      "area": "Process",
+      "kind": "scaffolding",
+      "phase": "mixed",
+      "summary": "Resolved the cost-file merge conflict on the agents PR as approved",
+      "productShare": 0.5,
+      "phaseNote": "merge and regenerated cost files (engineering) for a product-only PR (product)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 2381601,
+      "output_tokens": 2942,
+      "cost_usd": 0.4931
+    },
+    {
+      "session": "e84de0eb",
+      "n": 15,
+      "ts": "2026-12-09T17:10:55.461Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Assessed the agent work against an AI platform PM role and listed the gaps",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 691889,
+      "output_tokens": 4423,
+      "cost_usd": 0.7408
+    },
+    {
+      "session": "e84de0eb",
+      "n": 16,
+      "ts": "2026-12-09T20:10:50.605Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Researched what the hiring company is building in its AI platform",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1064902,
+      "output_tokens": 4365,
+      "cost_usd": 0.7311
+    },
+    {
+      "session": "e84de0eb",
+      "n": 17,
+      "ts": "2026-12-09T20:25:37.771Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Explained how an in-product assistant differs from a general coding agent",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 729920,
+      "output_tokens": 2517,
+      "cost_usd": 0.4217
+    },
+    {
+      "session": "e84de0eb",
+      "n": 18,
+      "ts": "2026-12-09T20:34:32.709Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Mapped a multi-tenant assistant with context and memory onto the platform designs",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 485481,
+      "output_tokens": 2596,
+      "cost_usd": 0.4349
+    },
+    {
+      "session": "e84de0eb",
+      "n": 19,
+      "ts": "2026-12-09T20:48:10.191Z",
+      "area": "Questions and explanations",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Assessed a job posting against the portfolio and named two risks",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 126378,
+      "output_tokens": 1515,
+      "cost_usd": 0.2537
+    },
+    {
+      "session": "e84de0eb",
+      "n": 20,
+      "ts": "2026-12-09T21:09:48.919Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Rewrote one story as a brief for engineers, as interview preparation",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 383110,
+      "output_tokens": 1613,
+      "cost_usd": 0.2704
+    },
+    {
+      "session": "e84de0eb",
+      "n": 21,
+      "ts": "2026-12-09T21:22:08.698Z",
+      "area": "Product discovery",
+      "kind": "scaffolding",
+      "phase": "product",
+      "summary": "Drafted a site story that was then dropped, and listed open work",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1236592,
+      "output_tokens": 7990,
+      "cost_usd": 1.3385
+    },
+    {
+      "session": "e84de0eb",
+      "n": 22,
+      "ts": "2026-12-10T18:31:02.765Z",
+      "area": "01SCALE-V1-E19-09",
+      "kind": "rework",
+      "phase": "mixed",
+      "summary": "Applied decisions: 5-star auto-post threshold (stories, decision log, AutoRep pages), dropped unsupported article figures, parked E19 on roadmap v7",
+      "productShare": 0.5,
+      "phaseNote": "changed stories and decision log (product), changed AutoRep site pages (engineering)",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1889200,
+      "output_tokens": 6552,
       "cost_usd": null
     },
     {

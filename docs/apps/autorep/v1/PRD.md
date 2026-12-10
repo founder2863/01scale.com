@@ -11,7 +11,7 @@
 | Built on | Platform services V1 ([shared PRD](../../../services/shared/v1/PRD.md) and each service's PRD) and Platform Core V1 ([shared PRD](../../../platform/core/shared/v1/PRD.md)) |
 
 ## 1. Summary
-A business owner signs in and connects their Google Business Profile, or uses demo mode. For each new review, a team of AI agents analyses it, researches the facts a reply needs, drafts a reply, critiques and revises it, and decides how risky it is. Low-risk replies on reviews of 4★ or more are published. Anything below 4★, or flagged as risky, waits for the owner's approval first.
+A business owner signs in and connects their Google Business Profile, or uses demo mode. For each new review, a team of AI agents analyses it, researches the facts a reply needs, drafts a reply, critiques and revises it, and decides how risky it is. Low-risk replies on 5★ reviews are published. Anything below 5★, or flagged as risky, waits for the owner's approval first.
 
 **How it is built.** AutoRep is the second app on the 01scale platform. It reuses Identity (sign-in), Human Review (approval) and Delivery (the "needs approval" email) unchanged. Its own part is a multi-agent graph in Python LangGraph, and the Google Business Profile code.
 
@@ -28,7 +28,7 @@ AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: a
 ## 5. Goals and non-goals
 **Goals**
 1. A reply for a clean 5★ review is drafted, checked and published with no human action.
-2. Every reply below 4★ or flagged risky waits for the owner's approval; none is published without it.
+2. Every reply below 5★ or flagged risky waits for the owner's approval; none is published without it.
 3. Every factual claim in a reply is backed by a source (the business profile, a past reply, the review thread or a cited web page).
 4. On the eval set, the critic loop measurably improves replies over the first draft (`AUTOREP-V1-E5`).
 
@@ -43,7 +43,7 @@ AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: a
 1. The owner signs in (Identity) and opens AutoRep.
 2. They connect their Google Business Profile, or choose demo mode with recorded reviews.
 3. AutoRep fetches new reviews and starts a run for each.
-4. Low-risk, 4★ or more: the reply is published, and the owner sees it in the list with its trace.
+4. Low-risk, 5★: the reply is published, and the owner sees it in the list with its trace.
 5. Otherwise: the owner gets an email, "A reply needs your approval" (Delivery). They open the review task (Human Review), accept or edit the reply, and approve. AutoRep resumes the run and publishes.
 
 ## 8. The agent graph
@@ -55,7 +55,7 @@ AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: a
 | Researcher | Find the facts a reply needs | A real tool loop choosing among `web_search` (Claude's built-in web search, with citations), `get_business_profile`, `get_past_replies`, `get_review_thread` |
 | Writer | Draft the reply | From the analysis and the sourced facts only |
 | Critic | Check and send back for revision | `check_policy` (deterministic rules): tone; no promises, refunds or compensation; no personal information; every factual claim has a source. Up to 2 revisions |
-| Risk router | Decide the path | Below 4★ or any risk flag: human approval; otherwise: publish |
+| Risk router | Decide the path | Below 5★ or any risk flag: human approval; otherwise: publish |
 | Publisher | Post the reply | `post_reply`, idempotent, the only step with a side effect |
 
 Human approval uses LangGraph `interrupt()`, with the run's state saved by a Postgres checkpointer in Neon, so a run can wait days for the owner and resume exactly where it stopped.
@@ -85,7 +85,7 @@ In AutoRep's own schema (`autorep`): connections (the owner's review source), re
 |---|---|
 | Google does not approve API access | Demo mode works without it; the real API is behind a flag |
 | A review tries to steer the model (prompt injection) | Untrusted input is marked as data; tools cannot post; evals include injection attempts |
-| A reply promises something or states a false fact | `check_policy` rules, sources for every claim, approval below 4★ or when flagged |
+| A reply promises something or states a false fact | `check_policy` rules, sources for every claim, approval below 5★ or when flagged |
 | Costs grow with agents and web search | AutoRep's own monthly budget, Haiku fallback, then pause |
 
 ## 14. Release plan

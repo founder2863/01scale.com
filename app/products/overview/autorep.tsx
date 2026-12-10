@@ -23,7 +23,7 @@ export const autorepOverview: AppOverviewData = {
   ],
   product: [
     "A team of AI agents answers each Google review. The Analyst and the Researcher work in parallel, the Writer drafts a reply from sourced facts only, and the Critic checks it against fixed rules, sending it back up to twice.",
-    "Replies to reviews of 4★ or more with no risk flag are published. Anything else waits for the owner's approval, and the owner gets an email when a reply needs it.",
+    "Replies to 5★ reviews with no risk flag are published. Anything else waits for the owner's approval, and the owner gets an email when a reply needs it.",
   ],
   design: {
     title: "AutoRep at a glance",

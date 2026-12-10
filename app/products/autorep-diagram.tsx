@@ -28,7 +28,7 @@ const inputs = [
 
 const outputs = [
   { title: "Reply posted on Google", items: ["Once per review, whatever retries happen"] },
-  { title: "\"Needs approval\" email", items: ["Through Delivery, below 4★ or flagged risky"] },
+  { title: "\"Needs approval\" email", items: ["Through Delivery, below 5★ or flagged risky"] },
   { title: "Run trace", items: ["Each agent's output, tools, sources, revisions, route and cost"] },
 ];
 
@@ -142,7 +142,7 @@ export function AutorepDiagram() {
           <Down />
           <div className="ar-router">
             <strong>Risk router</strong>
-            <span>4★ or more and no risk flag?</span>
+            <span>5★ and no risk flag?</span>
           </div>
           <div className="ar-branches">
             <div className="ar-branch">
@@ -152,7 +152,7 @@ export function AutorepDiagram() {
               </Agent>
             </div>
             <div className="ar-branch">
-              <p className="ar-branch-label ar-no">No: below 4★, flagged, or still failing</p>
+              <p className="ar-branch-label ar-no">No: below 5★, flagged, or still failing</p>
               <Agent n={5} name="Owner approval" accent="red">
                 <p className="ar-node-text">Human Review task + &ldquo;needs approval&rdquo; email</p>
               </Agent>

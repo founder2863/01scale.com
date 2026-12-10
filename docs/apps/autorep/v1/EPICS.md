@@ -169,7 +169,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story existed. Story number 00 is reserved for it (`CORE-V1-E0-55`). **Status: built (backfilled).**
 
 ### AUTOREP-V1-E3-01 · Risk router
-- **AC1:** A review below 4★, any risk flag from the Analyst, or a draft that still fails after 2 revisions goes to human approval. Everything else goes to the Publisher.
+- **AC1:** A review below 5★, any risk flag from the Analyst, or a draft that still fails after 2 revisions goes to human approval. Everything else goes to the Publisher.
 - **AC2:** The reason for the route is kept in the trace.
 - **Sizes:** product XS · engineering S
 - **Service:** AutoRep app
@@ -319,7 +319,7 @@ Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story
 As a visitor opening AutoRep, I want one picture of how it works, so I understand the agents, the human step and what it runs on before reading the details.
 - **AC1:** The top of AutoRep V1's page (`/products/autorep`) shows a diagram laid out like Nikhil's reference image (22 Nov 2026): a title and the steps (Analyse → Research → Draft → Critique → Route → Publish); **Inputs**, the **LangGraph orchestration** and **Outputs** side by side; then **Data & infrastructure**, **Platform services reused**, **Agents: roles and responsibilities** and the **End-to-end flow**.
 - **AC2:** Its content follows this PRD, not the reference image where they differ: no vector database in V1; the Researcher uses web search with citations, the business profile, past replies and the review thread; the Critic, the risk router and the Publisher replace an auto-posting approval agent; Slack and analytics are V2; it runs as Python LangGraph on AWS Lambda with checkpoints in Neon Postgres.
-- **AC3:** The orchestration shows the parallel Analyst and Researcher, the Writer and Critic loop (up to 2 revisions), the risk router, and both branches: publish directly (4★ or more, no risk flag) or owner approval through Human Review with the Delivery email, then publish.
+- **AC3:** The orchestration shows the parallel Analyst and Researcher, the Writer and Critic loop (up to 2 revisions), the risk router, and both branches: publish directly (5★, no risk flag) or owner approval through Human Review with the Delivery email, then publish.
 - **AC4:** It is part of the page, not an image: readable from 320 to 1920 pixels wide, in light and dark mode; on a phone the columns stack.
 - **Note (23 Nov 2026):** `01SCALE-V1-E0-50` moves this diagram from the top of the page into the Overview's High-level design card, closed by default, so every app's Overview has the same structure.
 - **Sizes:** product S · engineering XS

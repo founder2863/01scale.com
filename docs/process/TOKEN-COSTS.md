@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-10. 413 requests across 21 session(s). Total **$613.25** for 1,473.5 million tokens.
+Updated 2026-12-10. 435 requests across 22 session(s). Total **$636.87** for 1,500.9 million tokens.
 
 ## Per story
 
@@ -69,6 +69,10 @@ Updated 2026-12-10. 413 requests across 21 session(s). Total **$613.25** for 1,4
 | 01SCALE-V1-E0-59 · Expensive mistake: the agent built a pipeline before I shipped once | 1 | 5.77M | $5.75 | $0.00 | $5.75 | 100% |
 | 01SCALE-V1-E0-60 · The tour page, a link to share the intro video | 5 | 5.31M | $0.39 | $0.86 | $1.24 (part pending) | 80% |
 | EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel | 3 | 4.97M | $2.16 | $0.00 | $2.16 | 100% |
+| 01SCALE-V1-E19-00 · Agents: PRD and epic | 4 | 6.57M | $2.87 | $4.44 | $7.30 | 41% |
+| 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework | 3 | 5.29M | $6.71 | $0.00 | $6.71 | 100% |
+| 01SCALE-V1-E19-12 · The Agents tab | 2 | 5.18M | $3.69 | $0.00 | $3.69 | 100% |
+| 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep) | 1 | 1.89M | $0.00 | $0.00 | $0.00 (part pending) | 0% |
 | CORE-V1-E0-61 · Backlog review agents: epic and story reviewers | 4 | 7.91M | $3.31 | $0.00 | $3.31 | 100% |
 | CORE-V1-E0-62 · UX reviewer agent | 4 | 8.00M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
@@ -103,7 +107,7 @@ Updated 2026-12-10. 413 requests across 21 session(s). Total **$613.25** for 1,4
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **414** | **1219.83M** | **$328.55** | **$176.52** | **$505.06** (part pending) | **67%** |
+| **Total** | **424** | **1238.76M** | **$341.82** | **$180.95** | **$522.77** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -111,11 +115,11 @@ Updated 2026-12-10. 413 requests across 21 session(s). Total **$613.25** for 1,4
 |---|---|---|---|
 | Access and tooling | 8 | 8.78M | $1.90 |
 | Planning documents | 2 | 1.35M | $0.72 |
-| Questions and explanations | 30 | 20.16M | $22.18 |
-| Product discovery | 17 | 7.28M | $15.87 |
-| Process | 77 | 216.13M | $66.14 |
+| Questions and explanations | 34 | 21.88M | $23.53 |
+| Product discovery | 23 | 11.38M | $19.82 |
+| Process | 79 | 218.77M | $66.76 |
 | Tool overhead (background calls) | 0 | 0.00M | $1.38 |
-| **Total** | **134** | **253.69M** | **$108.18** |
+| **Total** | **146** | **262.16M** | **$114.10** |
 
 ## By epic: Product and Engineering
 
@@ -150,14 +154,15 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
 | 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.14 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.29 | $200.49 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
+| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 18.0M | $13.27 | $4.44 | $17.71 | — | 0.9M | $0.00 | $0.00 | $0.00 | — | $17.71 | — | $17.71 |
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
-| Pre-requisites | 141.3M | — | — | $65.93 | — | 112.4M | — | — | $42.26 | — | $108.19 | — | $108.19 |
-| **Total** | 702.3M | $180.03 | $116.99 | $362.95 | $232.04 | 771.2M | $148.54 | $59.51 | $250.30 | $505.97 | $613.25 | $738.01 | $1,351.26 |
+| Pre-requisites | 148.5M | — | — | $71.55 | — | 113.7M | — | — | $42.55 | — | $114.10 | — | $114.10 |
+| **Total** | 727.5M | $193.30 | $121.43 | $386.29 | $232.04 | 773.5M | $148.54 | $59.51 | $250.58 | $505.97 | $636.87 | $738.01 | $1,374.88 |
 
 ## Totals
 
-- Build $328.55, rework $176.52, scaffolding $108.18.
+- Build $341.82, rework $180.95, scaffolding $114.10.
 - Token yield across stories (build ÷ build + rework): 67%.
 - 19 pending request(s) were never priced by the tool; estimated at about $17.10 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 55%.
