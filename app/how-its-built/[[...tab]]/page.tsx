@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { costs } from "../costs";
 import { constraints, paid, perExtraction, providers, providersTotal } from "../running-costs";
 import { designSkillCount, rulesHref, skillOrder, skills } from "../skills";
+import { agents, backlogRulesHref, uxRulesHref } from "../agents";
 import { builtTabs, costTabAliases, costTabs, type BuiltTab, type CostTab } from "../tabs";
 import { totalCost } from "../total-cost";
 import { CostPager, CostTabs } from "../cost-tabs";
@@ -127,7 +128,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
           </p>
           <p className="hero-meta">
             <span>{skills.length} skills</span>
-            <span>Agents coming soon</span>
+            <span>{agents.length} agents</span>
             <span>{usd(costs.totals.cost)} spent so far</span>
           </p>
         </div>
@@ -159,7 +160,8 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             time, so I split that work into one skill per document, plus one
             that runs them in order, {designSkillCount} in all. A ninth records
             what each story cost, and a tenth reviews the whole design as an
-            architect, across every module. They were written from how the{" "}
+            architect, across every module. Another reviews epics and stories
+            with two <Link href="/how-its-built/agents">agents</Link>. They were written from how the{" "}
             <Link href="/products/login-using-aws">Login using AWS</Link>{" "}
             module was designed, then used to design every other MVP1 module.
           </p>
@@ -513,15 +515,57 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
 
         {tab === "agents" && (
         <section id="agents">
-          <h2 className="group-title">Agents</h2>
-          <div className="coming-soon">
-            <p className="coming-soon-title">Coming Soon...</p>
-            <p>
-              Agents are specialists with one job each, such as reviewing a
-              change against the architecture decisions. The agents I use to
-              build 01scale, and what each one caught, will appear here.
-            </p>
-          </div>
+          <h2 className="group-title">
+            Agents <span className="status">In use</span>
+          </h2>
+          <p className="note">
+            An agent is a specialist with one job, run in a conversation of its
+            own. It reads only what it is given and returns only its findings,
+            so it judges the work without the reasoning of whoever wrote it, and
+            its reading does not fill the main session. A skill is a playbook
+            followed inside the session; an agent is a second pair of eyes.
+          </p>
+          <p className="note">
+            The first two review the backlog. They check every epic and story
+            the way a hiring manager or an engineer would read it: who it is
+            for, what it delivers, why it matters and how we will know it is
+            done, not how to build it. They only report; I decide which fixes
+            to make. The <code>review-backlog</code> skill runs them together.
+          </p>
+          <p className="note">
+            The third reviews the experience. It walks each journey as the
+            people the product is for, and looks at the built pages at three
+            widths in light and dark, to find the missing step, state, message
+            or way out before a user does. The <code>review-ux</code> skill runs it.
+          </p>
+
+          <ul className="skill-grid">
+            {agents.map((agent) => (
+              <li key={agent.id}>
+                <article className="skill-card">
+                  <h3>
+                    {agent.name}
+                    <span className="status">{agent.kind}</span>
+                  </h3>
+                  <code>{agent.id}</code>
+                  <p>{agent.job}</p>
+                  <dl>
+                    <dt>Reads</dt>
+                    <dd>{agent.reads}</dd>
+                    <dt>Produces</dt>
+                    <dd>{agent.makes}</dd>
+                  </dl>
+                  <a href={agent.href}>Read the agent →</a>
+                </article>
+              </li>
+            ))}
+          </ul>
+
+          <p className="note section-footnote">
+            The backlog reviewers share one <a href={backlogRulesHref}>backlog review checklist</a>,
+            and the UX reviewer follows the <a href={uxRulesHref}>UX review checklist</a>, so
+            each review is run the same way every time.
+          </p>
         </section>
         )}
 

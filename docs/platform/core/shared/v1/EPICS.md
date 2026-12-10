@@ -216,6 +216,34 @@ As a platform product leader, I want the rules for every MCP server on the platf
 
 Issue #353. Product and engineering design it together, with equal effort (Nikhil, 28 Nov 2026). **Status: not started.**
 
+### CORE-V1-E0-61 · Backlog review agents: epic and story reviewers
+As a product leader, I want every epic and story reviewed against industry practice by a reviewer that did not write it, so each one is clear on who it is for, what it delivers, why it matters and when it is done, before engineering picks it up (Nikhil, 9 Dec 2026).
+- **AC1:** One checklist, `docs/process/BACKLOG-REVIEW-RULES.md`, defines the standard: for epics what, why, who, scope, success, stories that add up, story 00 and not too much how; for stories persona, what, why, testable acceptance criteria, unhappy paths, INVEST, ready and not too much how. Each check is rated Pass, Needs work, Missing or N/A.
+- **AC2:** Two read-only agents in `.claude/agents/`, `epic-reviewer` and `story-reviewer`, apply it and return a report in which every finding quotes the text and proposes the rewrite. They do not judge the API or database design in a story, which is there on purpose.
+- **AC3:** A skill, `review-backlog`, takes an epic ID, a story ID or a product version, runs the agents in parallel, merges their reports and saves them in `docs/process/backlog-reviews/`. It never edits a story; fixes are a separate change Nikhil approves.
+- **AC4:** A first review of Identity V1 shows it working. The skill appears on the Skills tab of How It's Built and the agents on its Agents tab.
+- **Service:** Platform Core (docs, `.claude/agents/`, `.claude/skills/` and the site's How It's Built data)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Sizes:** product S · engineering XS
+
+Issue #394. **Status: built.**
+
+### CORE-V1-E0-62 · UX reviewer agent
+As a product leader, I want each service's and app's experience reviewed from the user's side by a reviewer that did not design it, so the missing steps, states, messages and ways out are found before they are built, not by users (Nikhil, 10 Dec 2026).
+- **AC1:** One checklist, `docs/process/UX-REVIEW-RULES.md`, defines the standard: complete journeys; every error reaching the user; loading, empty, error and success states; no dead ends; hand-offs between services that hold together; plain copy; accessibility (WCAG 2.2 AA); 320 to 1920 pixels in light and dark mode; built on `@01scale/ui-core`; a confirm step for payment, deletion and anything irreversible; and agent parity. Each gap is rated Blocker, Major or Minor.
+- **AC2:** A read-only agent, `.claude/agents/ux-reviewer.md`, applies it to a service, an app or a site page. It reads the PRD's personas, the stories, `USER-JOURNEYS.md`, `UI-COMPONENTS.md` and the API's error codes, and names for each gap where it is, the fix and the owner. A gap that needs a product decision goes to "Questions for Nikhil".
+- **AC3:** For pages that are built, it screenshots them at 320, 768 and 1440 pixels in light and dark mode and reports what it sees. It never edits a file.
+- **AC4:** A skill, `review-ux`, runs the agent and saves its report in `docs/process/ux-reviews/`. It never edits a design; fixes are a separate change.
+- **AC5:** A first review of Identity V1 shows it working. The agent appears on the Agents tab of How It's Built and the skill on its Skills tab.
+- **Service:** Platform Core (docs, `.claude/agents/`, `.claude/skills/` and the site's How It's Built data)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Design:** persona, will do, will never do and maturity in `01SCALE-V1-E19-14`.
+- **Sizes:** product S · engineering S
+
+Issue #397. **Status: built.**
+
 ---
 
 ## E8 · Total projected cost: a human team versus Claude Code
@@ -458,7 +486,7 @@ As a product leader, I want every build agent defined the same way, with its goa
 - **AC7:** *Human in the loop.* No agent approves, merges, closes an issue or posts on GitHub on its own. It writes its report, and Nikhil, or the main session at his word, acts on it.
 - **AC8:** A check, `npm run agents:lint`, fails if an agent file is missing any section of the template or allows a tool its story does not list.
 - **AC9:** *Three scales.* Each agent file carries its maturity from its design story in `01SCALE-V1-E19` (capability, autonomy per action, risk). A model upgrade never raises autonomy; a raise is its own change, with the evidence, approved by Nikhil.
-- **AC10:** *Agents built before the charter.* The epic and story reviewers (`.claude/agents/epic-reviewer.md`, `.claude/agents/story-reviewer.md`, built by `CORE-V1-E0-61`, PR #395, designed in `01SCALE-V1-E19-13`) are brought up to the template in the same PR: rating, budget, the write-path check and the deny rules apply to them like any other agent, and `npm run agents:lint` passes on them.
+- **AC10:** *Agents built before the charter.* The epic and story reviewers (`.claude/agents/epic-reviewer.md`, `.claude/agents/story-reviewer.md`, built by `CORE-V1-E0-61`, PR #395, designed in `01SCALE-V1-E19-13`) and the UX reviewer (`.claude/agents/ux-reviewer.md`, built by `CORE-V1-E0-62`, PR #395, designed in `01SCALE-V1-E19-14`) are brought up to the template in the same PR: rating, budget, the write-path check and the deny rules apply to them like any other agent, and `npm run agents:lint` passes on them.
 - **Sizes:** product M · engineering S
 - **Service:** Platform Core (repository tooling: `.claude/agents/`, `.claude/settings.json`, `docs/process/`, `scripts/agents/`)
 - **API design:** No endpoints.

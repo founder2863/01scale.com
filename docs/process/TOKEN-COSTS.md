@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-10. 427 requests across 21 session(s). Total **$633.56** for 1,485.0 million tokens.
+Updated 2026-12-10. 435 requests across 22 session(s). Total **$636.87** for 1,500.9 million tokens.
 
 ## Per story
 
@@ -73,6 +73,8 @@ Updated 2026-12-10. 427 requests across 21 session(s). Total **$633.56** for 1,4
 | 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework | 3 | 5.29M | $6.71 | $0.00 | $6.71 | 100% |
 | 01SCALE-V1-E19-12 · The Agents tab | 2 | 5.18M | $3.69 | $0.00 | $3.69 | 100% |
 | 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep) | 1 | 1.89M | $0.00 | $0.00 | $0.00 (part pending) | 0% |
+| CORE-V1-E0-61 · Backlog review agents: epic and story reviewers | 4 | 7.91M | $3.31 | $0.00 | $3.31 | 100% |
+| CORE-V1-E0-62 · UX reviewer agent | 4 | 8.00M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
 | GATEWAY-V1-E0-08 · Gateway | 1 | 0.53M | $0.36 | $0.00 | $0.36 | 100% |
 | 01SCALE-V1-E0-14 · Market Outlook section on every module page | 2 | 2.36M | $0.52 | $0.00 | $0.52 | 100% |
@@ -105,7 +107,7 @@ Updated 2026-12-10. 427 requests across 21 session(s). Total **$633.56** for 1,4
 | EXTRACTION-V1-E3-08 · Hold a job's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | REVIEW-V1-E4-06 · Hold a review task's fields for the app that started it | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
 | DOCFLOW-V1-E5-05 · DocFlow holds results until payment | 1 | 10.04M | $2.40 | $0.00 | $2.40 | 100% |
-| **Total** | **416** | **1222.85M** | **$338.50** | **$180.95** | **$519.46** (part pending) | **67%** |
+| **Total** | **424** | **1238.76M** | **$341.82** | **$180.95** | **$522.77** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -125,7 +127,7 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CORE-V1-E0 · Foundation | 135.3M | $65.32 | $32.09 | $97.41 | $9.02 | 152.0M | $40.35 | $14.11 | $54.46 | $24.64 | $151.87 | $33.66 | $185.53 |
+| CORE-V1-E0 · Foundation | 144.1M | $67.17 | $32.09 | $99.26 | $9.02 | 159.1M | $41.81 | $14.11 | $55.92 | $24.64 | $155.18 | $33.66 | $188.84 |
 | CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 122.7M | $42.70 | $14.17 | $56.87 | $24.41 | 165.1M | $38.16 | $10.11 | $48.28 | $37.30 | $105.15 | $61.71 | $166.86 |
 | GATEWAY-V1-E0 · Foundation | 0.5M | $0.36 | $0.00 | $0.36 | $1.68 | — | — | — | — | $6.16 | $0.36 | $7.84 | $8.20 |
 | GATEWAY-V1-E1 · Route protection | — | — | — | — | $0.57 | — | — | — | — | $4.12 | — | $4.69 | $4.69 |
@@ -156,11 +158,11 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | AutoRep V1 | 9.2M | $1.84 | $0.92 | $2.76 | — | 7.1M | $1.51 | $0.00 | $1.51 | — | $4.27 | — | $4.27 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
 | Pre-requisites | 148.5M | — | — | $71.55 | — | 113.7M | — | — | $42.55 | — | $114.10 | — | $114.10 |
-| **Total** | 718.6M | $191.44 | $121.43 | $384.43 | $232.04 | 766.4M | $147.08 | $59.51 | $249.13 | $505.97 | $633.56 | $738.01 | $1,371.57 |
+| **Total** | 727.5M | $193.30 | $121.43 | $386.29 | $232.04 | 773.5M | $148.54 | $59.51 | $250.58 | $505.97 | $636.87 | $738.01 | $1,374.88 |
 
 ## Totals
 
-- Build $338.50, rework $180.95, scaffolding $114.10.
+- Build $341.82, rework $180.95, scaffolding $114.10.
 - Token yield across stories (build ÷ build + rework): 67%.
 - 19 pending request(s) were never priced by the tool; estimated at about $17.10 from their measured tokens at list prices (an upper bound), not included in the totals above.
 - Share of all tokens that went into kept story work: 55%.
