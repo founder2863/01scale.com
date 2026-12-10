@@ -449,6 +449,8 @@ Issue #259. Built in seven PRs: #281 (size proposal), #361 (sizes and new storie
 ---
 
 ## E17 · Build agents: specialists that help build 01scale
+Epic issue #409.
+
 **Goal:** give the repetitive judgement work of building 01scale to agents with one job each, so every pull request is checked the same way, the main session stays small and cheap, and what each agent caught is shown on the site. Proposed by Claude Code on 2 Dec 2026; scope set by Nikhil on 8 Dec 2026; stories in review on PR #393.
 
 **What an agent is here:** a language model running in a loop toward a goal. It decides its own next step, acts through tools and decides when it is done. A script is a tool, and a skill is a playbook. An agent is the model that follows the playbook and uses the tools. Each agent is a Claude Code subagent, defined in a file in `.claude/agents/<name>.md` and run in its own context.
@@ -473,7 +475,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product S · engineering none
 
-**Status: drafted for Nikhil's review (2 Dec 2026).**
+Issue #410. **Status: drafted for Nikhil's review (2 Dec 2026).**
 
 ### CORE-V1-E17-01 · Agent charter, permissions and guardrails
 As a product leader, I want every build agent defined the same way, with its goal, permissions, boundaries and guardrails written down and enforced, so no agent can do more than its job and I can explain each one in an interview.
@@ -492,7 +494,7 @@ As a product leader, I want every build agent defined the same way, with its goa
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: not started.**
+Issue #411. **Status: not started.**
 
 ### CORE-V1-E17-02 · Architecture reviewer agent
 As a product leader, I want the whole design reviewed with a fresh context before each service is built, so contract drift between services is caught by something that did not write the designs.
@@ -509,5 +511,5 @@ As a product leader, I want the whole design reviewed with a fresh context befor
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: not started.**
+Issue #412. **Status: not started.**
 

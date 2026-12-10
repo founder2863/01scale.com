@@ -703,6 +703,8 @@ Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to 
 ---
 
 ## E19 · Agents: what an agent is, how mature it is, and the agents I design
+Epic issue #399.
+
 **Goal:** show that I know what an agent is and is not, that I can rate an agent's maturity on capability, autonomy and risk, and that I can write the requirements for one. Each agent I use or plan gets a design story: its persona, what that person wants, what the agent will do and will never do, and where it sits on the scales. Then the whole design goes on the Agents tab. Proposed by Claude Code on 8 Dec 2026 from Nikhil's article *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026), for his review.
 
 **Roadmap:** parked under "Not planned" in roadmap v7 (Nikhil, 10 Dec 2026); planned when the next roadmap version starts, never by changing v7.
@@ -728,7 +730,7 @@ As a product manager, I want this epic's goal, scope and stories written, and it
 - **Database design:** No tables.
 - **Sizes:** product XS · engineering none
 
-**Status: drafted for Nikhil's review (8 Dec 2026).**
+Issue #400. **Status: drafted for Nikhil's review (8 Dec 2026).**
 
 ### 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework
 As a hiring manager, I want one clear page that says what counts as an agent and how its maturity is rated, so I can see the judgement behind every agent on the site.
@@ -742,7 +744,7 @@ As a hiring manager, I want one clear page that says what counts as an agent and
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: drafted for Nikhil's review.**
+Issue #401. **Status: drafted for Nikhil's review.**
 
 ### 01SCALE-V1-E19-02 · The builder's agent: the Claude Code session that builds 01scale
 As Nikhil, a product leader who builds with Claude Code on a laptop, a tablet and a phone, I want an agent that takes a story from the epics file to a pull request, so I can ship a platform alone and spend my time on decisions, not typing.
@@ -758,7 +760,7 @@ As Nikhil, a product leader who builds with Claude Code on a laptop, a tablet an
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: in use; design backfilled for Nikhil's review.**
+Issue #402. **Status: in use; design backfilled for Nikhil's review.**
 
 ### 01SCALE-V1-E19-04 · The architecture reviewer
 As Nikhil, the architect of the platform, I want the whole design reviewed with a fresh context before each service is built, so contract drift is caught by something that did not write the designs.
@@ -774,7 +776,7 @@ As Nikhil, the architect of the platform, I want the whole design reviewed with 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: designed.**
+Issue #403. **Status: designed.**
 
 ### 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)
 As the owner of a local business, I want replies to new reviews drafted from my approved facts, so every customer gets a fast, accurate answer without me writing each one.
@@ -790,7 +792,7 @@ As the owner of a local business, I want replies to new reviews drafted from my 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: designed.**
+Issue #404. **Status: designed.**
 
 ### 01SCALE-V1-E19-11 · The nightly job search agent
 As Nikhil, looking for a platform product leadership role, I want new roles found, verified and scored every night, so my tracker is current without searching by hand.
@@ -806,7 +808,7 @@ As Nikhil, looking for a platform product leadership role, I want new roles foun
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: in use (outside this repository).**
+Issue #405. **Status: in use (outside this repository).**
 
 ### 01SCALE-V1-E19-12 · The Agents tab: the article, the framework and every agent on the site
 As a hiring manager, I want to read how Nikhil thinks about agents and see each of his agents designed and rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
@@ -842,7 +844,7 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
   - Replit deletes production database, The Register: https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/
   - Klarna (named in the article's text, not in its list): https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396
 
-**Status: drafted for Nikhil's review.**
+Issue #406. **Status: drafted for Nikhil's review.**
 
 ### 01SCALE-V1-E19-13 · The epic and story reviewers
 As Nikhil, the product owner, I want every epic and story checked against one checklist by a reviewer that did not write it, so gaps in the backlog are caught before a story is built.
@@ -858,7 +860,7 @@ As Nikhil, the product owner, I want every epic and story checked against one ch
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: in review (PR #395).**
+Issue #407. **Status: in use (built in PR #395, merged 10 Dec 2026).**
 
 ### 01SCALE-V1-E19-14 · The UX reviewer
 As Nikhil, the product owner, I want each service's and app's experience reviewed from the user's side by a reviewer that did not design it, so the missing steps, states, messages and ways out are found before users find them.
@@ -874,4 +876,4 @@ As Nikhil, the product owner, I want each service's and app's experience reviewe
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: in review (PR #395).**
+Issue #408. **Status: in use (built in PR #395, merged 10 Dec 2026).**
