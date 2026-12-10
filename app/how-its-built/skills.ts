@@ -107,6 +107,14 @@ export const skills = [
     reads: "The epics files, the PRDs and the backlog review rules",
     makes: "A backlog review in docs/process/backlog-reviews",
   },
+  {
+    name: "Review the UX",
+    id: "review-ux",
+    kind: "Journeys and screens",
+    job: "Runs the UX reviewer agent on a service, an app or a page: it reads the journeys and components, screenshots the built pages at 320, 768 and 1440 pixels in light and dark, and saves a report of every gap with its fix and owner.",
+    reads: "The design documents, the personas and the built pages",
+    makes: "A UX review in docs/process/ux-reviews",
+  },
 ].map((skill) => ({ ...skill, href: `${REPO}/.claude/skills/${skill.id}/SKILL.md` }));
 
 export const designSkillCount = 8;

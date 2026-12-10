@@ -19,6 +19,15 @@ export const agents = [
     reads: "The stories, their epic and the product's PRD",
     makes: "A findings report, story by story",
   },
+  {
+    name: "UX reviewer",
+    id: "ux-reviewer",
+    kind: "Looks, never edits",
+    job: "Walks each journey as the product's personas and finds what nobody designed: missing steps, states and error messages, dead ends, unclear copy, accessibility, screen sizes and dark mode, and confirm steps for anything that cannot be undone. Screenshots the built pages at three widths in light and dark.",
+    reads: "The journeys, components, API errors, personas and the built pages",
+    makes: "A gap report with severity, fix and owner",
+  },
 ].map((agent) => ({ ...agent, href: `${REPO}/.claude/agents/${agent.id}.md` }));
 
+export const uxRulesHref = `${REPO}/docs/process/UX-REVIEW-RULES.md`;
 export const backlogRulesHref = `${REPO}/docs/process/BACKLOG-REVIEW-RULES.md`;

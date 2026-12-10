@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { costs } from "../costs";
 import { constraints, paid, perExtraction, providers, providersTotal } from "../running-costs";
 import { designSkillCount, rulesHref, skillOrder, skills } from "../skills";
-import { agents, backlogRulesHref } from "../agents";
+import { agents, backlogRulesHref, uxRulesHref } from "../agents";
 import { builtTabs, costTabAliases, costTabs, type BuiltTab, type CostTab } from "../tabs";
 import { totalCost } from "../total-cost";
 import { CostPager, CostTabs } from "../cost-tabs";
@@ -532,6 +532,12 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             done, not how to build it. They only report; I decide which fixes
             to make. The <code>review-backlog</code> skill runs them together.
           </p>
+          <p className="note">
+            The third reviews the experience. It walks each journey as the
+            people the product is for, and looks at the built pages at three
+            widths in light and dark, to find the missing step, state, message
+            or way out before a user does. The <code>review-ux</code> skill runs it.
+          </p>
 
           <ul className="skill-grid">
             {agents.map((agent) => (
@@ -556,8 +562,9 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
           </ul>
 
           <p className="note section-footnote">
-            Both follow one <a href={backlogRulesHref}>backlog review checklist</a>, so
-            they cannot drift apart.
+            The backlog reviewers share one <a href={backlogRulesHref}>backlog review checklist</a>,
+            and the UX reviewer follows the <a href={uxRulesHref}>UX review checklist</a>, so
+            each review is run the same way every time.
           </p>
         </section>
         )}

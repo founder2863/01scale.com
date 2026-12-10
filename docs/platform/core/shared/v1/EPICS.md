@@ -241,7 +241,7 @@ As a product leader, I want each service's and app's experience reviewed from th
 - **Database design:** No tables.
 - **Sizes:** product S · engineering S
 
-Issue #397. **Status: not started.**
+Issue #397. **Status: built.**
 
 ---
 
