@@ -229,6 +229,20 @@ As a product leader, I want every epic and story reviewed against industry pract
 
 Issue #394. **Status: built.**
 
+### CORE-V1-E0-62 · UX reviewer agent
+As a product leader, I want each service's and app's experience reviewed from the user's side by a reviewer that did not design it, so the missing steps, states, messages and ways out are found before they are built, not by users (Nikhil, 10 Dec 2026).
+- **AC1:** One checklist, `docs/process/UX-REVIEW-RULES.md`, defines the standard: complete journeys; every error reaching the user; loading, empty, error and success states; no dead ends; hand-offs between services that hold together; plain copy; accessibility (WCAG 2.2 AA); 320 to 1920 pixels in light and dark mode; built on `@01scale/ui-core`; a confirm step for payment, deletion and anything irreversible; and agent parity. Each gap is rated Blocker, Major or Minor.
+- **AC2:** A read-only agent, `.claude/agents/ux-reviewer.md`, applies it to a service, an app or a site page. It reads the PRD's personas, the stories, `USER-JOURNEYS.md`, `UI-COMPONENTS.md` and the API's error codes, and names for each gap where it is, the fix and the owner. A gap that needs a product decision goes to "Questions for Nikhil".
+- **AC3:** For pages that are built, it screenshots them at 320, 768 and 1440 pixels in light and dark mode and reports what it sees. It never edits a file.
+- **AC4:** A skill, `review-ux`, runs the agent and saves its report in `docs/process/ux-reviews/`. It never edits a design; fixes are a separate change.
+- **AC5:** A first review of Identity V1 shows it working. The agent appears on the Agents tab of How It's Built and the skill on its Skills tab.
+- **Service:** Platform Core (docs, `.claude/agents/`, `.claude/skills/` and the site's How It's Built data)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+- **Sizes:** product S · engineering S
+
+Issue #397. **Status: not started.**
+
 ---
 
 ## E8 · Total projected cost: a human team versus Claude Code
