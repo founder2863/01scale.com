@@ -1184,24 +1184,6 @@ export const costs = {
       "engineeringCost": 0.0
     },
     {
-      "key": "01SCALE-V1-E0-61",
-      "name": "01SCALE-V1-E0-61 · How I write a story: a brief for engineers, a design for agents",
-      "requests": 2,
-      "buildTokens": 1619702,
-      "reworkTokens": 0,
-      "buildCost": 1.61,
-      "reworkCost": 0,
-      "totalCost": 1.61,
-      "yield": 100,
-      "pending": false,
-      "sharedFrom": [],
-      "epic": "01SCALE-V1-E0",
-      "productTokens": 1619702,
-      "productCost": 1.61,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
-    },
-    {
       "key": "CORE-V1-E0-06",
       "name": "CORE-V1-E0-06 · Agent access: API keys and MCP",
       "requests": 1,
@@ -1845,11 +1827,11 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 418,
-    "tokens": 1224470815,
-    "buildCost": 340.11,
+    "requests": 416,
+    "tokens": 1222851113,
+    "buildCost": 338.5,
     "reworkCost": 180.95,
-    "cost": 521.07,
+    "cost": 519.46,
     "yield": 67,
     "pending": true
   },
@@ -1874,9 +1856,9 @@ export const costs = {
     },
     {
       "name": "Product discovery",
-      "requests": 21,
-      "tokens": 9764052,
-      "cost": 18.21
+      "requests": 23,
+      "tokens": 11383754,
+      "cost": 19.82
     },
     {
       "name": "Process",
@@ -1892,17 +1874,17 @@ export const costs = {
     }
   ],
   "scaffoldingTotals": {
-    "requests": 144,
-    "tokens": 260542518,
-    "cost": 112.49
+    "requests": 146,
+    "tokens": 262162220,
+    "cost": 114.1
   },
   "totals": {
     "requests": 427,
     "tokens": 1485013333,
     "cost": 633.56,
-    "buildCost": 340.11,
+    "buildCost": 338.5,
     "reworkCost": 180.95,
-    "scaffoldingCost": 112.49,
+    "scaffoldingCost": 114.1,
     "storyYield": 67,
     "overallYield": 55,
     "pendingRequests": 36,
@@ -1911,8 +1893,8 @@ export const costs = {
   },
   "scaffoldingBySide": {
     "product": {
-      "tokens": 146854992,
-      "cost": 69.95
+      "tokens": 148474694,
+      "cost": 71.55
     },
     "engineering": {
       "tokens": 113687526,
@@ -2779,10 +2761,10 @@ export const costs = {
         "name": "01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built",
         "product": {
           "actual": {
-            "tokens": 99080718,
-            "build": 20.93,
+            "tokens": 97461016,
+            "build": 19.32,
             "rework": 28.7,
-            "total": 49.63
+            "total": 48.02
           },
           "projected": 27.14,
           "projectedParts": {
@@ -2806,9 +2788,9 @@ export const costs = {
           }
         },
         "grand": {
-          "actual": 126.81,
+          "actual": 125.2,
           "projected": 75.29,
-          "total": 202.1
+          "total": 200.49
         }
       },
       {
@@ -2928,10 +2910,10 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 146854992,
+          "tokens": 148474694,
           "build": null,
           "rework": null,
-          "total": 69.95
+          "total": 71.55
         },
         "projected": null,
         "projectedParts": null
@@ -2947,9 +2929,9 @@ export const costs = {
         "projectedParts": null
       },
       "grand": {
-        "actual": 112.5,
+        "actual": 114.1,
         "projected": null,
-        "total": 112.5
+        "total": 114.1
       }
     },
     "total": {
@@ -2958,7 +2940,7 @@ export const costs = {
       "product": {
         "actual": {
           "tokens": 718628669,
-          "build": 193.05,
+          "build": 191.44,
           "rework": 121.43,
           "total": 384.43
         },

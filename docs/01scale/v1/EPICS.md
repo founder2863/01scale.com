@@ -712,9 +712,9 @@ Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to 
 **How mature it is: two scales and a ceiling** (Nikhil's article):
 - **Capability**, what it can do: **C0** rules (no model), **C1** answers (a model, no tools), **C2** tools (calls systems to finish a defined task), **C3** goals (plans its own steps, keeps memory, recovers from errors), **C4** operations (runs an ongoing operation and improves its methods against automated checks). Multi-agent is an architecture choice at C3 or C4, not a level.
 - **Autonomy**, what the person does, set **per action**: **A0** recommend, **A1** collaborate, **A2** approve, **A3** exceptions only, **A4** monitor.
-- **Risk** caps autonomy: can the action be undone, who does it touch, how far does it reach. Production code, money above a limit and anything public or irreversible stay at A2.
+- **Risk** caps autonomy: can the action be undone, who does it touch, how far does it reach. Production code, money above a limit and anything public or irreversible stay at A2. One exception, by Nikhil's decision on 10 Dec 2026: AutoRep's reply to a clean 5★ review, the lowest-risk public action, is published at A3 (`01SCALE-V1-E19-09`).
 
-**Scope:** the framework (`01SCALE-V1-E19-01`), the agents that prove the three claims (I use agents: the builder's agent `-02`; I build and deploy agents: the architecture reviewer `-04` and the job search agent `-11`; and AutoRep V1's review-response agent `-09`, because AutoRep V1 is itself an agent product), and the Agents tab (`-12`). The other designs (story conformance reviewer, eval analyst, cost recorder, merge-conflict explainer, DocFlow assistant and refund agent) moved to V2 on 8 Dec 2026 (`01SCALE-V2-E19`, Nikhil): no V1 app or service needs them. These are design stories, product phase only: each names the story that builds it in its own product (`CORE-V1-E17` for the architecture reviewer, AutoRep V1 for the review-response agent). **Out of scope:** building any agent here.
+**Scope:** the framework (`01SCALE-V1-E19-01`), the agents that prove the three claims (I use agents: the builder's agent `-02`; I build and deploy agents: the architecture reviewer `-04`, the epic and story reviewers `-13` and the job search agent `-11`; and AutoRep V1's review-response agent `-09`, because AutoRep V1 is itself an agent product), and the Agents tab (`-12`). The other designs (story conformance reviewer, eval analyst, cost recorder, merge-conflict explainer, DocFlow assistant and refund agent) moved to V2 on 8 Dec 2026 (`01SCALE-V2-E19`, Nikhil): no V1 app or service needs them. These are design stories, product phase only: each names the story that builds it in its own product (`CORE-V1-E17` for the architecture reviewer, AutoRep V1 for the review-response agent). **Out of scope:** building any agent here.
 
 **Every agent story has:** the persona and what they want (the user story); **Will do**; **Will never do**; **Maturity** (capability, autonomy for each action, and the risk that caps it); **Limits enforced in code**; **To move up** (the evidence that would raise its autonomy, or why it stays); **Success measure**; and **Built by**.
 
@@ -811,8 +811,8 @@ As Nikhil, looking for a platform product leadership role, I want new roles foun
 ### 01SCALE-V1-E19-12 · The Agents tab: the article, the framework and every agent on the site
 As a hiring manager, I want to read how Nikhil thinks about agents and see each of his agents designed and rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
 - **AC1:** *The article.* *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published at `/how-its-built/agents/agents-dont-have-one-level`, from `content/articles/agents-dont-have-one-level.md`, through `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is Nikhil's and is never edited on the page, with one exception he decided on 10 Dec 2026: figures that no source supports are dropped. Three are dropped: Microsoft's "more than 90% false positives" for phishing triage, Ramp's "over a million expenses a month, three in four approved", and Fin's "50 to 70% in typical deployments". Each sentence keeps its point without the number, in wording Nikhil approves in the PR. A figure comes back only with a source that states it. Its tables render as tables, and each source links to the original; every link is checked to open before the PR is marked ready.
-- **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) and opens with the article's card, then the framework from `01SCALE-V1-E19-01`: what an agent is, the two scales and the ceiling.
-- **AC3:** *Every agent, one card.* One card per agent story kept in V1 (`01SCALE-V1-E19-02`, `-04`, `-09`, `-11`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
+- **AC2:** *The tab.* The Agents tab builds on the list of agents that `CORE-V1-E0-61` puts there (it replaced "Coming Soon...", `CORE-V1-E0-12` AC5) and opens with the article's card, then the framework from `01SCALE-V1-E19-01`: what an agent is, the two scales and the ceiling.
+- **AC3:** *Every agent, one card.* One card per agent story kept in V1 (`01SCALE-V1-E19-02`, `-04`, `-09`, `-11`, `-13`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
 - **AC4:** *Agent or not.* The register from `01SCALE-V1-E19-01` AC3 is shown as a table: each use of a model in the designs, marked agent or not, with its level and why.
 - **AC5:** *One source of truth.* Cards and the register are generated from this epic's stories and `AGENTS.md` by `npm run site:data`; nothing is typed into the page. No agent shows higher than its design, and a designed agent never shows as in use.
 - **AC6:** *What each caught and cost.* Once an agent has runs: runs, accepted findings with one or two linked examples, and its tokens and dollars from the ledger; before then, "Not run yet".
@@ -843,3 +843,19 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
   - Klarna (named in the article's text, not in its list): https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396
 
 **Status: drafted for Nikhil's review.**
+
+### 01SCALE-V1-E19-13 · The epic and story reviewers
+As Nikhil, the product owner, I want every epic and story checked against one checklist by a reviewer that did not write it, so gaps in the backlog are caught before a story is built.
+- **Will do:** apply `docs/process/BACKLOG-REVIEW-RULES.md` (epics E1 to E8, stories S1 to S8); rate each item Ready, Nearly ready or Not ready; quote the text behind every finding and propose a rewrite; list questions for Nikhil; save one report per run in `docs/process/backlog-reviews/`.
+- **Will never do:** edit a story or an epic, decide a product question, or review the API design, Database design and Sizes lines (that is `review-architecture`'s job, `01SCALE-V1-E19-04`).
+- **Maturity:** capability **C2** (reads the backlog with tools to finish a defined review). Autonomy: its report **A4**; every finding and rewrite **A0** (Nikhil decides). Risk low: read-only, one report file, undone with git. Two reviewers run in parallel: an architecture choice for a fresh, independent context, not a higher level.
+- **Limits enforced in code:** read tools only (Read, Grep, Glob); the `review-backlog` skill writes the report, the agents write nothing.
+- **To move up:** none planned. A reviewer recommends; the author decides.
+- **Success measure:** findings Nikhil accepts per review; stories that reach Ready before they are built.
+- **Built by:** `CORE-V1-E0-61` (PR #395).
+- **Sizes:** product XS · engineering none
+- **Service:** 01scale (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: in review (PR #395).**

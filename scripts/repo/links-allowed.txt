@@ -20,3 +20,4 @@ docs/apps/autorep/v1/MCP.md  # written by its MCP design story (CORE-V1-E8-18 ad
 docs/process/issue-fields.json  # written by PR 3 of CORE-V1-E8-18 (npm run issue-fields)
 docs/01scale/v1/AGENTS.md  # 01SCALE-V1-E19-01 creates it
 content/articles/agents-dont-have-one-level.md  # 01SCALE-V1-E19-12 creates it
+docs/process/BACKLOG-REVIEW-RULES.md  # CORE-V1-E0-61 (PR #395) creates it

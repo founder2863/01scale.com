@@ -74,8 +74,7 @@
     "01SCALE-V1-E19-00": "01SCALE-V1-E19-00 · Agents: PRD and epic",
     "01SCALE-V1-E19-01": "01SCALE-V1-E19-01 · What an agent is, and how mature: the framework",
     "01SCALE-V1-E19-12": "01SCALE-V1-E19-12 · The Agents tab",
-    "01SCALE-V1-E19-09": "01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)",
-    "01SCALE-V1-E0-61": "01SCALE-V1-E0-61 · How I write a story: a brief for engineers, a design for agents"
+    "01SCALE-V1-E19-09": "01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)"
   },
   "sessions": [
     {
@@ -6918,10 +6917,10 @@
       "session": "e84de0eb",
       "n": 20,
       "ts": "2026-12-09T21:09:48.919Z",
-      "area": "01SCALE-V1-E0-61",
-      "kind": "build",
+      "area": "Product discovery",
+      "kind": "scaffolding",
       "phase": "product",
-      "summary": "Rewrote the Human Review queue stories as a brief for engineers",
+      "summary": "Rewrote one story as a brief for engineers, as interview preparation",
       "models": [
         "claude-opus-5-5"
       ],
@@ -6933,10 +6932,10 @@
       "session": "e84de0eb",
       "n": 21,
       "ts": "2026-12-09T21:22:08.698Z",
-      "area": "01SCALE-V1-E0-61",
-      "kind": "build",
+      "area": "Product discovery",
+      "kind": "scaffolding",
       "phase": "product",
-      "summary": "Wrote the How I write a story story, opened its PR and listed open work",
+      "summary": "Drafted a site story that was then dropped, and listed open work",
       "models": [
         "claude-opus-5-5"
       ],
