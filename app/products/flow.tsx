@@ -119,7 +119,7 @@ const autorepSteps: readonly FlowStep[] = [
     key: "approve",
     label: "Approve",
     service: "Human Review",
-    does: "Below 4★ or flagged risky, the owner approves or edits the reply.",
+    does: "Below 5★ or flagged risky, the owner approves or edits the reply.",
     later: "Approval from Slack.",
     modules: ["human-review"],
   },

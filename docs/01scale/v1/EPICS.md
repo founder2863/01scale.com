@@ -705,6 +705,8 @@ Issue #372. **Status: built (PR #370), 30 Nov 2026, at Nikhil's request; AC8 to 
 ## E19 · Agents: what an agent is, how mature it is, and the agents I design
 **Goal:** show that I know what an agent is and is not, that I can rate an agent's maturity on capability, autonomy and risk, and that I can write the requirements for one. Each agent I use or plan gets a design story: its persona, what that person wants, what the agent will do and will never do, and where it sits on the scales. Then the whole design goes on the Agents tab. Proposed by Claude Code on 8 Dec 2026 from Nikhil's article *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026), for his review.
 
+**Roadmap:** parked under "Not planned" in roadmap v7 (Nikhil, 10 Dec 2026); planned when the next roadmap version starts, never by changing v7.
+
 **What an agent is:** a model running in a loop toward a goal. It decides its own next step, acts through tools and decides when it is done. A fixed workflow is not an agent, even when a model sits inside it. A script is a tool, and a skill is a playbook.
 
 **How mature it is: two scales and a ceiling** (Nikhil's article):
@@ -776,19 +778,19 @@ As Nikhil, the architect of the platform, I want the whole design reviewed with 
 
 ### 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep)
 As the owner of a local business, I want replies to new reviews drafted from my approved facts, so every customer gets a fast, accurate answer without me writing each one.
-- **Will do:** draft a reply to each new review from the business's approved facts, with a source for every claim; post it after the owner approves.
-- **Will never do:** promise anything not in the approved facts, reply to a negative review without the owner, or post a reply that failed its checks.
-- **Maturity:** capability **C2** (a fixed workflow with one tool-using research step; not a team of agents). Autonomy, as the article sets it: every reply **A2** at first (the owner approves each one); thank-you replies to positive reviews may move to **A3** once drafts are routinely approved without edits; replies to negative reviews stay **A2**. Risk: public, so A2 until it earns more.
+- **Will do:** draft a reply to each new review from the business's approved facts, with a source for every claim; publish a reply to a clean 5★ review on its own; send every other reply to the owner, and post it once approved.
+- **Will never do:** promise anything not in the approved facts, publish a reply to a review below 5★ without the owner, or post a reply that failed its checks.
+- **Maturity:** capability **C2** (a fixed workflow with one tool-using research step; not a team of agents). Autonomy (Nikhil, 10 Dec 2026): replies to clean 5★ reviews **A3** from day one (published on their own, owner sees them after); replies below 5★, or flagged risky, **A2** (the owner approves each one). Risk: public, so autonomy starts with the lowest-risk reply only.
 - **Limits enforced in code:** the risk router and `check_policy` rules; posting is the only side effect and is idempotent.
-- **To move up:** a measured rate of drafts approved without edits over a set number of replies, decided by Nikhil.
+- **To move up:** 4★ replies move to A3 only on a measured rate of drafts approved without edits over a set number of replies, decided by Nikhil. Replies to negative reviews stay A2.
 - **Success measure:** share of drafts approved without edits; time to reply.
-- **Built by:** AutoRep V1 (`docs/apps/autorep/v1/EPICS.md`). **Open question for Nikhil:** AutoRep V1 today posts low-risk replies to 4★ and above on its own from day one (A3 at once), unlike the article. Either the AutoRep stories change to start at A2, or this story follows AutoRep.
+- **Built by:** AutoRep V1 (`docs/apps/autorep/v1/EPICS.md`). AutoRep V1 now publishes on its own only for 5★ (was 4★ and above), Nikhil's decision on PR #393, recorded in `docs/apps/autorep/v1/DECISIONS.md`.
 - **Sizes:** product XS · engineering none
 - **Service:** 01scale (docs only)
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-**Status: designed; one open question.**
+**Status: designed.**
 
 ### 01SCALE-V1-E19-11 · The nightly job search agent
 As Nikhil, looking for a platform product leadership role, I want new roles found, verified and scored every night, so my tracker is current without searching by hand.
@@ -808,7 +810,7 @@ As Nikhil, looking for a platform product leadership role, I want new roles foun
 
 ### 01SCALE-V1-E19-12 · The Agents tab: the article, the framework and every agent on the site
 As a hiring manager, I want to read how Nikhil thinks about agents and see each of his agents designed and rated by the same rules, so I can judge whether he can tell a real agent from automation and set its limits.
-- **AC1:** *The article.* *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published verbatim at `/how-its-built/agents/agents-dont-have-one-level`, from `content/articles/agents-dont-have-one-level.md`, through `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is Nikhil's and is never edited on the page. Its tables render as tables, and each source links to the original; every link is checked to open before the PR is marked ready.
+- **AC1:** *The article.* *Agents Don't Have One Level: Capability, Autonomy and Risk* (8 Dec 2026) is published at `/how-its-built/agents/agents-dont-have-one-level`, from `content/articles/agents-dont-have-one-level.md`, through `app/how-its-built/articles.ts`, like the Expensive Mistakes articles (`01SCALE-V1-E0-47`). The text is Nikhil's and is never edited on the page, with one exception he decided on 10 Dec 2026: figures that no source supports are dropped. Three are dropped: Microsoft's "more than 90% false positives" for phishing triage, Ramp's "over a million expenses a month, three in four approved", and Fin's "50 to 70% in typical deployments". Each sentence keeps its point without the number, in wording Nikhil approves in the PR. A figure comes back only with a source that states it. Its tables render as tables, and each source links to the original; every link is checked to open before the PR is marked ready.
 - **AC2:** *The tab.* The Agents tab replaces "Coming Soon..." (`CORE-V1-E0-12` AC5) and opens with the article's card, then the framework from `01SCALE-V1-E19-01`: what an agent is, the two scales and the ceiling.
 - **AC3:** *Every agent, one card.* One card per agent story kept in V1 (`01SCALE-V1-E19-02`, `-04`, `-09`, `-11`): persona and what they want, will do, will never do, capability, autonomy for each action, the risk that caps it, limits enforced in code, status (In use, Designed, Proposed), and links to its design and build stories. A small chart places every agent on capability against its highest autonomy.
 - **AC4:** *Agent or not.* The register from `01SCALE-V1-E19-01` AC3 is shown as a table: each use of a model in the designs, marked agent or not, with its level and why.
@@ -820,7 +822,7 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-- **Sources** (found by Claude Code on 8 Dec 2026; Nikhil confirms each before publishing):
+- **Sources** (found by Claude Code on 8 Dec 2026; Nikhil confirms each before publishing. Figures without evidence are dropped, Nikhil, 10 Dec 2026):
   - Levels of Autonomy for AI Agents, Feng, McDonald and Zhang: https://arxiv.org/abs/2506.12469
   - Separating Capability from Permission, ExxonMobil: https://arxiv.org/abs/2607.23438
   - Agentic AI Autonomy Levels and Control Framework, Cloud Security Alliance: https://labs.cloudsecurityalliance.org/research/agentic-ai-autonomy-levels-control-framework-v2-csa-styled/ (v1.1 announced at https://cloudsecurityalliance.org/blog/2026/01/28/levels-of-autonomy); post-incident assessment: https://labs.cloudsecurityalliance.org/research/autonomy-levels-framework-update-assessment-v1-csa-styled/ (both v2 documents are labelled "Unofficial AI-assisted Research")
@@ -830,9 +832,9 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
   - Measuring AI agent autonomy in practice, Anthropic: https://www.anthropic.com/research/measuring-agent-autonomy
   - Building multi-agent systems, Anthropic: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
   - Copilot cloud agent risks and mitigations, GitHub: https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations
-  - Phishing Triage Agent, Microsoft: https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent
-  - Policy Agent overview, Ramp: https://support.ramp.com/policy-agent-overview; 10,000 expense policies: https://ramp.com/blog/its-time-to-rewrite-your-expense-policy-for-ai-insights-from-10000-expense-policies
-  - Fin resolution rates, Intercom via WorkOS: https://workos.com/blog/intercom-skeptics-to-believers-ai
+  - Phishing Triage Agent, Microsoft: https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent (supports what the agent does; the ">90% false positives" figure is dropped)
+  - Policy Agent overview, Ramp: https://support.ramp.com/policy-agent-overview; 10,000 expense policies: https://ramp.com/blog/its-time-to-rewrite-your-expense-policy-for-ai-insights-from-10000-expense-policies (the "over a million expenses, three in four approved" figure is dropped)
+  - Fin, Intercom via WorkOS: https://workos.com/blog/intercom-skeptics-to-believers-ai (the "50 to 70%" figure is dropped)
   - Agentforce on Salesforce Help, Salesforce: https://www.salesforce.com/blog/support-requests-agentforce/
   - CodeMender, Google DeepMind: https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/; AlphaEvolve: https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
   - Amazon Q Developer Java upgrades, AWS: https://aws.amazon.com/blogs/devops/amazon-q-developer-just-reached-a-260-million-dollar-milestone/
