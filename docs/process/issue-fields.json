@@ -3458,8 +3458,8 @@
    "fields": {
     "Product Estimate": 13,
     "Eng Estimate": 8,
-    "Product Actual": 0.93,
-    "Eng Actual": 0.06,
+    "Product Actual": 0.97,
+    "Eng Actual": 0.03,
     "P&E Actual Token Cost": 20.32,
     "P&E Proj Token Cost": 13.51
    }
@@ -3470,8 +3470,8 @@
    "fields": {
     "Product Estimate": 1,
     "Eng Estimate": 0,
-    "Product Actual": 0.32,
-    "Eng Actual": 0.02,
+    "Product Actual": 0.42,
+    "Eng Actual": 0.01,
     "P&E Actual Token Cost": 7.05,
     "P&E Proj Token Cost": 0.57
    }
@@ -3482,8 +3482,8 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 0,
-    "Product Actual": 0.32,
-    "Eng Actual": 0.02,
+    "Product Actual": 0.29,
+    "Eng Actual": 0.01,
     "P&E Actual Token Cost": 6.48,
     "P&E Proj Token Cost": 1.68
    }
@@ -3542,8 +3542,8 @@
    "fields": {
     "Product Estimate": 3,
     "Eng Estimate": 8,
-    "Product Actual": 0.24,
-    "Eng Actual": 0.01,
+    "Product Actual": 0.21,
+    "Eng Actual": 0.0,
     "P&E Actual Token Cost": 3.56,
     "P&E Proj Token Cost": 7.84
    }
@@ -3570,6 +3570,54 @@
     "Eng Actual": 0.0,
     "P&E Actual Token Cost": 0,
     "P&E Proj Token Cost": 0.57
+   }
+  },
+  "409": {
+   "id": "CORE-V1-E17",
+   "kind": "epic",
+   "fields": {
+    "Product Estimate": 14,
+    "Eng Estimate": 6,
+    "Product Actual": 0.03,
+    "Eng Actual": 0.0,
+    "P&E Actual Token Cost": 0.22,
+    "P&E Proj Token Cost": 15.57
+   }
+  },
+  "410": {
+   "id": "CORE-V1-E17-00",
+   "kind": "story",
+   "fields": {
+    "Product Estimate": 3,
+    "Eng Estimate": 0,
+    "Product Actual": 0.0,
+    "Eng Actual": 0.0,
+    "P&E Actual Token Cost": 0,
+    "P&E Proj Token Cost": 1.68
+   }
+  },
+  "411": {
+   "id": "CORE-V1-E17-01",
+   "kind": "story",
+   "fields": {
+    "Product Estimate": 8,
+    "Eng Estimate": 3,
+    "Product Actual": 0.03,
+    "Eng Actual": 0.0,
+    "P&E Actual Token Cost": 0.22,
+    "P&E Proj Token Cost": 8.1
+   }
+  },
+  "412": {
+   "id": "CORE-V1-E17-02",
+   "kind": "story",
+   "fields": {
+    "Product Estimate": 3,
+    "Eng Estimate": 3,
+    "Product Actual": 0.0,
+    "Eng Actual": 0.0,
+    "P&E Actual Token Cost": 0,
+    "P&E Proj Token Cost": 5.79
    }
   }
  },
@@ -5873,24 +5921,24 @@
   "399": {
    "Product Estimate": 13,
    "Eng Estimate": 8,
-   "Product Actual": 0.93,
-   "Eng Actual": 0.06,
+   "Product Actual": 0.97,
+   "Eng Actual": 0.03,
    "P&E Actual Token Cost": 20.32,
    "P&E Proj Token Cost": 13.51
   },
   "400": {
    "Product Estimate": 1,
    "Eng Estimate": 0,
-   "Product Actual": 0.32,
-   "Eng Actual": 0.02,
+   "Product Actual": 0.42,
+   "Eng Actual": 0.01,
    "P&E Actual Token Cost": 7.05,
    "P&E Proj Token Cost": 0.57
   },
   "401": {
    "Product Estimate": 3,
    "Eng Estimate": 0,
-   "Product Actual": 0.32,
-   "Eng Actual": 0.02,
+   "Product Actual": 0.29,
+   "Eng Actual": 0.01,
    "P&E Actual Token Cost": 6.48,
    "P&E Proj Token Cost": 1.68
   },
@@ -5929,8 +5977,8 @@
   "406": {
    "Product Estimate": 3,
    "Eng Estimate": 8,
-   "Product Actual": 0.24,
-   "Eng Actual": 0.01,
+   "Product Actual": 0.21,
+   "Eng Actual": 0.0,
    "P&E Actual Token Cost": 3.56,
    "P&E Proj Token Cost": 7.84
   },
@@ -5949,6 +5997,38 @@
    "Eng Actual": 0.0,
    "P&E Actual Token Cost": 0,
    "P&E Proj Token Cost": 0.57
+  },
+  "409": {
+   "Product Estimate": 14,
+   "Eng Estimate": 6,
+   "Product Actual": 0.03,
+   "Eng Actual": 0.0,
+   "P&E Actual Token Cost": 0.22,
+   "P&E Proj Token Cost": 15.57
+  },
+  "410": {
+   "Product Estimate": 3,
+   "Eng Estimate": 0,
+   "Product Actual": 0.0,
+   "Eng Actual": 0.0,
+   "P&E Actual Token Cost": 0,
+   "P&E Proj Token Cost": 1.68
+  },
+  "411": {
+   "Product Estimate": 8,
+   "Eng Estimate": 3,
+   "Product Actual": 0.03,
+   "Eng Actual": 0.0,
+   "P&E Actual Token Cost": 0.22,
+   "P&E Proj Token Cost": 8.1
+  },
+  "412": {
+   "Product Estimate": 3,
+   "Eng Estimate": 3,
+   "Product Actual": 0.0,
+   "Eng Actual": 0.0,
+   "P&E Actual Token Cost": 0,
+   "P&E Proj Token Cost": 5.79
   }
  },
  "fieldIds": {
