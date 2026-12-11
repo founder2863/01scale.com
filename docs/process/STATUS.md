@@ -68,8 +68,8 @@ Every closed story issue (27 of them) carries its measured token cost and estima
 
 Handoff from session e84de0eb (2 to 10 Dec 2026, agents). **Start a fresh session with one of these**, one story per session:
 
-1. **Close #407 and #408** (`01SCALE-V1-E19-13`, `-14`: built in #395). Name the PR, state the token cost from the ledger and run `npm run human-costs` for the estimated human cost (CLAUDE.md step 8).
-2. **`01SCALE-V1-E19-01`** (#401): write `docs/01scale/v1/AGENTS.md` (definition, scales, template, register of every model use marked agent or not). Then **`CORE-V1-E17-01`** (#411), the charter and its enforcement.
+1. ~~**Close #407 and #408**~~ (done 10 Dec 2026, PR #414) (`01SCALE-V1-E19-13`, `-14`: built in #395). Name the PR, state the token cost from the ledger and run `npm run human-costs` for the estimated human cost (CLAUDE.md step 8).
+2. **First, restructure: one epic per agent** (Nikhil, 11 Dec 2026). Apply the mapping in `docs/platform/core/shared/v1/DECISIONS.md` (11 Dec 2026) in its own PR: new Core epics E18, E20, E21 and E22, each with its 00, design and build stories; moved IDs in `docs/process/id-map.json`; issues renamed and re-parented; AutoRep's reply-agent design moved into AutoRep E3. Then **`01SCALE-V1-E19-01`** (#401): write `docs/01scale/v1/AGENTS.md` (definition, scales, template, register of every model use marked agent or not). Then **`CORE-V1-E17-01`** (#411), the charter and its enforcement.
 3. **`01SCALE-V1-E19-12`** (#406): the Agents tab and the article page. #395 already lists its agents on the tab (`app/how-its-built/agents.ts`); build on it. Needs from Nikhil: the article text as a file, confirmation of each source link, and the wording of the three sentences that lose their figures.
 4. **Proposed, not written:** an AI platform epic (an assistant and MCP as two front doors, user-created agents with manual, scheduled and event triggers, memory and context as shared primitives, a minimal workspace in V1 as the tenant so every service writes `workspace_id` from day one, a cross-tenant leakage eval, a model gateway with per-tenant budgets). Ask Nikhil before drafting.
 

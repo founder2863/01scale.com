@@ -846,7 +846,7 @@ As a hiring manager, I want to read how Nikhil thinks about agents and see each 
 
 Issue #406. **Status: drafted for Nikhil's review.**
 
-### 01SCALE-V1-E19-13 · The epic and story reviewers
+### 01SCALE-V1-E19-13 · Design: the epic and story reviewers
 As Nikhil, the product owner, I want every epic and story checked against one checklist by a reviewer that did not write it, so gaps in the backlog are caught before a story is built.
 - **Will do:** apply `docs/process/BACKLOG-REVIEW-RULES.md` (epics E1 to E8, stories S1 to S8); rate each item Ready, Nearly ready or Not ready; quote the text behind every finding and propose a rewrite; list questions for Nikhil; save one report per run in `docs/process/backlog-reviews/`.
 - **Will never do:** edit a story or an epic, decide a product question, or review the API design, Database design and Sizes lines (that is `review-architecture`'s job, `01SCALE-V1-E19-04`).
@@ -860,9 +860,9 @@ As Nikhil, the product owner, I want every epic and story checked against one ch
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #407. **Status: in use (built in PR #395, merged 10 Dec 2026).**
+Issue #407. **Status: done (10 Dec 2026).** Built in PR #395 (`CORE-V1-E0-61`); design story written in PR #393.
 
-### 01SCALE-V1-E19-14 · The UX reviewer
+### 01SCALE-V1-E19-14 · Design: the UX reviewer
 As Nikhil, the product owner, I want each service's and app's experience reviewed from the user's side by a reviewer that did not design it, so the missing steps, states, messages and ways out are found before users find them.
 - **Will do:** apply `docs/process/UX-REVIEW-RULES.md` (U1 to U11) to a service, an app or a page, reading as the personas in its PRD; read the journeys, components and API error codes; screenshot the built pages at 320, 768 and 1440 pixels in light and dark with `scripts/ux/screens.mjs`; rate each gap Blocker, Major or Minor with where it is, the fix and the owner; list questions for Nikhil; return one report, which the `review-ux` skill saves in `docs/process/ux-reviews/`.
 - **Will never do:** edit a design, a component, a story or the site; decide a product question; judge APIs and data (`01SCALE-V1-E19-04`) or story wording (`01SCALE-V1-E19-13`); sign in as a real user or capture real user data in a screenshot.
@@ -876,4 +876,4 @@ As Nikhil, the product owner, I want each service's and app's experience reviewe
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #408. **Status: in use (built in PR #395, merged 10 Dec 2026).**
+Issue #408. **Status: done (10 Dec 2026).** Built and its design story written in PR #395 (`CORE-V1-E0-62`).
