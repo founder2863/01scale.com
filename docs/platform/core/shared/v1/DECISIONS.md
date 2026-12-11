@@ -177,3 +177,29 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | P&E Proj Token Cost | Every story, done ones included, at roadmap v7's averages by size and phase (PR 3b), plus 25%. |
 | Epic issues | The sum of their stories' values. |
 
+
+## 2026-12-11 · Each agent is its own epic, placed by owner
+
+**Decided by:** Nikhil (session e84de0eb, PR #414). He chose "by owner" and "new IDs + id-map" from the options Claude Code offered.
+
+**Why.** An agent has design work and development work, plus proof and release, so one design story in `01SCALE-V1-E19` and a build story elsewhere split one product across two epics. An epic per agent holds it all, and its issue closes only when the agent is designed and built.
+
+**Options.**
+- **By owner (chosen):** agents that build 01scale are Core epics; AutoRep's reply agent stays in AutoRep; `01SCALE-V1-E19` keeps only the framework, the Agents tab and the job search agent (outside the repository). This follows the CLAUDE.md rule that generic work goes down a layer and specific work goes up to its product.
+- **All in 01SCALE:** one 01scale epic per agent. This keeps everything about agents together, but puts engineering work in the portfolio product.
+- **A new AGENTS product:** the cleanest showcase, but a ninth product in the naming rules (`CORE-V1-E0-55`).
+
+**IDs.** Moved stories get new IDs in their new epic. The old IDs go in `docs/process/id-map.json`; issues are renamed and re-parented. Merged PRs keep the old IDs.
+
+**Proposed mapping (to apply in its own PR):**
+
+| New epic | 00 | Design story | Build story |
+|---|---|---|---|
+| `CORE-V1-E17` Agent charter (stays) | `-00` | — | `-01` charter (stays) |
+| `CORE-V1-E18` Architecture reviewer agent | new | from `01SCALE-V1-E19-04` (#403) | from `CORE-V1-E17-02` (#412) |
+| `CORE-V1-E20` Backlog review agents | new | from `01SCALE-V1-E19-13` (#407, closed) | from `CORE-V1-E0-61` (#394) |
+| `CORE-V1-E21` UX reviewer agent | new | from `01SCALE-V1-E19-14` (#408, closed) | from `CORE-V1-E0-62` (#397) |
+| `CORE-V1-E22` Builder's agent | new | from `01SCALE-V1-E19-02` (#402) | none: in use; the charter governs it |
+| AutoRep's reply agent | — | from `01SCALE-V1-E19-09` into AutoRep's epic E3, next free number (AutoRep has no issues, so #404 is closed as moved) | AutoRep's own stories |
+
+`01SCALE-V1-E19` keeps `-00`, `-01`, `-11` and `-12`. The V2 agents (`01SCALE-V2-E19`, `CORE-V2-E17`) follow the same rule when V2 is planned. `CORE-V1-E19` is skipped so it is never confused with `01SCALE-V1-E19`.
