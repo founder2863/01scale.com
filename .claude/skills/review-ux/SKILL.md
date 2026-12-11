@@ -18,4 +18,4 @@ Runs the `ux-reviewer` agent and saves its report. The reviewer is an agent, not
 
 - Do not fix designs in the same change as the review. Each fix is a change to the owning module's design file (`scripts/site/<service>_design.py`, then `npm run site:data`) or its story.
 - Do not ask the reviewer to judge APIs or data (`review-architecture`) or story wording (`review-backlog`).
-- Reviews cost tokens: record them against story `CORE-V1-E0-62` while it is open, then as product work on the story whose design was reviewed (`record-token-costs`).
+- Reviews cost tokens: record them against story `CORE-V1-E21-02` while it is open, then as product work on the story whose design was reviewed (`record-token-costs`).

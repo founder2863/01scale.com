@@ -23,4 +23,4 @@ Runs the two backlog reviewers and brings their findings together. The reviewers
 
 - Do not fix the stories in the same change as the review. Fixes are a separate change, after Nikhil approves them; a story whose design changes also needs its product page data updated (`CLAUDE.md`, workflow step 4).
 - Do not ask the reviewers to judge the API or database design; that is `review-architecture`.
-- Reviews cost tokens: record them against story `CORE-V1-E0-61` while it is open, then against the story whose epic was reviewed, as product work (`record-token-costs`).
+- Reviews cost tokens: record them against story `CORE-V1-E20-02` while it is open, then against the story whose epic was reviewed, as product work (`record-token-costs`).

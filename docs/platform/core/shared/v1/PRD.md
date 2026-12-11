@@ -35,9 +35,9 @@ From the Platform Core page (`scripts/site/platform_core.py`); stories in `docs/
 
 The eval harness is not in Core: it stays with LLM Extraction until a second product needs it (Nikhil, 28 Nov 2026; `EXTRACTION-V1-E0-04`).
 
-Core also holds the generic tooling of the repository: its structure and naming conventions (`CORE-V1-E0-44`, `CORE-V1-E0-55`), the design skills (`CORE-V1-E0-12`), the backlog review agents (`CORE-V1-E0-61`) and the cost tooling (`CORE-V1-E0-13`, epic `CORE-V1-E8`). The pages that show them are 01scale's (`docs/01scale/v1/PRD.md`).
+Core also holds the generic tooling of the repository: its structure and naming conventions (`CORE-V1-E0-44`, `CORE-V1-E0-55`), the design skills (`CORE-V1-E0-12`), the cost tooling (`CORE-V1-E0-13`, epic `CORE-V1-E8`). The pages that show them are 01scale's (`docs/01scale/v1/PRD.md`).
 
-Core also holds the **build agents** (epic `CORE-V1-E17`, proposed 2 Dec 2026): Claude Code subagents with one job each: in V1 the architecture reviewer, with three more deferred to V2 (`CORE-V2-E17`); one charter for their goal, permissions, boundaries and guardrails (`CORE-V1-E17-01`), and nothing that merges, pushes or pays. Their designs and the Agents tab are 01scale's (epic `01SCALE-V1-E19`); the agent that uses DocFlow as a customer is DocFlow V2's (`DOCFLOW-V2-E18`).
+Core also holds the **build agents**: Claude Code subagents with one job each, under one charter for their goal, permissions, boundaries and guardrails (epic `CORE-V1-E17`, proposed 2 Dec 2026), and nothing that merges, pushes or pays. Each agent is its own epic, holding its design story, its build story and its proof (Nikhil, 11 Dec 2026): the architecture reviewer (`CORE-V1-E18`), the epic and story reviewers (`CORE-V1-E20`), the UX reviewer (`CORE-V1-E21`) and the builder's agent, the Claude Code session itself (`CORE-V1-E22`). `CORE-V1-E19` is not used. Three more are deferred to V2 (`CORE-V2-E17`). What an agent is, how its maturity is rated, and the Agents tab are 01scale's (epic `01SCALE-V1-E19`); AutoRep's review-response agent is AutoRep's (`AUTOREP-V1-E3-05`); the agent that uses DocFlow as a customer is DocFlow V2's (`DOCFLOW-V2-E18`).
 
 ## 4. Naming conventions (requirement for every product)
 The rules are `CORE-V1-E0-55`; this section is where they are written once, and CLAUDE.md points here.

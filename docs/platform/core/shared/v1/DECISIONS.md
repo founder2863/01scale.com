@@ -191,7 +191,7 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 
 **IDs.** Moved stories get new IDs in their new epic. The old IDs go in `docs/process/id-map.json`; issues are renamed and re-parented. Merged PRs keep the old IDs.
 
-**Proposed mapping (to apply in its own PR):**
+**Mapping** (proposed in PR #414, applied on 11 Dec 2026 in its own PR; new epic issues and their 00 stories are named in `EPICS.md`):
 
 | New epic | 00 | Design story | Build story |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Every product has one folder with a folder per version, docs/<product folder>/v<N>/, holding its
 EPICS.md. Story IDs are <PRODUCT>-V<N>-E<epic>-<NN>; IDs written before a rename (MVP1-E3-02, or
-the short-lived SVC-V1-E3-02) are translated with docs/process/id-map.json, for frozen data
+the short-lived SVC-V1-E3-02, or an agent story moved to its own epic on 11 Dec 2026) are translated with docs/process/id-map.json, for frozen data
 (roadmap v1 to v6).
 """
 import json
@@ -37,7 +37,7 @@ def new_id(old):
     if _map is None:
         _map = json.load(open(ID_MAP, encoding="utf-8"))
     return _map["stories"].get(old) or _map["epics"].get(old) or _map["second_rename"]["stories"].get(old) \
-        or _map["second_rename"]["epics"].get(old) or old
+        or _map["second_rename"]["epics"].get(old) or _map["agent_epics"]["stories"].get(old) or old
 
 
 def epics_file(product, version):
