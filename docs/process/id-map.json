@@ -516,5 +516,24 @@
       "CORE-V2-E15": "CORE-V2-E15",
       "CORE-V2-E16": "SERVICEKIT-V2-E16"
     }
+  },
+  "agent_epics": {
+    "about": "11 Dec 2026 (Nikhil, docs/platform/core/shared/v1/DECISIONS.md): each agent became its own epic, placed by owner. Agent design stories moved out of 01SCALE-V1-E19 and build stories out of CORE-V1-E0 and CORE-V1-E17. Merged PRs, commits and dated reviews keep the old IDs.",
+    "stories": {
+      "01SCALE-V1-E19-02": "CORE-V1-E22-01",
+      "01SCALE-V1-E19-04": "CORE-V1-E18-01",
+      "01SCALE-V1-E19-09": "AUTOREP-V1-E3-05",
+      "01SCALE-V1-E19-13": "CORE-V1-E20-01",
+      "01SCALE-V1-E19-14": "CORE-V1-E21-01",
+      "CORE-V1-E17-02": "CORE-V1-E18-02",
+      "CORE-V1-E0-61": "CORE-V1-E20-02",
+      "CORE-V1-E0-62": "CORE-V1-E21-02"
+    },
+    "new": {
+      "CORE-V1-E18-00": "PRD and epic of the new epic",
+      "CORE-V1-E20-00": "PRD and epic of the new epic",
+      "CORE-V1-E21-00": "PRD and epic of the new epic",
+      "CORE-V1-E22-00": "PRD and epic of the new epic"
+    }
   }
 }

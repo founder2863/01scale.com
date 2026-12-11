@@ -1,4 +1,4 @@
-// Screenshots pages at the widths and themes the UX review checks (CORE-V1-E0-62).
+// Screenshots pages at the widths and themes the UX review checks (CORE-V1-E21-02).
 // Usage: node scripts/ux/screens.mjs <base-url> <out-dir> <path> [<path> ...]
 // Example: node scripts/ux/screens.mjs http://localhost:3000 /tmp/ux /products/login-using-aws/ui-components
 // Writes <out-dir>/<page>-<width>-<theme>.png and prints, per shot, whether the page

@@ -16,6 +16,10 @@ export const totalCost = {
     "CORE-V1-E0": "Foundation",
     "CORE-V1-E8": "Total projected cost: a human team versus Claude Code",
     "CORE-V1-E17": "Build agents: specialists that help build 01scale",
+    "CORE-V1-E18": "Architecture reviewer agent",
+    "CORE-V1-E20": "Backlog review agents: the epic and story reviewers",
+    "CORE-V1-E21": "UX reviewer agent",
+    "CORE-V1-E22": "Builder's agent: the Claude Code session that builds 01scale",
     "GATEWAY-V1-E0": "Foundation",
     "GATEWAY-V1-E1": "Route protection",
     "SERVICEKIT-V1-E0": "Foundation",
@@ -455,30 +459,6 @@ export const totalCost = {
         "basis": "two sizes"
       },
       {
-        "id": "01SCALE-V1-E19-13",
-        "title": "Design: the epic and story reviewers",
-        "size": "product XS · engineering none",
-        "issue": 407,
-        "epic": "01SCALE-V1-E19",
-        "productDays": 1.0,
-        "devDays": 0.0,
-        "cost": 1000,
-        "tokenCost": 0.99,
-        "basis": "two sizes"
-      },
-      {
-        "id": "01SCALE-V1-E19-14",
-        "title": "Design: the UX reviewer",
-        "size": "product XS · engineering none",
-        "issue": 408,
-        "epic": "01SCALE-V1-E19",
-        "productDays": 1.0,
-        "devDays": 0.0,
-        "cost": 1000,
-        "tokenCost": null,
-        "basis": "two sizes"
-      },
-      {
         "id": "01SCALE-V1-E8-00",
         "title": "PRD and epic",
         "size": "product S · engineering none",
@@ -668,6 +648,30 @@ export const totalCost = {
         "devDays": 0.0,
         "cost": 8000,
         "tokenCost": 7.4,
+        "basis": "two sizes"
+      },
+      {
+        "id": "CORE-V1-E20-01",
+        "title": "Design: the epic and story reviewers",
+        "size": "product XS · engineering none",
+        "issue": 407,
+        "epic": "CORE-V1-E20",
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": 0.99,
+        "basis": "two sizes"
+      },
+      {
+        "id": "CORE-V1-E21-01",
+        "title": "Design: the UX reviewer",
+        "size": "product XS · engineering none",
+        "issue": 408,
+        "epic": "CORE-V1-E21",
+        "productDays": 1.0,
+        "devDays": 0.0,
+        "cost": 1000,
+        "tokenCost": null,
         "basis": "two sizes"
       },
       {
@@ -6302,20 +6306,6 @@ export const totalCost = {
     },
     "notPlanned": [
       {
-        "id": "CORE-V1-E0-61",
-        "title": "Backlog review agents: epic and story reviewers",
-        "size": "product S · engineering XS",
-        "personDays": 4,
-        "issue": null
-      },
-      {
-        "id": "CORE-V1-E0-62",
-        "title": "UX reviewer agent",
-        "size": "product S · engineering S",
-        "personDays": 6,
-        "issue": null
-      },
-      {
         "id": "CORE-V1-E17-00",
         "title": "PRD and epic",
         "size": "product S · engineering none",
@@ -6330,10 +6320,66 @@ export const totalCost = {
         "issue": null
       },
       {
-        "id": "CORE-V1-E17-02",
+        "id": "CORE-V1-E18-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E18-01",
+        "title": "Design: the architecture reviewer",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E18-02",
         "title": "Architecture reviewer agent",
         "size": "product S · engineering S",
         "personDays": 6,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E20-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E20-02",
+        "title": "Backlog review agents: epic and story reviewers",
+        "size": "product S · engineering XS",
+        "personDays": 4,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E21-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E21-02",
+        "title": "UX reviewer agent",
+        "size": "product S · engineering S",
+        "personDays": 6,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E22-00",
+        "title": "PRD and epic",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
+        "id": "CORE-V1-E22-01",
+        "title": "Design: the builder's agent, the Claude Code session that builds 01scale",
+        "size": "product XS · engineering none",
+        "personDays": 1,
         "issue": null
       },
       {
@@ -6456,6 +6502,13 @@ export const totalCost = {
         "issue": null
       },
       {
+        "id": "AUTOREP-V1-E3-05",
+        "title": "Design: the review-response agent",
+        "size": "product XS · engineering none",
+        "personDays": 1,
+        "issue": null
+      },
+      {
         "id": "AUTOREP-V1-E4-00",
         "title": "PRD and epic",
         "size": "product XS · engineering none",
@@ -6540,27 +6593,6 @@ export const totalCost = {
         "issue": null
       },
       {
-        "id": "01SCALE-V1-E19-02",
-        "title": "The builder's agent: the Claude Code session that builds 01scale",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "01SCALE-V1-E19-04",
-        "title": "The architecture reviewer",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
-        "id": "01SCALE-V1-E19-09",
-        "title": "The review-response agent for local businesses (AutoRep)",
-        "size": "product XS · engineering none",
-        "personDays": 1,
-        "issue": null
-      },
-      {
         "id": "01SCALE-V1-E19-11",
         "title": "The nightly job search agent",
         "size": "product XS · engineering none",
@@ -6575,6 +6607,6 @@ export const totalCost = {
         "issue": null
       }
     ],
-    "notPlannedDays": 217
+    "notPlannedDays": 221
   }
 } as const;

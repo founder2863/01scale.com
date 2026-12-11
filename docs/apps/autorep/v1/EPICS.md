@@ -154,7 +154,7 @@ As the owner, I want every draft checked before anyone sees it, and fixed when i
 ---
 
 ## E3 · Routing, approval and publishing
-**Goal:** risky replies wait for the owner; nothing is published twice.
+**Goal:** risky replies wait for the owner; nothing is published twice. The review-response agent's design (persona, will do, will never do, maturity) is `AUTOREP-V1-E3-05`.
 
 ### AUTOREP-V1-E3-00 · PRD and epic
 As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3).
@@ -206,6 +206,22 @@ As the owner, I want each approved reply posted once, whatever retries happen.
 - **Service:** AutoRep app
 - **API design:** No endpoints; part of a run.
 - **Database design:** `autorep.replies` (id, owner_id, review_id → reviews unique, run_id → runs, text, published_at, source_reply_id).
+
+### AUTOREP-V1-E3-05 · Design: the review-response agent
+As the owner of a local business, I want replies to new reviews drafted from my approved facts, so every customer gets a fast, accurate answer without me writing each one.
+- **Will do:** draft a reply to each new review from the business's approved facts, with a source for every claim; publish a reply to a clean 5★ review on its own; send every other reply to the owner, and post it once approved.
+- **Will never do:** promise anything not in the approved facts, publish a reply to a review below 5★ without the owner, or post a reply that failed its checks.
+- **Maturity:** capability **C2** (a fixed workflow with one tool-using research step; not a team of agents). Autonomy (Nikhil, 10 Dec 2026): replies to clean 5★ reviews **A3** from day one (published on their own, owner sees them after); replies below 5★, or flagged risky, **A2** (the owner approves each one). Risk: public, so autonomy starts with the lowest-risk reply only.
+- **Limits enforced in code:** the risk router and `check_policy` rules; posting is the only side effect and is idempotent.
+- **To move up:** 4★ replies move to A3 only on a measured rate of drafts approved without edits over a set number of replies, decided by Nikhil. Replies to negative reviews stay A2.
+- **Success measure:** share of drafts approved without edits; time to reply.
+- **Built by:** AutoRep V1's own stories: the graph (`AUTOREP-V1-E2`), the risk router (`AUTOREP-V1-E3-01`), human approval (`AUTOREP-V1-E3-02`) and the Publisher (`AUTOREP-V1-E3-04`). AutoRep V1 now publishes on its own only for 5★ (was 4★ and above), Nikhil's decision on PR #393, recorded in `docs/apps/autorep/v1/DECISIONS.md`.
+- **Sizes:** product XS · engineering none
+- **Service:** AutoRep app (docs only)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Was `01SCALE-V1-E19-09` until 11 Dec 2026 (one epic per agent, `docs/platform/core/shared/v1/DECISIONS.md`); its issue #404 was closed as moved, since AutoRep keeps its stories in this file only. **Status: designed.**
 
 ---
 
