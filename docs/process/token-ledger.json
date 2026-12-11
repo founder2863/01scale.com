@@ -79,7 +79,8 @@
     "CORE-V1-E21-02": "CORE-V1-E21-02 · UX reviewer agent",
     "CORE-V1-E20-01": "CORE-V1-E20-01 · Design: the epic and story reviewers",
     "CORE-V1-E17-01": "CORE-V1-E17-01 · Agent charter, permissions and guardrails",
-    "CORE-V1-E17-00": "CORE-V1-E17-00 · PRD and epic"
+    "CORE-V1-E17-00": "CORE-V1-E17-00 · PRD and epic",
+    "CORE-V1-E18-00": "CORE-V1-E18-00, CORE-V1-E20-00, CORE-V1-E21-00, CORE-V1-E22-00 · One epic per agent: the four new agent epics"
   },
   "sessions": [
     {
@@ -432,6 +433,19 @@
       "tool_total_usd": 4.7285,
       "rates_usd_per_million": {},
       "id": "2275dd5a-b5e8-5c09-bccc-592f8d6eee6c",
+      "splits": []
+    },
+    {
+      "id": "25ef9cc5-4456-5834-8ac2-f4bc442bd3cb",
+      "tool_total_usd": 0,
+      "rates_usd_per_million": {},
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
       "splits": []
     }
   ],
@@ -7299,6 +7313,21 @@
       ],
       "tokens": 1771207,
       "output_tokens": 4223,
+      "cost_usd": null
+    },
+    {
+      "session": "25ef9cc5",
+      "n": 1,
+      "ts": "2026-12-11T00:32:16.029Z",
+      "area": "CORE-V1-E18-00",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Applied the one-epic-per-agent decision: four new Core epics, moved stories and IDs, issues renamed and re-parented",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5968517,
+      "output_tokens": 30647,
       "cost_usd": null
     }
   ]
