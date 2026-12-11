@@ -1221,7 +1221,7 @@ export const costs = {
     },
     {
       "key": "01SCALE-V1-E19-13",
-      "name": "01SCALE-V1-E19-13 · The epic and story reviewers",
+      "name": "01SCALE-V1-E19-13 · Design: the epic and story reviewers",
       "requests": 2,
       "buildTokens": 3419922,
       "reworkTokens": 0,

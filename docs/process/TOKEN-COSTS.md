@@ -75,7 +75,7 @@ Updated 2026-12-10. 448 requests across 22 session(s). Total **$643.31** for 1,5
 | 01SCALE-V1-E19-09 · The review-response agent for local businesses (AutoRep) | 1 | 3.61M | $0.00 | $2.23 | $2.23 | 0% |
 | CORE-V1-E0-61 · Backlog review agents: epic and story reviewers | 4 | 7.91M | $3.31 | $0.00 | $3.31 | 100% |
 | CORE-V1-E0-62 · UX reviewer agent | 4 | 8.00M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
-| 01SCALE-V1-E19-13 · The epic and story reviewers | 2 | 3.42M | $0.99 | $0.00 | $0.99 (part pending) | 100% |
+| 01SCALE-V1-E19-13 · Design: the epic and story reviewers | 2 | 3.42M | $0.99 | $0.00 | $0.99 (part pending) | 100% |
 | CORE-V1-E17-01 · Agent charter, permissions and guardrails | 1 | 0.58M | $0.00 | $0.22 | $0.22 | 0% |
 | CORE-V1-E17-00 · PRD and epic | 1 | 2.02M | $0.90 | $0.00 | $0.90 | 100% |
 | CORE-V1-E0-06 · Agent access: API keys and MCP | 1 | 1.04M | $0.97 | $0.00 | $0.97 | 100% |
