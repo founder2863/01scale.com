@@ -3,6 +3,9 @@ Article: "Agents Don't Have One Level: Capability, Autonomy and Risk", by Nikhil
 Source: the text Nikhil pasted into session e84de0eb on 8 Dec 2026, committed verbatim on 11 Dec 2026 so
 every session can read it (01SCALE-V1-E19-01 quotes its definition, scales and five rules; 01SCALE-V1-E19-12
 publishes it). Only the Markdown formatting was added: headings, tables and lists.
+Edited at Nikhil's word on 17 Dec 2026: the clause on a research agent dropped (none is listed); the
+review-response paragraph now says 5★ replies with no risk flag post on their own (his decision of 10 Dec 2026).
+The Microsoft and Ramp figures stay: each is stated on the company's own page (sources in 01SCALE-V1-E19-12).
 The text is Nikhil's: never edit it except at his word. Each "TO REWORD (Nikhil)" note marks a sentence he
 decided to change; the page must not be published while any note remains (01SCALE-V1-E19-12 AC1).
 Title, date and byline live in app/how-its-built/articles.ts when the page is built, as for the other articles.
@@ -72,16 +75,12 @@ Autonomy moves both ways. Amazon Web Services describes a pattern where sustaine
 
 ## Where real agents sit
 
-Low-risk agents run with the least oversight; agents that touch money or production code stay at Approve, however capable. Placements are my reading of each company's published documentation; the research agent reaches A4 only because it reads and never writes.
-
-> **TO REWORD (Nikhil):** no research agent appears in the list below, so this sentence points at nothing. Add the agent to the list or drop the clause.
+Low-risk agents run with the least oversight; agents that touch money or production code stay at Approve, however capable. Placements are my reading of each company's published documentation.
 
 - Exceptions only, low risk: Microsoft's phishing agent closes the false positives that make up more than 90% of reported emails in most organizations. Intercom's Fin resolves 50 to 70% of conversations in typical deployments.
 
-> **TO REWORD (Nikhil):** two figures here have no source that states them and were dropped on 10 Dec 2026: Microsoft's "more than 90% of reported emails" and Fin's "50 to 70%". Keep each point without its number, or give a source that states it.
+> **TO REWORD (Nikhil):** Fin's "50 to 70% in typical deployments" has no source that states it. Intercom reports its own average: 76% across its customers as of June 2026 (Intercom blog, *From resolutions to outcomes*), after it changed how the rate is counted in October 2025. Earlier it reported 51% and then 67%. Suggested: "Intercom reports that Fin resolves 76% of conversations on average across its customers." Confirm, or give other wording. (Microsoft's "more than 90%" is sourced: Microsoft's public preview announcement of the agent says it word for word.)
 - Exceptions only, money inside limits: Ramp's agents review over a million expenses a month, and three in four in-policy expenses are approved without a person seeing them.
-
-> **TO REWORD (Nikhil):** "over a million expenses a month" and "three in four … approved without a person seeing them" have no source that states them and were dropped on 10 Dec 2026. Keep the point (Ramp approves in-policy expenses within limits) without the numbers, or give a source.
 - Approve: GitHub's coding agent, Amazon's Java upgrade agent and Google DeepMind's CodeMender, where every patch is reviewed by people before it goes upstream. Visa and Mastercard agent payments are built for spending limits, but most purchases still needed approval as of mid-2026.
 - No gate: Replit's agent ran destructive commands on a live database during a code freeze. That is what high capability, high autonomy and high risk look like together.
 
@@ -98,10 +97,8 @@ Low-risk agents run with the least oversight; agents that touch money or product
 Each agent starts at the lowest autonomy its risk allows, and moves up only when it passes a gate.
 
 - Now: nightly job search agent. It searches every night, verifies each role on the company's own careers site, scores it and updates my tracker. It may add roles and mark closed postings expired, but never applies, messages anyone or edits my notes. In its first three weeks it verified 78 roles, expired 15 closed postings and led to two interview processes, with no searches run by hand.
-- Next: review-response agent for local businesses. It drafts replies to new reviews from the business's approved facts, and the owner approves each one. Once drafts are routinely approved without edits, thank-you replies to positive reviews can post on their own. Replies to negative reviews always wait for the owner.
+- Next: review-response agent for local businesses. It drafts replies to new reviews from the business's approved facts. Replies to 5★ reviews with no risk flag post on their own; every other reply waits for the owner's approval, and replies to negative reviews always do.
 - Later: refund agent with spending limits. It looks up the order, checks the refund policy and issues the refund for a verified customer. Below a cap enforced in code it acts on its own; above the cap it pauses for a person, building on a prototype that already stops for approval before money moves.
-
-> **TO REWORD (Nikhil):** this predates your 10 Dec 2026 decision. AutoRep now publishes replies to clean 5★ reviews on its own (A3) from day one; below 5★, or flagged, the owner approves (A2). It is the one exception to "anything public stays at A2" in the ceiling table. Reword this paragraph to match, or say if the article should keep the earlier plan.
 
 ## Vision: agents that are safe to plug into business systems
 
