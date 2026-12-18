@@ -512,11 +512,11 @@ I decided this on 17 November 2026, while settling the open questions on the Doc
 - No platform service calls another to move the process forward; only the app does.
 - The one thing DocFlow owns is the invoice-specific output format (the JSON shape, the CSV columns and the metadata that combines two services), which is business logic of that app, not of the platform.
 
-## 13. AutoRep: a second app, with its own agents
+## 13. AutoRep: a second app, with its own agentic workflow
 
-AutoRep drafts replies to Google reviews with a team of AI agents (`docs/apps/autorep/v1/PRD.md`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
+AutoRep drafts replies to Google reviews with an agentic workflow (`docs/apps/autorep/v1/PRD.md`): a fixed LangGraph graph of model steps (Analyst, Researcher, Writer, Critic), of which only the Researcher is an agent, choosing its own tools in a loop. I first called it a team of agents; by my own definition (`docs/01scale/v1/AGENTS.md`) it is a workflow with one agent step, and I corrected the wording on 18 Dec 2026 (`AUTOREP-V1-E1-06`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
 
-I bent one rule on purpose. Apps are meant to be thin, and logic that a second app could use belongs in a service. For AutoRep V1, I keep the agent graph inside the app: the agents exist to answer reviews, and no other app would reuse them today. When a second app needs agents, the shared parts move into a service. The Google Business Profile code also stays in AutoRep; only a generic OAuth connection could become a platform service later.
+I bent one rule on purpose. Apps are meant to be thin, and logic that a second app could use belongs in a service. For AutoRep V1, I keep the graph inside the app: its steps exist to answer reviews, and no other app would reuse them today. When a second app needs them, the shared parts move into a service. The Google Business Profile code also stays in AutoRep; only a generic OAuth connection could become a platform service later.
 
 AutoRep runs as Python LangGraph on AWS Lambda, with its checkpoints in its own `autorep` schema in Neon, because a run can take minutes and then wait days for the owner's approval. The decisions and their trade-offs are in `docs/apps/autorep/v1/DECISIONS.md`.
 

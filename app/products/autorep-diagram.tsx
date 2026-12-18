@@ -29,7 +29,7 @@ const inputs = [
 const outputs = [
   { title: "Reply posted on Google", items: ["Once per review, whatever retries happen"] },
   { title: "\"Needs approval\" email", items: ["Through Delivery, below 5★ or flagged risky"] },
-  { title: "Run trace", items: ["Each agent's output, tools, sources, revisions, route and cost"] },
+  { title: "Run trace", items: ["Each step's output, tools, sources, revisions, route and cost"] },
 ];
 
 const agents: { n: number; name: string; accent: Accent; items: string[] }[] = [
@@ -92,7 +92,7 @@ export function AutorepDiagram() {
     <section className="ar" aria-labelledby="ar-title">
       <header className="ar-head">
         <h2 id="ar-title">AutoRep: replies to Google reviews</h2>
-        <p className="ar-sub">A multi-agent AI system with LangGraph orchestration</p>
+        <p className="ar-sub">An agentic workflow in LangGraph, with one tool-using agent</p>
         <ol className="ar-steps">
           {steps.map((step) => (
             <li key={step}>{step}</li>
@@ -117,7 +117,7 @@ export function AutorepDiagram() {
         </div>
 
         <div className="ar-graph">
-          <p className="ar-col-title">LangGraph: multi-agent orchestration</p>
+          <p className="ar-col-title">LangGraph: a fixed graph of model steps</p>
           <div className="ar-start">Ingest a new review</div>
           <Down />
           <p className="ar-label">In parallel</p>
