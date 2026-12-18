@@ -4668,7 +4668,7 @@ export const products = [
       },
       {
         "id": "EXTRACTION-V2-E9-05",
-        "title": "Describe the batch pipeline as a workflow, not an orchestrator — XS",
+        "title": "Describe the batch pipeline as a workflow, not an orchestrator",
         "size": "Product XS · Engineering XS",
         "pending": "**Status: built (18 Dec 2026).** Nikhil asked for the correction in the session that built `01SCALE-V1-E19-01` (its AC4).",
         "story": "As a hiring manager comparing Nikhil's article *Agents Don't Have One Level* with DocFlow V2, I want the batch pipeline described by the same definition the article uses, so the portfolio does not call a fixed workflow by an agent's name.",
@@ -4785,7 +4785,7 @@ export const products = [
       },
       {
         "story": "EXTRACTION-V2-E9-05",
-        "title": "Describe the batch pipeline as a workflow, not an orchestrator — XS",
+        "title": "Describe the batch pipeline as a workflow, not an orchestrator",
         "text": "No tables."
       }
     ]
