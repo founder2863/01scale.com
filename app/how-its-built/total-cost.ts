@@ -44,7 +44,7 @@ export const totalCost = {
     "DOCFLOW-V1-E15": "Chief Security Officer function: security requirements",
     "DOCFLOW-V1-E16": "General Counsel function enablement: legal",
     "AUTOREP-V1-E1": "Foundation and architecture",
-    "AUTOREP-V1-E2": "The agents",
+    "AUTOREP-V1-E2": "The graph and its steps",
     "AUTOREP-V1-E3": "Routing, approval and publishing",
     "AUTOREP-V1-E4": "Security and privacy",
     "AUTOREP-V1-E5": "Evals",
@@ -54,7 +54,7 @@ export const totalCost = {
     "01SCALE-V1-E19": "Agents: what an agent is, how mature it is, and the agents I design"
   },
   "soFar": {
-    "tokensSpent": 658.55,
+    "tokensSpent": 664.96,
     "tokensPending": 42,
     "stories": 126,
     "productDays": 380.0,

@@ -539,37 +539,43 @@ export const agentsDesign = {
     },
     {
       "title": "Where a document overclaims",
-      "note": "These documents describe a workflow in agent words. Each stays as written until Nikhil decides how it is corrected; no story corrects the wording yet (open question in the PR for this story).",
+      "note": "These documents described a workflow in agent words. AutoRep's were corrected on 18 Dec 2026 by AUTOREP-V1-E1-06 (Nikhil chose to correct the wording, not redesign AutoRep; docs/apps/autorep/v1/DECISIONS.md). The \"orchestrator\" wording is still open.",
       "header": [
         "Document",
-        "What it says",
-        "What the design shows"
+        "What it said",
+        "What the design shows",
+        "Corrected by"
       ],
       "rows": [
         [
           "AutoRep PRD §1 (`docs/apps/autorep/v1/PRD.md`)",
           "\"a team of AI agents analyses it\"",
-          "A fixed workflow with one agent step, the Researcher (`AUTOREP-V1-E3-05`)."
+          "A fixed workflow with one agent step, the Researcher (`AUTOREP-V1-E3-05`).",
+          "`AUTOREP-V1-E1-06`"
         ],
         [
           "AutoRep PRD §3",
           "\"multi-agent orchestration with tool use in LangGraph: agents running in parallel\"",
-          "The same; multi-agent is an architecture choice, not a level (§6), and here only one step is an agent."
+          "The same; multi-agent is an architecture choice, not a level (§6), and here only one step is an agent.",
+          "`AUTOREP-V1-E1-06`"
         ],
         [
           "AutoRep epics, Architecture (`docs/apps/autorep/v1/EPICS.md`), epic E2 \"The agents\", and `ARCHITECTURE.md` §13",
           "\"its own multi-agent graph\"; \"a team of AI agents\"",
-          "The same."
+          "The same.",
+          "`AUTOREP-V1-E1-06`"
         ],
         [
           "AutoRep's diagram on its product page (`app/products/autorep-diagram.tsx`)",
           "\"A multi-agent AI system with LangGraph orchestration\"",
-          "The same."
+          "The same.",
+          "`AUTOREP-V1-E1-06`"
         ],
         [
           "DocFlow V2 PRD §B and `EXTRACTION-V2-E9-02`'s title",
           "\"orchestrator\"",
-          "A C0 workflow with C1 calls inside; no model orchestrates anything."
+          "A C0 workflow with C1 calls inside; no model orchestrates anything.",
+          "Open: no story yet"
         ]
       ]
     }
