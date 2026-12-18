@@ -73,7 +73,7 @@ Nikhil is a platform & AI product leader (17+ years: identity, payments, integra
 | Identity | AWS Cognito via OIDC (`openid-client`) | Hand-built: magic link, passkeys, sessions |
 | Database | Neon Postgres + Drizzle ORM: one project, a schema and role per service, no cross-schema access | same |
 | Files | AWS S3 (private bucket, presigned URLs) | same |
-| Extraction | Claude API (TypeScript SDK) inside the Extraction service | Python + LangGraph orchestrator on AWS Lambda (fan-out per document), same API contract |
+| Extraction | Claude API (TypeScript SDK) inside the Extraction service | Python + LangGraph batch pipeline on AWS Lambda (fan-out per document), same API contract |
 | Validation | zod schemas + rule validators | + LLM-as-judge |
 | Enrichment | — | Claude web search tool, with citations |
 | Payments | Stripe Checkout (test mode) | Stripe Customers, SetupIntents, saved methods |
