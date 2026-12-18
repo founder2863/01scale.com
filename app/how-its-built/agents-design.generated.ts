@@ -488,7 +488,7 @@ export const agentsDesign = {
       ],
       "rows": [
         [
-          "Batch pipeline (the \"orchestrator\")",
+          "Batch pipeline (once called the \"orchestrator\")",
           "`EXTRACTION-V2-E9-02`; DocFlow V2 PRD §B",
           "Not an agent",
           "C0 workflow with C1 calls inside",
@@ -539,7 +539,7 @@ export const agentsDesign = {
     },
     {
       "title": "Where a document overclaims",
-      "note": "These documents described a workflow in agent words. AutoRep's were corrected on 18 Dec 2026 by AUTOREP-V1-E1-06 (Nikhil chose to correct the wording, not redesign AutoRep; docs/apps/autorep/v1/DECISIONS.md). The \"orchestrator\" wording is still open.",
+      "note": "These documents described a workflow in agent words. AutoRep's were corrected on 18 Dec 2026 by AUTOREP-V1-E1-06 (Nikhil chose to correct the wording, not redesign AutoRep; docs/apps/autorep/v1/DECISIONS.md), and the \"orchestrator\" wording the same day by EXTRACTION-V2-E9-05 (docs/services/extraction/v2/DECISIONS.md).",
       "header": [
         "Document",
         "What it said",
@@ -575,7 +575,7 @@ export const agentsDesign = {
           "DocFlow V2 PRD §B and `EXTRACTION-V2-E9-02`'s title",
           "\"orchestrator\"",
           "A C0 workflow with C1 calls inside; no model orchestrates anything.",
-          "Open: no story yet"
+          "`EXTRACTION-V2-E9-05`"
         ]
       ]
     }
