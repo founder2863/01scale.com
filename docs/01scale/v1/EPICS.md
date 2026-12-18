@@ -743,7 +743,7 @@ As a hiring manager, I want one clear page that says what counts as an agent and
 - **API design:** No endpoints.
 - **Database design:** No tables.
 
-Issue #401. **Status: drafted for Nikhil's review.**
+Issue #401. **Status: built (18 Dec 2026), for Nikhil's review:** `docs/01scale/v1/AGENTS.md`. Open for Nikhil: AC4, no story corrects the overclaiming wording yet (listed in the register); the source links (AC5) await his confirmation.
 
 ### 01SCALE-V1-E19-11 · The nightly job search agent
 As Nikhil, looking for a platform product leadership role, I want new roles found, verified and scored every night, so my tracker is current without searching by hand.
