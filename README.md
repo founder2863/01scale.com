@@ -10,7 +10,7 @@ I'm Nikhil Shrivastava, a platform and AI product leader with 17+ years in regul
 
 - **Platform services:** Identity, Upload, LLM Extraction, Human Review, Payment, Delivery. Each has its own UI components, API, MCP tools for AI agents, database schema, version and deployment, behind one gateway at 01scale.com.
 - **Apps:** DocFlow is the first. It only connects the services in order. Later apps (for example Procure-to-Pay or Order-to-Cash) reuse the same services.
-- **Evolution:** each service starts by wrapping an external cloud service and grows into providing the capability itself, without its contract changing for the apps that use it. Identity goes from AWS Cognito to a hand-built identity provider; Extraction goes from one model call to an orchestrated, guarded, cost-routed and judged pipeline.
+- **Evolution:** each service starts by wrapping an external cloud service and grows into providing the capability itself, without its contract changing for the apps that use it. Identity goes from AWS Cognito to a hand-built identity provider; Extraction goes from one model call to a multi-step, guarded, cost-routed and judged pipeline.
 
 I compared a modular monolith, separate packages and separate services, and chose separate services. The options, my reasoning and the cost I accepted are in the [architecture doc](docs/platform/architecture/ARCHITECTURE.md).
 
