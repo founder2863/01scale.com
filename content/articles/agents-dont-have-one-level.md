@@ -6,6 +6,7 @@ publishes it). Only the Markdown formatting was added: headings, tables and list
 Edited at Nikhil's word on 17 Dec 2026: the clause on a research agent dropped (none is listed); the
 review-response paragraph now says 5★ replies with no risk flag post on their own (his decision of 10 Dec 2026).
 The Microsoft and Ramp figures stay: each is stated on the company's own page (sources in 01SCALE-V1-E19-12).
+Fin's "50 to 70%" was dropped at his word on 18 Dec 2026: no source states it.
 The text is Nikhil's: never edit it except at his word. Each "TO REWORD (Nikhil)" note marks a sentence he
 decided to change; the page must not be published while any note remains (01SCALE-V1-E19-12 AC1).
 Title, date and byline live in app/how-its-built/articles.ts when the page is built, as for the other articles.
@@ -77,9 +78,7 @@ Autonomy moves both ways. Amazon Web Services describes a pattern where sustaine
 
 Low-risk agents run with the least oversight; agents that touch money or production code stay at Approve, however capable. Placements are my reading of each company's published documentation.
 
-- Exceptions only, low risk: Microsoft's phishing agent closes the false positives that make up more than 90% of reported emails in most organizations. Intercom's Fin resolves 50 to 70% of conversations in typical deployments.
-
-> **TO REWORD (Nikhil):** Fin's "50 to 70% in typical deployments" has no source that states it. Intercom reports its own average: 76% across its customers as of June 2026 (Intercom blog, *From resolutions to outcomes*), after it changed how the rate is counted in October 2025. Earlier it reported 51% and then 67%. Suggested: "Intercom reports that Fin resolves 76% of conversations on average across its customers." Confirm, or give other wording. (Microsoft's "more than 90%" is sourced: Microsoft's public preview announcement of the agent says it word for word.)
+- Exceptions only, low risk: Microsoft's phishing agent closes the false positives that make up more than 90% of reported emails in most organizations. Intercom's Fin resolves conversations on its own and hands the rest to a person.
 - Exceptions only, money inside limits: Ramp's agents review over a million expenses a month, and three in four in-policy expenses are approved without a person seeing them.
 - Approve: GitHub's coding agent, Amazon's Java upgrade agent and Google DeepMind's CodeMender, where every patch is reviewed by people before it goes upstream. Visa and Mastercard agent payments are built for spending limits, but most purchases still needed approval as of mid-2026.
 - No gate: Replit's agent ran destructive commands on a live database during a code freeze. That is what high capability, high autonomy and high risk look like together.
