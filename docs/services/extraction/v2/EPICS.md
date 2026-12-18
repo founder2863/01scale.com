@@ -20,7 +20,7 @@ Requirements: [`PRD.md`](PRD.md). Decisions: [`DECISIONS.md`](DECISIONS.md). Nam
   - The Lambda pipeline is part of the Extraction service and writes to Extraction's own schema. DocFlow follows progress through `GET /job-groups/{groupId}` and the `extraction.job.*` events.
 - **Database design:** `extraction.job_groups` (id, owner_id, max_concurrency, status, created_at); `extraction.jobs` adds group_id. `extraction.pipeline_runs` (id, job_id, node, status, state jsonb, attempt, updated_at) stores per-node checkpoints so a retry resumes.
 
-### EXTRACTION-V2-E9-05 · Describe the batch pipeline as a workflow, not an orchestrator — XS
+### EXTRACTION-V2-E9-05 · Describe the batch pipeline as a workflow, not an orchestrator
 As a hiring manager comparing Nikhil's article *Agents Don't Have One Level* with DocFlow V2, I want the batch pipeline described by the same definition the article uses, so the portfolio does not call a fixed workflow by an agent's name.
 - **AC1:** No Extraction or DocFlow document or page calls the batch pipeline an "orchestrator" or "orchestrated". It is described as a batch pipeline: a fixed LangGraph graph in which no model chooses the next step, with one model call per node. This applies to `EXTRACTION-V2-E9-02`'s title and AC1, DocFlow V2's PRD §B and summary, Extraction V1's PRD and Read Me ("Later versions"), and the stack table in `CLAUDE.md`.
 - **AC2:** The design itself does not change: the same graph, nodes, concurrency limit, checkpoints, endpoints and tables.
