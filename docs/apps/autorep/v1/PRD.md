@@ -11,19 +11,19 @@
 | Built on | Platform services V1 ([shared PRD](../../../services/shared/v1/PRD.md) and each service's PRD) and Platform Core V1 ([shared PRD](../../../platform/core/shared/v1/PRD.md)) |
 
 ## 1. Summary
-A business owner signs in and connects their Google Business Profile, or uses demo mode. For each new review, a team of AI agents analyses it, researches the facts a reply needs, drafts a reply, critiques and revises it, and decides how risky it is. Low-risk replies on 5★ reviews are published. Anything below 5★, or flagged as risky, waits for the owner's approval first.
+A business owner signs in and connects their Google Business Profile, or uses demo mode. For each new review, an agentic workflow analyses it, researches the facts a reply needs, drafts a reply, critiques and revises it, and decides how risky it is. Low-risk replies on 5★ reviews are published. Anything below 5★, or flagged as risky, waits for the owner's approval first.
 
-**How it is built.** AutoRep is the second app on the 01scale platform. It reuses Identity (sign-in), Human Review (approval) and Delivery (the "needs approval" email) unchanged. Its own part is a multi-agent graph in Python LangGraph, and the Google Business Profile code.
+**How it is built.** AutoRep is the second app on the 01scale platform. It reuses Identity (sign-in), Human Review (approval) and Delivery (the "needs approval" email) unchanged. Its own part is a fixed graph of model steps in Python LangGraph, with one tool-using agent (the Researcher), and the Google Business Profile code. It is a workflow with one agent step, not a team of agents (`AUTOREP-V1-E1-06`; ratings in `docs/01scale/v1/AGENTS.md`).
 
 ## 2. Problem
 Small businesses get reviews faster than they can answer them well. Replies matter for ranking and trust, but writing each one takes time, and a careless reply to an angry or legal-sounding review can do real harm. Owners need replies that are fast for the easy reviews and careful, checked and approved for the hard ones.
 
 ## 3. Why this matters for the portfolio
-AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: agents running in parallel, a real tool loop, a reflection loop, risk-based routing, human-in-the-loop with durable checkpoints, and side effects only at the end. It also proves the platform claim: a second, very different app reuses the same services without changing them.
+AutoRep V1 showcases **an agentic workflow in LangGraph**: a fixed graph of model steps with two of them run in parallel, one tool-using agent in a real tool loop, a reflection loop, risk-based routing, human-in-the-loop with durable checkpoints, and side effects only at the end. It also proves the platform claim: a second, very different app reuses the same services without changing them.
 
 ## 4. Users
 - **Primary: "Marco", who owns a café.** About 40 Google reviews a month, mostly positive, a few angry. He wants good replies without writing them, and wants to see the hard ones before they go out.
-- **Secondary: a hiring manager** who opens AutoRep in demo mode and watches a run: the graph, each agent's output, the critic's revisions, and the approval step.
+- **Secondary: a hiring manager** who opens AutoRep in demo mode and watches a run: the graph, each step's output, the critic's revisions, and the approval step.
 
 ## 5. Goals and non-goals
 **Goals**
@@ -35,7 +35,7 @@ AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: a
 **Non-goals for V1** (AutoRep V2): analytics, a vector database, Slack, auto-posting without approval, several locations, languages other than English.
 
 ## 6. Scope
-**In V1:** demo mode with recorded reviews; the Google Business Profile API behind a flag; the agent graph; human approval through Human Review; the "needs approval" email through Delivery; a product page with the graph and a run trace.
+**In V1:** demo mode with recorded reviews; the Google Business Profile API behind a flag; the LangGraph workflow; human approval through Human Review; the "needs approval" email through Delivery; a product page with the graph and a run trace.
 
 **Not in V1:** see non-goals. P2PFlow and other apps are separate.
 
@@ -46,7 +46,7 @@ AutoRep V1 showcases **multi-agent orchestration with tool use in LangGraph**: a
 4. Low-risk, 5★: the reply is published, and the owner sees it in the list with its trace.
 5. Otherwise: the owner gets an email, "A reply needs your approval" (Delivery). They open the review task (Human Review), accept or edit the reply, and approve. AutoRep resumes the run and publishes.
 
-## 8. The agent graph
+## 8. The graph
 `ingest → [Analyst ‖ Researcher] → Writer → Critic (up to 2 revisions) → risk router → Publisher`, with high risk going through human approval before the Publisher.
 
 | Agent | Job | Tools and output |
@@ -62,7 +62,7 @@ Human approval uses LangGraph `interrupt()`, with the run's state saved by a Pos
 
 ## 9. Functional requirements (summary — details in epics)
 - **Review source:** a `ReviewSource` interface (list reviews, post a reply) with two implementations: demo (recorded reviews) and Google Business Profile (behind a flag, after Google approves API access). The Google code lives in AutoRep, not the platform.
-- **Runs:** one run per review, its state checkpointed after every step, and a trace of each agent's input summary, output and tool calls.
+- **Runs:** one run per review, its state checkpointed after every step, and a trace of each step's input summary, output and tool calls.
 - **Approval:** a reply waiting for approval becomes a Human Review task with one field, the reply, which the owner accepts or edits, then completes.
 - **Publishing:** only after the router or the owner allows it, once per review, whatever retries happen.
 

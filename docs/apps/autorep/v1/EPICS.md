@@ -3,7 +3,7 @@
 Source: `docs/apps/autorep/v1/PRD.md`. Decisions: `docs/apps/autorep/v1/DECISIONS.md`. Evals: `docs/services/extraction/v1/EVALS.md`.
 Stories stay in this file, with no GitHub issues, like MVP2 (Nikhil's decision, 21 Nov 2026). IDs: `AUTOREP-V1-E1-01` = AutoRep, epic 1, story 1. Sizes (`CORE-V1-E8-18`, 29 Nov 2026): every story has a **product** size (up to ready to develop, the technical design included) and an **engineering** size (build, tests and release), in person-days for a human team, joint time included: XS ≈ 1, S ≈ 3, M ≈ 8, L ≈ 15, or none (Nikhil's decision on PR #125; it replaced S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days).
 
-**Architecture.** AutoRep is an app on the 01scale platform, like DocFlow, with one deliberate difference for V1: it holds its own multi-agent graph (ARCHITECTURE.md §13). It calls Identity, Human Review and Delivery through the gateway, unchanged, and never reads their data. Its own data lives in the `autorep` schema. Every story names its **Service** and has an **API design** and a **Database design**; nothing is built until its story is picked up.
+**Architecture.** AutoRep is an app on the 01scale platform, like DocFlow, with one deliberate difference for V1: it holds its own LangGraph workflow, a fixed graph of model steps with one tool-using agent, the Researcher (ARCHITECTURE.md §13; `AUTOREP-V1-E1-06`). It calls Identity, Human Review and Delivery through the gateway, unchanged, and never reads their data. Its own data lives in the `autorep` schema. Every story names its **Service** and has an **API design** and a **Database design**; nothing is built until its story is picked up.
 
 ---
 
@@ -36,8 +36,8 @@ As the owner, I want AutoRep to run where a long agent run and a wait for approv
 - **Database design:** The `autorep` schema and its own database role in the Neon project, reaching only that schema (`SERVICEKIT-V1-E0-01`).
 
 ### AUTOREP-V1-E1-02 · AutoRep's Architecture & System Design
-As a hiring manager or an engineer, I want AutoRep's architecture on its page, so I can see how the agents, the checkpoints and the hosting fit together.
-- **AC1:** AutoRep's Architecture & System Design section (`01SCALE-V1-E0-20`) has: the context (Identity, Human Review, Delivery, Google, Claude), the agent graph, the sequence of one run with and without approval, deployment on AWS Lambda and why (Nikhil's decision, 21 Nov 2026), targets, failure modes and cost per run.
+As a hiring manager or an engineer, I want AutoRep's architecture on its page, so I can see how the graph's steps, the checkpoints and the hosting fit together.
+- **AC1:** AutoRep's Architecture & System Design section (`01SCALE-V1-E0-20`) has: the context (Identity, Human Review, Delivery, Google, Claude), the graph, the sequence of one run with and without approval, deployment on AWS Lambda and why (Nikhil's decision, 21 Nov 2026), targets, failure modes and cost per run.
 - **AC2:** It states the decisions in `docs/apps/autorep/v1/DECISIONS.md`: agents in the app for V1, Google code in the app, no vector database, Python LangGraph on Lambda, demo mode, LangSmith off.
 - **Sizes:** product S · engineering XS
 - **Service:** Site (`apps/web`) and design tooling
@@ -60,7 +60,7 @@ As a business owner, I want AutoRep to read my Google reviews and post replies, 
 - **Database design:** `autorep.connections` (id, owner_id, kind `demo|google`, location_id, location_name, refresh_token_encrypted null, created_at, revoked_at). `autorep.reviews` (id, owner_id, connection_id → connections, source_review_id, stars smallint 1–5, author_display_name, text, published_at, created_at); unique `(connection_id, source_review_id)`. Both are deleted with the owner's account (`identity.user.deleted`).
 
 ### AUTOREP-V1-E1-04 · AutoRep's own module page
-As a visitor, I want AutoRep's own parts (ingest, the agents, publishing) on a module page like every platform module, so its design is as visible as the services it reuses.
+As a visitor, I want AutoRep's own parts (ingest, the graph, publishing) on a module page like every platform module, so its design is as visible as the services it reuses.
 - **AC1:** Once AutoRep's design is written with the design skills (`design-module`, from `scripts/site/autorep_design.py`), AutoRep gets a module page at `/products/<module>` with the fifteen sections (`01SCALE-V1-E0-21`), and joins the steps of its own flow in `app/products/flow.tsx` (Nikhil's decision on PR #117).
 - **AC2:** Until then, AutoRep's own steps open the AutoRep V1 page, and its design is linked from there (PRD, stories, decisions).
 - **Sizes:** product XS · engineering M
@@ -81,14 +81,26 @@ As someone building an AI agent, I want AutoRep's MCP tools designed before they
 
 **Status: not started.**
 
+
+### AUTOREP-V1-E1-06 · Describe AutoRep as an agentic workflow, not a team of agents
+As a hiring manager comparing Nikhil's article *Agents Don't Have One Level* with AutoRep, I want AutoRep described by the same definition the article uses, so the portfolio does not do the agent washing the article warns against.
+- **AC1:** No AutoRep document or page calls AutoRep "multi-agent" or "a team of agents". It is described as an agentic workflow: a fixed LangGraph graph of model steps, of which only the Researcher (`AUTOREP-V1-E2-03`) is an agent. This applies to the PRD §1 and §3, this file, `ARCHITECTURE.md` §13, and the Overview and diagram on AutoRep's page.
+- **AC2:** The design itself does not change: the same graph, steps, routing and approval.
+- **AC3:** The decision and why are recorded in `DECISIONS.md`. The register in `docs/01scale/v1/AGENTS.md` marks these overclaims as corrected by this story.
+- **Sizes:** product XS · engineering XS
+- **Service:** AutoRep app (docs and its page)
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+**Status: built (18 Dec 2026).** Nikhil chose to correct the wording rather than redesign AutoRep as multi-agent, in the session that built `01SCALE-V1-E19-01` (its AC4).
 ---
 
-## E2 · The agents
+## E2 · The graph and its steps
 **Goal:** the graph from ingest to a checked draft.
 
 ### AUTOREP-V1-E2-00 · PRD and epic
 As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3).
-- **AC1:** The epic "The agents" has a goal and a scope here and an epic issue whose body states them.
+- **AC1:** The epic "The graph and its steps" has a goal and a scope here and an epic issue whose body states them.
 - **AC2:** Each of its stories has a user story, acceptance criteria, its service, its API design, its database design and its two sizes, and is a sub-issue of the epic issue (AutoRep: in this file only).
 - **AC3:** The product's PRD ([`PRD.md`](PRD.md)) covers the epic.
 - **Service:** docs and GitHub issues (product only; no code)
@@ -226,7 +238,7 @@ Was `01SCALE-V1-E19-09` until 11 Dec 2026 (one epic per agent, `docs/platform/co
 ---
 
 ## E4 · Security and privacy
-**Goal:** untrusted text cannot steer the agents, and an owner's data stays theirs.
+**Goal:** untrusted text cannot steer the model steps, and an owner's data stays theirs.
 
 ### AUTOREP-V1-E4-00 · PRD and epic
 As a product manager, I want this epic's goal, scope and stories written, and its part of the PRD, so engineering starts from stories that are ready to develop (`CORE-V1-E8-18` AC3).
@@ -313,7 +325,7 @@ Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story
 
 ### AUTOREP-V1-E6-01 · Demo mode and the run trace on the page
 - **AC1:** Demo mode runs on the recorded reviews, needs no Google account and is the default for visitors.
-- **AC2:** AutoRep's page shows the graph and, for a demo run, the trace step by step: each agent's output, the tools it called with their sources, the critic's revisions and the route taken.
+- **AC2:** AutoRep's page shows the graph and, for a demo run, the trace step by step: each step's output, the tools it called with their sources, the critic's revisions and the route taken.
 - **AC3:** Demo runs never post anywhere.
 - **Sizes:** product S · engineering M
 - **Service:** AutoRep app and Site
@@ -332,7 +344,7 @@ Backfilled on 29 Nov 2026 (`CORE-V1-E8-18`): the work was done before this story
 
 
 ### AUTOREP-V1-E6-03 · Overview diagram on AutoRep's page
-As a visitor opening AutoRep, I want one picture of how it works, so I understand the agents, the human step and what it runs on before reading the details.
+As a visitor opening AutoRep, I want one picture of how it works, so I understand the graph's steps, the human step and what it runs on before reading the details.
 - **AC1:** The top of AutoRep V1's page (`/products/autorep`) shows a diagram laid out like Nikhil's reference image (22 Nov 2026): a title and the steps (Analyse → Research → Draft → Critique → Route → Publish); **Inputs**, the **LangGraph orchestration** and **Outputs** side by side; then **Data & infrastructure**, **Platform services reused**, **Agents: roles and responsibilities** and the **End-to-end flow**.
 - **AC2:** Its content follows this PRD, not the reference image where they differ: no vector database in V1; the Researcher uses web search with citations, the business profile, past replies and the review thread; the Critic, the risk router and the Publisher replace an auto-posting approval agent; Slack and analytics are V2; it runs as Python LangGraph on AWS Lambda with checkpoints in Neon Postgres.
 - **AC3:** The orchestration shows the parallel Analyst and Researcher, the Writer and Critic loop (up to 2 revisions), the risk router, and both branches: publish directly (5★, no risk flag) or owner approval through Human Review with the Delivery email, then publish.

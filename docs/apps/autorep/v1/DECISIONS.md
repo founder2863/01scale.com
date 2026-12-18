@@ -88,3 +88,14 @@
 - **5★ only (chosen):** a clean 5★ review is the lowest-risk reply there is, so the agent publishes it on its own (A3); everything below 5★ waits for the owner (A2).
 
 **Unchanged.** A risk flag from the Analyst, or a draft that still fails after 2 revisions, sends even a 5★ reply to the owner.
+
+## 2026-12-18 · AutoRep is an agentic workflow, not a team of agents (`AUTOREP-V1-E1-06`)
+
+**Decided by:** Nikhil, on 18 Dec 2026, when the agent register (`01SCALE-V1-E19-01`) found AutoRep's documents calling it multi-agent.
+
+**Options.**
+- **Correct the wording (chosen):** call AutoRep what its stories design, a fixed LangGraph graph of model steps with one tool-using agent, the Researcher. It shows the same LangGraph work (parallel steps, a tool loop, a critic loop, routing, `interrupt()` with checkpoints), described by the article's own definition.
+- **Make it truly multi-agent:** for example, a supervisor model that chooses which step runs next. A design change that, by the article's own argument, usually costs more tokens for no better result.
+- **Keep "multi-agent":** the loose way many LangGraph users name every model step. It contradicts the article, which calls multi-agent an architecture choice, not a level, and warns against agent washing.
+
+**Why.** A hiring manager reading both the article and AutoRep should find one definition. The design does not change. The 21 Nov 2026 entries above keep their original words: they are the record of what was decided then.
