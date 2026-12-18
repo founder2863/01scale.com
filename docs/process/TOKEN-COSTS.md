@@ -2,7 +2,7 @@
 
 What it costs to build 01scale with Claude Code, per story. Generated from `docs/process/token-ledger.json` by `npm run costs`; do not edit by hand.
 
-Updated 2026-12-18. 461 requests across 23 session(s). Total **$659.93** for 1,546.2 million tokens.
+Updated 2026-12-18. 462 requests across 23 session(s). Total **$659.93** for 1,554.2 million tokens.
 
 ## Per story
 
@@ -70,8 +70,8 @@ Updated 2026-12-18. 461 requests across 23 session(s). Total **$659.93** for 1,5
 | 01SCALE-V1-E0-60 · The tour page, a link to share the intro video | 5 | 5.31M | $0.39 | $0.86 | $1.24 (part pending) | 80% |
 | EXTRACTION-V1-E0-61 · Error analysis, per-case regression and a private flywheel | 3 | 4.97M | $2.16 | $0.00 | $2.16 | 100% |
 | 01SCALE-V1-E19-00 · Agents: PRD and epic | 5 | 9.12M | $2.41 | $1.35 | $3.75 | 58% |
-| 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework | 6 | 11.20M | $10.14 | $0.00 | $10.14 (part pending) | 100% |
-| 01SCALE-V1-E19-12 · The Agents tab | 5 | 14.62M | $6.44 | $4.53 | $10.97 (part pending) | 65% |
+| 01SCALE-V1-E19-01 · What an agent is, and how mature: the framework | 6 | 12.04M | $10.14 | $0.00 | $10.14 (part pending) | 100% |
+| 01SCALE-V1-E19-12 · The Agents tab | 6 | 21.76M | $6.44 | $4.53 | $10.97 (part pending) | 77% |
 | AUTOREP-V1-E3-05 · Design: the review-response agent | 1 | 3.61M | $0.00 | $1.78 | $1.78 | 0% |
 | CORE-V1-E20-02 · Backlog review agents: epic and story reviewers | 4 | 7.91M | $3.31 | $0.00 | $3.31 | 100% |
 | CORE-V1-E21-02 · UX reviewer agent | 4 | 8.00M | $0.00 | $0.00 | $0.00 (part pending) | 100% |
@@ -114,7 +114,7 @@ Updated 2026-12-18. 461 requests across 23 session(s). Total **$659.93** for 1,5
 | CORE-V1-E20-00 · PRD and epic | 1 | 1.80M | $0.88 | $0.00 | $0.88 | 100% |
 | CORE-V1-E21-00 · PRD and epic | 1 | 1.80M | $0.88 | $0.00 | $0.88 | 100% |
 | CORE-V1-E22-00 · PRD and epic | 1 | 1.80M | $0.88 | $0.00 | $0.88 | 100% |
-| **Total** | **439** | **1274.78M** | **$353.88** | **$184.88** | **$538.76** (part pending) | **67%** |
+| **Total** | **440** | **1282.76M** | **$353.88** | **$184.88** | **$538.76** (part pending) | **67%** |
 
 ## Scaffolding (not tied to a story)
 
@@ -166,18 +166,18 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
 | 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.14 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.29 | $200.49 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
-| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 37.6M | $18.99 | $6.47 | $25.46 | — | — | — | — | — | — | $25.46 | — | $25.46 |
+| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 39.9M | $18.99 | $6.47 | $25.46 | — | 5.7M | $0.00 | $0.00 | $0.00 | — | $25.46 | — | $25.46 |
 | AutoRep V1 | 11.0M | $1.84 | $1.81 | $3.65 | — | 8.9M | $1.51 | $0.89 | $2.40 | — | $6.05 | — | $6.05 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
 | Pre-requisites | 155.4M | — | — | $76.79 | — | 116.1M | — | — | $44.38 | — | $121.17 | — | $121.17 |
-| **Total** | 769.5M | $205.34 | $123.87 | $406.03 | $232.04 | 776.7M | $148.54 | $60.40 | $253.30 | $505.97 | $659.33 | $738.01 | $1,397.34 |
+| **Total** | 771.8M | $205.34 | $123.87 | $406.03 | $232.04 | 782.4M | $148.54 | $60.40 | $253.30 | $505.97 | $659.33 | $738.01 | $1,397.34 |
 
 ## Totals
 
 - Build $353.88, rework $184.88, scaffolding $121.17.
 - Token yield across stories (build ÷ build + rework): 67%.
 - 19 pending request(s) were never priced by the tool; estimated at about $17.10 from their measured tokens at list prices (an upper bound), not included in the totals above.
-- Share of all tokens that went into kept story work: 55%.
+- Share of all tokens that went into kept story work: 56%.
 
 ## Definitions
 

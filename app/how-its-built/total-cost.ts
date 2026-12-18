@@ -55,7 +55,7 @@ export const totalCost = {
   },
   "soFar": {
     "tokensSpent": 658.55,
-    "tokensPending": 41,
+    "tokensPending": 42,
     "stories": 126,
     "productDays": 380.0,
     "devDays": 217.0,

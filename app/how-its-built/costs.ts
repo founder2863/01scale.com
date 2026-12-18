@@ -1133,7 +1133,7 @@ export const costs = {
       "key": "01SCALE-V1-E19-01",
       "name": "01SCALE-V1-E19-01 · What an agent is, and how mature: the framework",
       "requests": 6,
-      "buildTokens": 11198073,
+      "buildTokens": 12042273,
       "reworkTokens": 0,
       "buildCost": 10.14,
       "reworkCost": 0,
@@ -1142,7 +1142,7 @@ export const costs = {
       "pending": true,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E19",
-      "productTokens": 11198073,
+      "productTokens": 12042273,
       "productCost": 10.14,
       "engineeringTokens": 0,
       "engineeringCost": 0
@@ -1150,20 +1150,20 @@ export const costs = {
     {
       "key": "01SCALE-V1-E19-12",
       "name": "01SCALE-V1-E19-12 · The Agents tab",
-      "requests": 5,
-      "buildTokens": 9566573,
+      "requests": 6,
+      "buildTokens": 16708009,
       "reworkTokens": 5050684,
       "buildCost": 6.44,
       "reworkCost": 4.53,
       "totalCost": 10.97,
-      "yield": 65,
+      "yield": 77,
       "pending": true,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E19",
-      "productTokens": 14617257,
+      "productTokens": 16045544,
       "productCost": 10.97,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
+      "engineeringTokens": 5713149,
+      "engineeringCost": 0.0
     },
     {
       "key": "AUTOREP-V1-E3-05",
@@ -1997,8 +1997,8 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 439,
-    "tokens": 1274778100,
+    "requests": 440,
+    "tokens": 1282763736,
     "buildCost": 353.88,
     "reworkCost": 184.88,
     "cost": 538.76,
@@ -2049,15 +2049,15 @@ export const costs = {
     "cost": 121.17
   },
   "totals": {
-    "requests": 461,
-    "tokens": 1546248194,
+    "requests": 462,
+    "tokens": 1554233830,
     "cost": 659.93,
     "buildCost": 353.88,
     "reworkCost": 184.88,
     "scaffoldingCost": 121.17,
     "storyYield": 67,
-    "overallYield": 55,
-    "pendingRequests": 41,
+    "overallYield": 56,
+    "pendingRequests": 42,
     "pendingEstimate": 17.1,
     "pendingEstimated": 19
   },
@@ -2116,11 +2116,11 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 766859623,
+      "tokens": 769132110,
       "cost": 406.03
     },
     "engineering": {
-      "tokens": 776732847,
+      "tokens": 782445996,
       "cost": 253.3
     }
   },
@@ -3131,7 +3131,7 @@ export const costs = {
         "name": "01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design",
         "product": {
           "actual": {
-            "tokens": 37592703,
+            "tokens": 39865190,
             "build": 18.99,
             "rework": 6.47,
             "total": 25.46
@@ -3140,7 +3140,12 @@ export const costs = {
           "projectedParts": null
         },
         "engineering": {
-          "actual": null,
+          "actual": {
+            "tokens": 5713149,
+            "build": 0.0,
+            "rework": 0.0,
+            "total": 0.0
+          },
           "projected": null,
           "projectedParts": null
         },
@@ -3238,7 +3243,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 769515347,
+          "tokens": 771787834,
           "build": 205.34,
           "rework": 123.87,
           "total": 406.03
@@ -3252,7 +3257,7 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 776732845,
+          "tokens": 782445994,
           "build": 148.54,
           "rework": 60.4,
           "total": 253.3

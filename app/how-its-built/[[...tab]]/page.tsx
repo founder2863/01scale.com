@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import { costs } from "../costs";
 import { constraints, paid, perExtraction, providers, providersTotal } from "../running-costs";
 import { designSkillCount, rulesHref, skillOrder, skills } from "../skills";
-import { agents, backlogRulesHref, uxRulesHref } from "../agents";
+import { agents } from "../agents";
+import { AgentsTab } from "../agents-tab";
 import { builtTabs, costTabAliases, costTabs, type BuiltTab, type CostTab } from "../tabs";
 import { totalCost } from "../total-cost";
 import { CostPager, CostTabs } from "../cost-tabs";
@@ -67,7 +68,7 @@ export function generateStaticParams(): Params[] {
     // Each roadmap version has its own address; "/how-its-built/roadmap" is the latest.
     ...roadmapVersions.map((item) => ({ tab: ["roadmap", item.slug] })),
     ...mistakes.map((item) => ({ tab: ["expensive-mistakes", item.slug] })),
-    ...articles.map((item) => ({ tab: ["expensive-mistakes", item.slug] })),
+    ...articles.map((item) => ({ tab: [item.tab, item.slug] })),
   ];
 }
 
@@ -83,6 +84,8 @@ function resolve(params: Params): BuiltTab | null {
     if (params.tab?.[0] === "total-projected-cost") {
       return costTabs.slice(1).some((item) => item.slug === slug) || slug in costTabAliases ? "total-projected-cost" : null;
     }
+    // The Agents tab's article (01SCALE-V1-E19-12): /how-its-built/agents/<slug>.
+    if (params.tab?.[0] === "agents") return findArticle(slug, "agents") ? "agents" : null;
     return params.tab?.[0] === "expensive-mistakes" && (findMistake(slug) || findArticle(slug)) ? "expensive-mistakes" : null;
   }
   const found = builtTabs.find((item) => item.slug === (params.tab?.[0] ?? "roadmap"));
@@ -92,7 +95,9 @@ function resolve(params: Params): BuiltTab | null {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const resolved = await params;
   const tab = resolve(resolved);
-  const article = resolved.tab?.[1] ? findMistake(resolved.tab[1]) ?? findArticle(resolved.tab[1]) : undefined;
+  const article = resolved.tab?.[1]
+    ? findMistake(resolved.tab[1]) ?? findArticle(resolved.tab[1], resolved.tab[0] === "agents" ? "agents" : "expensive-mistakes")
+    : undefined;
   const costSlug = resolved.tab?.[1] ? costTabAliases[resolved.tab[1]] ?? resolved.tab[1] : undefined;
   const costLabel = tab === "total-projected-cost" && costSlug ? costTabs.find((item) => item.slug === costSlug)?.label : undefined;
   const label = article?.title ?? costLabel ?? builtTabs.find((item) => item.slug === tab)?.label;
@@ -108,7 +113,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
   const tab = resolve(resolved);
   if (!tab) notFound();
   const article = resolved.tab?.[1] ? findMistake(resolved.tab[1]) : undefined;
-  const lesson = resolved.tab?.[1] ? findArticle(resolved.tab[1]) : undefined;
+  const lesson = resolved.tab?.[1] ? findArticle(resolved.tab[1], tab === "agents" ? "agents" : "expensive-mistakes") : undefined;
   const lessonBody = lesson ? articleBody(lesson) : null;
   const costTab: CostTab =
     (tab === "total-projected-cost" &&
@@ -451,11 +456,11 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
         {lesson && (
         <article className="mistake-article lesson-article" id={lesson.slug}>
           <p className="eyebrow">
-            <Link href="/how-its-built/expensive-mistakes">Expensive Mistakes</Link> · {lesson.domain}
+            <Link href={`/how-its-built/${lesson.tab}`}>{lesson.tab === "agents" ? "Agents" : "Expensive Mistakes"}</Link> · {lesson.domain}
           </p>
           <h2 className="group-title">{lesson.title}</h2>
           <p className="note">
-            Originally published on {lesson.source}, {lesson.published}
+            {lesson.source ? `Originally published on ${lesson.source}, ${lesson.published}` : `By Nikhil Shrivastava, ${lesson.published}`}
             {lesson.originalUrl && (
               <>
                 {" · "}
@@ -481,7 +486,9 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
             </div>
           )}
           <p className="note">
-            <Link href="/how-its-built/expensive-mistakes">← All expensive mistakes</Link>
+            <Link href={`/how-its-built/${lesson.tab}`}>
+              {lesson.tab === "agents" ? "← Back to Agents" : "← All expensive mistakes"}
+            </Link>
           </p>
         </article>
         )}
@@ -513,61 +520,7 @@ export default async function HowItsBuilt({ params }: { params: Promise<Params> 
         </article>
         )}
 
-        {tab === "agents" && (
-        <section id="agents">
-          <h2 className="group-title">
-            Agents <span className="status">In use</span>
-          </h2>
-          <p className="note">
-            An agent is a specialist with one job, run in a conversation of its
-            own. It reads only what it is given and returns only its findings,
-            so it judges the work without the reasoning of whoever wrote it, and
-            its reading does not fill the main session. A skill is a playbook
-            followed inside the session; an agent is a second pair of eyes.
-          </p>
-          <p className="note">
-            The first two review the backlog. They check every epic and story
-            the way a hiring manager or an engineer would read it: who it is
-            for, what it delivers, why it matters and how we will know it is
-            done, not how to build it. They only report; I decide which fixes
-            to make. The <code>review-backlog</code> skill runs them together.
-          </p>
-          <p className="note">
-            The third reviews the experience. It walks each journey as the
-            people the product is for, and looks at the built pages at three
-            widths in light and dark, to find the missing step, state, message
-            or way out before a user does. The <code>review-ux</code> skill runs it.
-          </p>
-
-          <ul className="skill-grid">
-            {agents.map((agent) => (
-              <li key={agent.id}>
-                <article className="skill-card">
-                  <h3>
-                    {agent.name}
-                    <span className="status">{agent.kind}</span>
-                  </h3>
-                  <code>{agent.id}</code>
-                  <p>{agent.job}</p>
-                  <dl>
-                    <dt>Reads</dt>
-                    <dd>{agent.reads}</dd>
-                    <dt>Produces</dt>
-                    <dd>{agent.makes}</dd>
-                  </dl>
-                  <a href={agent.href}>Read the agent →</a>
-                </article>
-              </li>
-            ))}
-          </ul>
-
-          <p className="note section-footnote">
-            The backlog reviewers share one <a href={backlogRulesHref}>backlog review checklist</a>,
-            and the UX reviewer follows the <a href={uxRulesHref}>UX review checklist</a>, so
-            each review is run the same way every time.
-          </p>
-        </section>
-        )}
+        {tab === "agents" && !lesson && <AgentsTab />}
 
         {tab === "total-projected-cost" && (
         <section id="total-projected-cost">
