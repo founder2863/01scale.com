@@ -81,7 +81,8 @@
     "CORE-V1-E17-01": "CORE-V1-E17-01 · Agent charter, permissions and guardrails",
     "CORE-V1-E17-00": "CORE-V1-E17-00 · PRD and epic",
     "CORE-V1-E18-00": "CORE-V1-E18-00, CORE-V1-E20-00, CORE-V1-E21-00, CORE-V1-E22-00 · One epic per agent: the four new agent epics",
-    "AUTOREP-V1-E1-06": "AUTOREP-V1-E1-06 · Describe AutoRep as an agentic workflow, not a team of agents"
+    "AUTOREP-V1-E1-06": "AUTOREP-V1-E1-06 · Describe AutoRep as an agentic workflow, not a team of agents",
+    "EXTRACTION-V2-E9-05": "EXTRACTION-V2-E9-05 · Describe the batch pipeline as a workflow, not an orchestrator"
   },
   "sessions": [
     {
@@ -431,7 +432,7 @@
     },
     {
       "id": "25ef9cc5-4456-5834-8ac2-f4bc442bd3cb",
-      "tool_total_usd": 4.414,
+      "tool_total_usd": 10.8262,
       "rates_usd_per_million": {},
       "by_kind_usd": {
         "input": 0.0,
@@ -7430,7 +7431,8 @@
       ],
       "tokens": 7209021,
       "output_tokens": 34463,
-      "cost_usd": 3.3569
+      "cost_usd": 3.3569,
+      "prompt": "apply the one-epic-per-agent restructure"
     },
     {
       "session": "25ef9cc5",
@@ -7445,7 +7447,8 @@
       ],
       "tokens": 1065046,
       "output_tokens": 3959,
-      "cost_usd": 0.3042
+      "cost_usd": 0.3042,
+      "prompt": "yes, open the PR and why Packages aren't installed in this container, so the site build is untested here."
     },
     {
       "session": "25ef9cc5",
@@ -7460,7 +7463,8 @@
       ],
       "tokens": 648963,
       "output_tokens": 1129,
-      "cost_usd": 0.1261
+      "cost_usd": 0.1261,
+      "prompt": "yes, propose the 01scale environment"
     },
     {
       "session": "25ef9cc5",
@@ -7475,7 +7479,8 @@
       ],
       "tokens": 217559,
       "output_tokens": 741,
-      "cost_usd": 0.0489
+      "cost_usd": 0.0489,
+      "prompt": "01SCALE-V1-E19-01 vs 01SCALE-V1-E19-12 what is the difference"
     },
     {
       "session": "25ef9cc5",
@@ -7490,7 +7495,8 @@
       ],
       "tokens": 1118446,
       "output_tokens": 4332,
-      "cost_usd": 0.3503
+      "cost_usd": 0.3503,
+      "prompt": "start 01SCALE-V1-E19-01 then do 01SCALE-V1-E19-12 - if there is no blocker raise two pr seperately"
     },
     {
       "session": "25ef9cc5",
@@ -7505,7 +7511,8 @@
       ],
       "tokens": 4250879,
       "output_tokens": 17608,
-      "cost_usd": 3.9871
+      "cost_usd": 3.9871,
+      "prompt": "try again \nUnblocked: the article is now in the repository (PR #424, merged 18 Dec 2026).\n\n1. Pull main first: git fetch"
     },
     {
       "session": "25ef9cc5",
@@ -7522,7 +7529,8 @@
       ],
       "tokens": 9466288,
       "output_tokens": 32406,
-      "cost_usd": 2.6527
+      "cost_usd": 2.6527,
+      "prompt": "(continued) ry again \nUnblocked: the article is now in the repository (PR #424, merged 18 Dec 2026).\n\n1. Pull main first"
     },
     {
       "session": "25ef9cc5",
@@ -7537,7 +7545,8 @@
       "n": 8,
       "tokens": 1040436,
       "output_tokens": 2292,
-      "cost_usd": null
+      "cost_usd": null,
+      "prompt": "but is it not a multi-agent. ARCHITECTURE.md"
     },
     {
       "session": "25ef9cc5",
@@ -7550,9 +7559,26 @@
         "claude-opus-5-5"
       ],
       "n": 9,
-      "tokens": 2502229,
-      "output_tokens": 9030,
-      "cost_usd": null
+      "tokens": 4565103,
+      "output_tokens": 14244,
+      "cost_usd": null,
+      "prompt": "Correct the wording"
+    },
+    {
+      "session": "25ef9cc5",
+      "ts": "2026-12-18T21:59:04.632Z",
+      "area": "EXTRACTION-V2-E9-05",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Corrected the batch pipeline wording from orchestrator to workflow in Extraction and DocFlow V2 documents, added the story and decision, updated the register",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n": 10,
+      "tokens": 1497270,
+      "output_tokens": 8657,
+      "cost_usd": null,
+      "prompt": "Correct orchestrator too"
     }
   ]
 }

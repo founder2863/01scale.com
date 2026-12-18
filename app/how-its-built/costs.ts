@@ -1297,7 +1297,7 @@ export const costs = {
       "key": "AUTOREP-V1-E1-06",
       "name": "AUTOREP-V1-E1-06 · Describe AutoRep as an agentic workflow, not a team of agents",
       "requests": 1,
-      "buildTokens": 2502229,
+      "buildTokens": 4565103,
       "reworkTokens": 0,
       "buildCost": 0,
       "reworkCost": 0,
@@ -1306,7 +1306,25 @@ export const costs = {
       "pending": true,
       "sharedFrom": [],
       "epic": "AUTOREP",
-      "productTokens": 2502229,
+      "productTokens": 4565103,
+      "productCost": 0.0,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "EXTRACTION-V2-E9-05",
+      "name": "EXTRACTION-V2-E9-05 · Describe the batch pipeline as a workflow, not an orchestrator",
+      "requests": 1,
+      "buildTokens": 1497270,
+      "reworkTokens": 0,
+      "buildCost": 0,
+      "reworkCost": 0,
+      "totalCost": 0,
+      "yield": 100,
+      "pending": true,
+      "sharedFrom": [],
+      "epic": "EXTRACTION-V2-E9",
+      "productTokens": 1497270,
       "productCost": 0.0,
       "engineeringTokens": 0,
       "engineeringCost": 0
@@ -2015,12 +2033,12 @@ export const costs = {
     }
   ],
   "storyTotals": {
-    "requests": 441,
-    "tokens": 1287590817,
+    "requests": 442,
+    "tokens": 1291150961,
     "buildCost": 360.32,
     "reworkCost": 184.88,
     "cost": 545.2,
-    "yield": 67,
+    "yield": 68,
     "pending": true
   },
   "scaffolding": [
@@ -2067,15 +2085,15 @@ export const costs = {
     "cost": 121.14
   },
   "totals": {
-    "requests": 464,
-    "tokens": 1560101347,
+    "requests": 465,
+    "tokens": 1563661491,
     "cost": 666.34,
     "buildCost": 360.32,
     "reworkCost": 184.88,
     "scaffoldingCost": 121.14,
-    "storyYield": 67,
+    "storyYield": 68,
     "overallYield": 56,
-    "pendingRequests": 42,
+    "pendingRequests": 43,
     "pendingEstimate": 17.1,
     "pendingEstimated": 19
   },
@@ -2134,7 +2152,7 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 773139746,
+      "tokens": 776699890,
       "cost": 410.34
     },
     "engineering": {
@@ -2650,6 +2668,30 @@ export const costs = {
           "actual": 11.96,
           "projected": 84.45,
           "total": 96.41
+        }
+      },
+      {
+        "key": "EXTRACTION-V2-E9",
+        "name": "EXTRACTION-V2-E9",
+        "product": {
+          "actual": {
+            "tokens": 1497270,
+            "build": 0.0,
+            "rework": 0.0,
+            "total": 0.0
+          },
+          "projected": null,
+          "projectedParts": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": null,
+          "projectedParts": null
+        },
+        "grand": {
+          "actual": 0.0,
+          "projected": null,
+          "total": 0
         }
       },
       {
@@ -3178,7 +3220,7 @@ export const costs = {
         "name": "AutoRep V1",
         "product": {
           "actual": {
-            "tokens": 13478140,
+            "tokens": 15541014,
             "build": 1.84,
             "rework": 1.81,
             "total": 3.65
@@ -3261,7 +3303,7 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 775795470,
+          "tokens": 779355614,
           "build": 209.68,
           "rework": 123.87,
           "total": 410.34
