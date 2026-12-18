@@ -46,7 +46,7 @@ export const SERVICES = {
     tagline: "Documents into structured data, each field with a confidence score and evidence.",
     path: [
       "One model call with a strict output schema",
-      "Orchestration: multi-step pipeline, fan-out per document, resume on failure",
+      "Batch pipeline: multi-step, fan-out per document, resume on failure",
       "Guardrails: schema validation, rule checks, source-quote verification, PII limits",
       "Cost-efficient model routing",
       "Latency management: batching, caching, parallelism, time budgets",

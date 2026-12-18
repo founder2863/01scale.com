@@ -4675,7 +4675,7 @@ export const products = [
         "acs": [
           {
             "label": "AC1",
-            "text": "No Extraction or DocFlow document or page calls the batch pipeline an \"orchestrator\" or \"orchestrated\". It is described as a batch pipeline: a fixed LangGraph graph in which no model chooses the next step, with one model call per node. This applies to `EXTRACTION-V2-E9-02`'s title and AC1, DocFlow V2's PRD §B and summary, Extraction V1's PRD and Read Me (\"Later versions\"), and the stack table in `CLAUDE.md`."
+            "text": "No Extraction or DocFlow document or page calls the batch pipeline an \"orchestrator\" or \"orchestrated\". It is described as a batch pipeline: a fixed LangGraph graph in which no model chooses the next step, with one model call per node. This applies to `EXTRACTION-V2-E9-02`'s title and AC1, DocFlow V2's PRD §B and summary, Extraction V1's PRD and Read Me (\"Later versions\"), the stack table in `CLAUDE.md`, and Extraction's V2 step on its evolution path, named \"Batch pipeline\" instead of \"Orchestration\" (`ARCHITECTURE.md` §4, §8 and §10 decision 2, `README.md`, the Platform Architecture page and `app/products/apps.ts`)."
           },
           {
             "label": "AC2",
