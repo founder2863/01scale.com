@@ -150,7 +150,7 @@ Each row is one place a design calls a model, rated on the scales above. **Agent
 
 | Use | Where | Agent? | Capability | Autonomy | Why |
 |---|---|---|---|---|---|
-| Batch pipeline (the "orchestrator") | `EXTRACTION-V2-E9-02`; DocFlow V2 PRD §B | Not an agent | C0 workflow with C1 calls inside | Fields as in V1: A3 | Plan, extract, validate, judge and aggregate run in a fixed order, fanned out per document. No model decides the next step. |
+| Batch pipeline (once called the "orchestrator") | `EXTRACTION-V2-E9-02`; DocFlow V2 PRD §B | Not an agent | C0 workflow with C1 calls inside | Fields as in V1: A3 | Plan, extract, validate, judge and aggregate run in a fixed order, fanned out per document. No model decides the next step. |
 | LLM as judge | `EXTRACTION-V2-E10-01` | Not an agent | C1 | Its verdict A3: it only changes which fields a person reviews | One call per batch of fields, with its own prompt and model. |
 | Vendor research agent (enrichment) | `EXTRACTION-V2-E11-01` | Agent | C2 | Enrichment values A2: each is accepted or rejected by the person before it reaches the output (`REVIEW-V2-E11-02`) | Searches the web with a tool, from an allow-list of fields, and drops any value without a source. |
 | Chat correction agent | `REVIEW-V2-E11-03` | Agent | C2 | Proposed changes A2: nothing changes without Apply; each can be undone | Its only write tools propose changes; it refuses requests outside its scope. |
@@ -159,7 +159,7 @@ Each row is one place a design calls a model, rated on the scales above. **Agent
 
 ### Where a document overclaims
 
-These documents described a workflow in agent words. AutoRep's were corrected on 18 Dec 2026 by `AUTOREP-V1-E1-06` (Nikhil chose to correct the wording, not redesign AutoRep; `docs/apps/autorep/v1/DECISIONS.md`). The "orchestrator" wording is still open.
+These documents described a workflow in agent words. AutoRep's were corrected on 18 Dec 2026 by `AUTOREP-V1-E1-06` (Nikhil chose to correct the wording, not redesign AutoRep; `docs/apps/autorep/v1/DECISIONS.md`), and the "orchestrator" wording the same day by `EXTRACTION-V2-E9-05` (`docs/services/extraction/v2/DECISIONS.md`).
 
 | Document | What it said | What the design shows | Corrected by |
 |---|---|---|---|
@@ -167,7 +167,7 @@ These documents described a workflow in agent words. AutoRep's were corrected on
 | AutoRep PRD §3 | "multi-agent orchestration with tool use in LangGraph: agents running in parallel" | The same; multi-agent is an architecture choice, not a level (§6), and here only one step is an agent. | `AUTOREP-V1-E1-06` |
 | AutoRep epics, Architecture (`docs/apps/autorep/v1/EPICS.md`), epic E2 "The agents", and `ARCHITECTURE.md` §13 | "its own multi-agent graph"; "a team of AI agents" | The same. | `AUTOREP-V1-E1-06` |
 | AutoRep's diagram on its product page (`app/products/autorep-diagram.tsx`) | "A multi-agent AI system with LangGraph orchestration" | The same. | `AUTOREP-V1-E1-06` |
-| DocFlow V2 PRD §B and `EXTRACTION-V2-E9-02`'s title | "orchestrator" | A C0 workflow with C1 calls inside; no model orchestrates anything. | Open: no story yet |
+| DocFlow V2 PRD §B and `EXTRACTION-V2-E9-02`'s title | "orchestrator" | A C0 workflow with C1 calls inside; no model orchestrates anything. | `EXTRACTION-V2-E9-05` |
 
 ## 10. Sources
 

@@ -4591,14 +4591,14 @@ export const products = [
       },
       {
         "id": "EXTRACTION-V2-E9-02",
-        "title": "LangGraph orchestrator on Lambda",
+        "title": "LangGraph batch pipeline on Lambda",
         "size": "L",
         "pending": "",
         "story": "",
         "acs": [
           {
             "label": "AC1",
-            "text": "A Python LangGraph graph `batch_pipeline` (nodes: plan → extract (fan-out) → validate → judge (E10) → aggregate) is deployed on AWS Lambda as the Extraction service's worker and triggered by the service's API through a queue (SQS). The Extraction API contract does not change."
+            "text": "A Python LangGraph graph `batch_pipeline`, a fixed workflow in which no model chooses the next step (nodes: plan → extract (fan-out) → validate → judge (E10) → aggregate) is deployed on AWS Lambda as the Extraction service's worker and triggered by the service's API through a queue (SQS). The Extraction API contract does not change."
           },
           {
             "label": "AC2",
@@ -4665,6 +4665,33 @@ export const products = [
         ],
         "evals": "",
         "service": "Upload (provider), then DocFlow"
+      },
+      {
+        "id": "EXTRACTION-V2-E9-05",
+        "title": "Describe the batch pipeline as a workflow, not an orchestrator — XS",
+        "size": "Product XS · Engineering XS",
+        "pending": "**Status: built (18 Dec 2026).** Nikhil asked for the correction in the session that built `01SCALE-V1-E19-01` (its AC4).",
+        "story": "As a hiring manager comparing Nikhil's article *Agents Don't Have One Level* with DocFlow V2, I want the batch pipeline described by the same definition the article uses, so the portfolio does not call a fixed workflow by an agent's name.",
+        "acs": [
+          {
+            "label": "AC1",
+            "text": "No Extraction or DocFlow document or page calls the batch pipeline an \"orchestrator\" or \"orchestrated\". It is described as a batch pipeline: a fixed LangGraph graph in which no model chooses the next step, with one model call per node. This applies to `EXTRACTION-V2-E9-02`'s title and AC1, DocFlow V2's PRD §B and summary, Extraction V1's PRD and Read Me (\"Later versions\"), and the stack table in `CLAUDE.md`."
+          },
+          {
+            "label": "AC2",
+            "text": "The design itself does not change: the same graph, nodes, concurrency limit, checkpoints, endpoints and tables."
+          },
+          {
+            "label": "AC3",
+            "text": "The decision and why are recorded in `DECISIONS.md`. The register in `docs/01scale/v1/AGENTS.md` marks the overclaim as corrected by this story."
+          },
+          {
+            "label": "AC4",
+            "text": "\"Orchestration\" where it means an app calling services in order (`ARCHITECTURE.md` §12, the choice against choreography) keeps its name: it is about services, not models."
+          }
+        ],
+        "evals": "",
+        "service": "LLM Extraction (docs and its page)"
       }
     ],
     "endpoints": [
@@ -4729,6 +4756,10 @@ export const products = [
       {
         "story": "EXTRACTION-V2-E9-02",
         "text": "The Lambda pipeline is part of the Extraction service and writes to Extraction's own schema. DocFlow follows progress through `GET /job-groups/{groupId}` and the `extraction.job.*` events."
+      },
+      {
+        "story": "EXTRACTION-V2-E9-05",
+        "text": "No endpoints."
       }
     ],
     "dbNotes": [
@@ -4739,7 +4770,7 @@ export const products = [
       },
       {
         "story": "EXTRACTION-V2-E9-02",
-        "title": "LangGraph orchestrator on Lambda",
+        "title": "LangGraph batch pipeline on Lambda",
         "text": "`extraction.job_groups` (id, owner_id, max_concurrency, status, created_at); `extraction.jobs` adds group_id. `extraction.pipeline_runs` (id, job_id, node, status, state jsonb, attempt, updated_at) stores per-node checkpoints so a retry resumes."
       },
       {
@@ -4751,6 +4782,11 @@ export const products = [
         "story": "UPLOAD-V2-E9-04",
         "title": "Keep original documents beyond 30 days",
         "text": "`upload.files.expires_at` becomes nullable: empty means kept until deleted."
+      },
+      {
+        "story": "EXTRACTION-V2-E9-05",
+        "title": "Describe the batch pipeline as a workflow, not an orchestrator — XS",
+        "text": "No tables."
       }
     ]
   },

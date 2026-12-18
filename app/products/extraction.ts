@@ -64,7 +64,7 @@ export const extraction = {
       "Cost, tokens and time per job, and a recent-jobs view for the admin"
     ],
     "scope_out": [
-      "Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`",
+      "Several documents in parallel, and a batch pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`",
       "A second model judging the first: `EXTRACTION-V2-E10`",
       "Enriching vendor details from the web: `EXTRACTION-V2-E11-01`",
       "Document types other than invoices: a later version, with a new schema and prompt",
