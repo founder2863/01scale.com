@@ -156,7 +156,7 @@ If it were one app (DocFlow only), I would have chosen Option 1, and most experi
 
 1. **Components are products, apps are customers (R1, R3).** Identity or Extraction must stand alone: its own release, its own demo, its own documentation, its own version history. When Procure-to-Pay arrives, it should adopt Extraction by calling it, not by being built inside DocFlow's codebase. A service with a published contract is the natural unit for that.
 
-2. **Each component has a long evolution ahead (R2).** Identity goes from wrapping Cognito to being an identity provider. Extraction goes from one model call to an orchestrated, guarded, cost-routed, judged pipeline. Across all of that, the contract seen by apps stays stable and the inside is replaced. A service boundary makes the inside invisible by construction, and lets version 1 and version 2 run at the same time so each app can move when it is ready.
+2. **Each component has a long evolution ahead (R2).** Identity goes from wrapping Cognito to being an identity provider. Extraction goes from one model call to a multi-step, guarded, cost-routed, judged pipeline. Across all of that, the contract seen by apps stays stable and the inside is replaced. A service boundary makes the inside invisible by construction, and lets version 1 and version 2 run at the same time so each app can move when it is ready.
 
 3. **The components do not share one technology (R5).** Extraction becomes Python on AWS Lambda. That is a separate service no matter what the rest looks like, so the question becomes whether it is the exception or the pattern. Making it the pattern keeps one consistent way of building, securing and observing every component.
 
@@ -220,7 +220,7 @@ flowchart LR
 | Version | What changes inside | What it demonstrates |
 |---|---|---|
 | v1 | One model call with a strict output schema | The simplest thing that works, with evals from day one |
-| v2 | Orchestration: multi-step pipeline, fan-out per document, resume on failure | Running LLM work as a reliable process |
+| v2 | Batch pipeline: multi-step, fan-out per document, resume on failure | Running LLM work as a reliable process |
 | v3 | Guardrails: schema validation, rule checks, source-quote verification, PII limits | Not trusting the model blindly |
 | v4 | Cost-efficient model routing: cheapest model that passes, escalate on low confidence | Managing unit cost per document |
 | v5 | Latency management: batching, caching, parallelism, time budgets | Meeting a response-time promise |
@@ -265,7 +265,7 @@ Apps (DocFlow first) call the components' APIs in a fixed order. A service tells
 | # | Question | My decision | Why |
 |---|---|---|---|
 | 1 | Repository layout | **One repository** holding every service, each in its own folder with its own pipeline, version and deployment | One place for docs, issues and the roadmap, and one pull request can show a contract change and its consumer together. Independence comes from separate pipelines and deployments, not separate repositories. |
-| 2 | Hosting | **Each service is its own Vercel project; Extraction moves to Python on AWS Lambda** when it reaches its orchestration version | Vercel keeps every service cheap and simple to run. Extraction is the one component that needs a different runtime and long-running work. |
+| 2 | Hosting | **Each service is its own Vercel project; Extraction moves to Python on AWS Lambda** when it reaches its batch pipeline version | Vercel keeps every service cheap and simple to run. Extraction is the one component that needs a different runtime and long-running work. |
 | 3 | Database isolation | **One Neon project with a separate schema and database role per service** | A service's login cannot see another service's tables, which gives real isolation at the lowest cost. Because nothing crosses schemas, a service can move to its own database later without changing the others. |
 | 4 | How apps use services | **The app calls each service's API in a fixed order**; services report completion with signed events over HTTP | The simplest thing that keeps services unaware of each other and of the app. |
 | 5 | First slice | **Identity, built complete** (UI, API, MCP tools, demo page), together with the gateway and the service template | It becomes the pattern every later service copies, and everything else depends on it. |
@@ -512,11 +512,11 @@ I decided this on 17 November 2026, while settling the open questions on the Doc
 - No platform service calls another to move the process forward; only the app does.
 - The one thing DocFlow owns is the invoice-specific output format (the JSON shape, the CSV columns and the metadata that combines two services), which is business logic of that app, not of the platform.
 
-## 13. AutoRep: a second app, with its own agents
+## 13. AutoRep: a second app, with its own agentic workflow
 
-AutoRep drafts replies to Google reviews with a team of AI agents (`docs/apps/autorep/v1/PRD.md`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
+AutoRep drafts replies to Google reviews with an agentic workflow (`docs/apps/autorep/v1/PRD.md`): a fixed LangGraph graph of model steps (Analyst, Researcher, Writer, Critic), of which only the Researcher is an agent, choosing its own tools in a loop. I first called it a team of agents; by my own definition (`docs/01scale/v1/AGENTS.md`) it is a workflow with one agent step, and I corrected the wording on 18 Dec 2026 (`AUTOREP-V1-E1-06`). It reuses Identity, Human Review and Delivery unchanged, through the gateway, like DocFlow.
 
-I bent one rule on purpose. Apps are meant to be thin, and logic that a second app could use belongs in a service. For AutoRep V1, I keep the agent graph inside the app: the agents exist to answer reviews, and no other app would reuse them today. When a second app needs agents, the shared parts move into a service. The Google Business Profile code also stays in AutoRep; only a generic OAuth connection could become a platform service later.
+I bent one rule on purpose. Apps are meant to be thin, and logic that a second app could use belongs in a service. For AutoRep V1, I keep the graph inside the app: its steps exist to answer reviews, and no other app would reuse them today. When a second app needs them, the shared parts move into a service. The Google Business Profile code also stays in AutoRep; only a generic OAuth connection could become a platform service later.
 
 AutoRep runs as Python LangGraph on AWS Lambda, with its checkpoints in its own `autorep` schema in Neon, because a run can take minutes and then wait days for the owner's approval. The decisions and their trade-offs are in `docs/apps/autorep/v1/DECISIONS.md`.
 

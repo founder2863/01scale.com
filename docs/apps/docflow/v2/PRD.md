@@ -12,7 +12,7 @@
 ## 1. Summary
 MVP2 replaces Cognito with a hand-built passwordless identity system, handles batches of documents, adds an LLM judge and web enrichment with chat-based correction, introduces saved payment methods and payment history, and notifies users by SMS and push as well as email.
 
-**How it is built.** MVP2 is the next version of each platform service, not a rewrite of the app: Identity moves from consuming Cognito to being its own provider, Extraction gains orchestration and a judge, Payment and Delivery gain new capabilities. Each service keeps its API contract, so DocFlow changes only where it uses a new capability. See `docs/platform/architecture/ARCHITECTURE.md` §8.
+**How it is built.** MVP2 is the next version of each platform service, not a rewrite of the app: Identity moves from consuming Cognito to being its own provider, Extraction gains a batch pipeline and a judge, Payment and Delivery gain new capabilities. Each service keeps its API contract, so DocFlow changes only where it uses a new capability. See `docs/platform/architecture/ARCHITECTURE.md` §8.
 
 ## 2. Why
 - **Identity:** prove the ability to build what an identity company sells (magic links, passkeys, sessions, account recovery), not just configure a vendor.
@@ -52,7 +52,7 @@ MVP2 replaces Cognito with a hand-built passwordless identity system, handles ba
 
 ### B · Multi-document support (E9)
 - Batch upload of up to 10 files (same limits per file as MVP1).
-- A Python + LangGraph orchestrator on AWS Lambda fans out one extraction per document (at most 3 at once), collects the results and handles partial failure (successful documents continue; failed ones can be retried individually).
+- A Python + LangGraph batch pipeline on AWS Lambda (a fixed graph of steps in which no model chooses the next one; `EXTRACTION-V2-E9-05`) fans out one extraction per document (at most 3 at once), collects the results and handles partial failure (successful documents continue; failed ones can be retried individually).
 - A batch status page shows per-document progress.
 
 ### C · LLM as judge (E10)

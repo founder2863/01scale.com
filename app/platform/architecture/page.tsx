@@ -117,7 +117,7 @@ const ladders = [
     name: "LLM Extraction",
     steps: [
       "One model call with a strict schema",
-      "Orchestration: multi-step, fan-out, resume",
+      "Batch pipeline: multi-step, fan-out, resume",
       "Guardrails: schema, rule checks, source verification",
       "Cost-efficient model routing",
       "Latency management",

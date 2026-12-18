@@ -37,7 +37,7 @@ Nikhil is a platform & AI product leader (17+ years: identity, payments, integra
 | Human cost model and per-story estimate (skill `estimate-human-cost`) | `docs/process/cost-model.json`, `app/how-its-built/human-costs.ts` |
 | Eval plan (LLM outputs), by owner | `docs/services/extraction/v1/EVALS.md` (runner, datasets, matching rules, Extraction's metrics), `extraction/v2/`, `review/v2/`; DocFlow's pointer `docs/apps/docflow/v1/EVALS.md` |
 | Architecture reviews (skill `review-architecture`) | `docs/platform/architecture/reviews/<date>-<phase>.md` |
-| Nikhil's articles (his text, verbatim; never edit except at his word). *Agents Don't Have One Level* is the source for the agent framework (`01SCALE-V1-E19`) | `content/articles/` (`agents-dont-have-one-level.md`) |
+| Nikhil's articles (his text, verbatim; never edit except at his word). *Agents Don't Have One Level* is the source for the agent framework (`01SCALE-V1-E19`), written up in `docs/01scale/v1/AGENTS.md` (definition, scales, story template, register) | `content/articles/` (`agents-dont-have-one-level.md`) |
 | Prompts (versioned) | `prompts/<name>/v<N>.md` |
 | Eval datasets & reports | `evals/datasets/`, `evals/reports/` |
 
@@ -73,7 +73,7 @@ Nikhil is a platform & AI product leader (17+ years: identity, payments, integra
 | Identity | AWS Cognito via OIDC (`openid-client`) | Hand-built: magic link, passkeys, sessions |
 | Database | Neon Postgres + Drizzle ORM: one project, a schema and role per service, no cross-schema access | same |
 | Files | AWS S3 (private bucket, presigned URLs) | same |
-| Extraction | Claude API (TypeScript SDK) inside the Extraction service | Python + LangGraph orchestrator on AWS Lambda (fan-out per document), same API contract |
+| Extraction | Claude API (TypeScript SDK) inside the Extraction service | Python + LangGraph batch pipeline on AWS Lambda (fan-out per document), same API contract |
 | Validation | zod schemas + rule validators | + LLM-as-judge |
 | Enrichment | — | Claude web search tool, with citations |
 | Payments | Stripe Checkout (test mode) | Stripe Customers, SetupIntents, saved methods |

@@ -36,7 +36,7 @@ It does not trust the model on its own word. The answer must fit the schema, the
 
 **Not in this version**
 
-- Several documents in parallel, and an orchestrated pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`
+- Several documents in parallel, and a batch pipeline on AWS Lambda: `EXTRACTION-V2-E9-02`
 - A second model judging the first: `EXTRACTION-V2-E10`
 - Enriching vendor details from the web: `EXTRACTION-V2-E11-01`
 - Document types other than invoices: a later version, with a new schema and prompt
