@@ -455,7 +455,7 @@ As a seller, I want a demo I can run in ten minutes, so a buyer sees the value o
 - **AC1:** A demo script tells the story in three lengths (two, ten and thirty minutes), for a business buyer and for a developer or agent builder.
 - **AC2:** A demo environment runs on staging with synthetic invoices and a demo account, reset to a known state before each demo.
 - **AC3:** The demo shows the human review step, the API and the MCP tools, so both audiences see what is different.
-- **Sizes:** product M · engineering XS
+- **Sizes:** product S · engineering XS
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -465,7 +465,7 @@ As a seller, I want to be trained on the product, so I can qualify, pitch and an
 - **AC1:** Training covers the problem, the personas, the value of each service and app, how to qualify a lead, and the pitch, from the PRD and each module's Market Outlook and GTM sections.
 - **AC2:** Objection handling and a competitor comparison (battlecards) for each module, from Market Outlook.
 - **AC3:** A short assessment checks that a seller can run the demo (`DOCFLOW-V1-E10-01`) and answer the ten most likely questions.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -485,7 +485,7 @@ As a seller, I want to configure, price and quote a deal in one place, so quotes
 - **AC1:** Configure: a quote is built from SKUs (`DOCFLOW-V1-E10-03`) and bundles (`DOCFLOW-V1-E10-05`), with rules for what can be combined.
 - **AC2:** Price: list prices from Monetization (`01SCALE-V1-E0-28`), volume tiers, and discount bands with who may approve each band.
 - **AC3:** Quote: a quote document with terms and validity; an approved quote becomes a Stripe subscription or invoice (test mode), using the Stripe Billing spike's findings (`PAYMENT-V1-E6-05`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -495,7 +495,7 @@ As a buyer, I want to buy services together as a package, so I get a solution, n
 - **AC1:** Bundles combine services and apps (for example DocFlow with the Extraction and Review APIs for an agent builder) with their price and what each includes.
 - **AC2:** Good, better, best packages for DocFlow, and a developer package for the platform services, each with clear limits.
 - **AC3:** Every bundle maps to SKUs and to CPQ rules, and its margin is checked with finance (`DOCFLOW-V1-E13-03`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -505,7 +505,7 @@ As the sales lead, I want clear commercial terms for partners, so partners know 
 - **AC1:** Partner tiers (referral, reseller, integration and marketplace) with what each gets: referral fees or margin, discounts, co-marketing and support.
 - **AC2:** How deals are registered and credited, including leads from the joint marketing AI agent (`DOCFLOW-V1-E11-03`), and how conflicts are settled.
 - **AC3:** A partner agreement template reviewed with legal (`DOCFLOW-V1-E16-01`), and the terms reflected in CPQ (`DOCFLOW-V1-E10-04`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -534,7 +534,7 @@ As the marketing and sales leads, we want one go-to-market plan we both own, so 
 - **AC1:** A joint plan, built on each module's GTM section (`01SCALE-V1-E0-29`): target segments, ideal customer profile, channels (self-serve for developers, sales-led for business buyers) and the launch sequence.
 - **AC2:** A funnel with targets from visit to paid, and who owns each stage, tied to the Metrics sections (`01SCALE-V1-E0-27`).
 - **AC3:** Sales and marketing sign off on the plan; it feeds the go-live strategy (`DOCFLOW-V1-E9-01`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CMO and CRO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -544,7 +544,7 @@ As anyone telling the story, I want one positioning document, so the website, sa
 - **AC1:** For each persona: the problem, the category, the alternatives (from Market Outlook), what is different and the proof.
 - **AC2:** Messaging: a one-line, a paragraph and a page, for the platform and for DocFlow, tested with a few target users.
 - **AC3:** The website copy, the demo (`DOCFLOW-V1-E10-01`) and sales training (`DOCFLOW-V1-E10-02`) use it.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CMO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -555,7 +555,7 @@ As the marketing lead, I want an AI agent that markets the platform with our par
 - **AC2:** It qualifies interested prospects and passes them to sales with the partner credited, following the joint marketing plan for each partner (partner types, first two or three partners, shared content, events and listings).
 - **AC3:** It uses only public product information, never a customer's data; every reply it gives is grounded in a cited document, and anything it cannot answer goes to a person.
 - **AC4:** Partners get a kit: positioning, demo, the agent, and how their own agents can use the services through MCP.
-- **Sizes:** product M · engineering M
+- **Sizes:** product S · engineering S
 - **Service:** Business (CMO), built on the platform's MCP tools
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -565,7 +565,7 @@ As the marketing lead, I want the launch announced well, so the right people hea
 - **AC1:** A launch plan by stage (pilot, phase 1, GA; `DOCFLOW-V1-E12-06`): website updates, launch post, email to the waiting list, posts for developers and for business buyers, and a short video of the demo.
 - **AC2:** Messages come from the positioning document (`DOCFLOW-V1-E11-02`); every claim has its proof.
 - **AC3:** Launch metrics (visits, sign-ups, activations) are set with their targets and tracked by product analytics (`DOCFLOW-V1-E12-07`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CMO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -634,7 +634,7 @@ As a support agent, I want training on the product and the procedures, so I can 
 - **AC1:** Training covers each module, the journey, the common issues and their runbooks, the SOP, categories, escalation and timelines.
 - **AC2:** Hands-on exercises on staging with synthetic data, including investigating by request ID without seeing a user's document.
 - **AC3:** An assessment, and a refresher with every release (`DOCFLOW-V1-E12-06`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (COO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -644,7 +644,7 @@ As the operations lead, I want every release to move through the same stages, so
 - **AC1:** Four stages with entry and exit criteria: **Test** (staging, internal), **Pilot** (invited users), **Phase 1** (limited public, with caps) and **GA** (general availability).
 - **AC2:** For each stage: who is in, what is measured, who approves the move to the next, and how to roll back (`DOCFLOW-V1-E9-03`).
 - **AC3:** A release calendar and a release checklist that includes release notes (`DOCFLOW-V1-E9-09`) and support training (`DOCFLOW-V1-E12-05`). The go-live strategy (`DOCFLOW-V1-E9-01`) uses these stages.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (COO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -655,7 +655,7 @@ As the product manager, I want to measure how people use the product, so the Met
 - **AC2:** A tool and dashboards for the north-star metric and the funnel in each Metrics section (`01SCALE-V1-E0-27`), with consent handled as the privacy policy says (`DOCFLOW-V1-E9-06`).
 - **AC3:** Engineers add the events with the stories that build each step; this story owns the plan and checks it is complete before go-live.
 - **AC4:** The plan names, for every usage metric in the Metrics sections (D1, D2, I1, I2, U1, U2, R1, R2, P1, P2, V1; `docs/apps/docflow/v1/METRICS.md`), the event that counts it and the build story that emits it; each of those stories gets an acceptance criterion for its event before it is ready to develop (Nikhil, 1 Dec 2026).
-- **Sizes:** product S · engineering M
+- **Sizes:** product S · engineering S
 - **Service:** Business (COO) and Platform
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -684,7 +684,7 @@ As the product owner, I want a P&L for the platform and each product, and to exp
 - **AC1:** A P&L model: revenue by SKU, cost of goods (Claude tokens, AWS, Vercel, Neon, Stripe and Resend fees), operating costs (people, tools) and contribution by product.
 - **AC2:** Assumptions are stated with their source; measured costs come from the token ledger and provider bills.
 - **AC3:** A one-page explanation of what drives the P&L and what would change it.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CFO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -694,7 +694,7 @@ As the product owner, I want to track profitability as we go, so problems show u
 - **AC1:** Monthly profitability by product and by customer segment, from billing and cost data.
 - **AC2:** Alerts when a product or a large customer goes below its target margin.
 - **AC3:** A view finance and product both use, tied to the Metrics sections (`01SCALE-V1-E0-27`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CFO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -704,7 +704,7 @@ As the product owner, I want the unit economics of each product, so pricing and 
 - **AC1:** Cost per document, per API call and per active customer, built on each module's Monetization section (`01SCALE-V1-E0-28`).
 - **AC2:** Customer acquisition cost, lifetime value and payback for self-serve and sales-led customers.
 - **AC3:** Sensitivity: how the numbers move with the Claude model chosen, extraction volume and the review rate.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CFO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -763,7 +763,7 @@ As someone who sets customers up, I want training on configuring the platform, s
 - **AC1:** Training on each service's settings, API keys and scopes, MCP access, extraction schemas, review thresholds, payment and delivery settings.
 - **AC2:** A configuration checklist for a new customer and for a developer integration, practised on staging.
 - **AC3:** An assessment, and a refresher with every release (`DOCFLOW-V1-E12-06`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CCO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -773,7 +773,7 @@ As a customer success manager, I want training on the product and the customer j
 - **AC1:** Training on the personas, the journey, success metrics per customer, health signals and the common reasons customers struggle.
 - **AC2:** Playbooks for onboarding, the first 30 days, a quarterly review and a customer at risk.
 - **AC3:** Hand-offs with sales (`DOCFLOW-V1-E10-02`) and support (`DOCFLOW-V1-E12-01`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CCO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -783,7 +783,7 @@ As customer success, I want documents for us and documents we can share with cus
 - **AC1:** Internal: account plans, health scoring, escalation notes and playbooks.
 - **AC2:** Shareable with customers: onboarding guide, admin guide, best practices, FAQ and an API and MCP quick start, consistent with each module's Read Me and Support sections.
 - **AC3:** Each document is marked internal or shareable, and shareable ones are reviewed before release.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CCO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -842,7 +842,7 @@ As the security lead, I want a strategy for testing security, so every service i
 - **AC1:** What is tested and how: static analysis and dependency scanning in CI, secret scanning, dynamic testing of the APIs on staging, abuse tests (rate limits, ownership checks, webhook signatures), and a penetration test before GA.
 - **AC2:** Who does each, how often, and what blocks a release.
 - **AC3:** It builds on the security baseline (`CORE-V1-E0-26`); the launch review (`DOCFLOW-V1-E9-05`) follows it.
-- **Sizes:** product M · engineering XS
+- **Sizes:** product S · engineering XS
 - **Service:** Business (CSO) and Platform
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -862,7 +862,7 @@ As the security lead, I want to know which compliance requirements apply and whe
 - **AC1:** Which apply and why: data protection (GDPR, CCPA) for personal data, PCI DSS scope kept minimal through Stripe Checkout, SOC 2 readiness for business customers, and AI disclosures for extraction.
 - **AC2:** A gap list against each, with what to fix before GA and what can follow.
 - **AC3:** A data processing summary (what data, where, which processors) that matches the privacy policy (`DOCFLOW-V1-E9-06`).
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (CSO)
 - **API design:** No endpoints.
 - **Database design:** No tables.
@@ -901,7 +901,7 @@ As a customer, I want clear contracts, so I know what I am buying, how my data i
 - **AC1:** Terms of service for self-serve customers and a master agreement for sales-led customers: service description, acceptable use, liability, termination and support levels (`DOCFLOW-V1-E12-04`).
 - **AC2:** A data processing agreement listing the processors (AWS, Neon, Vercel, Anthropic, Stripe, Resend) and the data each handles, matching the privacy policy (`DOCFLOW-V1-E9-06`) and the compliance review (`DOCFLOW-V1-E15-03`).
 - **AC3:** An order form that CPQ (`DOCFLOW-V1-E10-04`) fills in, and a review step with a lawyer before GA; until then the documents say they are drafts for a demo.
-- **Sizes:** product M · engineering none
+- **Sizes:** product S · engineering none
 - **Service:** Business (General Counsel)
 - **API design:** No endpoints.
 - **Database design:** No tables.
