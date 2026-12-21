@@ -1133,37 +1133,37 @@ export const costs = {
       "key": "01SCALE-V1-E19-01",
       "name": "01SCALE-V1-E19-01 · What an agent is, and how mature: the framework",
       "requests": 6,
-      "buildTokens": 11198073,
+      "buildTokens": 12042273,
       "reworkTokens": 0,
-      "buildCost": 10.14,
+      "buildCost": 13.55,
       "reworkCost": 0,
-      "totalCost": 10.14,
+      "totalCost": 13.55,
       "yield": 100,
-      "pending": true,
+      "pending": false,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E19",
-      "productTokens": 11198073,
-      "productCost": 10.14,
+      "productTokens": 12042273,
+      "productCost": 13.55,
       "engineeringTokens": 0,
       "engineeringCost": 0
     },
     {
       "key": "01SCALE-V1-E19-12",
       "name": "01SCALE-V1-E19-12 · The Agents tab",
-      "requests": 5,
-      "buildTokens": 9566573,
+      "requests": 6,
+      "buildTokens": 19032861,
       "reworkTokens": 5050684,
-      "buildCost": 6.44,
+      "buildCost": 9.38,
       "reworkCost": 4.53,
-      "totalCost": 10.97,
-      "yield": 65,
+      "totalCost": 13.9,
+      "yield": 79,
       "pending": true,
       "sharedFrom": [],
       "epic": "01SCALE-V1-E19",
-      "productTokens": 14617257,
-      "productCost": 10.97,
-      "engineeringTokens": 0,
-      "engineeringCost": 0
+      "productTokens": 16510515,
+      "productCost": 11.56,
+      "engineeringTokens": 7573030,
+      "engineeringCost": 2.35
     },
     {
       "key": "AUTOREP-V1-E3-05",
@@ -1279,9 +1279,9 @@ export const costs = {
       "requests": 1,
       "buildTokens": 1802255.25,
       "reworkTokens": 0,
-      "buildCost": 0.88,
+      "buildCost": 0.81,
       "reworkCost": 0,
-      "totalCost": 0.88,
+      "totalCost": 0.81,
       "yield": 100,
       "pending": false,
       "sharedFrom": [
@@ -1289,7 +1289,43 @@ export const costs = {
       ],
       "epic": "CORE-V1-E18",
       "productTokens": 1802255,
-      "productCost": 0.88,
+      "productCost": 0.81,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "AUTOREP-V1-E1-06",
+      "name": "AUTOREP-V1-E1-06 · Describe AutoRep as an agentic workflow, not a team of agents",
+      "requests": 1,
+      "buildTokens": 4565103,
+      "reworkTokens": 0,
+      "buildCost": 1.75,
+      "reworkCost": 0,
+      "totalCost": 1.75,
+      "yield": 100,
+      "pending": false,
+      "sharedFrom": [],
+      "epic": "AUTOREP",
+      "productTokens": 4565103,
+      "productCost": 1.75,
+      "engineeringTokens": 0,
+      "engineeringCost": 0
+    },
+    {
+      "key": "EXTRACTION-V2-E9-05",
+      "name": "EXTRACTION-V2-E9-05 · Describe the batch pipeline as a workflow, not an orchestrator",
+      "requests": 2,
+      "buildTokens": 2400310,
+      "reworkTokens": 1156571,
+      "buildCost": 1.01,
+      "reworkCost": 0.42,
+      "totalCost": 1.43,
+      "yield": 67,
+      "pending": false,
+      "sharedFrom": [],
+      "epic": "EXTRACTION-V2-E9",
+      "productTokens": 3556881,
+      "productCost": 1.43,
       "engineeringTokens": 0,
       "engineeringCost": 0
     },
@@ -1941,9 +1977,9 @@ export const costs = {
       "requests": 1,
       "buildTokens": 1802255.25,
       "reworkTokens": 0,
-      "buildCost": 0.88,
+      "buildCost": 0.81,
       "reworkCost": 0,
-      "totalCost": 0.88,
+      "totalCost": 0.81,
       "yield": 100,
       "pending": false,
       "sharedFrom": [
@@ -1951,7 +1987,7 @@ export const costs = {
       ],
       "epic": "CORE-V1-E20",
       "productTokens": 1802255,
-      "productCost": 0.88,
+      "productCost": 0.81,
       "engineeringTokens": 0,
       "engineeringCost": 0
     },
@@ -1961,9 +1997,9 @@ export const costs = {
       "requests": 1,
       "buildTokens": 1802255.25,
       "reworkTokens": 0,
-      "buildCost": 0.88,
+      "buildCost": 0.81,
       "reworkCost": 0,
-      "totalCost": 0.88,
+      "totalCost": 0.81,
       "yield": 100,
       "pending": false,
       "sharedFrom": [
@@ -1971,7 +2007,7 @@ export const costs = {
       ],
       "epic": "CORE-V1-E21",
       "productTokens": 1802255,
-      "productCost": 0.88,
+      "productCost": 0.81,
       "engineeringTokens": 0,
       "engineeringCost": 0
     },
@@ -1981,9 +2017,9 @@ export const costs = {
       "requests": 1,
       "buildTokens": 1802255.25,
       "reworkTokens": 0,
-      "buildCost": 0.88,
+      "buildCost": 0.81,
       "reworkCost": 0,
-      "totalCost": 0.88,
+      "totalCost": 0.81,
       "yield": 100,
       "pending": false,
       "sharedFrom": [
@@ -1991,17 +2027,17 @@ export const costs = {
       ],
       "epic": "CORE-V1-E22",
       "productTokens": 1802255,
-      "productCost": 0.88,
+      "productCost": 0.81,
       "engineeringTokens": 0,
       "engineeringCost": 0
     }
   ],
   "storyTotals": {
-    "requests": 439,
-    "tokens": 1274778100,
-    "buildCost": 353.88,
-    "reworkCost": 184.88,
-    "cost": 538.76,
+    "requests": 443,
+    "tokens": 1293210572,
+    "buildCost": 362.67,
+    "reworkCost": 185.3,
+    "cost": 547.97,
     "yield": 67,
     "pending": true
   },
@@ -2010,7 +2046,7 @@ export const costs = {
       "name": "Access and tooling",
       "requests": 9,
       "tokens": 9426883,
-      "cost": 2.03
+      "cost": 2.06
     },
     {
       "name": "Planning documents",
@@ -2020,9 +2056,9 @@ export const costs = {
     },
     {
       "name": "Questions and explanations",
-      "requests": 39,
-      "tokens": 23991552,
-      "cost": 25.43
+      "requests": 40,
+      "tokens": 25031988,
+      "cost": 28.4
     },
     {
       "name": "Product discovery",
@@ -2034,41 +2070,41 @@ export const costs = {
       "name": "Process",
       "requests": 86,
       "tokens": 225319409,
-      "cost": 70.76
+      "cost": 70.78
     },
     {
       "name": "Tool overhead (background calls)",
       "requests": 0,
       "tokens": 0,
-      "cost": 1.38
+      "cost": 1.65
     }
   ],
   "scaffoldingTotals": {
-    "requests": 159,
-    "tokens": 271470094,
-    "cost": 121.17
+    "requests": 160,
+    "tokens": 272510530,
+    "cost": 124.45
   },
   "totals": {
-    "requests": 461,
-    "tokens": 1546248194,
-    "cost": 659.93,
-    "buildCost": 353.88,
-    "reworkCost": 184.88,
-    "scaffoldingCost": 121.17,
+    "requests": 466,
+    "tokens": 1565721102,
+    "cost": 672.42,
+    "buildCost": 362.67,
+    "reworkCost": 185.3,
+    "scaffoldingCost": 124.45,
     "storyYield": 67,
-    "overallYield": 55,
-    "pendingRequests": 41,
+    "overallYield": 56,
+    "pendingRequests": 40,
     "pendingEstimate": 17.1,
     "pendingEstimated": 19
   },
   "scaffoldingBySide": {
     "product": {
-      "tokens": 155365792,
-      "cost": 76.79
+      "tokens": 156406228,
+      "cost": 79.93
     },
     "engineering": {
       "tokens": 116104301,
-      "cost": 44.38
+      "cost": 44.51
     }
   },
   "epicNames": {
@@ -2103,7 +2139,7 @@ export const costs = {
     "DOCFLOW-V1-E15": "Chief Security Officer function: security requirements",
     "DOCFLOW-V1-E16": "General Counsel function enablement: legal",
     "AUTOREP-V1-E1": "Foundation and architecture",
-    "AUTOREP-V1-E2": "The agents",
+    "AUTOREP-V1-E2": "The graph and its steps",
     "AUTOREP-V1-E3": "Routing, approval and publishing",
     "AUTOREP-V1-E4": "Security and privacy",
     "AUTOREP-V1-E5": "Evals",
@@ -2116,19 +2152,19 @@ export const costs = {
   },
   "totalsBySide": {
     "product": {
-      "tokens": 766859623,
-      "cost": 406.03
+      "tokens": 778759501,
+      "cost": 416.03
     },
     "engineering": {
-      "tokens": 776732847,
-      "cost": 253.3
+      "tokens": 784305877,
+      "cost": 255.79
     }
   },
   "byKind": {
-    "input": 0.23,
-    "output": 38.45,
-    "cache_read": 107.06,
-    "cache_write": 90.32
+    "input": 0.26,
+    "output": 41.07,
+    "cache_read": 113.72,
+    "cache_write": 97.92
   },
   "mistakes": {
     "designRedo": {
@@ -2148,10 +2184,10 @@ export const costs = {
     "reloads": {
       "requests": 16,
       "cost": 109.62,
-      "share": 17,
+      "share": 16,
       "median": 8.01,
       "typical": 0.6,
-      "extra": 100.02
+      "extra": 99.95
     },
     "mergedTooSoon": {
       "requests": 1,
@@ -2282,9 +2318,9 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 1802255,
-            "build": 0.88,
+            "build": 0.81,
             "rework": 0.0,
-            "total": 0.88
+            "total": 0.81
           },
           "projected": null,
           "projectedParts": null
@@ -2295,9 +2331,9 @@ export const costs = {
           "projectedParts": null
         },
         "grand": {
-          "actual": 0.88,
+          "actual": 0.81,
           "projected": null,
-          "total": 0.88
+          "total": 0.81
         }
       },
       {
@@ -2306,9 +2342,9 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 9997129,
-            "build": 3.67,
+            "build": 3.59,
             "rework": 0.0,
-            "total": 3.67
+            "total": 3.59
           },
           "projected": null,
           "projectedParts": null
@@ -2324,9 +2360,9 @@ export const costs = {
           "projectedParts": null
         },
         "grand": {
-          "actual": 5.13,
+          "actual": 5.05,
           "projected": null,
-          "total": 5.13
+          "total": 5.05
         }
       },
       {
@@ -2335,9 +2371,9 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 6381937,
-            "build": 0.88,
+            "build": 0.81,
             "rework": 0.0,
-            "total": 0.88
+            "total": 0.81
           },
           "projected": null,
           "projectedParts": null
@@ -2353,9 +2389,9 @@ export const costs = {
           "projectedParts": null
         },
         "grand": {
-          "actual": 0.88,
+          "actual": 0.81,
           "projected": null,
-          "total": 0.88
+          "total": 0.81
         }
       },
       {
@@ -2364,9 +2400,9 @@ export const costs = {
         "product": {
           "actual": {
             "tokens": 1802255,
-            "build": 0.88,
+            "build": 0.81,
             "rework": 0.0,
-            "total": 0.88
+            "total": 0.81
           },
           "projected": null,
           "projectedParts": null
@@ -2377,9 +2413,9 @@ export const costs = {
           "projectedParts": null
         },
         "grand": {
-          "actual": 0.88,
+          "actual": 0.81,
           "projected": null,
-          "total": 0.88
+          "total": 0.81
         }
       },
       {
@@ -2632,6 +2668,30 @@ export const costs = {
           "actual": 11.96,
           "projected": 84.45,
           "total": 96.41
+        }
+      },
+      {
+        "key": "EXTRACTION-V2-E9",
+        "name": "EXTRACTION-V2-E9",
+        "product": {
+          "actual": {
+            "tokens": 3556881,
+            "build": 1.01,
+            "rework": 0.42,
+            "total": 1.43
+          },
+          "projected": null,
+          "projectedParts": null
+        },
+        "engineering": {
+          "actual": null,
+          "projected": null,
+          "projectedParts": null
+        },
+        "grand": {
+          "actual": 1.43,
+          "projected": null,
+          "total": 1.43
         }
       },
       {
@@ -3131,23 +3191,28 @@ export const costs = {
         "name": "01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design",
         "product": {
           "actual": {
-            "tokens": 37592703,
-            "build": 18.99,
+            "tokens": 40330161,
+            "build": 22.98,
             "rework": 6.47,
-            "total": 25.46
+            "total": 29.45
           },
           "projected": null,
           "projectedParts": null
         },
         "engineering": {
-          "actual": null,
+          "actual": {
+            "tokens": 7573030,
+            "build": 2.35,
+            "rework": 0.0,
+            "total": 2.35
+          },
           "projected": null,
           "projectedParts": null
         },
         "grand": {
-          "actual": 25.46,
+          "actual": 31.8,
           "projected": null,
-          "total": 25.46
+          "total": 31.8
         }
       },
       {
@@ -3155,10 +3220,10 @@ export const costs = {
         "name": "AutoRep V1",
         "product": {
           "actual": {
-            "tokens": 10975911,
-            "build": 1.84,
+            "tokens": 15541014,
+            "build": 3.59,
             "rework": 1.81,
-            "total": 3.65
+            "total": 5.4
           },
           "projected": null,
           "projectedParts": null
@@ -3174,9 +3239,9 @@ export const costs = {
           "projectedParts": null
         },
         "grand": {
-          "actual": 6.05,
+          "actual": 7.8,
           "projected": null,
-          "total": 6.05
+          "total": 7.8
         }
       },
       {
@@ -3209,10 +3274,10 @@ export const costs = {
       "name": "Pre-requisites",
       "product": {
         "actual": {
-          "tokens": 155365792,
+          "tokens": 156406228,
           "build": null,
           "rework": null,
-          "total": 76.79
+          "total": 79.93
         },
         "projected": null,
         "projectedParts": null
@@ -3222,15 +3287,15 @@ export const costs = {
           "tokens": 116104301,
           "build": null,
           "rework": null,
-          "total": 44.38
+          "total": 44.51
         },
         "projected": null,
         "projectedParts": null
       },
       "grand": {
-        "actual": 121.17,
+        "actual": 124.44,
         "projected": null,
-        "total": 121.17
+        "total": 124.44
       }
     },
     "total": {
@@ -3238,10 +3303,10 @@ export const costs = {
       "name": "Total",
       "product": {
         "actual": {
-          "tokens": 769515347,
-          "build": 205.34,
-          "rework": 123.87,
-          "total": 406.03
+          "tokens": 781415225,
+          "build": 211.82,
+          "rework": 124.29,
+          "total": 416.03
         },
         "projected": 232.04,
         "projectedParts": {
@@ -3252,10 +3317,10 @@ export const costs = {
       },
       "engineering": {
         "actual": {
-          "tokens": 776732845,
-          "build": 148.54,
+          "tokens": 784305875,
+          "build": 150.89,
           "rework": 60.4,
-          "total": 253.3
+          "total": 255.79
         },
         "projected": 505.97,
         "projectedParts": {
@@ -3265,9 +3330,9 @@ export const costs = {
         }
       },
       "grand": {
-        "actual": 659.33,
+        "actual": 671.82,
         "projected": 738.01,
-        "total": 1397.34
+        "total": 1409.83
       }
     },
     "roadmap": {
@@ -3307,7 +3372,7 @@ export const costs = {
       "projected": 738.01,
       "reworkShare": {
         "product": {
-          "actual": 38,
+          "actual": 37,
           "projected": 36
         },
         "engineering": {
