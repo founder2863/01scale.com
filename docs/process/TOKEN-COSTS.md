@@ -135,42 +135,42 @@ Each ledger request counts toward Product, Engineering or both by its phase: pro
 | Epic | Product tokens | Product build | Product rework | Product actual | Product projected | Engineering tokens | Engineering build | Engineering rework | Engineering actual | Engineering projected | Actual | Projected | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CORE-V1-E0 · Foundation | 135.3M | $65.32 | $32.09 | $97.41 | $9.02 | 152.0M | $40.35 | $14.11 | $54.46 | $24.64 | $151.87 | $33.66 | $185.53 |
-| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 122.7M | $42.70 | $14.17 | $56.87 | $24.41 | 165.1M | $38.16 | $10.11 | $48.28 | $37.30 | $105.15 | $61.71 | $166.86 |
-| CORE-V1-E17 · Build agents: specialists that help build 01scale | 2.6M | $1.87 | $0.11 | $1.99 | — | — | — | — | — | — | $1.99 | — | $1.99 |
-| CORE-V1-E18 · Architecture reviewer agent | 1.8M | $0.88 | $0.00 | $0.88 | — | — | — | — | — | — | $0.88 | — | $0.88 |
-| CORE-V1-E20 · Backlog review agents: the epic and story reviewers | 10.0M | $3.67 | $0.00 | $3.67 | — | 3.6M | $1.46 | $0.00 | $1.46 | — | $5.13 | — | $5.13 |
-| CORE-V1-E21 · UX reviewer agent | 6.4M | $0.88 | $0.00 | $0.88 | — | 3.4M | $0.00 | $0.00 | $0.00 | — | $0.88 | — | $0.88 |
-| CORE-V1-E22 · Builder's agent: the Claude Code session that builds 01scale | 1.8M | $0.88 | $0.00 | $0.88 | — | — | — | — | — | — | $0.88 | — | $0.88 |
+| CORE-V1-E8 · Total projected cost: a human team versus Claude Code | 122.7M | $42.70 | $14.17 | $56.87 | $24.46 | 165.1M | $38.16 | $10.11 | $48.28 | $37.30 | $105.15 | $61.76 | $166.91 |
+| CORE-V1-E17 · Build agents: specialists that help build 01scale | 2.6M | $1.87 | $0.11 | $1.99 | $5.66 | — | — | — | — | $4.12 | $1.99 | $9.78 | $11.77 |
+| CORE-V1-E18 · Architecture reviewer agent | 1.8M | $0.88 | $0.00 | $0.88 | $2.92 | — | — | — | — | $4.12 | $0.88 | $7.04 | $7.92 |
+| CORE-V1-E20 · Backlog review agents: the epic and story reviewers | 10.0M | $3.67 | $0.00 | $3.67 | $2.30 | 3.6M | $1.46 | $0.00 | $1.46 | $2.19 | $5.13 | $4.49 | $9.62 |
+| CORE-V1-E21 · UX reviewer agent | 6.4M | $0.88 | $0.00 | $0.88 | $2.30 | 3.4M | $0.00 | $0.00 | $0.00 | $4.12 | $0.88 | $6.42 | $7.30 |
+| CORE-V1-E22 · Builder's agent: the Claude Code session that builds 01scale | 1.8M | $0.88 | $0.00 | $0.88 | $1.24 | — | — | — | — | — | $0.88 | $1.24 | $2.12 |
 | GATEWAY-V1-E0 · Foundation | 0.5M | $0.36 | $0.00 | $0.36 | $1.68 | — | — | — | — | $6.16 | $0.36 | $7.84 | $8.20 |
-| GATEWAY-V1-E1 · Route protection | — | — | — | — | $0.57 | — | — | — | — | $4.12 | — | $4.69 | $4.69 |
-| SERVICEKIT-V1-E0 · Foundation | 0.9M | $0.59 | $0.00 | $0.59 | $3.39 | — | — | — | — | $30.89 | $0.59 | $34.28 | $34.87 |
+| GATEWAY-V1-E1 · Route protection | — | — | — | — | $0.62 | — | — | — | — | $4.12 | — | $4.74 | $4.74 |
+| SERVICEKIT-V1-E0 · Foundation | 0.9M | $0.59 | $0.00 | $0.59 | $3.54 | — | — | — | — | $30.89 | $0.59 | $34.43 | $35.02 |
 | SVC-V1-E9 · Go-live and operations for developers | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
-| IDENTITY-V1-E1 · Accounts with AWS Cognito | 21.6M | $10.70 | $25.53 | $36.22 | $5.67 | 8.7M | $2.49 | $0.00 | $2.49 | $45.24 | $38.71 | $50.91 | $89.62 |
-| UPLOAD-V1-E2 · Document upload to S3 | 33.5M | $5.01 | $2.23 | $7.24 | $3.39 | — | — | — | — | $24.68 | $7.24 | $28.07 | $35.31 |
-| EXTRACTION-V1-E0 · Eval harness (Extraction) | 5.0M | $2.16 | $0.00 | $2.16 | $2.25 | — | — | — | — | $12.32 | $2.16 | $14.57 | $16.73 |
-| EXTRACTION-V1-E3 · Extraction with Claude | 43.5M | $10.47 | $0.00 | $10.47 | $12.39 | 5.6M | $1.49 | $0.00 | $1.49 | $72.06 | $11.96 | $84.45 | $96.41 |
-| REVIEW-V1-E4 · Human review of low-confidence fields | 30.8M | $4.13 | $2.52 | $6.65 | $4.53 | 5.6M | $1.49 | $0.00 | $1.49 | $28.80 | $8.14 | $33.33 | $41.47 |
-| PAYMENT-V1-E6 · Payment | 9.7M | $1.51 | $8.01 | $9.52 | $4.53 | — | — | — | — | $28.80 | $9.52 | $33.33 | $42.85 |
-| DELIVERY-V1-E7 · Success, download and email | 14.7M | $0.87 | $1.94 | $2.81 | $2.25 | — | — | — | — | $10.28 | $2.81 | $12.53 | $15.34 |
-| DOCFLOW-V1-E0 · DocFlow app shell | — | — | — | — | $0.57 | — | — | — | — | $6.16 | — | $6.73 | $6.73 |
-| DOCFLOW-V1-E2 · Documents list | — | — | — | — | $0.57 | — | — | — | — | $4.12 | — | $4.69 | $4.69 |
-| DOCFLOW-V1-E5 · JSON review, metadata and CSV | 12.7M | $3.34 | $0.00 | $3.34 | $5.10 | — | — | — | — | $30.88 | $3.34 | $35.98 | $39.32 |
-| DOCFLOW-V1-E7 · Success page and secure downloads | — | — | — | — | $1.14 | — | — | — | — | $10.28 | — | $11.42 | $11.42 |
-| DOCFLOW-V1-E9 · Go-live and operations | — | — | — | — | $16.34 | — | — | — | — | $49.84 | — | $66.18 | $66.18 |
-| DOCFLOW-V1-E10 · CRO function enablement: sales | — | — | — | — | $21.58 | — | — | — | — | $2.19 | — | $23.77 | $23.77 |
-| DOCFLOW-V1-E11 · CMO function enablement: marketing | — | — | — | — | $15.92 | — | — | — | — | $6.16 | — | $22.08 | $22.08 |
-| DOCFLOW-V1-E12 · COO function enablement: operations and support | — | — | — | — | $16.36 | — | — | — | — | $6.16 | — | $22.52 | $22.52 |
-| DOCFLOW-V1-E13 · CFO function enablement: finance | — | — | — | — | $16.98 | — | — | — | — | $4.12 | — | $21.10 | $21.10 |
-| DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success | — | — | — | — | $16.98 | — | — | — | — | $4.12 | — | $21.10 | $21.10 |
-| DOCFLOW-V1-E15 · Chief Security Officer function: security requirements | — | — | — | — | $11.32 | — | — | — | — | $8.50 | — | $19.82 | $19.82 |
-| DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $3.98 | — | — | — | — | — | — | $3.98 | $3.98 |
-| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.14 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.29 | $200.49 |
+| IDENTITY-V1-E1 · Accounts with AWS Cognito | 21.6M | $10.70 | $25.53 | $36.22 | $6.02 | 8.7M | $2.49 | $0.00 | $2.49 | $45.24 | $38.71 | $51.26 | $89.97 |
+| UPLOAD-V1-E2 · Document upload to S3 | 33.5M | $5.01 | $2.23 | $7.24 | $3.54 | — | — | — | — | $24.68 | $7.24 | $28.22 | $35.46 |
+| EXTRACTION-V1-E0 · Eval harness (Extraction) | 5.0M | $2.16 | $0.00 | $2.16 | $2.30 | — | — | — | — | $12.32 | $2.16 | $14.62 | $16.78 |
+| EXTRACTION-V1-E3 · Extraction with Claude | 43.5M | $10.47 | $0.00 | $10.47 | $12.74 | 5.6M | $1.49 | $0.00 | $1.49 | $72.06 | $11.96 | $84.80 | $96.76 |
+| REVIEW-V1-E4 · Human review of low-confidence fields | 30.8M | $4.13 | $2.52 | $6.65 | $4.78 | 5.6M | $1.49 | $0.00 | $1.49 | $28.80 | $8.14 | $33.58 | $41.72 |
+| PAYMENT-V1-E6 · Payment | 9.7M | $1.51 | $8.01 | $9.52 | $4.78 | — | — | — | — | $28.80 | $9.52 | $33.58 | $43.10 |
+| DELIVERY-V1-E7 · Success, download and email | 14.7M | $0.87 | $1.94 | $2.81 | $2.30 | — | — | — | — | $10.28 | $2.81 | $12.58 | $15.39 |
+| DOCFLOW-V1-E0 · DocFlow app shell | — | — | — | — | $0.62 | — | — | — | — | $6.16 | — | $6.78 | $6.78 |
+| DOCFLOW-V1-E2 · Documents list | — | — | — | — | $0.62 | — | — | — | — | $4.12 | — | $4.74 | $4.74 |
+| DOCFLOW-V1-E5 · JSON review, metadata and CSV | 12.7M | $3.34 | $0.00 | $3.34 | $5.40 | — | — | — | — | $30.88 | $3.34 | $36.28 | $39.62 |
+| DOCFLOW-V1-E7 · Success page and secure downloads | — | — | — | — | $1.24 | — | — | — | — | $10.28 | — | $11.52 | $11.52 |
+| DOCFLOW-V1-E9 · Go-live and operations | — | — | — | — | $16.54 | — | — | — | — | $49.84 | — | $66.38 | $66.38 |
+| DOCFLOW-V1-E10 · CRO function enablement: sales | — | — | — | — | $10.08 | — | — | — | — | $2.19 | — | $12.27 | $12.27 |
+| DOCFLOW-V1-E11 · CMO function enablement: marketing | — | — | — | — | $6.72 | — | — | — | — | $4.12 | — | $10.84 | $10.84 |
+| DOCFLOW-V1-E12 · COO function enablement: operations and support | — | — | — | — | $11.76 | — | — | — | — | $4.12 | — | $15.88 | $15.88 |
+| DOCFLOW-V1-E13 · CFO function enablement: finance | — | — | — | — | $10.08 | — | — | — | — | $4.12 | — | $14.20 | $14.20 |
+| DOCFLOW-V1-E14 · Chief Customer Officer function enablement: customer success | — | — | — | — | $10.08 | — | — | — | — | $4.12 | — | $14.20 | $14.20 |
+| DOCFLOW-V1-E15 · Chief Security Officer function: security requirements | — | — | — | — | $6.72 | — | — | — | — | $8.50 | — | $15.22 | $15.22 |
+| DOCFLOW-V1-E16 · General Counsel function enablement: legal | — | — | — | — | $1.68 | — | — | — | — | — | — | $1.68 | $1.68 |
+| 01SCALE-V1-E0 · 01scale.com: the site, product pages and How It's Built | 97.5M | $19.32 | $28.70 | $48.02 | $27.24 | 230.8M | $45.11 | $32.07 | $77.18 | $48.15 | $125.20 | $75.39 | $200.59 |
 | 01SCALE-V1-E8 · Total Cost pages on How It's Built | 9.1M | $1.89 | $0.87 | $2.76 | — | 76.9M | $16.45 | $3.23 | $19.69 | — | $22.45 | — | $22.45 |
-| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 37.6M | $18.99 | $6.47 | $25.46 | — | — | — | — | — | — | $25.46 | — | $25.46 |
+| 01SCALE-V1-E19 · Agents: what an agent is, how mature it is, and the agents I design | 37.6M | $18.99 | $6.47 | $25.46 | $4.60 | — | — | — | — | $6.16 | $25.46 | $10.76 | $36.22 |
 | AutoRep V1 | 11.0M | $1.84 | $1.81 | $3.65 | — | 8.9M | $1.51 | $0.89 | $2.40 | — | $6.05 | — | $6.05 |
 | V2 stories | 5.6M | $7.99 | $0.00 | $7.99 | — | — | — | — | — | — | $7.99 | — | $7.99 |
 | Pre-requisites | 155.4M | — | — | $76.79 | — | 116.1M | — | — | $44.38 | — | $121.17 | — | $121.17 |
-| **Total** | 769.5M | $205.34 | $123.87 | $406.03 | $232.04 | 776.7M | $148.54 | $60.40 | $253.30 | $505.97 | $659.33 | $738.01 | $1,397.34 |
+| **Total** | 769.5M | $205.34 | $123.87 | $406.03 | $207.56 | 776.7M | $148.54 | $60.40 | $253.30 | $522.60 | $659.33 | $730.16 | $1,389.49 |
 
 ## Totals
 

@@ -62,11 +62,12 @@ Days are both phases of the stories still to do. Inside a wave the order follows
 | Spikes | EXTRACTION-V1-E3-10 Spike: LLM extraction options (AWS, Claude, Microsoft) (P S · E S) → PAYMENT-V1-E6-05 Spike: Stripe Billing APIs (P XS · E S) | 10 | Medium | Nikhil (PR #189): engineers who would otherwise wait for the gateway in month 2 take spikes on the external services. Nothing waits on them, so the plan gives them to whoever is free; the LLM spike reports before the Claude extraction call (EXTRACTION-V1-E3-02) is built. |
 | Product management and cost tooling | CORE-V1-E8-02 The cost model's assumptions (P S · E XS) → CORE-V1-E8-03 Effort for every story (P M · E S) → CORE-V1-E8-04 A dependency-aware timeline (P S · E M) → CORE-V1-E8-05 The human team's cost, per story and in total (P S · E S) → CORE-V1-E8-06 The cost of building it with Claude Code and one product manager (P S · E S) → CORE-V1-E8-07 The difference (P XS · E XS) → CORE-V1-E8-08 Token estimate for every V1 story, and a story for every document (P L · E S) → CORE-V1-E8-17 Pre-requisite work as an epic with stories and a projection (P S · E S) → SVC-V1-E9-01 Go-live and business-readiness epics for SVC and AutoRep (P M · E none) → CORE-V1-E8-18 Stories in two phases: product, then engineering (P M · E M) | 88 | Medium | Nikhil on PR #253 (27 Nov 2026): this is foundation product management and roadmap work with scripts, so it is planned and priced in the total cost. A product manager owns it, with joint time with an engineer for the scripts. v7: the pre-requisites epic (CORE-V1-E8-17) and the SVC and AutoRep go-live epics (SVC-V1-E9-01) added; the stories built since v6 are in Done so far. |
 
-## Later (39 person-days)
+## Later (91 person-days)
 
 | Group | Stories | Days | Value | Why later |
 |---|---|---|---|---|
 | Product extras | EXTRACTION-V1-E3-09 A free daily quota for jobs a person starts (P XS · E S) → PAYMENT-V1-E6-04 Refunds (P XS · E S) → IDENTITY-V1-E1-07 Branded sign-in page and address (P XS · E S) → IDENTITY-V1-E1-08 Sign in with Google (P XS · E M) → EXTRACTION-V1-E3-06 Ask questions about my documents (RAG) (P S · E L) | 39 | Medium | Not on the path to the journey; planned when an engineer has nothing more urgent. EXTRACTION-V1-E3-09 builds the free tier that Monetization (01SCALE-V1-E0-28) designs. RAG needs extraction first. |
+| Build agents | CORE-V1-E17-00 PRD and epic (P S · E none) → CORE-V1-E17-01 Agent charter, permissions and guardrails (P M · E S) → CORE-V1-E18-00 PRD and epic (P XS · E none) → CORE-V1-E18-01 Design: the architecture reviewer (P XS · E none) → CORE-V1-E18-02 Architecture reviewer agent (P S · E S) → CORE-V1-E20-00 PRD and epic (P XS · E none) → CORE-V1-E20-02 Backlog review agents: epic and story reviewers (P S · E XS) → CORE-V1-E21-00 PRD and epic (P XS · E none) → CORE-V1-E21-02 UX reviewer agent (P S · E S) → CORE-V1-E22-00 PRD and epic (P XS · E none) → CORE-V1-E22-01 Design: the builder's agent, the Claude Code session that builds 01scale (P XS · E none) → 01SCALE-V1-E19-00 PRD and epic (P XS · E none) → 01SCALE-V1-E19-01 What an agent is, and how mature: the framework (P S · E none) → 01SCALE-V1-E19-11 The nightly job search agent (P XS · E none) → 01SCALE-V1-E19-12 The Agents tab: the article, the framework and every agent on the site (P S · E M) | 52 | Medium | Nikhil (21 Dec 2026): the agents that help build 01scale and the Agents tab are added to the plan after DocFlow's path, as later work. |
 
 ## Early platform work
 
@@ -215,6 +216,21 @@ Stories planned with the foundation, not at the end (Nikhil, 27 Nov 2026, decisi
 | CORE-V1-E8-17 | — |
 | SVC-V1-E9-01 | — |
 | CORE-V1-E8-18 | — |
+| CORE-V1-E17-00 | — |
+| CORE-V1-E17-01 | CORE-V1-E17-00 |
+| CORE-V1-E18-00 | — |
+| CORE-V1-E18-01 | CORE-V1-E18-00 |
+| CORE-V1-E18-02 | CORE-V1-E18-00 |
+| CORE-V1-E20-00 | — |
+| CORE-V1-E20-02 | CORE-V1-E20-00 |
+| CORE-V1-E21-00 | — |
+| CORE-V1-E21-02 | CORE-V1-E21-00 |
+| CORE-V1-E22-00 | — |
+| CORE-V1-E22-01 | CORE-V1-E22-00 |
+| 01SCALE-V1-E19-00 | — |
+| 01SCALE-V1-E19-01 | 01SCALE-V1-E19-00 |
+| 01SCALE-V1-E19-11 | 01SCALE-V1-E19-00 |
+| 01SCALE-V1-E19-12 | 01SCALE-V1-E19-00 |
 
 ## Milestones
 
