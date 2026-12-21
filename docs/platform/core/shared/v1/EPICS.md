@@ -417,6 +417,19 @@ As a product leader, I want every story estimated and costed the way the work re
 
 Issue #259. Built in seven PRs: #281 (size proposal), #361 (sizes and new stories), #362 (roadmap v7), #363 (human cost and Total Cost on two sizes), #366 (a phase on every ledger request), #368 (projected tokens per story at API prices) and the PR that fills the six issue fields (`npm run issue-fields`). **Status: built.**
 
+### CORE-V1-E8-19 · Roadmap v8: the agents that build the platform, planned upfront
+As a product leader, I want the agents that help build 01scale planned before the platform, so that the roadmap shows them doing the build work from the start, not as extras at the end (Nikhil, 21 Dec 2026).
+- **AC1:** Roadmap v8 (`docs/process/roadmap/v8/`, `npm run roadmap:v8`, How It's Built › Roadmap › v8) opens with what it adds over v7, and v7 is frozen with the gap v8 closes.
+- **AC2:** Every agent story still to do (`CORE-V1-E17`, `CORE-V1-E18`, `CORE-V1-E20` to `CORE-V1-E22` and `01SCALE-V1-E19`) is in the main path at the start of the foundation (wave 1), and the service template (`SERVICEKIT-V1-E0-07`) needs the Core agent stories.
+- **AC3:** Total Cost (so far and projected), Token Costs and the issue fields read roadmap v8.
+- **AC4:** Works from 320 to 1920 pixels wide, in light and dark mode.
+- **Sizes:** product S · engineering S
+- **Service:** Site (`apps/web`) and `scripts/`
+- **API design:** No endpoints.
+- **Database design:** No tables.
+
+Issue #428. **Status: in progress.**
+
 ---
 
 ## E17 · Build agents: specialists that help build 01scale

@@ -1,5 +1,7 @@
 """Roadmap v7: build its data from docs/process/roadmap/v7/ROADMAP.md (CORE-V1-E8-18).
 
+Frozen on 21 Dec 2026 (CORE-V1-E8-19): never re-run it; v8 continues (scripts/site/roadmap_v8.py).
+
 v7 = v6 (scripts/site/roadmap_v6.py, frozen 28 Nov 2026) on the final story IDs, plus Nikhil's
 decisions for CORE-V1-E8-18 (27 to 29 Nov 2026): every story has a product size and an
 engineering size; its product work (a product manager) is ready two sprints before its

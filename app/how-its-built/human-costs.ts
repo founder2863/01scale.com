@@ -29,12 +29,12 @@ export const humanCosts = {
     "tbd": []
   },
   "projected": {
-    "stories": 304,
-    "personDays": 1661,
-    "productDays": 821,
-    "engineeringDays": 840,
-    "cost": 1661000,
-    "tokenCost": 481.39,
+    "stories": 305,
+    "personDays": 1667,
+    "productDays": 824,
+    "engineeringDays": 843,
+    "cost": 1667000,
+    "tokenCost": 482.97,
     "tbd": []
   },
   "excludedSoFar": {
@@ -82,12 +82,12 @@ export const humanCosts = {
       "epic": "CORE-V1-E8",
       "inScope": true,
       "projected": {
-        "stories": 16,
-        "personDays": 152,
-        "productDays": 86,
-        "engineeringDays": 66,
-        "cost": 152000,
-        "tokenCost": 85.78,
+        "stories": 17,
+        "personDays": 158,
+        "productDays": 89,
+        "engineeringDays": 69,
+        "cost": 158000,
+        "tokenCost": 87.36,
         "tbd": []
       },
       "soFar": {
@@ -1406,6 +1406,23 @@ export const humanCosts = {
       "issue": null,
       "closed": null,
       "tokenCost": 42.57,
+      "tokenCostShared": false,
+      "tokenCostPending": true
+    },
+    {
+      "id": "CORE-V1-E8-19",
+      "title": "Roadmap v8: the agents that build the platform, planned upfront",
+      "product": "CORE",
+      "epic": "CORE-V1-E8",
+      "size": "product S · engineering S",
+      "personDays": 6,
+      "productDays": 3,
+      "engineeringDays": 3,
+      "cost": 6000,
+      "done": false,
+      "issue": null,
+      "closed": null,
+      "tokenCost": 1.58,
       "tokenCostShared": false,
       "tokenCostPending": true
     },

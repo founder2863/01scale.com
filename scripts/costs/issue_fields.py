@@ -14,14 +14,14 @@ Fields (all Number):
 - P&E Actual Token Cost: the measured build + rework cost in USD, both phases (the Token Costs
   table's figure; requests not yet priced count 0).
 - P&E Proj Token Cost: the projected USD of the story from the latest roadmap's averages by size
-  (roadmap v7: the average of done stories of the same size in each phase, at API prices, plus
+  (roadmap v7 on, now v8: the average of done stories of the same size in each phase, at API prices, plus
   25%), done stories included, so estimate and actual compare.
 An epic issue gets the sum of its stories' values.
 
 Reads:
 - every V1 epics file (docs/process/cost-model.json, scope)  each story's two sizes
 - docs/process/token-ledger.json                             timestamps, phases, costs
-- app/how-its-built/roadmap-v7.ts                            the projected cost by size
+- app/how-its-built/roadmap-v8.ts                            the projected cost by size
 - GitHub (gh search, optional)                               story and epic issue numbers
 
 Writes:
@@ -48,7 +48,7 @@ import products  # noqa: E402
 
 LEDGER = "docs/process/token-ledger.json"
 MODEL = "docs/process/cost-model.json"
-ROADMAP = "app/how-its-built/roadmap-v7.ts"
+ROADMAP = "app/how-its-built/roadmap-v8.ts"
 OUT = "docs/process/issue-fields.json"
 REPO = "founder2863/01scale.com"
 CAP_MINUTES = 30

@@ -203,3 +203,11 @@ A story starts as an empty shell. The product manager takes it to ready to devel
 | AutoRep's reply agent | — | from `01SCALE-V1-E19-09` into AutoRep's epic E3, next free number (AutoRep has no issues, so #404 is closed as moved) | AutoRep's own stories |
 
 `01SCALE-V1-E19` keeps `-00`, `-01`, `-11` and `-12`. The V2 agents (`01SCALE-V2-E19`, `CORE-V2-E17`) follow the same rule when V2 is planned. `CORE-V1-E19` is skipped so it is never confused with `01SCALE-V1-E19`.
+
+## Roadmap v8: the agents that build the platform, planned upfront (`CORE-V1-E8-19`, Nikhil, 20 and 21 Dec 2026)
+
+- **Options for the agent stories added after v7 started** (`CORE-V1-E17`, `CORE-V1-E18`, `CORE-V1-E20` to `CORE-V1-E22`, `01SCALE-V1-E19`; 15 stories, 52 person-days): (a) a side track, (b) under Later, (c) upfront. v7 took (b) on 21 Dec 2026 so it would build again, and was then frozen; v8 takes (c): "they will be required to build the platform".
+- **How "upfront" is planned:** the agent stories open wave 1, before the foundation, and the service template (`SERVICEKIT-V1-E0-07`) needs the Core agents' last stories (`CORE-V1-E17-01`, `CORE-V1-E18-02`, `CORE-V1-E20-02`, `CORE-V1-E21-02`, `CORE-V1-E22-01`). `01SCALE-V1-E19` is in the same wave but gates nothing.
+- **Plan start:** v8 plans the remaining work from Monday 21 Dec 2026 (v7: 30 Nov 2026).
+- **Trade-off:** the foundation now waits for the agents. DocFlow goes live in month 17 without Claude Code and month 7 with it (v7 with the agents under Later: 14 and 6). Projected cost: $1,695,000 without Claude Code, $675,736 with it.
+- **Also in v8:** every CxO enablement story (`DOCFLOW-V1-E10` to `DOCFLOW-V1-E16`) is S or XS ([DocFlow's decision log](../../../../apps/docflow/v1/DECISIONS.md)).

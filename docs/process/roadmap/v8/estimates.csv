@@ -1,0 +1,151 @@
+story,title,issue,product_size,engineering_size,wave,product_days_without_claude_code,product_days_with_claude_code,dev_days_without_claude_code,dev_days_with_claude_code,month_without_claude_code,month_with_claude_code
+01SCALE-V1-E0-15,PRD Reference section on every module page,,S,XS,0 Product documentation,3.0,1.25,1.0,0.5,1-1,1-1
+01SCALE-V1-E0-14,Market Outlook section on every module page,,M,S,0 Product documentation,8.0,3.25,3.0,1.25,3-3,2-2
+01SCALE-V1-E0-28,Monetization section on every module page,,M,XS,0 Product documentation,8.0,3.25,1.0,0.5,4-4,2-2
+01SCALE-V1-E0-29,GTM section on every module page,,M,XS,0 Product documentation,8.0,3.25,1.0,0.5,4-4,2-2
+01SCALE-V1-E0-30,Support section on every module page,,S,XS,0 Product documentation,3.0,1.25,1.0,0.5,1-1,1-1
+01SCALE-V1-E0-20,Architecture & System Design section for every service and app,,M,S,0 Product documentation,8.0,3.25,3.0,1.25,2-2,1-1
+01SCALE-V1-E0-51,DocFlow high-level design diagram,,S,XS,0 Product documentation,3.0,1.25,1.0,0.5,2-2,2-2
+01SCALE-V1-E0-24,"""Built on"" panel on every service and app page",,XS,S,0 Product documentation,1.0,0.5,3.0,1.25,2-2,2-2
+CORE-V1-E17-00,PRD and epic,,S,none,"1 Agents, then the foundation",3.0,1.25,0.0,0.0,5-5,1-1
+CORE-V1-E17-01,"Agent charter, permissions and guardrails",,M,S,"1 Agents, then the foundation",8.0,3.25,3.0,1.25,6-6,2-2
+CORE-V1-E18-00,PRD and epic,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,1-1,1-1
+CORE-V1-E18-01,Design: the architecture reviewer,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,2-2,2-2
+CORE-V1-E18-02,Architecture reviewer agent,,S,S,"1 Agents, then the foundation",3.0,1.25,3.0,1.25,3-3,2-2
+CORE-V1-E20-00,PRD and epic,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,1-1,1-1
+CORE-V1-E20-02,Backlog review agents: epic and story reviewers,,S,XS,"1 Agents, then the foundation",3.0,1.25,1.0,0.5,3-3,3-3
+CORE-V1-E21-00,PRD and epic,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,1-1,1-1
+CORE-V1-E21-02,UX reviewer agent,,S,S,"1 Agents, then the foundation",3.0,1.25,3.0,1.25,3-3,2-2
+CORE-V1-E22-00,PRD and epic,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,1-1,2-2
+CORE-V1-E22-01,"Design: the builder's agent, the Claude Code session that builds 01scale",,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,2-2,2-2
+01SCALE-V1-E19-00,PRD and epic,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,2-2,2-2
+01SCALE-V1-E19-01,"What an agent is, and how mature: the framework",,S,none,"1 Agents, then the foundation",3.0,1.25,0.0,0.0,6-6,2-2
+01SCALE-V1-E19-11,The nightly job search agent,,XS,none,"1 Agents, then the foundation",1.0,0.5,0.0,0.0,2-2,2-2
+01SCALE-V1-E19-12,"The Agents tab: the article, the framework and every agent on the site",,S,M,"1 Agents, then the foundation",3.0,1.25,8.0,3.25,3-3,3-3
+CORE-V1-E0-60,MCP fundamentals,,M,M,"1 Agents, then the foundation",8.0,3.25,8.0,3.25,2-2,2-2
+SERVICEKIT-V1-E0-01,Database and migrations,,XS,S,"1 Agents, then the foundation",1.0,0.5,3.0,1.25,1-1,1-1
+SERVICEKIT-V1-E0-03,CI,,none,S,"1 Agents, then the foundation",0.0,0.0,3.0,1.25,1-1,1-1
+SERVICEKIT-V1-E0-07,Service template,,S,L,"1 Agents, then the foundation",3.0,1.25,15.0,6.0,6-7,3-3
+SERVICEKIT-V1-E0-05,API contract in every service,,XS,M,"1 Agents, then the foundation",1.0,0.5,8.0,3.25,7-7,3-3
+SERVICEKIT-V1-E0-02,Audit log,,XS,S,"1 Agents, then the foundation",1.0,0.5,3.0,1.25,7-7,3-3
+GATEWAY-V1-E0-08,Gateway,,S,M,"1 Agents, then the foundation",3.0,1.25,8.0,3.25,7-7,3-3
+IDENTITY-V1-E1-01,Cognito user pool setup,,none,S,2 Identity and app shell,0.0,0.0,3.0,1.25,1-1,1-1
+IDENTITY-V1-E1-17,Design: Identity MCP tools,,S,S,2 Identity and app shell,3.0,1.25,3.0,1.25,3-3,2-2
+IDENTITY-V1-E1-02,Sign up with email verification,,XS,M,2 Identity and app shell,1.0,0.5,8.0,3.25,8-8,3-3
+IDENTITY-V1-E1-03,Sign in and sign out,,XS,M,2 Identity and app shell,1.0,0.5,8.0,3.25,8-8,4-4
+GATEWAY-V1-E1-06,Route protection,,XS,S,2 Identity and app shell,1.0,0.5,3.0,1.25,8-8,4-4
+IDENTITY-V1-E1-04,Forgot and reset password,,XS,S,2 Identity and app shell,1.0,0.5,3.0,1.25,8-8,4-4
+IDENTITY-V1-E1-05,Account page,,XS,M,2 Identity and app shell,1.0,0.5,8.0,3.25,9-9,4-4
+IDENTITY-V1-E1-10,API keys for agents,,XS,S,2 Identity and app shell,1.0,0.5,3.0,1.25,8-8,4-4
+CORE-V1-E0-06,Agent access: API keys and MCP,,S,M,2 Identity and app shell,3.0,1.25,8.0,3.25,9-9,4-4
+DOCFLOW-V1-E0-09,DocFlow app shell,,XS,M,2 Identity and app shell,1.0,0.5,8.0,3.25,9-9,4-4
+UPLOAD-V1-E2-01,S3 bucket and IAM,,none,S,3 Upload,0.0,0.0,3.0,1.25,7-7,3-3
+UPLOAD-V1-E2-12,Design: Upload MCP tools,,S,S,3 Upload,3.0,1.25,3.0,1.25,3-3,2-2
+UPLOAD-V1-E2-02,Presigned upload URL,,XS,M,3 Upload,1.0,0.5,8.0,3.25,9-9,4-4
+UPLOAD-V1-E2-03,Upload confirmation and checks,,XS,S,3 Upload,1.0,0.5,3.0,1.25,10-10,4-4
+UPLOAD-V1-E2-04,Upload page UI,,XS,M,3 Upload,1.0,0.5,8.0,3.25,10-10,4-4
+DOCFLOW-V1-E2-05,Documents list,,XS,S,3 Upload,1.0,0.5,3.0,1.25,10-10,4-4
+EXTRACTION-V1-E0-04,Eval harness skeleton,,XS,M,4 Extraction,1.0,0.5,8.0,3.25,1-1,1-1
+CORE-V1-E0-26,"Security baseline, secrets and a safe live demo",,S,M,4 Extraction,3.0,1.25,8.0,3.25,10-10,4-4
+EXTRACTION-V1-E3-17,Design: Extraction MCP tools,,S,S,4 Extraction,3.0,1.25,3.0,1.25,4-4,2-2
+EXTRACTION-V1-E3-01,Extraction job lifecycle,,XS,M,4 Extraction,1.0,0.5,8.0,3.25,10-10,4-4
+EXTRACTION-V1-E3-02,Claude extraction call,,XS,L,4 Extraction,1.0,0.5,15.0,6.0,10-11,5-5
+EXTRACTION-V1-E3-03,Rule checks and final confidence,,XS,M,4 Extraction,1.0,0.5,8.0,3.25,11-11,5-5
+EXTRACTION-V1-E3-18,Recognise documents that are not invoices,,S,S,4 Extraction,3.0,1.25,3.0,1.25,11-11,5-5
+EXTRACTION-V1-E3-19,Field-level and straight-through evals,,S,S,4 Extraction,3.0,1.25,3.0,1.25,11-11,5-5
+EXTRACTION-V1-E0-61,"Error analysis, per-case regression and a private flywheel",,S,M,4 Extraction,3.0,1.25,8.0,3.25,11-11,5-5
+EXTRACTION-V1-E3-08,Hold a job's fields for the app that started it,,XS,S,4 Extraction,1.0,0.5,3.0,1.25,11-11,4-4
+EXTRACTION-V1-E3-04,Extraction page,,XS,M,4 Extraction,1.0,0.5,8.0,3.25,12-12,5-5
+EXTRACTION-V1-E3-05,Cost and latency logging,,XS,S,4 Extraction,1.0,0.5,3.0,1.25,11-11,5-5
+REVIEW-V1-E4-13,Design: Human Review MCP tools,,S,S,5 Review,3.0,1.25,3.0,1.25,4-4,2-2
+REVIEW-V1-E4-01,Review queue,,XS,M,5 Review,1.0,0.5,8.0,3.25,12-12,5-5
+REVIEW-V1-E4-02,"Accept, edit or mark not present",,XS,M,5 Review,1.0,0.5,8.0,3.25,12-12,5-5
+REVIEW-V1-E4-03,Complete review,,XS,S,5 Review,1.0,0.5,3.0,1.25,12-12,5-5
+REVIEW-V1-E4-06,Hold a review task's fields for the app that started it,,XS,S,5 Review,1.0,0.5,3.0,1.25,12-12,5-5
+REVIEW-V1-E4-04,Corrections feed the eval set,,XS,S,5 Review,1.0,0.5,3.0,1.25,13-13,6-6
+DOCFLOW-V1-E5-12,Design: DocFlow MCP tools,,S,S,6 Outputs and payment,3.0,1.25,3.0,1.25,4-4,3-3
+DOCFLOW-V1-E5-01,Final JSON with metadata,,XS,M,6 Outputs and payment,1.0,0.5,8.0,3.25,13-13,6-6
+DOCFLOW-V1-E5-03,Locked preview,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,6-6
+DOCFLOW-V1-E5-05,DocFlow holds results until payment,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,6-6
+DOCFLOW-V1-E5-02,CSV export,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,6-6
+DOCFLOW-V1-E5-04,Build outputs on demand,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,6-6
+DOCFLOW-V1-E5-13,Status history for the funnel and the north star,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,6-6
+PAYMENT-V1-E6-12,Design: Payment MCP tools,,S,S,6 Outputs and payment,3.0,1.25,3.0,1.25,4-4,2-2
+PAYMENT-V1-E6-01,Checkout session,,XS,M,6 Outputs and payment,1.0,0.5,8.0,3.25,12-12,4-4
+PAYMENT-V1-E6-02,Webhook,,XS,M,6 Outputs and payment,1.0,0.5,8.0,3.25,13-13,5-5
+PAYMENT-V1-E6-03,Payment page and states,,XS,S,6 Outputs and payment,1.0,0.5,3.0,1.25,13-13,5-5
+DOCFLOW-V1-E7-01,Success page,,XS,M,7 Delivery,1.0,0.5,8.0,3.25,14-14,6-6
+DOCFLOW-V1-E7-02,Secure downloads,,XS,S,7 Delivery,1.0,0.5,3.0,1.25,14-14,6-6
+DELIVERY-V1-E7-10,Design: Delivery MCP tools,,S,S,7 Delivery,3.0,1.25,3.0,1.25,5-5,3-3
+DELIVERY-V1-E7-03,Email delivery,,XS,M,7 Delivery,1.0,0.5,8.0,3.25,14-14,6-6
+DOCFLOW-V1-E11-01,GTM strategy with sales,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,7-7,3-3
+DOCFLOW-V1-E11-02,Positioning document,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,7-7,3-3
+DOCFLOW-V1-E11-03,Joint marketing AI agent with partners,,S,S,8 Business readiness,3.0,1.25,3.0,1.25,9-9,4-4
+DOCFLOW-V1-E11-04,Launch communications,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,9-9,4-4
+DOCFLOW-V1-E10-03,SKU setup,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,7-7,3-3
+DOCFLOW-V1-E10-05,Packaging of multiple products: bundles,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,8-8,3-3
+DOCFLOW-V1-E10-04,CPQ setup,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,8-8,3-3
+DOCFLOW-V1-E10-01,Sales demo,,S,XS,8 Business readiness,3.0,1.25,1.0,0.5,10-10,4-4
+DOCFLOW-V1-E10-02,Sales training,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,10-10,4-4
+DOCFLOW-V1-E10-06,Partner programme terms,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,9-9,4-4
+DOCFLOW-V1-E12-02,Issue categorization,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,15-15,5-5
+DOCFLOW-V1-E12-03,Issue escalation paths,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,15-15,5-5
+DOCFLOW-V1-E12-04,Issue resolution timelines,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,15-15,5-5
+DOCFLOW-V1-E12-01,Support SOP,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,16-16,5-5
+DOCFLOW-V1-E12-06,"Release management: test, pilot, phase 1 and GA",,S,none,8 Business readiness,3.0,1.25,0.0,0.0,8-8,4-4
+DOCFLOW-V1-E12-05,Support staff training,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,16-16,5-5
+DOCFLOW-V1-E12-07,Product analytics,,S,S,8 Business readiness,3.0,1.25,3.0,1.25,15-15,5-5
+01SCALE-V1-E0-57,Live values on the Metrics sections,,S,M,8 Business readiness,3.0,1.25,8.0,3.25,15-16,6-7
+DOCFLOW-V1-E13-01,P&L ownership and explanation,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,8-8,3-3
+DOCFLOW-V1-E13-03,Unit economics,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,8-8,3-3
+DOCFLOW-V1-E13-02,Profitability tracking,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,9-9,4-4
+DOCFLOW-V1-E13-04,Margin: current versus future,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,9-9,3-3
+DOCFLOW-V1-E13-05,Margin improvement strategies,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,9-9,4-4
+DOCFLOW-V1-E13-06,Pricing page and billing operations,,S,S,8 Business readiness,3.0,1.25,3.0,1.25,9-9,4-4
+DOCFLOW-V1-E16-01,"Customer contracts: terms of service, data processing agreement and order form",,S,none,8 Business readiness,3.0,1.25,0.0,0.0,11-11,5-5
+DOCFLOW-V1-E14-01,Configuration team training,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,10-10,4-4
+DOCFLOW-V1-E14-02,Customer success team training,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,16-16,5-5
+DOCFLOW-V1-E14-03,Customer success documentation: internal and shareable,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,16-16,5-5
+DOCFLOW-V1-E14-04,Upsell opportunity training,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,16-16,5-5
+DOCFLOW-V1-E14-05,Customer onboarding and in-product help,,S,S,8 Business readiness,3.0,1.25,3.0,1.25,17-17,6-6
+DOCFLOW-V1-E14-06,Voice of the customer,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,14-14,6-6
+DOCFLOW-V1-E15-01,Security testing strategy,,S,XS,8 Business readiness,3.0,1.25,1.0,0.5,10-10,4-4
+DOCFLOW-V1-E15-02,Vulnerability identification and management,,S,S,8 Business readiness,3.0,1.25,3.0,1.25,10-10,4-4
+DOCFLOW-V1-E15-03,Compliance review,,S,none,8 Business readiness,3.0,1.25,0.0,0.0,10-10,4-4
+DOCFLOW-V1-E15-04,Responsible AI policy and AI disclosures,,S,XS,8 Business readiness,3.0,1.25,1.0,0.5,11-11,5-5
+DOCFLOW-V1-E9-01,Go-live strategy and go/no-go checklist,,M,none,9 Go-live,8.0,3.25,0.0,0.0,10-10,4-4
+DOCFLOW-V1-E9-02,"Production environments, domains and secrets",,none,M,9 Go-live,0.0,0.0,8.0,3.25,7-7,4-4
+DOCFLOW-V1-E9-03,"Staging, release pipeline and rollback",,none,M,9 Go-live,0.0,0.0,8.0,3.25,8-8,4-4
+DOCFLOW-V1-E9-04,Backups and a restore drill,,none,S,9 Go-live,0.0,0.0,3.0,1.25,8-8,4-4
+DOCFLOW-V1-E9-05,Launch security and privacy review,,XS,M,9 Go-live,1.0,0.5,8.0,3.25,14-14,7-7
+DOCFLOW-V1-E9-06,"Privacy policy, terms and cookie notice",,S,XS,9 Go-live,3.0,1.25,1.0,0.5,11-11,5-5
+DOCFLOW-V1-E9-07,"Load, spend-cap and failure testing",,XS,M,9 Go-live,1.0,0.5,8.0,3.25,14-14,7-7
+DOCFLOW-V1-E9-08,User acceptance testing with beta users,,S,XS,9 Go-live,3.0,1.25,1.0,0.5,14-14,6-6
+DOCFLOW-V1-E9-09,Release documentation,,S,none,9 Go-live,3.0,1.25,0.0,0.0,14-14,6-6
+DOCFLOW-V1-E9-10,Support documentation: playbook and runbooks,,S,XS,9 Go-live,3.0,1.25,1.0,0.5,15-15,4-4
+DOCFLOW-V1-E9-11,Post-production testing,,XS,M,9 Go-live,1.0,0.5,8.0,3.25,15-15,7-7
+DOCFLOW-V1-E9-12,Hypercare and incident response,,XS,M,10 Live and supported,1.0,0.5,8.0,3.25,17-17,7-7
+DOCFLOW-V1-E9-13,Handling support issues,,S,XS,10 Live and supported,3.0,1.25,1.0,0.5,17-17,7-7
+DOCFLOW-V1-E9-14,Post-launch review,,S,none,10 Live and supported,3.0,1.25,0.0,0.0,17-17,7-7
+CORE-V1-E0-25,Monitoring,,S,M,Harden and show,3.0,1.25,8.0,3.25,15-15,4-4
+01SCALE-V1-E0-18,"A working journey on every module page (""Try it"")",,S,L,Harden and show,3.0,1.25,15.0,6.0,15-16,7-7
+01SCALE-V1-E0-16,MCP section on every module page,,XS,S,Harden and show,1.0,0.5,3.0,1.25,5-5,3-3
+01SCALE-V1-E0-60,"The tour page, a link to share the intro video",,S,XS,Harden and show,3.0,1.25,1.0,0.5,5-5,2-2
+EXTRACTION-V1-E3-10,"Spike: LLM extraction options (AWS, Claude, Microsoft)",,S,S,Spikes,3.0,1.25,3.0,1.25,5-5,1-1
+PAYMENT-V1-E6-05,Spike: Stripe Billing APIs,,XS,S,Spikes,1.0,0.5,3.0,1.25,2-2,1-1
+CORE-V1-E8-02,The cost model's assumptions,,S,XS,Product management and cost tooling,3.0,1.25,1.0,0.5,5-5,1-1
+CORE-V1-E8-03,Effort for every story,,M,S,Product management and cost tooling,8.0,3.25,3.0,1.25,6-6,2-2
+CORE-V1-E8-04,A dependency-aware timeline,,S,M,Product management and cost tooling,3.0,1.25,8.0,3.25,16-16,3-3
+CORE-V1-E8-05,"The human team's cost, per story and in total",,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,7-7,3-3
+CORE-V1-E8-06,The cost of building it with Claude Code and one product manager,,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,5-5,3-3
+CORE-V1-E8-07,The difference,,XS,XS,Product management and cost tooling,1.0,0.5,1.0,0.5,7-7,4-4
+CORE-V1-E8-08,"Token estimate for every V1 story, and a story for every document",,L,S,Product management and cost tooling,15.0,6.0,3.0,1.25,2-2,2-2
+CORE-V1-E8-17,Pre-requisite work as an epic with stories and a projection,,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,5-5,2-2
+SVC-V1-E9-01,Go-live and business-readiness epics for SVC and AutoRep,,M,none,Product management and cost tooling,8.0,3.25,0.0,0.0,11-11,4-4
+CORE-V1-E8-18,"Stories in two phases: product, then engineering",,M,M,Product management and cost tooling,8.0,3.25,8.0,3.25,5-5,2-2
+CORE-V1-E8-19,"Roadmap v8: the agents that build the platform, planned upfront",,S,S,Product management and cost tooling,3.0,1.25,3.0,1.25,5-5,2-2
+EXTRACTION-V1-E3-09,A free daily quota for jobs a person starts,,XS,S,Product extras,1.0,0.5,3.0,1.25,11-11,5-5
+PAYMENT-V1-E6-04,Refunds,,XS,S,Product extras,1.0,0.5,3.0,1.25,13-13,5-5
+IDENTITY-V1-E1-07,Branded sign-in page and address,,XS,S,Product extras,1.0,0.5,3.0,1.25,9-9,4-4
+IDENTITY-V1-E1-08,Sign in with Google,,XS,M,Product extras,1.0,0.5,8.0,3.25,17-17,5-5
+EXTRACTION-V1-E3-06,Ask questions about my documents (RAG),,S,L,Product extras,3.0,1.25,15.0,6.0,11-17,5-6

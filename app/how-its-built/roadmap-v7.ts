@@ -14,7 +14,7 @@ export const roadmap = {
       "**Tokens per story, from done stories, at API prices** (`CORE-V1-E8-18` PR 3b, Nikhil, 30 Nov 2026). Each remaining story's tokens in each phase are the average of the done stories with the same size in that phase (L, with no done story yet, scaled from M by days), priced at the published Claude API price list (`docs/process/api-prices.json`), plus 25% for questions and process (kept until `CORE-V1-E8-17`)."
     ],
     "gaps": [
-      "**Not reviewed yet.** v7 is the current version; reviewing it will list the gaps that v8 addresses."
+      "**The agents that build the platform are planned last** (Nikhil, 21 Dec 2026). The agent stories added after v7 started (`CORE-V1-E17`, `CORE-V1-E18`, `CORE-V1-E20` to `CORE-V1-E22`, `01SCALE-V1-E19`) sit under Later, but the platform is built with them, so they belong at the start. v8 plans them upfront."
     ]
   },
   "source": "docs/process/roadmap/v7/ROADMAP.md",

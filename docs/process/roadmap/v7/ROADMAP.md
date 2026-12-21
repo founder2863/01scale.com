@@ -15,7 +15,7 @@ Nikhil's decisions for `CORE-V1-E8-18` (27 to 29 Nov 2026, `docs/platform/core/s
 
 ## Gaps found
 
-- **Not reviewed yet.** v7 is the current version; reviewing it will list the gaps that v8 addresses.
+- **The agents that build the platform are planned last** (Nikhil, 21 Dec 2026). The agent stories added after v7 started (`CORE-V1-E17`, `CORE-V1-E18`, `CORE-V1-E20` to `CORE-V1-E22`, `01SCALE-V1-E19`) sit under Later, but the platform is built with them, so they belong at the start. v8 plans them upfront.
 
 ## How it was worked out
 

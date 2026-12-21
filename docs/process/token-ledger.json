@@ -80,7 +80,8 @@
     "CORE-V1-E20-01": "CORE-V1-E20-01 · Design: the epic and story reviewers",
     "CORE-V1-E17-01": "CORE-V1-E17-01 · Agent charter, permissions and guardrails",
     "CORE-V1-E17-00": "CORE-V1-E17-00 · PRD and epic",
-    "CORE-V1-E18-00": "CORE-V1-E18-00, CORE-V1-E20-00, CORE-V1-E21-00, CORE-V1-E22-00 · One epic per agent: the four new agent epics"
+    "CORE-V1-E18-00": "CORE-V1-E18-00, CORE-V1-E20-00, CORE-V1-E21-00, CORE-V1-E22-00 · One epic per agent: the four new agent epics",
+    "CORE-V1-E8-19": "CORE-V1-E8-19 · Roadmap v8: the agents that build the platform, planned upfront"
   },
   "sessions": [
     {
@@ -439,6 +440,19 @@
         "cache_write": 0.0
       },
       "overhead_usd": 0,
+      "splits": []
+    },
+    {
+      "by_kind_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0
+      },
+      "overhead_usd": 0,
+      "tool_total_usd": 1.5795,
+      "rates_usd_per_million": {},
+      "id": "215615f0-d925-50ae-84a3-d8412fa6a9d3",
       "splits": []
     }
   ],
@@ -7502,6 +7516,53 @@
       ],
       "tokens": 3406679,
       "output_tokens": 15733,
+      "cost_usd": null
+    },
+    {
+      "session": "215615f0",
+      "n": 1,
+      "ts": "2026-12-20T23:55:08.221Z",
+      "area": "CORE-V1-E8-19",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Resized the CxO enablement stories (DOCFLOW-V1-E10 to E16) from M to S and regenerated human cost and issue fields",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 3542278,
+      "output_tokens": 9096,
+      "cost_usd": 1.5795
+    },
+    {
+      "session": "215615f0",
+      "n": 2,
+      "ts": "2026-12-21T00:04:26.395Z",
+      "area": "CORE-V1-E8-19",
+      "kind": "build",
+      "phase": "product",
+      "summary": "Planned the 15 agent stories under Later on roadmap v7 so it builds again",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 1073239,
+      "output_tokens": 3047,
+      "cost_usd": null
+    },
+    {
+      "session": "215615f0",
+      "n": 3,
+      "ts": "2026-12-21T00:09:11.174Z",
+      "area": "CORE-V1-E8-19",
+      "kind": "build",
+      "phase": "mixed",
+      "productShare": 0.5,
+      "phaseNote": "wrote the roadmap and decisions (product), the script and site pages (engineering)",
+      "summary": "Roadmap v8: agent stories upfront in wave 1, v7 frozen, script, page and cost pages moved to v8",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "tokens": 5990291,
+      "output_tokens": 17029,
       "cost_usd": null
     }
   ]

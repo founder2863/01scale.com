@@ -14,6 +14,8 @@ import { roadmap as v6 } from "./roadmap-v6";
 import RoadmapV6View from "./roadmap-v6-view";
 import { roadmap as v7 } from "./roadmap-v7";
 import RoadmapV7View from "./roadmap-v7-view";
+import { roadmap as v8 } from "./roadmap-v8";
+import RoadmapV8View from "./roadmap-v8-view";
 
 // The roadmap's versions (Nikhil, 26 Nov 2026): each version is frozen once the next one starts,
 // with its own document, script, data and view, so the evolution from one to the next can be
@@ -97,11 +99,21 @@ export const roadmapVersions: Version[] = [
     slug: "v7",
     label: "v7",
     title: "Every story in two phases, and the work done so far",
-    status: "Current, started 29 Nov 2026",
+    status: "Frozen 21 Dec 2026",
     adds: v7.version.adds,
     gaps: v7.version.gaps,
     decisions: ["Every story has two sizes, product and engineering; the product phase is ready two sprints before engineering starts.", "The work done so far is shown, week by week, from 9 Nov 2026.", "New stories planned: MCP fundamentals and each service's MCP design, API keys, pre-requisites and more go-live epics.", "Hypercare waits for business readiness as well as go-live.", "Tokens per story come from done stories of the same size, at Claude API prices."],
     View: RoadmapV7View,
+  },
+  {
+    slug: "v8",
+    label: "v8",
+    title: "The agents that build the platform, planned upfront",
+    status: "Current, started 21 Dec 2026",
+    adds: v8.version.adds,
+    gaps: v8.version.gaps,
+    decisions: ["The agent stories open wave 1, before the foundation: the platform is built with them.", "The service template waits for the agent charter, the three reviewers and the builder's agent design.", "Every CxO enablement story is S or XS."],
+    View: RoadmapV8View,
   },
 ];
 
